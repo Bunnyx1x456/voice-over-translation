@@ -286,7 +286,7 @@
 // @grant          GM.xmlHttpRequest
 // @grant          window.focus
 // ==/UserScript==
-(function(){try{var g=globalThis,k=Symbol.for("vot.debugIds"),s=(new Error().stack||"").replace(/(extension:\/\/)[^\/\s]+/g,"$1extension");if(s){g[k]||Object.defineProperty(g,k,{value:{}});g[k][s]={d:"860726e3-ce39-44ef-ac92-acd0353bbba5",l:289}}}catch(e){}})();
+(function(){try{var g=globalThis,k=Symbol.for("vot.debugIds"),s=(new Error().stack||"").replace(/(extension:\/\/)[^\/\s]+/g,"$1extension");if(s){g[k]||Object.defineProperty(g,k,{value:{}});g[k][s]={d:"87b577ee-6e20-4a8e-8f4c-b8bb97c9d5db",l:289}}}catch(e){}})();
 
 var vot = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
@@ -12268,7 +12268,7 @@ var vot = (function(exports) {
 			return this.getFromLocale(this.defaultLocale, key, "default") ?? key;
 		}
 		get(key) {
-			return this.locale[key] ?? BUNDLED_LOCALES[this.lang]?.[key] ?? this.getFromLocale(this.locale, key) ?? this.getDefault(key);
+			return BUNDLED_LOCALES[this.lang]?.[key] ?? this.locale[key] ?? this.getFromLocale(this.locale, key) ?? this.getDefault(key);
 		}
 		getLangLabel(lang) {
 			const key = `langs.${lang}`;
@@ -48589,21 +48589,20 @@ var vot = (function(exports) {
 			},
 			get children() {
 				return [
-					createComponent(SettingsSection, {
-						get title() {
-							return t$1("VOTMyAccount");
-						},
-						isOpen: true,
-						get children() {
-							return createComponent(AccountMenu, mergeProps(() => props.account));
-						}
-					}),
 					createComponent(SettingsTranslationSection, mergeProps(() => props.translation)),
 					createComponent(SettingsHotkeySection, mergeProps(() => props.hotkeys)),
 					createComponent(SettingsSubtitlesSection, mergeProps(() => props.subtitles)),
 					createComponent(SettingsProxySection, mergeProps(() => props.proxy)),
 					createComponent(SettingsMiscSection, mergeProps(() => props.misc)),
 					createComponent(SettingsAppearanceSection, mergeProps(() => props.appearance)),
+					createComponent(SettingsSection, {
+						get title() {
+							return t$1("VOTMyAccount");
+						},
+						get children() {
+							return createComponent(AccountMenu, mergeProps(() => props.account));
+						}
+					}),
 					createComponent(SettingsSection, {
 						get title() {
 							return t$1("aboutExtension");
@@ -52274,4 +52273,4 @@ var vot = (function(exports) {
 	exports.bootstrapContentScript = bootstrapContentScript;
 	return exports;
 })({});
-//# debugId=860726e3-ce39-44ef-ac92-acd0353bbba5
+//# debugId=87b577ee-6e20-4a8e-8f4c-b8bb97c9d5db

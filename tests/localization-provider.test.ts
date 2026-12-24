@@ -101,8 +101,34 @@ describe("localizationProvider.get", () => {
     expect(localizationProvider.get(FORK_PHRASE)).toMatch(/Межа прискорення/u);
   });
 
-  test("prefers the downloaded phrase over the bundled one", () => {
+  test("keeps the bundled Ukrainian phrases over the downloaded ones", () => {
     localizationProvider.lang = "uk";
+    localizationProvider.setLocaleFromJsonString(
+      JSON.stringify({
+        VOTSettings: "Настройка",
+        VOTStandardVoicesTitle: "Стандартні голоси стандартні голоси",
+      }),
+    );
+
+    expect(localizationProvider.get("VOTSettings")).toBe("Налаштування");
+    expect(localizationProvider.get("VOTStandardVoicesTitle")).not.toMatch(
+      /стандартні голоси/iu,
+    );
+  });
+
+  test("uses the downloaded phrase when Ukrainian has no bundled one", () => {
+    localizationProvider.lang = "uk";
+    localizationProvider.setLocaleFromJsonString(
+      JSON.stringify({ VOTFailedDownloadAudio: "downloaded" }),
+    );
+
+    expect(localizationProvider.get("VOTFailedDownloadAudio")).toBe(
+      "downloaded",
+    );
+  });
+
+  test("prefers the downloaded phrase for other languages", () => {
+    localizationProvider.lang = "pl";
     localizationProvider.setLocaleFromJsonString(
       JSON.stringify({ [FORK_PHRASE]: "downloaded" }),
     );

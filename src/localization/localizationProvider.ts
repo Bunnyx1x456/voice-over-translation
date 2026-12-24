@@ -20,8 +20,9 @@ const LOCALE_STORAGE_KEYS: readonly LocaleStorageKey[] = [
   "localeLangOverride",
 ];
 const DEFAULT_LOCALE: FlatPhrases = toFlatObj(rawDefaultLocale);
-// Locales are downloaded from the upstream repository, which has no phrases for
-// the settings added in this fork.
+// Locales are downloaded from the upstream repository. For Ukrainian it has a raw
+// machine translation without the settings added in this fork, so the bundled
+// phrases win and the downloaded ones only fill the gaps.
 const BUNDLED_LOCALES: Readonly<Record<string, Partial<FlatPhrases>>> = {
   uk: toFlatObj(rawUkrainianLocale),
 };
@@ -281,8 +282,8 @@ class LocalizationProvider {
 
   get(key: Phrase) {
     return (
-      this.locale[key] ??
       BUNDLED_LOCALES[this.lang]?.[key] ??
+      this.locale[key] ??
       this.getFromLocale(this.locale, key) ??
       this.getDefault(key)
     );

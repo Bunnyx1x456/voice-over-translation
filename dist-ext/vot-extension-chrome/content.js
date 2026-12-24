@@ -286,7 +286,7 @@
 // @grant          GM.xmlHttpRequest
 // @grant          window.focus
 // ==/UserScript==
-(function(){try{var g=globalThis,k=Symbol.for("vot.debugIds"),s=(new Error().stack||"").replace(/(extension:\/\/)[^\/\s]+/g,"$1extension");if(s){g[k]||Object.defineProperty(g,k,{value:{}});g[k][s]={d:"9ebd89a5-f9a7-47a6-853a-47e2b4a3acfd",l:281}}}catch(e){}})();
+(function(){try{var g=globalThis,k=Symbol.for("vot.debugIds"),s=(new Error().stack||"").replace(/(extension:\/\/)[^\/\s]+/g,"$1extension");if(s){g[k]||Object.defineProperty(g,k,{value:{}});g[k][s]={d:"860726e3-ce39-44ef-ac92-acd0353bbba5",l:289}}}catch(e){}})();
 
 var vot = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
@@ -309,7 +309,7 @@ var vot = (function(exports) {
 		if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 		return target;
 	};
-	// ../vot.js/packages/core/dist/types/service.js
+	// node_modules/@vot.js/core/dist/types/service.js
 	var VideoService$1;
 	(function(VideoService) {
 		VideoService["custom"] = "custom";
@@ -411,7 +411,7 @@ var vot = (function(exports) {
 		VideoService["vidly"] = "vidly";
 		VideoService["bluesky"] = "bluesky";
 	})(VideoService$1 || (VideoService$1 = {}));
-	// ../vot.js/packages/core/dist/utils/videoData.js
+	// node_modules/@vot.js/core/dist/utils/videoData.js
 	var VideoDataError = class extends Error {
 		constructor(message) {
 			super(message);
@@ -422,7 +422,7 @@ var vot = (function(exports) {
 	var isCustomLink = (url) => {
 		return !!/\.(m3u8|m4(a|v)|mpd)/.exec(url);
 	};
-	// ../vot.js/packages/shared/dist/data/alternativeUrls.js
+	// node_modules/@vot.js/shared/dist/data/alternativeUrls.js
 	var sitesInvidious = [
 		"yewtu.be",
 		"inv.nadeko.net",
@@ -457,7 +457,7 @@ var vot = (function(exports) {
 		"peervideo.club"
 	];
 	var sitesCoursehunterLike = ["coursehunter.net", "coursetrain.net"];
-	// ../vot.js/packages/shared/dist/utils/kinopoisk.js
+	// node_modules/@vot.js/shared/dist/utils/kinopoisk.js
 	var KinopoiskError = class extends Error {
 		constructor(message) {
 			super(message);
@@ -571,7 +571,7 @@ var vot = (function(exports) {
 		const { trailerId } = getKinopoiskVideoRef(videoId);
 		return toKinopoiskVideoData(videoId, getKinopoiskTrailer(await loadState(videoId), trailerId), duration);
 	}
-	// ../vot.js/packages/ext/dist/types/service.js
+	// node_modules/@vot.js/ext/dist/types/service.js
 	var ExtVideoService;
 	(function(ExtVideoService) {
 		ExtVideoService["udemy"] = "udemy";
@@ -592,7 +592,7 @@ var vot = (function(exports) {
 		...VideoService$1,
 		...ExtVideoService
 	});
-	// ../vot.js/packages/ext/dist/data/sites.js
+	// node_modules/@vot.js/ext/dist/data/sites.js
 	var sharedSelectors = {
 		bilibiliPlayer: ".bpx-player-video-wrap, div.player-mobile-box.player-mobile-autoplay",
 		flowplayer: ".fp-player, div.flowplayer",
@@ -1448,7 +1448,7 @@ var vot = (function(exports) {
 			rawResult: true
 		}
 	];
-	// ../vot.js/packages/shared/dist/data/config.js
+	// node_modules/@vot.js/shared/dist/data/config.js
 	var config_default$1 = {
 		host: "api.browser.yandex.ru",
 		hostWorker: "vot-worker.toil.cc",
@@ -1462,7 +1462,7 @@ var vot = (function(exports) {
 		loggerLevel: 1,
 		version: "3.2.2"
 	};
-	// ../vot.js/packages/shared/dist/types/logger.js
+	// node_modules/@vot.js/shared/dist/types/logger.js
 	var LoggerLevel;
 	(function(LoggerLevel) {
 		LoggerLevel[LoggerLevel["DEBUG"] = 0] = "DEBUG";
@@ -1471,7 +1471,7 @@ var vot = (function(exports) {
 		LoggerLevel[LoggerLevel["ERROR"] = 3] = "ERROR";
 		LoggerLevel[LoggerLevel["SILENCE"] = 4] = "SILENCE";
 	})(LoggerLevel || (LoggerLevel = {}));
-	// ../vot.js/packages/shared/dist/utils/logger.js
+	// node_modules/@vot.js/shared/dist/utils/logger.js
 	var prefix = `[vot.js v${config_default$1.version}]`;
 	function canLog(level) {
 		return config_default$1.loggerLevel <= level;
@@ -1499,7 +1499,7 @@ var vot = (function(exports) {
 		warn,
 		error
 	};
-	// ../vot.js/packages/shared/dist/utils/utils.js
+	// node_modules/@vot.js/shared/dist/utils/utils.js
 	var iso6392to6391 = {
 		afr: "af",
 		aka: "ak",
@@ -1639,7 +1639,7 @@ var vot = (function(exports) {
 		if (!(url instanceof URL)) return `${generalUrl}&url=${encodeURIComponent(btoa(url))}`;
 		return `${generalUrl}&url=${encodeURIComponent(btoa(url.href))}&origin=${url.origin}&referer=${url.origin}`;
 	}
-	// ../vot.js/packages/ext/dist/helpers/base.js
+	// node_modules/@vot.js/ext/dist/helpers/base.js
 	var VideoHelperError = class extends Error {
 		constructor(message) {
 			super(message);
@@ -1682,7 +1682,7 @@ var vot = (function(exports) {
 			};
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/appledeveloper.js
+	// node_modules/@vot.js/ext/dist/helpers/appledeveloper.js
 	var AppleDeveloperHelper = class extends BaseHelper {
 		API_ORIGIN = "https://developer.apple.com";
 		async getVideoData(videoId) {
@@ -1699,7 +1699,7 @@ var vot = (function(exports) {
 			return /videos\/play\/([^/]+)\/([\d]+)/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/archive.js
+	// node_modules/@vot.js/ext/dist/helpers/archive.js
 	var ArchiveHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			const baseData = this.returnBaseData(videoId);
@@ -1714,7 +1714,7 @@ var vot = (function(exports) {
 			return /(?:details|embed)\/(.+)/.exec(url.pathname)?.[1]?.replace(/\/$/, "") || void 0;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/artstation.js
+	// node_modules/@vot.js/ext/dist/helpers/artstation.js
 	var ArtstationHelper = class extends BaseHelper {
 		API_ORIGIN = "https://www.artstation.com/api/v2/learning";
 		getCSRFToken() {
@@ -1765,13 +1765,13 @@ var vot = (function(exports) {
 			return /courses\/(\w{3,5})\/([^/]+)\/chapters\/(\w{3,5})/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bannedvideo.js
+	// node_modules/@vot.js/ext/dist/helpers/bannedvideo.js
 	var BannedVideoHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /\/(?:embed\/|v\/)([a-zA-Z0-9]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bilibili.js
+	// node_modules/@vot.js/ext/dist/helpers/bilibili.js
 	var getPlayer$2 = () => {
 		return window.player;
 	};
@@ -1876,13 +1876,13 @@ var vot = (function(exports) {
 			}
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bitchute.js
+	// node_modules/@vot.js/ext/dist/helpers/bitchute.js
 	var BitchuteHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /(video|embed)\/([^/]+)/.exec(url.pathname)?.[2];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bitview.js
+	// node_modules/@vot.js/ext/dist/helpers/bitview.js
 	var BitviewHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			try {
@@ -1898,7 +1898,7 @@ var vot = (function(exports) {
 			return url.searchParams.get("v");
 		}
 	};
-	// ../vot.js/packages/ext/dist/utils/dom.js
+	// node_modules/@vot.js/ext/dist/utils/dom.js
 	function querySelectorDeep(selector, root = document) {
 		const match = root.querySelector(selector);
 		if (match) return match;
@@ -1911,7 +1911,7 @@ var vot = (function(exports) {
 	function getVideoSrc(videoEl) {
 		return videoEl?.src || videoEl?.currentSrc || videoEl?.querySelector("source[src]")?.src;
 	}
-	// ../vot.js/packages/ext/dist/players/plyr.js
+	// node_modules/@vot.js/ext/dist/players/plyr.js
 	var PlyrHelper = class {
 		SUBTITLE_SOURCE = "plyr";
 		SUBTITLE_FORMAT = "vtt";
@@ -1986,7 +1986,7 @@ var vot = (function(exports) {
 			return subtitles;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bunkr.js
+	// node_modules/@vot.js/ext/dist/helpers/bunkr.js
 	var BunkrHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			return new PlyrHelper().getVideoData(videoId);
@@ -1995,19 +1995,19 @@ var vot = (function(exports) {
 			return /\/(?:f|v)\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bunnystream.js
+	// node_modules/@vot.js/ext/dist/helpers/bunnystream.js
 	var BunnyStreamHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.pathname + url.search;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/cloudflarestream.js
+	// node_modules/@vot.js/ext/dist/helpers/cloudflarestream.js
 	var CloudflareStreamHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.pathname + url.search;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/coursehunterLike.js
+	// node_modules/@vot.js/ext/dist/helpers/coursehunterLike.js
 	var CoursehunterLikeHelper = class extends BaseHelper {
 		API_ORIGIN = this.origin ?? "https://coursehunter.net";
 		async getCourseId() {
@@ -2055,79 +2055,26 @@ var vot = (function(exports) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/shared/dist/data/consts.js
+	// node_modules/@vot.js/shared/dist/data/consts.js
 	var availableLangs = [
 		"auto",
-		"uk",
-		"en",
 		"ru",
-		"pl",
-		"de",
-		"fr",
-		"es",
-		"it",
-		"pt",
-		"cs",
-		"sk",
-		"bg",
-		"ro",
-		"hu",
-		"nl",
-		"sv",
-		"da",
-		"fi",
-		"no",
-		"el",
-		"tr",
-		"zh",
-		"ja",
-		"ko",
-		"ar",
-		"kk",
-		"hi",
-		"id",
-		"vi",
-		"th",
-		"he"
-	];
-	var availableTTS = [
-		"uk",
 		"en",
-		"pl",
-		"de",
-		"fr",
-		"es",
-		"it",
-		"pt",
-		"cs",
-		"sk",
-		"bg",
-		"ro",
-		"hu",
-		"nl",
-		"sv",
-		"da",
-		"fi",
-		"no",
-		"el",
-		"tr",
 		"zh",
-		"ja",
 		"ko",
 		"ar",
-		"kk",
-		"hi",
-		"id",
-		"vi",
-		"th",
-		"he"
+		"fr",
+		"it",
+		"es",
+		"de",
+		"ja"
 	];
 	var subtitlesFormats = [
 		"srt",
 		"vtt",
 		"json"
 	];
-	// ../vot.js/packages/ext/dist/players/videojs.js
+	// node_modules/@vot.js/ext/dist/players/videojs.js
 	var VIDEOJS_SELECTOR = "video.vjs-tech, video[id$='_html5_api'], video[src], video";
 	function isPreferredMedia(source) {
 		const type = source.type?.toLowerCase().split(";")[0].trim();
@@ -2210,7 +2157,7 @@ var vot = (function(exports) {
 			});
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/coursera.js
+	// node_modules/@vot.js/ext/dist/helpers/coursera.js
 	var CourseraHelper = class CourseraHelper extends VideoJSHelper {
 		API_ORIGIN = "https://www.coursera.org/api";
 		SUBTITLE_SOURCE = "coursera";
@@ -2298,7 +2245,7 @@ var vot = (function(exports) {
 			return CourseraHelper.LEARN_ITEM_RE.exec(url.pathname)?.[0] ?? CourseraHelper.PREVIEW_LECTURE_RE.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/dailymotion.js
+	// node_modules/@vot.js/ext/dist/helpers/dailymotion.js
 	var DailymotionHelper = class extends BaseHelper {
 		getVideoIdFromUrl(url) {
 			const videoIdFromQuery = url.searchParams.get("video");
@@ -2329,7 +2276,7 @@ var vot = (function(exports) {
 			return url.hostname === "dai.ly" ? url.pathname.slice(1) : /video\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/datacamp.js
+	// node_modules/@vot.js/ext/dist/helpers/datacamp.js
 	var DataCampHelper = class extends VideoJSHelper {
 		SUBTITLE_SOURCE = "datacamp";
 		getVideoUrlFromInput(input) {
@@ -2384,7 +2331,7 @@ var vot = (function(exports) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/deeplearningai.js
+	// node_modules/@vot.js/ext/dist/helpers/deeplearningai.js
 	var DeeplearningAIHelper = class extends BaseHelper {
 		async getVideoData(_videoId) {
 			if (!this.video) return;
@@ -2396,7 +2343,7 @@ var vot = (function(exports) {
 			return /courses\/(([^/]+)\/lesson\/([^/]+)\/([^/]+))/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/douyin.js
+	// node_modules/@vot.js/ext/dist/helpers/douyin.js
 	var DouyinHelper = class DouyinHelper extends BaseHelper {
 		static getPlayer() {
 			if (typeof player === "undefined") return;
@@ -2422,7 +2369,7 @@ var vot = (function(exports) {
 			return DouyinHelper.getPlayer()?.config.vid;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/vimeo.js
+	// node_modules/@vot.js/ext/dist/helpers/vimeo.js
 	var VimeoHelper = class extends BaseHelper {
 		API_KEY = "";
 		DEFAULT_SITE_ORIGIN = "https://vimeo.com";
@@ -2602,7 +2549,7 @@ var vot = (function(exports) {
 			return /([^/]+\/)?[^/]+$/.exec(normalizedPathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/dropout.js
+	// node_modules/@vot.js/ext/dist/helpers/dropout.js
 	var CONFIG_URL_RE = /^https:\/\/player\.vimeo\.com\/video\/[a-z0-9_-]+\/config/i;
 	var CONFIG_WAIT_TIMEOUT = 1e4;
 	var CONFIG_WAIT_INTERVAL = 500;
@@ -2748,13 +2695,13 @@ var vot = (function(exports) {
 			return /videos\/([^/?#]+)/.exec(url.pathname)?.[1] ?? url.pathname;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/dzen.js
+	// node_modules/@vot.js/ext/dist/helpers/dzen.js
 	var DzenHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /video\/watch\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/edx.js
+	// node_modules/@vot.js/ext/dist/helpers/edx.js
 	var VIDEO_BLOCK_SELECTOR = ".xblock[data-block-type=\"video\"]";
 	function parseMp4Url(source) {
 		try {
@@ -2806,13 +2753,13 @@ var vot = (function(exports) {
 			} : { url };
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/egghead.js
+	// node_modules/@vot.js/ext/dist/helpers/egghead.js
 	var EggheadHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.pathname.slice(1);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/epicgames.js
+	// node_modules/@vot.js/ext/dist/helpers/epicgames.js
 	var EpicGamesHelper = class extends BaseHelper {
 		API_ORIGIN = "https://dev.epicgames.com/community/api/learning";
 		async getPostInfo(videoId) {
@@ -2881,7 +2828,7 @@ var vot = (function(exports) {
 			});
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/eporner.js
+	// node_modules/@vot.js/ext/dist/helpers/eporner.js
 	var getPlayerHash = () => {
 		if (typeof EP === "undefined") return;
 		return EP?.video?.player?.hash;
@@ -2940,7 +2887,7 @@ var vot = (function(exports) {
 			return /\/(?:video-|embed\/)([a-zA-Z0-9]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/facebook.js
+	// node_modules/@vot.js/ext/dist/helpers/facebook.js
 	function extractAudioUrl(text) {
 		const stack = [];
 		for (const match of text.matchAll(/"(?:\\.|[^"\\])*"|\{|\}/g)) if (match[0] === "{") stack.push(match.index);
@@ -2969,7 +2916,7 @@ var vot = (function(exports) {
 			return url.pathname.slice(1);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/googledrive.js
+	// node_modules/@vot.js/ext/dist/helpers/googledrive.js
 	var GoogleDriveHelper = class extends BaseHelper {
 		getPlayerData() {
 			return document.querySelector("#movie_player")?.getVideoData?.() ?? void 0;
@@ -2978,7 +2925,7 @@ var vot = (function(exports) {
 			return this.getPlayerData()?.video_id;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/ign.js
+	// node_modules/@vot.js/ext/dist/helpers/ign.js
 	var IgnHelper = class extends BaseHelper {
 		getVideoDataBySource(videoId) {
 			const url = document.querySelector(".icms.video > source[type=\"video/mp4\"][data-quality=\"360\"]")?.src;
@@ -3011,13 +2958,13 @@ var vot = (function(exports) {
 			return /([^/]+)\/([\d]+)\/video\/([^/]+)/.exec(url.pathname)?.[0] ?? /\/videos\/([^/]+)/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/imdb.js
+	// node_modules/@vot.js/ext/dist/helpers/imdb.js
 	var IMDbHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /video\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/kinopoisk.js
+	// node_modules/@vot.js/ext/dist/helpers/kinopoisk.js
 	function parseKinopoiskWidgetDocument(doc) {
 		const raw = doc.querySelector("script[data-state]")?.textContent;
 		return raw ? decodeKinopoiskState(raw) : void 0;
@@ -3066,7 +3013,7 @@ var vot = (function(exports) {
 			return iframe ? getKinopoiskVideoId(new URL(iframe.src, url)) : void 0;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/joidatabase.js
+	// node_modules/@vot.js/ext/dist/helpers/joidatabase.js
 	var JOIDatabaseHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			const baseData = this.returnBaseData(videoId);
@@ -3089,7 +3036,7 @@ var vot = (function(exports) {
 			return /\/(?:watch|embed)\/([0-9a-f]+)\/?$/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/jove.js
+	// node_modules/@vot.js/ext/dist/helpers/jove.js
 	var JoveHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			const match = /^\/(?:[a-z]{2}\/)?v\/(\d+)\/([^/?#]+)/i.exec(url.pathname);
@@ -3149,7 +3096,7 @@ var vot = (function(exports) {
 			};
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/kick.js
+	// node_modules/@vot.js/ext/dist/helpers/kick.js
 	var KickHelper = class extends BaseHelper {
 		API_ORIGIN = "https://kick.com/api";
 		async getClipInfo(clipId) {
@@ -3186,7 +3133,7 @@ var vot = (function(exports) {
 			return /([^/]+)\/((videos|clips)\/([^/]+))/.exec(url.pathname)?.[2];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/kickstarter.js
+	// node_modules/@vot.js/ext/dist/helpers/kickstarter.js
 	var KickstarterHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			try {
@@ -3218,7 +3165,7 @@ var vot = (function(exports) {
 			return url.pathname.slice(1);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/kodik.js
+	// node_modules/@vot.js/ext/dist/helpers/kodik.js
 	var KodikHelper = class extends BaseHelper {
 		API_ORIGIN = window.location.origin;
 		getSecureData(videoPath) {
@@ -3314,7 +3261,7 @@ var vot = (function(exports) {
 			return /\/(uv|video|seria|episode|season|serial)\/([^/]+)\/([^/]+)\/([\d]+)p/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/linkedin.js
+	// node_modules/@vot.js/ext/dist/helpers/linkedin.js
 	var LinkedinHelper = class extends VideoJSHelper {
 		SUBTITLE_SOURCE = "linkedin";
 		async getVideoData(videoId) {
@@ -3331,8 +3278,8 @@ var vot = (function(exports) {
 			return /\/learning\/(([^/]+)\/([^/]+))/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/node_modules/@bufbuild/protobuf/dist/esm/wire/varint.js
-	function varint64read$1() {
+	// node_modules/@bufbuild/protobuf/dist/esm/wire/varint.js
+	function varint64read() {
 		const buf = this.buf;
 		let pos = this.pos;
 		let lo = 0;
@@ -3371,8 +3318,8 @@ var vot = (function(exports) {
 		}
 		throw new Error("invalid varint");
 	}
-	var TWO_PWR_32_DBL$1 = 4294967296;
-	function int64FromString$1(dec) {
+	var TWO_PWR_32_DBL = 4294967296;
+	function int64FromString(dec) {
 		const minus = dec[0] === "-";
 		if (minus) dec = dec.slice(1);
 		const base = 1e6;
@@ -3382,27 +3329,27 @@ var vot = (function(exports) {
 			const digit1e6 = Number(dec.slice(begin, end));
 			highBits *= base;
 			lowBits = lowBits * base + digit1e6;
-			if (lowBits >= TWO_PWR_32_DBL$1) {
-				highBits = highBits + (lowBits / TWO_PWR_32_DBL$1 | 0);
-				lowBits = lowBits % TWO_PWR_32_DBL$1;
+			if (lowBits >= TWO_PWR_32_DBL) {
+				highBits = highBits + (lowBits / TWO_PWR_32_DBL | 0);
+				lowBits = lowBits % TWO_PWR_32_DBL;
 			}
 		}
 		add1e6digit(-24, -18);
 		add1e6digit(-18, -12);
 		add1e6digit(-12, -6);
 		add1e6digit(-6);
-		return minus ? negate$1(lowBits, highBits) : newBits$1(lowBits, highBits);
+		return minus ? negate(lowBits, highBits) : newBits(lowBits, highBits);
 	}
-	function int64ToString$1(lo, hi) {
-		let bits = newBits$1(lo, hi);
+	function int64ToString(lo, hi) {
+		let bits = newBits(lo, hi);
 		const negative = bits.hi & 2147483648;
-		if (negative) bits = negate$1(bits.lo, bits.hi);
-		const result = uInt64ToString$1(bits.lo, bits.hi);
+		if (negative) bits = negate(bits.lo, bits.hi);
+		const result = uInt64ToString(bits.lo, bits.hi);
 		return negative ? "-" + result : result;
 	}
-	function uInt64ToString$1(lo, hi) {
-		({lo, hi} = toUnsigned$1(lo, hi));
-		if (hi <= 2097151) return String(TWO_PWR_32_DBL$1 * hi + lo);
+	function uInt64ToString(lo, hi) {
+		({lo, hi} = toUnsigned(lo, hi));
+		if (hi <= 2097151) return String(TWO_PWR_32_DBL * hi + lo);
 		const low = lo & 16777215;
 		const mid = (lo >>> 24 | hi << 8) & 16777215;
 		const high = hi >> 16 & 65535;
@@ -3418,31 +3365,31 @@ var vot = (function(exports) {
 			digitC += Math.floor(digitB / base);
 			digitB %= base;
 		}
-		return digitC.toString() + decimalFrom1e7WithLeadingZeros$1(digitB) + decimalFrom1e7WithLeadingZeros$1(digitA);
+		return digitC.toString() + decimalFrom1e7WithLeadingZeros(digitB) + decimalFrom1e7WithLeadingZeros(digitA);
 	}
-	function toUnsigned$1(lo, hi) {
+	function toUnsigned(lo, hi) {
 		return {
 			lo: lo >>> 0,
 			hi: hi >>> 0
 		};
 	}
-	function newBits$1(lo, hi) {
+	function newBits(lo, hi) {
 		return {
 			lo: lo | 0,
 			hi: hi | 0
 		};
 	}
-	function negate$1(lowBits, highBits) {
+	function negate(lowBits, highBits) {
 		highBits = ~highBits;
 		if (lowBits) lowBits = ~lowBits + 1;
 		else highBits += 1;
-		return newBits$1(lowBits, highBits);
+		return newBits(lowBits, highBits);
 	}
-	var decimalFrom1e7WithLeadingZeros$1 = (digit1e7) => {
+	var decimalFrom1e7WithLeadingZeros = (digit1e7) => {
 		const partial = String(digit1e7);
 		return "0000000".slice(partial.length) + partial;
 	};
-	function varint32read$1() {
+	function varint32read() {
 		let b = this.buf[this.pos++];
 		if ((b & 128) === 0) {
 			this.assertBounds();
@@ -3474,9 +3421,9 @@ var vot = (function(exports) {
 		this.assertBounds();
 		return result >>> 0;
 	}
-	// ../vot.js/node_modules/@bufbuild/protobuf/dist/esm/proto-int64.js
-	var protoInt64$1 = makeInt64Support$1();
-	function makeInt64Support$1() {
+	// node_modules/@bufbuild/protobuf/dist/esm/proto-int64.js
+	var protoInt64 = makeInt64Support();
+	function makeInt64Support() {
 		const dv = new DataView(new ArrayBuffer(8));
 		if (typeof BigInt === "function" && typeof dv.getBigInt64 === "function" && typeof dv.getBigUint64 === "function" && typeof dv.setBigInt64 === "function" && typeof dv.setBigUint64 === "function" && (!!globalThis.Deno || !!globalThis.Bun || typeof process != "object" || typeof process.env != "object" || process.env.BUF_BIGINT_DISABLE !== "1")) {
 			const MIN = BigInt("-9223372036854775808");
@@ -3527,46 +3474,46 @@ var vot = (function(exports) {
 			supported: false,
 			parse(value) {
 				if (typeof value != "string") value = value.toString();
-				assertInt64String$1(value);
+				assertInt64String(value);
 				return value;
 			},
 			uParse(value) {
 				if (typeof value != "string") value = value.toString();
-				assertUInt64String$1(value);
+				assertUInt64String(value);
 				return value;
 			},
 			enc(value) {
 				if (typeof value != "string") value = value.toString();
-				assertInt64String$1(value);
-				return int64FromString$1(value);
+				assertInt64String(value);
+				return int64FromString(value);
 			},
 			uEnc(value) {
 				if (typeof value != "string") value = value.toString();
-				assertUInt64String$1(value);
-				return int64FromString$1(value);
+				assertUInt64String(value);
+				return int64FromString(value);
 			},
 			dec(lo, hi) {
-				return int64ToString$1(lo, hi);
+				return int64ToString(lo, hi);
 			},
 			uDec(lo, hi) {
-				return uInt64ToString$1(lo, hi);
+				return uInt64ToString(lo, hi);
 			}
 		};
 	}
-	function assertInt64String$1(value) {
+	function assertInt64String(value) {
 		if (!/^-?[0-9]+$/.test(value)) throw new Error("invalid int64: " + value);
 	}
-	function assertUInt64String$1(value) {
+	function assertUInt64String(value) {
 		if (!/^[0-9]+$/.test(value)) throw new Error("invalid uint64: " + value);
 	}
-	// ../vot.js/node_modules/@bufbuild/protobuf/dist/esm/wire/text-encoding.js
-	var te$2;
-	function configureTextEncoding$1(textEncoding) {
+	// node_modules/@bufbuild/protobuf/dist/esm/wire/text-encoding.js
+	var te$1;
+	function configureTextEncoding(textEncoding) {
 		var _a;
-		te$2 = Object.assign(Object.assign({}, textEncoding), { encodeUtf8Into: (_a = textEncoding.encodeUtf8Into) !== null && _a !== void 0 ? _a : emulateEncodeInto$1(textEncoding.encodeUtf8.bind(textEncoding)) });
+		te$1 = Object.assign(Object.assign({}, textEncoding), { encodeUtf8Into: (_a = textEncoding.encodeUtf8Into) !== null && _a !== void 0 ? _a : emulateEncodeInto(textEncoding.encodeUtf8.bind(textEncoding)) });
 	}
-	function getTextEncoding$1() {
-		if (!te$2) {
+	function getTextEncoding() {
+		if (!te$1) {
 			const globals = globalThis;
 			if (!globals.TextEncoder || !globals.TextDecoder) throw new Error("encoding API missing: install TextEncoder and TextDecoder on globalThis");
 			const textEncoder = new globals.TextEncoder();
@@ -3596,19 +3543,19 @@ var vot = (function(exports) {
 			if (nativeStringIsWellFormed) config.checkUtf8 = (text) => {
 				return nativeStringIsWellFormed.call(text);
 			};
-			configureTextEncoding$1(config);
+			configureTextEncoding(config);
 		}
-		return te$2;
+		return te$1;
 	}
-	function emulateEncodeInto$1(encodeUtf8) {
+	function emulateEncodeInto(encodeUtf8) {
 		return (text, dest) => {
 			const bytes = encodeUtf8(text);
 			dest.set(bytes);
 			return { written: bytes.byteLength };
 		};
 	}
-	// ../vot.js/node_modules/@bufbuild/protobuf/dist/esm/wire/binary-encoding.js
-	var WireType$1;
+	// node_modules/@bufbuild/protobuf/dist/esm/wire/binary-encoding.js
+	var WireType;
 	(function(WireType) {
 		WireType[WireType["Varint"] = 0] = "Varint";
 		WireType[WireType["Bit64"] = 1] = "Bit64";
@@ -3616,19 +3563,19 @@ var vot = (function(exports) {
 		WireType[WireType["StartGroup"] = 3] = "StartGroup";
 		WireType[WireType["EndGroup"] = 4] = "EndGroup";
 		WireType[WireType["Bit32"] = 5] = "Bit32";
-	})(WireType$1 || (WireType$1 = {}));
-	var BinaryWriter$1 = class {
+	})(WireType || (WireType = {}));
+	var BinaryWriter = class {
 		constructor(encodeUtf8) {
 			this.stackPos = [];
-			this.encodeUtf8Into = encodeUtf8 ? emulateEncodeInto$1(encodeUtf8) : getTextEncoding$1().encodeUtf8Into;
-			this.buffer = EMPTY_BUFFER$1;
-			this.viewCache = EMPTY_VIEW$1;
+			this.encodeUtf8Into = encodeUtf8 ? emulateEncodeInto(encodeUtf8) : getTextEncoding().encodeUtf8Into;
+			this.buffer = EMPTY_BUFFER;
+			this.viewCache = EMPTY_VIEW;
 			this.pos = 0;
 		}
 		ensureCapacity(size) {
 			const required = this.pos + size;
 			if (required > this.buffer.length) {
-				let newLen = this.buffer.length || INITIAL_SIZE$1;
+				let newLen = this.buffer.length || INITIAL_SIZE;
 				while (newLen < required) newLen *= 2;
 				const newBuf = new Uint8Array(newLen);
 				if (this.pos > 0) newBuf.set(this.buffer);
@@ -3651,18 +3598,18 @@ var vot = (function(exports) {
 		}
 		fork() {
 			this.stackPos.push(this.pos);
-			this.ensureCapacity(DEFAULT_LEN_PREFIX_SIZE$1);
+			this.ensureCapacity(DEFAULT_LEN_PREFIX_SIZE);
 			this.buffer[this.pos++] = 0;
 			return this;
 		}
 		join() {
 			const forkPos = this.stackPos.pop();
 			if (forkPos === void 0) throw new Error("invalid state, fork stack empty");
-			const len = this.pos - forkPos - DEFAULT_LEN_PREFIX_SIZE$1;
-			const lenPrefixSize = varint32Size$1(len);
-			if (lenPrefixSize > DEFAULT_LEN_PREFIX_SIZE$1) {
-				this.ensureCapacity(lenPrefixSize - DEFAULT_LEN_PREFIX_SIZE$1);
-				this.buffer.copyWithin(forkPos + lenPrefixSize, forkPos + DEFAULT_LEN_PREFIX_SIZE$1, this.pos);
+			const len = this.pos - forkPos - DEFAULT_LEN_PREFIX_SIZE;
+			const lenPrefixSize = varint32Size(len);
+			if (lenPrefixSize > DEFAULT_LEN_PREFIX_SIZE) {
+				this.ensureCapacity(lenPrefixSize - DEFAULT_LEN_PREFIX_SIZE);
+				this.buffer.copyWithin(forkPos + lenPrefixSize, forkPos + DEFAULT_LEN_PREFIX_SIZE, this.pos);
 			}
 			this.pos = forkPos;
 			this.uint32(len);
@@ -3679,7 +3626,7 @@ var vot = (function(exports) {
 			return this;
 		}
 		uint32(value) {
-			assertUInt32$1(value);
+			assertUInt32(value);
 			this.ensureCapacity(5);
 			if (value < 128) {
 				this.buffer[this.pos++] = value;
@@ -3693,7 +3640,7 @@ var vot = (function(exports) {
 			return this;
 		}
 		int32(value) {
-			assertInt32$1(value);
+			assertInt32(value);
 			if (value >= 0) return this.uint32(value);
 			this.ensureCapacity(10);
 			for (let i = 0; i < 9; i++) {
@@ -3715,7 +3662,7 @@ var vot = (function(exports) {
 		string(value) {
 			if (typeof value !== "string") value = String(value);
 			const len = value.length;
-			if (len <= ASCII_MAX_LENGTH$1) {
+			if (len <= ASCII_MAX_LENGTH) {
 				this.ensureCapacity(len + 1);
 				const ascii = this.buffer;
 				let pos = this.pos;
@@ -3732,18 +3679,18 @@ var vot = (function(exports) {
 				}
 			}
 			this.ensureCapacity(len * 3 + 5);
-			const lenPrefixSizeGuess = varint32Size$1(len);
+			const lenPrefixSizeGuess = varint32Size(len);
 			const buf = this.buffer;
 			const start = this.pos;
 			const { written } = this.encodeUtf8Into(value, buf.subarray(start + lenPrefixSizeGuess));
-			const lenPrefixSize = varint32Size$1(written);
+			const lenPrefixSize = varint32Size(written);
 			if (lenPrefixSize != lenPrefixSizeGuess) buf.copyWithin(start + lenPrefixSize, start + lenPrefixSizeGuess, start + lenPrefixSizeGuess + written);
 			this.uint32(written);
 			this.pos += written;
 			return this;
 		}
 		float(value) {
-			assertFloat32$1(value);
+			assertFloat32(value);
 			this.ensureCapacity(4);
 			this.view().setFloat32(this.pos, value, true);
 			this.pos += 4;
@@ -3756,25 +3703,25 @@ var vot = (function(exports) {
 			return this;
 		}
 		fixed32(value) {
-			assertUInt32$1(value);
+			assertUInt32(value);
 			this.ensureCapacity(4);
 			this.view().setUint32(this.pos, value, true);
 			this.pos += 4;
 			return this;
 		}
 		sfixed32(value) {
-			assertInt32$1(value);
+			assertInt32(value);
 			this.ensureCapacity(4);
 			this.view().setInt32(this.pos, value, true);
 			this.pos += 4;
 			return this;
 		}
 		sint32(value) {
-			assertInt32$1(value);
+			assertInt32(value);
 			return this.uint32((value << 1 ^ value >> 31) >>> 0);
 		}
 		sfixed64(value) {
-			const tc = protoInt64$1.enc(value);
+			const tc = protoInt64.enc(value);
 			this.ensureCapacity(8);
 			const view = this.view();
 			view.setInt32(this.pos, tc.lo, true);
@@ -3783,7 +3730,7 @@ var vot = (function(exports) {
 			return this;
 		}
 		fixed64(value) {
-			const tc = protoInt64$1.uEnc(value);
+			const tc = protoInt64.uEnc(value);
 			this.ensureCapacity(8);
 			const view = this.view();
 			view.setInt32(this.pos, tc.lo, true);
@@ -3792,15 +3739,15 @@ var vot = (function(exports) {
 			return this;
 		}
 		int64(value) {
-			const tc = protoInt64$1.enc(value);
+			const tc = protoInt64.enc(value);
 			return this.writeVarint64(tc.lo, tc.hi);
 		}
 		sint64(value) {
-			const tc = protoInt64$1.enc(value), sign = tc.hi >> 31, lo = tc.lo << 1 ^ sign, hi = (tc.hi << 1 | tc.lo >>> 31) ^ sign;
+			const tc = protoInt64.enc(value), sign = tc.hi >> 31, lo = tc.lo << 1 ^ sign, hi = (tc.hi << 1 | tc.lo >>> 31) ^ sign;
 			return this.writeVarint64(lo, hi);
 		}
 		uint64(value) {
-			const tc = protoInt64$1.uEnc(value);
+			const tc = protoInt64.uEnc(value);
 			return this.writeVarint64(tc.lo, tc.hi);
 		}
 		writeVarint64(lo, hi) {
@@ -3837,25 +3784,25 @@ var vot = (function(exports) {
 			return this;
 		}
 	};
-	var INITIAL_SIZE$1 = 128;
-	var DEFAULT_LEN_PREFIX_SIZE$1 = 1;
-	var EMPTY_BUFFER$1 = new Uint8Array(0);
-	var EMPTY_VIEW$1 = new DataView(EMPTY_BUFFER$1.buffer);
-	var ASCII_MAX_LENGTH$1 = 32;
-	function varint32Size$1(value) {
+	var INITIAL_SIZE = 128;
+	var DEFAULT_LEN_PREFIX_SIZE = 1;
+	var EMPTY_BUFFER = new Uint8Array(0);
+	var EMPTY_VIEW = new DataView(EMPTY_BUFFER.buffer);
+	var ASCII_MAX_LENGTH = 32;
+	function varint32Size(value) {
 		if (value < 128) return 1;
 		if (value < 16384) return 2;
 		if (value < 2097152) return 3;
 		if (value < 268435456) return 4;
 		return 5;
 	}
-	var BinaryReader$1 = class {
-		constructor(buf, decodeUtf8 = getTextEncoding$1().decodeUtf8) {
+	var BinaryReader = class {
+		constructor(buf, decodeUtf8 = getTextEncoding().decodeUtf8) {
 			this.decodeUtf8 = decodeUtf8;
 			this.varint64Lo = 0;
 			this.varint64Hi = 0;
-			this.varint64 = varint64read$1;
-			this.uint32 = varint32read$1;
+			this.varint64 = varint64read;
+			this.uint32 = varint32read;
 			this.buf = buf;
 			this.len = buf.length;
 			this.pos = 0;
@@ -3874,22 +3821,22 @@ var vot = (function(exports) {
 		skip(wireType, fieldNo, recursionLimit = 100) {
 			let start = this.pos;
 			switch (wireType) {
-				case WireType$1.Varint:
+				case WireType.Varint:
 					while (this.buf[this.pos++] & 128);
 					break;
-				case WireType$1.Bit64: this.pos += 4;
-				case WireType$1.Bit32:
+				case WireType.Bit64: this.pos += 4;
+				case WireType.Bit32:
 					this.pos += 4;
 					break;
-				case WireType$1.LengthDelimited:
+				case WireType.LengthDelimited:
 					let len = this.uint32();
 					this.pos += len;
 					break;
-				case WireType$1.StartGroup:
+				case WireType.StartGroup:
 					if (recursionLimit <= 0) throw new Error("maximum recursion depth reached");
 					for (;;) {
 						const [fn, wt] = this.tag();
-						if (wt === WireType$1.EndGroup) {
+						if (wt === WireType.EndGroup) {
 							if (fieldNo !== void 0 && fn !== fieldNo) throw new Error("invalid end group tag");
 							break;
 						}
@@ -3913,11 +3860,11 @@ var vot = (function(exports) {
 		}
 		int64() {
 			this.varint64();
-			return protoInt64$1.dec(this.varint64Lo, this.varint64Hi);
+			return protoInt64.dec(this.varint64Lo, this.varint64Hi);
 		}
 		uint64() {
 			this.varint64();
-			return protoInt64$1.uDec(this.varint64Lo, this.varint64Hi);
+			return protoInt64.uDec(this.varint64Lo, this.varint64Hi);
 		}
 		sint64() {
 			this.varint64();
@@ -3926,7 +3873,7 @@ var vot = (function(exports) {
 			let s = -(lo & 1);
 			lo = (lo >>> 1 | (hi & 1) << 31) ^ s;
 			hi = hi >>> 1 ^ s;
-			return protoInt64$1.dec(lo, hi);
+			return protoInt64.dec(lo, hi);
 		}
 		bool() {
 			const b = this.buf[this.pos];
@@ -3944,10 +3891,10 @@ var vot = (function(exports) {
 			return this.view.getInt32((this.pos += 4) - 4, true);
 		}
 		fixed64() {
-			return protoInt64$1.uDec(this.sfixed32(), this.sfixed32());
+			return protoInt64.uDec(this.sfixed32(), this.sfixed32());
 		}
 		sfixed64() {
-			return protoInt64$1.dec(this.sfixed32(), this.sfixed32());
+			return protoInt64.dec(this.sfixed32(), this.sfixed32());
 		}
 		float() {
 			return this.view.getFloat32((this.pos += 4) - 4, true);
@@ -3964,7 +3911,7 @@ var vot = (function(exports) {
 		string(strict) {
 			const bytes = this.bytes();
 			const len = bytes.length;
-			if (len <= ASCII_MAX_LENGTH$1) {
+			if (len <= ASCII_MAX_LENGTH) {
 				const codes = new Array(len);
 				for (let i = 0; i < len; i++) {
 					const byte = bytes[i];
@@ -3976,17 +3923,17 @@ var vot = (function(exports) {
 			return this.decodeUtf8(bytes, strict);
 		}
 	};
-	function assertInt32$1(arg) {
+	function assertInt32(arg) {
 		if (typeof arg == "string") arg = Number(arg);
 		else if (typeof arg != "number") throw new Error("invalid int32: " + typeof arg);
 		if (!Number.isInteger(arg) || arg > 2147483647 || arg < -2147483648) throw new Error("invalid int32: " + arg);
 	}
-	function assertUInt32$1(arg) {
+	function assertUInt32(arg) {
 		if (typeof arg == "string") arg = Number(arg);
 		else if (typeof arg != "number") throw new Error("invalid uint32: " + typeof arg);
 		if (!Number.isInteger(arg) || arg > 4294967295 || arg < 0) throw new Error("invalid uint32: " + arg);
 	}
-	function assertFloat32$1(arg) {
+	function assertFloat32(arg) {
 		if (typeof arg == "string") {
 			const o = arg;
 			arg = Number(arg);
@@ -3994,7 +3941,7 @@ var vot = (function(exports) {
 		} else if (typeof arg != "number") throw new Error("invalid float32: " + typeof arg);
 		if (!Number.isFinite(Math.fround(arg)) && Number.isFinite(arg)) throw new Error("invalid float32: " + arg);
 	}
-	// ../vot.js/packages/shared/dist/protos/yandex.js
+	// node_modules/@vot.js/shared/dist/protos/yandex.js
 	var StreamInterval;
 	(function(StreamInterval) {
 		StreamInterval[StreamInterval["NO_CONNECTION"] = 0] = "NO_CONNECTION";
@@ -4029,13 +3976,13 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationHelpObject = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.target !== "") writer.uint32(10).string(message.target);
 			if (message.targetUrl !== "") writer.uint32(18).string(message.targetUrl);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationHelpObject();
 			while (reader.pos < end) {
@@ -4098,7 +4045,7 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== "") writer.uint32(26).string(message.url);
 			if (message.deviceId !== void 0) writer.uint32(34).string(message.deviceId);
 			if (message.firstRequest !== false) writer.uint32(40).bool(message.firstRequest);
@@ -4118,7 +4065,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationRequest();
 			while (reader.pos < end) {
@@ -4275,7 +4222,7 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationResponse = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== void 0) writer.uint32(10).string(message.url);
 			if (message.duration !== void 0) writer.uint32(17).double(message.duration);
 			if (message.status !== 0) writer.uint32(32).int32(message.status);
@@ -4291,7 +4238,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationResponse();
 			while (reader.pos < end) {
@@ -4413,7 +4360,7 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationCacheItem = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.status !== 0) writer.uint32(8).int32(message.status);
 			if (message.remainingTime !== void 0) writer.uint32(16).int32(message.remainingTime);
 			if (message.message !== void 0) writer.uint32(26).string(message.message);
@@ -4424,7 +4371,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationCacheItem();
 			while (reader.pos < end) {
@@ -4502,7 +4449,7 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationCacheRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== "") writer.uint32(10).string(message.url);
 			if (message.duration !== 0) writer.uint32(17).double(message.duration);
 			if (message.language !== "") writer.uint32(26).string(message.language);
@@ -4510,7 +4457,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationCacheRequest();
 			while (reader.pos < end) {
@@ -4573,13 +4520,13 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationCacheResponse = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.default !== void 0) VideoTranslationCacheItem.encode(message.default, writer.uint32(10).fork()).join();
 			if (message.cloning !== void 0) VideoTranslationCacheItem.encode(message.cloning, writer.uint32(18).fork()).join();
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationCacheResponse();
 			while (reader.pos < end) {
@@ -4628,13 +4575,13 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoLangCacheRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== "") writer.uint32(10).string(message.url);
 			if (message.title !== "") writer.uint32(18).string(message.title);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoLangCacheRequest();
 			while (reader.pos < end) {
@@ -4684,14 +4631,14 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoLangCacheResponse = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== "") writer.uint32(10).string(message.url);
 			if (message.status !== 0) writer.uint32(24).int32(message.status);
 			if (message.unknown1 !== 0) writer.uint32(40).int32(message.unknown1);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoLangCacheResponse();
 			while (reader.pos < end) {
@@ -4747,13 +4694,13 @@ var vot = (function(exports) {
 		};
 	}
 	var AudioBufferObject = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.audioFile.length !== 0) writer.uint32(18).bytes(message.audioFile);
 			if (message.fileId !== "") writer.uint32(10).string(message.fileId);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseAudioBufferObject();
 			while (reader.pos < end) {
@@ -4802,13 +4749,13 @@ var vot = (function(exports) {
 		};
 	}
 	var PartialAudioBufferObject = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.audioFile.length !== 0) writer.uint32(18).bytes(message.audioFile);
 			if (message.chunkId !== 0) writer.uint32(8).int32(message.chunkId);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBasePartialAudioBufferObject();
 			while (reader.pos < end) {
@@ -4859,7 +4806,7 @@ var vot = (function(exports) {
 		};
 	}
 	var ChunkAudioObject = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.audioBuffer !== void 0) PartialAudioBufferObject.encode(message.audioBuffer, writer.uint32(10).fork()).join();
 			if (message.audioPartsLength !== 0) writer.uint32(16).int32(message.audioPartsLength);
 			if (message.fileId !== "") writer.uint32(26).string(message.fileId);
@@ -4867,7 +4814,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseChunkAudioObject();
 			while (reader.pos < end) {
@@ -4932,7 +4879,7 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationAudioRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.translationId !== "") writer.uint32(10).string(message.translationId);
 			if (message.url !== "") writer.uint32(18).string(message.url);
 			if (message.partialAudioInfo !== void 0) ChunkAudioObject.encode(message.partialAudioInfo, writer.uint32(34).fork()).join();
@@ -4940,7 +4887,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationAudioRequest();
 			while (reader.pos < end) {
@@ -5003,13 +4950,13 @@ var vot = (function(exports) {
 		};
 	}
 	var VideoTranslationAudioResponse = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.status !== 0) writer.uint32(8).int32(message.status);
 			for (const v of message.remainingChunks) writer.uint32(18).string(v);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseVideoTranslationAudioResponse();
 			while (reader.pos < end) {
@@ -5063,7 +5010,7 @@ var vot = (function(exports) {
 		};
 	}
 	var SubtitlesObject = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.language !== "") writer.uint32(10).string(message.language);
 			if (message.url !== "") writer.uint32(18).string(message.url);
 			if (message.hasTranslation !== false) writer.uint32(24).bool(message.hasTranslation);
@@ -5074,7 +5021,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseSubtitlesObject();
 			while (reader.pos < end) {
@@ -5158,13 +5105,13 @@ var vot = (function(exports) {
 		};
 	}
 	var SubtitlesRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== "") writer.uint32(10).string(message.url);
 			if (message.language !== "") writer.uint32(18).string(message.language);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseSubtitlesRequest();
 			while (reader.pos < end) {
@@ -5213,13 +5160,13 @@ var vot = (function(exports) {
 		};
 	}
 	var SubtitlesResponse = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.waiting !== false) writer.uint32(8).bool(message.waiting);
 			for (const v of message.subtitles) SubtitlesObject.encode(v, writer.uint32(18).fork()).join();
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseSubtitlesResponse();
 			while (reader.pos < end) {
@@ -5268,13 +5215,13 @@ var vot = (function(exports) {
 		};
 	}
 	var StreamTranslationObject = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== "") writer.uint32(10).string(message.url);
 			if (message.timestamp !== "") writer.uint32(18).string(message.timestamp);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseStreamTranslationObject();
 			while (reader.pos < end) {
@@ -5326,7 +5273,7 @@ var vot = (function(exports) {
 		};
 	}
 	var StreamTranslationRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.url !== "") writer.uint32(10).string(message.url);
 			if (message.language !== "") writer.uint32(18).string(message.language);
 			if (message.responseLanguage !== "") writer.uint32(26).string(message.responseLanguage);
@@ -5335,7 +5282,7 @@ var vot = (function(exports) {
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseStreamTranslationRequest();
 			while (reader.pos < end) {
@@ -5406,14 +5353,14 @@ var vot = (function(exports) {
 		};
 	}
 	var StreamTranslationResponse = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.interval !== 0) writer.uint32(8).int32(message.interval);
 			if (message.translatedInfo !== void 0) StreamTranslationObject.encode(message.translatedInfo, writer.uint32(18).fork()).join();
 			if (message.pingId !== void 0) writer.uint32(24).int32(message.pingId);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseStreamTranslationResponse();
 			while (reader.pos < end) {
@@ -5466,12 +5413,12 @@ var vot = (function(exports) {
 		return { pingId: 0 };
 	}
 	var StreamPingRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.pingId !== 0) writer.uint32(8).int32(message.pingId);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseStreamPingRequest();
 			while (reader.pos < end) {
@@ -5511,13 +5458,13 @@ var vot = (function(exports) {
 		};
 	}
 	var YandexSessionRequest = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.uuid !== "") writer.uint32(10).string(message.uuid);
 			if (message.module !== "") writer.uint32(18).string(message.module);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseYandexSessionRequest();
 			while (reader.pos < end) {
@@ -5566,13 +5513,13 @@ var vot = (function(exports) {
 		};
 	}
 	var YandexSessionResponse = {
-		encode(message, writer = new BinaryWriter$1()) {
+		encode(message, writer = new BinaryWriter()) {
 			if (message.secretKey !== "") writer.uint32(10).string(message.secretKey);
 			if (message.expires !== 0) writer.uint32(16).int32(message.expires);
 			return writer;
 		},
 		decode(input, length) {
-			const reader = input instanceof BinaryReader$1 ? input : new BinaryReader$1(input);
+			const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
 			const end = length === void 0 ? reader.len : reader.pos + length;
 			const message = createBaseYandexSessionResponse();
 			while (reader.pos < end) {
@@ -5636,13 +5583,13 @@ var vot = (function(exports) {
 	function isSet(value) {
 		return value !== null && value !== void 0;
 	}
-	// ../vot.js/packages/shared/dist/types/helpers/bannedvideo.js
+	// node_modules/@vot.js/shared/dist/types/helpers/bannedvideo.js
 	var TypeName;
 	(function(TypeName) {
 		TypeName["Channel"] = "Channel";
 		TypeName["Video"] = "Video";
 	})(TypeName || (TypeName = {}));
-	// ../vot.js/packages/ext/dist/helpers/loom.js
+	// node_modules/@vot.js/ext/dist/helpers/loom.js
 	var LoomHelper = class extends BaseHelper {
 		getClientVersion() {
 			if (typeof SENTRY_RELEASE === "undefined") return;
@@ -5685,7 +5632,7 @@ var vot = (function(exports) {
 			return /(embed|share)\/([^/]+)?/.exec(url.pathname)?.[2];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/mailru.js
+	// node_modules/@vot.js/ext/dist/helpers/mailru.js
 	var MailRuHelper = class extends BaseHelper {
 		API_ORIGIN = "https://my.mail.ru";
 		async getVideoMeta(videoId) {
@@ -5706,7 +5653,7 @@ var vot = (function(exports) {
 			return videoData.meta.url.replace("//my.mail.ru/", "");
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/mediafile.js
+	// node_modules/@vot.js/ext/dist/helpers/mediafile.js
 	var MediafileHelper = class extends BaseHelper {
 		DEFAULT_SITE_ORIGIN = "https://mediafile.cc";
 		SITE_ORIGIN = this.service?.url?.slice(0, -1) ?? this.DEFAULT_SITE_ORIGIN;
@@ -5726,7 +5673,7 @@ var vot = (function(exports) {
 			return url.pathname.replace(/^\/+/, "") || void 0;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/netacad.js
+	// node_modules/@vot.js/ext/dist/helpers/netacad.js
 	var NetacadHelper = class extends VideoJSHelper {
 		SUBTITLE_SOURCE = "netacad";
 		async getVideoData(videoId) {
@@ -5738,20 +5685,20 @@ var vot = (function(exports) {
 			return url.pathname + url.search;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/newgrounds.js
+	// node_modules/@vot.js/ext/dist/helpers/newgrounds.js
 	var NewgroundsHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /([^/]+)\/(view)\/([^/]+)/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/niconico.js
+	// node_modules/@vot.js/ext/dist/helpers/niconico.js
 	var NicoNicoHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			if (url.hostname === "nico.ms") return url.pathname.replace(/^\//, "").split("/")[0] || void 0;
 			return /\/watch\/([^/?#]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/nine_gag.js
+	// node_modules/@vot.js/ext/dist/helpers/nine_gag.js
 	var NineGAGHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			const data = this.returnBaseData(videoId);
@@ -5775,7 +5722,7 @@ var vot = (function(exports) {
 			return /gag\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/players/jwplayer.js
+	// node_modules/@vot.js/ext/dist/players/jwplayer.js
 	function isVideoFile(source) {
 		const mimeType = source.mimeType || source.type;
 		const type = typeof mimeType === "string" ? mimeType.toLowerCase().split(";")[0].trim() : "";
@@ -5911,7 +5858,7 @@ var vot = (function(exports) {
 			return subtitles;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/noodlemagazine.js
+	// node_modules/@vot.js/ext/dist/helpers/noodlemagazine.js
 	var NoodleMagazineHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.pathname.slice(1);
@@ -5920,7 +5867,7 @@ var vot = (function(exports) {
 			return new JWPlayerHelper().getVideoData(videoId);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/odysee.js
+	// node_modules/@vot.js/ext/dist/helpers/odysee.js
 	var OdyseeHelper = class extends BaseHelper {
 		API_ORIGIN = "https://odysee.com";
 		async getVideoData(videoId) {
@@ -5930,19 +5877,19 @@ var vot = (function(exports) {
 			return url.pathname.slice(1);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/okru.js
+	// node_modules/@vot.js/ext/dist/helpers/okru.js
 	var OKRuHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /\/video\/(\d+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/olympicsreplay.js
+	// node_modules/@vot.js/ext/dist/helpers/olympicsreplay.js
 	var OlympicsReplayHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /\/([a-z]{2}\/(?:[a-z0-9-]+\/)?(?:replay|videos?|original-series\/episode)\/[\w-]+)\/?$/i.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/oraclelearn.js
+	// node_modules/@vot.js/ext/dist/helpers/oraclelearn.js
 	var OracleLearnHelper = class extends VideoJSHelper {
 		SUBTITLE_SOURCE = "oraclelearn";
 		async getVideoData(videoId) {
@@ -5970,7 +5917,7 @@ var vot = (function(exports) {
 			return /\/ou\/course\/(([^/]+)\/(\d+)\/(\d+))/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/patreon.js
+	// node_modules/@vot.js/ext/dist/helpers/patreon.js
 	var PatreonHelper = class extends BaseHelper {
 		API_ORIGIN = "https://www.patreon.com/api";
 		async getPosts(postId) {
@@ -5994,7 +5941,7 @@ var vot = (function(exports) {
 			return fullPostId.replace(/[^\d.]/g, "");
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/peertube.js
+	// node_modules/@vot.js/ext/dist/helpers/peertube.js
 	var PeertubeHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			const normalizedPathname = url.pathname.replace(/\/+$/, "");
@@ -6004,19 +5951,19 @@ var vot = (function(exports) {
 			if (shortVideoId) return `/videos/watch/${shortVideoId}`;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/picarto.js
+	// node_modules/@vot.js/ext/dist/helpers/picarto.js
 	var PicartoHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /\/((?:videopopout|[^/]+(?:\/profile)?\/videos)\/[^/?#&/]+)\/?$/.exec(url.pathname)?.[1] ?? /^\/([^/#?]+)\/?$/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/pornhub.js
+	// node_modules/@vot.js/ext/dist/helpers/pornhub.js
 	var PornhubHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.searchParams.get("viewkey") ?? /embed\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/porntn.js
+	// node_modules/@vot.js/ext/dist/helpers/porntn.js
 	var PornTNHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			try {
@@ -6042,7 +5989,7 @@ var vot = (function(exports) {
 			return /\/videos\/(([^/]+)\/([^/]+))/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/preservetube.js
+	// node_modules/@vot.js/ext/dist/helpers/preservetube.js
 	var PreserveTubeHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			try {
@@ -6058,7 +6005,7 @@ var vot = (function(exports) {
 			return url.searchParams.get("v") ?? void 0;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/reddit.js
+	// node_modules/@vot.js/ext/dist/helpers/reddit.js
 	var RedditHelper = class extends BaseHelper {
 		API_ORIGIN = "https://www.reddit.com";
 		async getDashAudioUrl(dashUrl) {
@@ -6092,7 +6039,7 @@ var vot = (function(exports) {
 			return /\/r\/(([^/]+)\/([^/]+)\/([^/]+)\/([^/]+))/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/rtnews.js
+	// node_modules/@vot.js/ext/dist/helpers/rtnews.js
 	var RtNewsHelper = class extends BaseHelper {
 		async getVideoData(videoId) {
 			const videoEl = document.querySelector(".jw-video, .media__video_noscript");
@@ -6109,7 +6056,7 @@ var vot = (function(exports) {
 			return url.pathname.slice(1);
 		}
 	};
-	// ../vot.js/packages/ext/dist/players/flowplayer.js
+	// node_modules/@vot.js/ext/dist/players/flowplayer.js
 	var FlowplayerHelper = class {
 		SUBTITLE_SOURCE = "flowplayer";
 		SUBTITLE_FORMAT = "vtt";
@@ -6152,7 +6099,7 @@ var vot = (function(exports) {
 			return [];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/rule34video.js
+	// node_modules/@vot.js/ext/dist/helpers/rule34video.js
 	var Rule34VideoHelper = class extends BaseHelper {
 		resolveVideoIdViaPostMessage(url) {
 			return new Promise((resolve) => {
@@ -6201,19 +6148,19 @@ var vot = (function(exports) {
 			return tail ? `${id}/${tail.replace(/\/+$/, "")}/` : id;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/rumble.js
+	// node_modules/@vot.js/ext/dist/helpers/rumble.js
 	var RumbleHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.pathname.slice(1);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/rutube.js
+	// node_modules/@vot.js/ext/dist/helpers/rutube.js
 	var RutubeHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /(?:video|embed)\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/sap.js
+	// node_modules/@vot.js/ext/dist/helpers/sap.js
 	var SapHelper = class extends BaseHelper {
 		API_ORIGIN = "https://learning.sap.com/";
 		async requestKaltura(kalturaDomain, partnerId, entryId) {
@@ -6305,7 +6252,7 @@ var vot = (function(exports) {
 			return /((courses|learning-journeys)\/([^/]+)(\/[^/]+)?)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/skilljar.js
+	// node_modules/@vot.js/ext/dist/helpers/skilljar.js
 	var SkilljarHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.pathname.slice(1);
@@ -6314,7 +6261,7 @@ var vot = (function(exports) {
 			return new JWPlayerHelper().getVideoData(videoId);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/spankbang.js
+	// node_modules/@vot.js/ext/dist/helpers/spankbang.js
 	var SpankBangHelper = class extends VideoJSHelper {
 		SUBTITLE_SOURCE = "spankbang";
 		TECH_EL_SELECTOR = "video.vjs-tech, video[id$=\"_html5_api\"], video[src]:not([id^=\"video_dropdown_\"]), video:not([id^=\"video_dropdown_\"])";
@@ -6338,7 +6285,7 @@ var vot = (function(exports) {
 			return /\/([\da-z]+\/(?:video|play|embed)(?:\/[^/]+)?)\/?$/i.exec(url.pathname)?.[1] ?? /\/([\da-z]+-[\da-z]+\/playlist\/[^/]+)\/?$/i.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/telegram.js
+	// node_modules/@vot.js/ext/dist/helpers/telegram.js
 	var TelegramHelper = class TelegramHelper extends BaseHelper {
 		static getMediaViewer() {
 			if (typeof appMediaViewer === "undefined") return;
@@ -6357,13 +6304,13 @@ var vot = (function(exports) {
 			return `${await mediaViewer.managers.appPeersManager.getPeerUsername(message.peerId)}/${postId}`;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/thisvid.js
+	// node_modules/@vot.js/ext/dist/helpers/thisvid.js
 	var ThisVidHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /(videos|embed)\/[^/]+/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/tiktok.js
+	// node_modules/@vot.js/ext/dist/helpers/tiktok.js
 	var TikTokHelper = class TikTokHelper extends BaseHelper {
 		static PLAYER_CLASS = ".tiktok-web-player";
 		static getPlayer(video) {
@@ -6408,7 +6355,7 @@ var vot = (function(exports) {
 			return `${authorUsername}/video/${parsedVideoId}`;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/trovo.js
+	// node_modules/@vot.js/ext/dist/helpers/trovo.js
 	var TrovoHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			const vid = url.searchParams.get("vid");
@@ -6417,7 +6364,7 @@ var vot = (function(exports) {
 			return `${path}?vid=${vid}`;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/twitch.js
+	// node_modules/@vot.js/ext/dist/helpers/twitch.js
 	var TwitchHelper = class extends BaseHelper {
 		API_ORIGIN = "https://clips.twitch.tv";
 		async getClipLink(pathname, clipId) {
@@ -6459,7 +6406,7 @@ var vot = (function(exports) {
 			return document.querySelector(".persistent-player") ? pathname : void 0;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/twitter.js
+	// node_modules/@vot.js/ext/dist/helpers/twitter.js
 	var TwitterHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			const videoId = /status\/([^/]+)/.exec(url.pathname)?.[1];
@@ -6468,7 +6415,7 @@ var vot = (function(exports) {
 			return newLink ? /status\/([^/]+)/.exec(newLink)?.[1] : void 0;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/udemy.js
+	// node_modules/@vot.js/ext/dist/helpers/udemy.js
 	function isObject$1(value) {
 		return typeof value === "object" && value !== null;
 	}
@@ -6710,7 +6657,7 @@ var vot = (function(exports) {
 			return url.pathname.slice(1);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/vk.js
+	// node_modules/@vot.js/ext/dist/helpers/vk.js
 	var VKHelper = class VKHelper extends BaseHelper {
 		static getPlayer() {
 			if (typeof Videoview === "undefined") return;
@@ -6755,13 +6702,13 @@ var vot = (function(exports) {
 			if (paramOID && paramID) return `video-${Math.abs(parseInt(paramOID, 10))}_${paramID}`;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/watchpornto.js
+	// node_modules/@vot.js/ext/dist/helpers/watchpornto.js
 	var WatchPornToHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /(video|embed)\/(\d+)(\/[^/]+\/)?/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/weibo.js
+	// node_modules/@vot.js/ext/dist/helpers/weibo.js
 	var weiboVideoIdRe = /^\d+:(?:[\da-f]{32}|\d{16,})$/i;
 	var weiboLayerIdRe = /^[A-Za-z0-9]+$/;
 	var weiboHostRe = /^(?:www\.)?weibo\.com$/;
@@ -6804,7 +6751,7 @@ var vot = (function(exports) {
 		getRandomValues = webCrypto.getRandomValues.bind(webCrypto);
 		randomUUID = typeof webCrypto.randomUUID === "function" ? webCrypto.randomUUID.bind(webCrypto) : void 0;
 	}));
-	// ../vot.js/packages/shared/dist/secure.js
+	// node_modules/@vot.js/shared/dist/secure.js
 	var { componentVersion, chromiumRevision } = config_default$1;
 	async function getCrypto() {
 		if (typeof window !== "undefined" && window.crypto) return window.crypto;
@@ -6862,7 +6809,7 @@ var vot = (function(exports) {
 		"sec-ch-ua-full-version-list": `"Chromium";v="152.0.7977.${chromiumRevision}", "Not?A_Brand";v="24.0.0.0", "YaBrowser";v="${componentVersion}", "Yowser";v="2.5"`,
 		"Sec-Fetch-Mode": "no-cors"
 	};
-	// ../vot.js/packages/ext/dist/helpers/weverse.js
+	// node_modules/@vot.js/ext/dist/helpers/weverse.js
 	var WeverseHelper = class extends BaseHelper {
 		API_ORIGIN = "https://global.apis.naver.com/weverse/wevweb";
 		API_APP_ID = "be4d79eb8fc7bd008ee82c8ec4ff6fd4";
@@ -6970,7 +6917,7 @@ var vot = (function(exports) {
 			return /([^/]+)\/(live|media)\/([^/]+)/.exec(url.pathname)?.[3];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/xhamster.js
+	// node_modules/@vot.js/ext/dist/helpers/xhamster.js
 	var XHamsterHelper = class extends BaseHelper {
 		SUBTITLE_SOURCE = "xhamster";
 		SUBTITLE_FORMAT = "vtt";
@@ -6997,13 +6944,13 @@ var vot = (function(exports) {
 			return /\/(videos\/[^/]+-[\dA-Za-z]+)\/?$/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/xvideos.js
+	// node_modules/@vot.js/ext/dist/helpers/xvideos.js
 	var XVideosHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /[^/]+\/[^/]+$/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/yandexdisk.js
+	// node_modules/@vot.js/ext/dist/helpers/yandexdisk.js
 	var YandexDiskHelper = class extends BaseHelper {
 		API_ORIGIN = window.location.origin;
 		CLIENT_PREFIX = "/client/disk";
@@ -7159,13 +7106,13 @@ var vot = (function(exports) {
 			return /\/d\/([^/]+)/.exec(url.pathname) ? url.pathname : void 0;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/youku.js
+	// node_modules/@vot.js/ext/dist/helpers/youku.js
 	var YoukuHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /v_show\/id_[\w=]+/.exec(url.pathname)?.[0];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/youtube.js
+	// node_modules/@vot.js/ext/dist/helpers/youtube.js
 	var YoutubeHelper = class YoutubeHelper extends BaseHelper {
 		static isMobile() {
 			return /^m\.youtube\.com$/.test(window.location.hostname);
@@ -7315,7 +7262,7 @@ var vot = (function(exports) {
 			return YoutubeHelper.extractVideoId(url);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/zdf.js
+	// node_modules/@vot.js/ext/dist/helpers/zdf.js
 	var zdfPlayPathRe = /^\/play\/([^/?#]+)\/([^/?#]+)\/([^/?#]+)\/?$/i;
 	var ZDFHelper = class extends BaseHelper {
 		async getVideoId(url) {
@@ -7325,19 +7272,19 @@ var vot = (function(exports) {
 			return `${publicationForm}/${collectionCanonical}/${videoCanonical}`;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/wistia.js
+	// node_modules/@vot.js/ext/dist/helpers/wistia.js
 	var WistiaHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return /\/embed\/iframe\/([^/]+)/.exec(url.pathname)?.[1];
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bfmtv.js
+	// node_modules/@vot.js/ext/dist/helpers/bfmtv.js
 	var BfmTvHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/videopress.js
+	// node_modules/@vot.js/ext/dist/helpers/videopress.js
 	var VideoPressHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			const source = getVideoSrc(this.video ?? querySelectorDeep("video"));
@@ -7357,55 +7304,55 @@ var vot = (function(exports) {
 			}
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/vidlii.js
+	// node_modules/@vot.js/ext/dist/helpers/vidlii.js
 	var VidliiHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/nytimes.js
+	// node_modules/@vot.js/ext/dist/helpers/nytimes.js
 	var NYTimesHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/wsj.js
+	// node_modules/@vot.js/ext/dist/helpers/wsj.js
 	var WSJHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/acfun.js
+	// node_modules/@vot.js/ext/dist/helpers/acfun.js
 	var AcFunHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/gettr.js
+	// node_modules/@vot.js/ext/dist/helpers/gettr.js
 	var GettrHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/huya.js
+	// node_modules/@vot.js/ext/dist/helpers/huya.js
 	var HuyaHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/medaltv.js
+	// node_modules/@vot.js/ext/dist/helpers/medaltv.js
 	var MedalTvHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/redgifs.js
+	// node_modules/@vot.js/ext/dist/helpers/redgifs.js
 	var RedgifsHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/navertv.js
+	// node_modules/@vot.js/ext/dist/helpers/navertv.js
 	var NaverTVHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			if (!/^\/shorts\/?$/.test(url.pathname)) return url.href;
@@ -7431,25 +7378,25 @@ var vot = (function(exports) {
 			return playback?.MPD?.flatMap((mpd) => mpd.Period ?? []).flatMap((period) => period.AdaptationSet ?? []).flatMap((set) => set.Representation ?? []).filter((video) => !video.SegmentTemplate).flatMap((video) => video.BaseURL ?? []).find((stream) => /^https?:\/\/.*\.mp4(?:[?#]|$)/i.test(stream));
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/chzzk.js
+	// node_modules/@vot.js/ext/dist/helpers/chzzk.js
 	var CHZZKHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/zhihu.js
+	// node_modules/@vot.js/ext/dist/helpers/zhihu.js
 	var ZhihuHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/snapchat.js
+	// node_modules/@vot.js/ext/dist/helpers/snapchat.js
 	var SnapchatSpotlightHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/beacon.js
+	// node_modules/@vot.js/ext/dist/helpers/beacon.js
 	var BeaconHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
@@ -7458,49 +7405,49 @@ var vot = (function(exports) {
 			return new JWPlayerHelper().getVideoData(videoId);
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/brightcove.js
+	// node_modules/@vot.js/ext/dist/helpers/brightcove.js
 	var BrightcoveHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/craftsy.js
+	// node_modules/@vot.js/ext/dist/helpers/craftsy.js
 	var CraftsyHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/jwplatform.js
+	// node_modules/@vot.js/ext/dist/helpers/jwplatform.js
 	var JWPlatformHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/nzherald.js
+	// node_modules/@vot.js/ext/dist/helpers/nzherald.js
 	var NZHeraldHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/onefootball.js
+	// node_modules/@vot.js/ext/dist/helpers/onefootball.js
 	var OneFootballHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/vidly.js
+	// node_modules/@vot.js/ext/dist/helpers/vidly.js
 	var VidlyHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/bluesky.js
+	// node_modules/@vot.js/ext/dist/helpers/bluesky.js
 	var BlueskyHelper = class extends BaseHelper {
 		async getVideoId(url) {
 			return url.href;
 		}
 	};
-	// ../vot.js/packages/ext/dist/helpers/index.js
+	// node_modules/@vot.js/ext/dist/helpers/index.js
 	var availableHelpers = {
 		[VideoService$1.bfmtv]: BfmTvHelper,
 		[VideoService$1.videopress]: VideoPressHelper,
@@ -7615,7 +7562,7 @@ var vot = (function(exports) {
 			return new availableHelpers[service](this.helpersData);
 		}
 	};
-	// ../vot.js/packages/ext/dist/utils/videoData.js
+	// node_modules/@vot.js/ext/dist/utils/videoData.js
 	function hasHelper(host) {
 		return host in availableHelpers;
 	}
@@ -9982,14 +9929,53 @@ var vot = (function(exports) {
 		return (method || "GET").toUpperCase();
 	}
 	// src/utils/localization.ts
-	var FREE_AVAILABLE_TTS = availableTTS;
-	var FREE_AVAILABLE_SOURCE_LANGS = availableLangs;
-	var FORBIDDEN_TARGET_LANGS = new Set(["ru", "ru-ru", "rus"]);
-	function getNavigatorLang() {
-		if (typeof navigator === "undefined") return "uk";
-		return navigator.language?.substring(0, 2).toLowerCase() || "uk";
-	}
-	var slavicLangs = new Set([
+	var FREE_AVAILABLE_TTS = [
+		"uk",
+		"en",
+		"pl",
+		"de",
+		"fr",
+		"es",
+		"it",
+		"pt",
+		"cs",
+		"sk",
+		"bg",
+		"ro",
+		"hu",
+		"nl",
+		"sv",
+		"da",
+		"fi",
+		"no",
+		"el",
+		"tr",
+		"zh",
+		"ja",
+		"ko",
+		"ar",
+		"kk",
+		"hi",
+		"id",
+		"vi",
+		"th",
+		"he"
+	];
+	var FREE_AVAILABLE_SOURCE_LANGS = Array.from(new Set([
+		"auto",
+		"uk",
+		"en",
+		...availableLangs,
+		...FREE_AVAILABLE_TTS
+	]));
+	var votJsLangs = availableLangs;
+	votJsLangs.push(...FREE_AVAILABLE_SOURCE_LANGS.filter((code) => !votJsLangs.includes(code)));
+	var FORBIDDEN_TARGET_LANGS = new Set([
+		"ru",
+		"ru-ru",
+		"rus"
+	]);
+	var SLAVIC_FALLBACK_TO_UK = new Set([
 		"uk",
 		"be",
 		"bg",
@@ -10002,21 +9988,25 @@ var vot = (function(exports) {
 		"sk",
 		"cs"
 	]);
+	function getNavigatorLang() {
+		if (typeof navigator === "undefined") return "uk";
+		return navigator.language?.substring(0, 2).toLowerCase() || "uk";
+	}
 	function sanitizeTargetLang(candidate, fallback = "uk") {
-		const safeFallback = FORBIDDEN_TARGET_LANGS.has(String(fallback).toLowerCase()) ? "uk" : fallback;
+		const safeFallback = FORBIDDEN_TARGET_LANGS.has(fallback.toLowerCase()) ? "uk" : fallback;
 		if (!candidate) return safeFallback;
-		const normalized = String(candidate).trim().toLowerCase();
+		const normalized = candidate.trim().toLowerCase();
 		const base = normalized.split(/[-_]/)[0];
 		if (FORBIDDEN_TARGET_LANGS.has(normalized) || FORBIDDEN_TARGET_LANGS.has(base)) return safeFallback;
-		if (availableTTS.includes(base)) return base;
-		if (slavicLangs.has(base)) return "uk";
+		if (FREE_AVAILABLE_TTS.includes(base)) return base;
+		if (SLAVIC_FALLBACK_TO_UK.has(base)) return "uk";
 		return safeFallback;
 	}
 	function resolveCalculatedResLang(baseLang) {
-		const normalized = String(baseLang || "uk").toLowerCase().split(/[-_]/)[0];
+		const normalized = (baseLang || "uk").toLowerCase().split(/[-_]/)[0];
 		if (FORBIDDEN_TARGET_LANGS.has(normalized)) return "uk";
-		if (availableTTS.includes(normalized)) return normalized;
-		if (slavicLangs.has(normalized)) return "uk";
+		if (FREE_AVAILABLE_TTS.includes(normalized)) return normalized;
+		if (SLAVIC_FALLBACK_TO_UK.has(normalized)) return "uk";
 		return "en";
 	}
 	var lang = getNavigatorLang();
@@ -10307,6 +10297,16 @@ var vot = (function(exports) {
 	// src/utils/gm.ts
 	var YANDEX_API_HOST = "api.browser.yandex.ru";
 	var GOOGLEVIDEO_HOST_SUFFIX = "googlevideo.com";
+	var FREE_CORS_HOSTS = [
+		"translate.googleapis.com",
+		"translate.google.com",
+		"clients5.google.com",
+		"edge.microsoft.com",
+		"api-edge.cognitive.microsofttranslator.com",
+		"speech.platform.bing.com",
+		"api.msedgeservices.com",
+		"api.mymemory.translated.net"
+	];
 	var HEADER_LINE_RE = /^(\w[\w-]*):\s*(\S.*)$/;
 	var URL_SCHEME_RE = /^[a-zA-Z][a-zA-Z\d+.-]*:/;
 	var gmFetchFailureHandler;
@@ -10352,23 +10352,13 @@ var vot = (function(exports) {
 	function isHostOrSubdomain(host, targetHost) {
 		return host === targetHost || host.endsWith(`.${targetHost}`);
 	}
-	var FREE_CORS_HOSTS = [
-		"translate.googleapis.com",
-		"translate.google.com",
-		"clients5.google.com",
-		"edge.microsoft.com",
-		"api-edge.cognitive.microsofttranslator.com",
-		"speech.platform.bing.com",
-		"api.msedgeservices.com",
-		"api.mymemory.translated.net"
-	];
 	function shouldUseGmXhr(host, url, forceGmXhr = false) {
 		if (forceGmXhr) return true;
 		if (!host) {
 			const lowerUrl = url.toLowerCase();
-			return lowerUrl.includes(YANDEX_API_HOST) || lowerUrl.includes(GOOGLEVIDEO_HOST_SUFFIX) || FREE_CORS_HOSTS.some((h) => lowerUrl.includes(h));
+			return lowerUrl.includes(YANDEX_API_HOST) || lowerUrl.includes(GOOGLEVIDEO_HOST_SUFFIX) || FREE_CORS_HOSTS.some((freeHost) => lowerUrl.includes(freeHost));
 		}
-		return isHostOrSubdomain(host, YANDEX_API_HOST) || isHostOrSubdomain(host, GOOGLEVIDEO_HOST_SUFFIX) || FREE_CORS_HOSTS.some((h) => isHostOrSubdomain(host, h));
+		return isHostOrSubdomain(host, YANDEX_API_HOST) || isHostOrSubdomain(host, GOOGLEVIDEO_HOST_SUFFIX) || FREE_CORS_HOSTS.some((freeHost) => isHostOrSubdomain(host, freeHost));
 	}
 	function toRequestUrl(url) {
 		if (typeof url === "string") return url;
@@ -10672,10 +10662,10 @@ var vot = (function(exports) {
 		"ttsAdaptiveSpeed",
 		"ttsSpeedUp",
 		"ttsMaxSpeed",
-		"ttsSlowDownVideo",
-		"ttsMinVideoSpeed",
 		"ttsLipSyncTolerance",
 		"translationSegmentMinutes",
+		"ttsSlowDownVideo",
+		"ttsMinVideoSpeed",
 		"buttonPos",
 		"showVideoSlider",
 		"syncVolume",
@@ -11697,7 +11687,310 @@ var vot = (function(exports) {
 		VOTUpdateCheckFailed: "Couldn't check for updates",
 		VOTUpdateAvailable: "New version {0} is available",
 		VOTUpdatedDate: "Updated {0}",
-		QuickAction: "Quick action #{0}"
+		QuickAction: "Quick action #{0}",
+		VOTTtsAdaptiveSpeed: "1. Adaptive TTS speed (never cut off voice-over)",
+		VOTTtsAdaptiveSpeedDesc: "Stage 1 (Primary): automatically adjusts TTS speed to fit subtitle slots without cutting off audio",
+		VOTTtsSpeedUp: "Allow TTS speed-up in Stage 1",
+		VOTTtsSpeedUpDesc: "Speeds up TTS up to the max limit before falling back to video slowdown",
+		VOTTtsMaxSpeed: "Max TTS speed-up limit (Stage 1)",
+		VOTTtsLipSyncTolerance: "3. Allowed Lip-Sync deviation (- earlier / + later, Fallback 2)",
+		VOTTtsSlowDownVideo: "2. Slow down video for TTS (Fallback 1)",
+		VOTTtsSlowDownVideoDesc: "If Stage 1 TTS speed limit is reached, smoothly slows down video playback to fit the voice-over",
+		VOTTtsMinVideoSpeed: "Min video speed limit (Fallback 1)",
+		VOTTranslationSegmentMinutes: "Translation batch duration for long videos"
+	};
+	var uk_default = {
+		recommended: "рекомендований",
+		translateVideo: "Перекласти відео",
+		disableTranslate: "Вимкнути",
+		translationSettings: "Налаштування перекладу",
+		subtitlesSettings: "Налаштування субтитрів",
+		resetSettings: "Скинути налаштування",
+		videoBeingTranslated: "Відео перекладається",
+		videoLanguage: "Мова відео",
+		translationLanguage: "Мова перекладу",
+		translationTake: "Переклад займе",
+		translationTakeMoreThanHour: "Переклад займе більше години",
+		translationTakeAboutMinute: "Переклад займе близько хвилини",
+		translationTakeFewMinutes: "Переклад займе кілька хвилин",
+		translationTakeApproximatelyMinutes: "Переклад займе приблизно {0} хвилин",
+		translationTakeApproximatelyMinute: "Переклад займе приблизно {0} хвилини",
+		requestTranslationFailed: "Не вдалося запросити переклад відео",
+		audioNotReceived: "Аудіопотік не отримано",
+		VOTYouTubeSignInSuggested: "Увійдіть у YouTube і повторіть переклад",
+		audioFormatNotSupported: "Аудіоформат не підтримується",
+		VOTAutoTranslate: "Автоматичний переклад при відкритті",
+		VOTDontTranslateYourLang: "Не перекладати з моєї мови",
+		VOTVolume: "Гучність відео:",
+		VOTVolumeTranslation: "Гучність перекладу:",
+		VOTAutoSetVolume: "Зменшувати гучність відео до",
+		VOTShowVideoSlider: "Повзунок гучності відео",
+		VOTSyncVolume: "Пов'язати гучність перекладу і відео",
+		VOTDisableFromYourLang: "Ви вимкнули переклад відео з цієї мови",
+		VOTVideoIsTooLong: "Відео занадто довге",
+		VOTNoVideoIDFound: "Ідентифікатор відео не знайдено",
+		VOTSubtitles: "Субтитри",
+		VOTSubtitlesDisabled: "Вимкнено",
+		VOTSubtitlesMaxLength: "Максимальна довжина субтитрів",
+		VOTHighlightWords: "Підсвічувати слова",
+		VOTTranslatedFrom: "перекладено з",
+		VOTAutogenerated: "автоматично згенеровано",
+		VOTSettings: "Налаштування",
+		VOTMenuLanguage: "Мова меню",
+		VOTAuthors: "Автори",
+		VOTVersion: "Версія",
+		VOTLoader: "Завантажувач",
+		VOTBrowser: "Браузер",
+		langs: {
+			"auto": "Авто",
+			"af": "Африкаанс",
+			"ak": "Акан",
+			"sq": "Албанська",
+			"am": "Амхарська",
+			"ar": "Арабська",
+			"hy": "Вірменська",
+			"as": "Ассамська",
+			"ay": "Аймара",
+			"az": "Азербайджанська",
+			"bn": "Бенгальська",
+			"eu": "Баскська",
+			"be": "Білоруська",
+			"bho": "Бходжпурі",
+			"bs": "Боснійська",
+			"bg": "Болгарська",
+			"my": "Бірманська",
+			"ca": "Каталонська",
+			"ceb": "Себуано",
+			"zh": "Китайська",
+			"zh-Hans": "Китайська (спрощена)",
+			"zh-Hant": "Китайська (традиційна)",
+			"co": "Корсиканська",
+			"hr": "Хорватська",
+			"cs": "Чеська",
+			"da": "Данська",
+			"dv": "Дівехі",
+			"nl": "Нідерландська",
+			"en": "Англійська",
+			"eo": "Есперанто",
+			"et": "Естонська",
+			"ee": "Еве",
+			"fil": "Філіппінська",
+			"fi": "Фінська",
+			"fr": "Французька",
+			"gl": "Галісійська",
+			"lg": "Ганда",
+			"ka": "Грузинська",
+			"de": "Німецька",
+			"el": "Грецька",
+			"gn": "Гуарані",
+			"gu": "Гуджараті",
+			"ht": "Гаїтянська креольська",
+			"ha": "Хауса",
+			"haw": "Гавайська",
+			"he": "Іврит",
+			"iw": "Іврит",
+			"hi": "Гінді",
+			"hmn": "Хмонг",
+			"hu": "Угорська",
+			"is": "Ісландська",
+			"ig": "Ігбо",
+			"id": "Індонезійська",
+			"ga": "Ірландська",
+			"it": "Італійська",
+			"ja": "Японська",
+			"jv": "Яванська",
+			"kn": "Каннада",
+			"kk": "Казахська",
+			"km": "Кхмерська",
+			"rw": "Кіньяруанда",
+			"ko": "Корейська",
+			"kri": "Кріо",
+			"ku": "Курдська",
+			"ky": "Киргизька",
+			"lo": "Лаоська",
+			"la": "Латинська",
+			"lv": "Латиська",
+			"ln": "Лінгала",
+			"lt": "Литовська",
+			"lb": "Люксембурзька",
+			"mk": "Македонська",
+			"mg": "Малагасійська",
+			"ms": "Малайська",
+			"ml": "Малаялам",
+			"mt": "Мальтійська",
+			"mi": "Маорі",
+			"mr": "Маратхі",
+			"mn": "Монгольська",
+			"ne": "Непальська",
+			"nso": "Північна сото",
+			"no": "Норвезька",
+			"ny": "Ньянджа",
+			"or": "Орія",
+			"om": "Оромо",
+			"ps": "Пушту",
+			"fa": "Перська",
+			"pl": "Польська",
+			"pt": "Португальська",
+			"pa": "Панджабі",
+			"qu": "Кечуа",
+			"ro": "Румунська",
+			"ru": "Російська (лише вхідне відео)",
+			"sm": "Самоанська",
+			"sa": "Санскрит",
+			"gd": "Шотландська гельська",
+			"sr": "Сербська",
+			"sn": "Шона",
+			"sd": "Сіндхі",
+			"si": "Сингальська",
+			"sk": "Словацька",
+			"sl": "Словенська",
+			"so": "Сомалійська",
+			"st": "Південна сото",
+			"es": "Іспанська",
+			"su": "Сунданська",
+			"sw": "Суахілі",
+			"sv": "Шведська",
+			"tg": "Таджицька",
+			"ta": "Тамільська",
+			"tt": "Татарська",
+			"te": "Телугу",
+			"th": "Тайська",
+			"ti": "Тигрінья",
+			"ts": "Тсонга",
+			"tr": "Турецька",
+			"tk": "Туркменська",
+			"uk": "Українська",
+			"ur": "Урду",
+			"ug": "Уйгурська",
+			"uz": "Узбецька",
+			"vi": "В'єтнамська",
+			"cy": "Валлійська",
+			"fy": "Західнофризька",
+			"xh": "Коса",
+			"yi": "Їдиш",
+			"yo": "Йоруба",
+			"zu": "Зулуська"
+		},
+		streamNoConnectionToServer: "Немає підключення до сервера",
+		searchField: "Пошук...",
+		VOTTranslateAPIErrors: "Перекладати помилки з API",
+		VOTDetectService: "Сервіс визначення мови",
+		VOTProxyWorkerHost: "Введіть адресу worker проксі-сервера",
+		VOTM3u8ProxyHost: "Введіть адресу m3u8 проксі-сервера",
+		proxySettings: "Налаштування проксі-сервера",
+		translationTakeApproximatelyMinute2: "Переклад займе приблизно {0} хвилину",
+		VOTAudioBooster: "Підсилення гучності перекладу",
+		VOTSubtitlesDesign: "Дизайн субтитрів",
+		VOTSubtitlesFontSize: "Розмір шрифту субтитрів",
+		VOTSubtitlesOpacity: "Непрозорість фону субтитрів",
+		VOTSubtitlesDownloadFormat: "Формат завантаження субтитрів",
+		VOTDownloadWithName: "Завантажувати файли з назвою відео",
+		VOTUpdateLocaleFiles: "Оновити файли локалізації",
+		VOTLocaleHash: "Хеш локалі",
+		VOTNeedWebAudioAPI: "Для цього потрібна підтримка Web Audio API",
+		VOTMediaCSPEnabledOnSite: "На цьому сайті увімкнено Media CSP",
+		VOTOnlyBypassMediaCSP: "Використовувати лише для обходу Media CSP",
+		VOTNewAudioPlayer: "Використовувати новий аудіоплеєр",
+		VOTUseNewModel: "Використовувати покращені голоси для озвучування",
+		TranslationDelayed: "Переклад трохи затримується",
+		VOTTranslationCompletedNotify: "Переклад на {0} завершено!",
+		VOTSendNotifyOnComplete: "Сповіщати про завершення перекладу відео",
+		VOTBugReport: "Повідомити про помилку",
+		VOTTranslateProxyDisabled: "Вимкнено",
+		VOTTranslateProxyEnabled: "Увімкнено",
+		VOTTranslateProxyEverything: "Проксіювати все",
+		VOTTranslateProxyStatus: "Режим проксіювання",
+		VOTTranslatedBy: "Перекладено {0}",
+		VOTStreamNotAvailable: "Переклад прямих трансляцій недоступний",
+		VOTTranslationTextService: "Сервіс перекладу текстів (безкоштовний MT)",
+		VOTNotAffectToVoice: "Використовується для безкоштовного перекладу субтитрів та озвучування",
+		DontTranslateSelectedLanguages: "Не перекладати з вибраних мов",
+		showVideoVolumeSlider: "Відображати повзунок гучності відео",
+		hotkeysSettings: "Налаштування гарячих клавіш",
+		None: "Немає",
+		miscSettings: "Інші налаштування",
+		services: {
+			"yandexbrowser": "Google Free GTX + Резерв",
+			"msedge": "Microsoft Edge + Google Free",
+			"rust-server": "Сервер Rust"
+		},
+		aboutExtension: "Про розширення",
+		appearance: "Зовнішній вигляд",
+		buttonPosition: "Положення кнопки в плеєрі",
+		position: {
+			"left": "Зліва",
+			"right": "Праворуч",
+			"top": "Зверху",
+			"default": "За замовчуванням",
+			"leftCenter": "Зліва по центру",
+			"rightCenter": "Праворуч по центру"
+		},
+		secs: "сек",
+		autoHideButtonDelay: "Затримка перед приховуванням кнопки перекладу",
+		notFound: "не знайдено",
+		minButtonPositionContainer: "Положення кнопки змінюється тільки у плеєрах ширших за 600 пікселів.",
+		VOTTranslateProxyStatusDefault: "Вимкнення проксіювання у вашій країні може обмежити прямі з'єднання",
+		PressTheKeyCombination: "Натисніть комбінацію клавіш...",
+		VOTUseAudioDownload: "Використовувати завантаження аудіо",
+		VOTUseAudioDownloadWarning: "Вимкнення завантаження аудіо може вплинути на роботу розширення",
+		VOTAccountRequired: "Для цієї функції використовується безкоштовний рушій",
+		VOTMyAccount: "Обліковий запис (не обов'язково)",
+		VOTLogout: "Вийти",
+		VOTRefresh: "Оновити",
+		VOTYandexToken: "Токен (не потрібен для безкоштовного режиму)",
+		VOTYandexTokenInfo: "Усі функції STT, MT та TTS (Google Chrome + Microsoft Edge) працюють безкоштовно без токенів",
+		VOTLoginViaToken: "Увійти за допомогою токена",
+		subtitlesSmartLayout: "Розумний макет субтитрів",
+		smartDucking: "Адаптивна гучність (Smart Ducking)",
+		VOTAutoSubtitles: "Субтитри при відкритті",
+		VOTSubtitlesFont: "Шрифт субтитрів",
+		VOTDefaultSubtitlesLanguage: "Мова субтитрів за замовчуванням",
+		VOTOriginalVideoLanguage: "Мова оригіналу відео",
+		VOTStandardVoicesTitle: "Голоси Google Chrome (WebSpeech)",
+		VOTStandardVoicesSubtitle: "Безкоштовний TTS Chrome із fallback на Edge + lip-sync",
+		VOTLiveVoicesTitle: "Живі голоси Microsoft Edge",
+		VOTLiveVoicesSubtitle: "Багатоголосий нейронний TTS Edge із fallback на Chrome + lip-sync",
+		VOTYandexTokenExpired: "Сеанс завершено",
+		VOTVoiceSelection: "Вибір голосів озвучування",
+		VOTSignInWithYandex: "Вхід не потрібен (100% безкоштовно)",
+		VOTOrUseToken: "або вкажіть токен",
+		VOTSignedInAs: "Увійшли як",
+		VOTDownloadSubtitles: "Завантажити субтитри",
+		VOTAutoReduceVolume: "Автоматичне зменшення гучності відео",
+		VOTReducedVolumeLevel: "Знижений рівень гучності",
+		VOTIncompatibleWith: "Несумісно з \"{0}\"",
+		VOTNotSupportedByLoader: "Ця функція не підтримується поточним завантажувачем скриптів",
+		VOTPiP: "Картинка в картинці",
+		VOTMenu: "Меню",
+		VOTDownloadTranslation: "Завантажити переклад",
+		VOTClose: "Закрити",
+		VOTLogin: "Увійти",
+		VOTAutoPauseOnTranslate: "Призупиняти відео до готовності перекладу",
+		VOTSmartDuckingStrength: "Сила адаптивного приглушення",
+		VOTRetryTranslation: "Повторити переклад",
+		VOTVideoIsMusic: "Ви вимкнули переклад музичних відео",
+		DontTranslateByYTMusic: "Не перекладати музичні відео (YouTube Music)",
+		VOTMusicDetectDesc: "Розпізнавання музики доступне лише на YouTube",
+		sendErrorReports: "Надсилати анонімні звіти про помилки",
+		sendErrorReportsDescription: "Допомагає знаходити та виправляти помилки. Надсилаються лише технічні дані",
+		VOTSubtitlesTranslationLanguage: "Мова перекладу слів і фраз",
+		VOTSameAsMenuLanguage: "Така сама, як мова меню",
+		VOTMediaProxyHost: "Введіть адресу медіа-проксі-сервера",
+		VOTCheckingForUpdate: "Перевірка оновлень...",
+		VOTUpdateCheckFailed: "Не вдалося перевірити наявність оновлень",
+		VOTUpdateAvailable: "Доступна нова версія {0}",
+		VOTUpdatedDate: "Оновлено {0}",
+		QuickAction: "Швидка дія #{0}",
+		VOTTtsAdaptiveSpeed: "1. Адаптивна швидкість TTS (без обрізання озвучки)",
+		VOTTtsAdaptiveSpeedDesc: "Етап 1 (основний): автоматично підлаштовує швидкість TTS під довжину фрази без обрізання аудіодоріжки",
+		VOTTtsSpeedUp: "Прискорювати TTS у межах Етапу 1",
+		VOTTtsSpeedUpDesc: "Дозволяє прискорювати голос до виставленої межі перед переходом до сповільнення відео",
+		VOTTtsMaxSpeed: "Межа прискорення TTS (Етап 1)",
+		VOTTtsLipSyncTolerance: "3. Допустиме відхилення Lip-Sync (- раніше / + пізніше, Fallback 2)",
+		VOTTtsSlowDownVideo: "2. Сповільнювати відео під TTS (Fallback 1)",
+		VOTTtsSlowDownVideoDesc: "Якщо швидкості TTS на Етапі 1 не вистачило — плавно сповільнює відео під точне накладання репліки",
+		VOTTtsMinVideoSpeed: "Мінімальна швидкість відео (межа Fallback 1)",
+		VOTTranslationSegmentMinutes: "Тривалість батчу перекладу довгих відео"
 	};
 	// src/localization/localizationProvider.ts
 	var LOCALE_STORAGE_KEYS = [
@@ -11709,6 +12002,7 @@ var vot = (function(exports) {
 		"localeLangOverride"
 	];
 	var DEFAULT_LOCALE = toFlatObj(en_default);
+	var BUNDLED_LOCALES = { uk: toFlatObj(uk_default) };
 	var repoBranch = "master";
 	var availableLocales = (() => {
 		const locales = Array.isArray([
@@ -11974,10 +12268,7 @@ var vot = (function(exports) {
 			return this.getFromLocale(this.defaultLocale, key, "default") ?? key;
 		}
 		get(key) {
-			if (key in LIP_SYNC_I18N_UK) {
-				return this.lang === "en" ? LIP_SYNC_I18N_EN[key] : LIP_SYNC_I18N_UK[key];
-			}
-			return this.getFromLocale(this.locale, key) ?? this.getDefault(key);
+			return this.locale[key] ?? BUNDLED_LOCALES[this.lang]?.[key] ?? this.getFromLocale(this.locale, key) ?? this.getDefault(key);
 		}
 		getLangLabel(lang) {
 			const key = `langs.${lang}`;
@@ -11987,30 +12278,6 @@ var vot = (function(exports) {
 			}
 			return lang.toUpperCase();
 		}
-	};
-	var LIP_SYNC_I18N_UK = {
-		VOTTtsAdaptiveSpeed: "1. Адаптивна швидкість TTS (без обрізання озвучки)",
-		VOTTtsAdaptiveSpeedDesc: "Етап 1 (основний): автоматично підлаштовує швидкість TTS під довжину фрази без обрізання аудіодоріжки",
-		VOTTtsSpeedUp: "Прискорювати TTS у межах Етапу 1",
-		VOTTtsSpeedUpDesc: "Дозволяє прискорювати голос до виставленої межі перед переходом до сповільнення відео",
-		VOTTtsMaxSpeed: "Межа прискорення TTS (Етап 1)",
-		VOTTtsSlowDownVideo: "2. Сповільнювати відео під TTS (Fallback 1)",
-		VOTTtsSlowDownVideoDesc: "Якщо швидкості TTS на Етапі 1 не вистачило — плавно сповільнює відео під точне накладання репліки",
-		VOTTtsMinVideoSpeed: "Мінімальна швидкість відео (межа Fallback 1)",
-		VOTTtsLipSyncTolerance: "3. Допустиме відхилення Lip-Sync (- раніше / + пізніше, Fallback 2)",
-		VOTTranslationSegmentMinutes: "Тривалість батчу перекладу довгих відео"
-	};
-	var LIP_SYNC_I18N_EN = {
-		VOTTtsAdaptiveSpeed: "1. Adaptive TTS speed (never cut off voice-over)",
-		VOTTtsAdaptiveSpeedDesc: "Stage 1 (Primary): automatically adjusts TTS speed to fit subtitle slots without cutting off audio",
-		VOTTtsSpeedUp: "Allow TTS speed-up in Stage 1",
-		VOTTtsSpeedUpDesc: "Speeds up TTS up to the max limit before falling back to video slowdown",
-		VOTTtsMaxSpeed: "Max TTS speed-up limit (Stage 1)",
-		VOTTtsSlowDownVideo: "2. Slow down video for TTS (Fallback 1)",
-		VOTTtsSlowDownVideoDesc: "If Stage 1 TTS speed limit is reached, smoothly slows down video playback to fit the voice-over",
-		VOTTtsMinVideoSpeed: "Min video speed limit (Fallback 1)",
-		VOTTtsLipSyncTolerance: "3. Allowed Lip-Sync deviation (- earlier / + later, Fallback 2)",
-		VOTTranslationSegmentMinutes: "Translation batch duration for long videos"
 	};
 	var localizationProvider = new LocalizationProvider();
 	var t$1 = localizationProvider.get.bind(localizationProvider);
@@ -12968,7 +13235,7 @@ var vot = (function(exports) {
 			this.observedRoots = new WeakSet();
 		}
 	};
-	// ../vot.js/packages/core/dist/providers/base.js
+	// node_modules/@vot.js/core/dist/providers/base.js
 	var BaseProvider = class {
 		host;
 		schema;
@@ -13046,7 +13313,7 @@ var vot = (function(exports) {
 			};
 		}
 	};
-	// ../vot.js/packages/core/dist/client.js
+	// node_modules/@vot.js/core/dist/client.js
 	var VOTJSError = class extends Error {
 		data;
 		constructor(message, data = void 0) {
@@ -13091,7 +13358,7 @@ var vot = (function(exports) {
 			this.provider.responseLang = lang;
 		}
 	};
-	// ../vot.js/packages/core/dist/protobuf.js
+	// node_modules/@vot.js/core/dist/protobuf.js
 	function encodeTranslationRequest(url, duration, requestLang, responseLang, translationHelp, { forceSourceLang = false, wasStream = false, videoTitle = "", bypassCache = false, useLivelyVoice = false, firstRequest = true } = {}) {
 		return VideoTranslationRequest.encode({
 			url,
@@ -13208,7 +13475,7 @@ var vot = (function(exports) {
 		encodeSessionRequest,
 		decodeSessionResponse
 	};
-	// ../vot.js/packages/core/dist/types/providers/yandex.js
+	// node_modules/@vot.js/core/dist/types/providers/yandex.js
 	var VideoTranslationStatus;
 	(function(VideoTranslationStatus) {
 		VideoTranslationStatus[VideoTranslationStatus["FAILED"] = 0] = "FAILED";
@@ -13235,7 +13502,7 @@ var vot = (function(exports) {
 		AudioDownloadType["WEB_MSE_PROXY"] = "web_mse_proxy";
 		AudioDownloadType["EMPTY_PLUG"] = "empty_plug";
 	})(AudioDownloadType || (AudioDownloadType = {}));
-	// ../vot.js/packages/core/dist/providers/yandex.js
+	// node_modules/@vot.js/core/dist/providers/yandex.js
 	var YandexProvider = class extends BaseProvider {
 		headers = {
 			"User-Agent": this.userAgent,
@@ -13444,7 +13711,7 @@ var vot = (function(exports) {
 			return YandexVOTProtobuf.decodeTranslationCacheResponse(res.data);
 		}
 	};
-	// ../vot.js/packages/core/dist/providers/votworker.js
+	// node_modules/@vot.js/core/dist/providers/votworker.js
 	var VOTNextWorkerProvider = class extends YandexProvider {
 		constructor(opts = {}) {
 			opts.host = opts.host ?? config_default$1.hostWorker;
@@ -13462,7 +13729,7 @@ var vot = (function(exports) {
 			}
 		}
 	};
-	// ../vot.js/packages/ext/dist/client.js
+	// node_modules/@vot.js/ext/dist/client.js
 	var VOTClient = class extends VOTClient$1 {
 		constructor(opts) {
 			super(opts);
@@ -14199,6 +14466,4609 @@ var vot = (function(exports) {
 			});
 		}
 	};
+	// src/modules/freePipeline/cueCleanup.ts
+	var MUSIC_WORD = "music|музик|музиц|музык|музыц|musik|musique|música|musica|muzyk|muzik|müzik|muziek|muzic|hudb|zene|musiikki|glazb|glasb|μουσικ|음악|音楽|音乐|音樂|موسيق|संगीत|nhạc|ดนตรี|מוזיק|מוסיק";
+	var NOTE = "♪♫♬♩";
+	var MUSIC_TAG_RE = new RegExp(`\\[[^\\[\\]]{0,80}?(?:${MUSIC_WORD})[^\\[\\]]{0,80}\\]|\\([^()]{0,40}?(?:${MUSIC_WORD})[^()]{0,40}\\)|[${NOTE}]+`, "giu");
+	var BARE_MUSIC_LINE_RE = /^[^\p{L}\p{N}]*(?:music (?:playing|plays)|грає музика)[^\p{L}\p{N}]*$/iu;
+	var NOTES_ONLY_RE = new RegExp(`^[\\s${NOTE}]+$`, "u");
+	var SPEAKABLE_RE = /[\p{L}\p{N}]/u;
+	var MUSIC_SECTION_GAP_MS = 6e4;
+	var MIN_STANDALONE_MUSIC_MS = 1500;
+	var MAX_UNSPLIT_CHARS = 400;
+	var SPLIT_CHUNK_CHARS = 170;
+	function hasSpeakableText(text) {
+		return SPEAKABLE_RE.test(text);
+	}
+	function isMusicOnlyText(text) {
+		if (BARE_MUSIC_LINE_RE.test(text)) return true;
+		const rest = text.replace(MUSIC_TAG_RE, "");
+		return rest !== text && !hasSpeakableText(rest);
+	}
+	function createLineSlicer(line) {
+		const { text } = line;
+		let offset = 0;
+		const placed = (line.tokens ?? []).map((token) => {
+			const start = offset;
+			offset += token.text.length;
+			return {
+				token,
+				start,
+				end: offset
+			};
+		});
+		const tokensMatchText = placed.length > 0 && placed.map(({ token }) => token.text).join("") === text;
+		return (from, to) => {
+			const inside = tokensMatchText ? placed.filter(({ start, end }) => end > from && start < to) : [];
+			const words = inside.filter(({ token }) => token.isWordLike);
+			const timed = words.length > 0 ? words : inside;
+			const msPerChar = line.durationMs / Math.max(1, text.length);
+			const startMs = timed.length ? Math.max(line.startMs, timed[0].token.startMs) : line.startMs + Math.round(from * msPerChar);
+			const endMs = timed.length ? Math.max(...timed.map(({ token }) => token.startMs + token.durationMs)) : line.startMs + Math.round(to * msPerChar);
+			return {
+				...line,
+				text: text.slice(from, to).trim(),
+				startMs,
+				durationMs: Math.max(0, endMs - startMs),
+				tokens: inside.map(({ token }) => token),
+				metadata: void 0
+			};
+		};
+	}
+	function separateMusicTags(line) {
+		const tags = [...line.text.matchAll(MUSIC_TAG_RE)];
+		if (tags.length === 0 || isMusicOnlyText(line.text)) return [line];
+		const slice = createLineSlicer(line);
+		const pieces = [];
+		let cursor = 0;
+		for (const tag of tags) {
+			const tagEnd = tag.index + tag[0].length;
+			pieces.push(slice(cursor, tag.index), slice(tag.index, tagEnd));
+			cursor = tagEnd;
+		}
+		pieces.push(slice(cursor, line.text.length));
+		const kept = pieces.filter(({ text, durationMs }) => isMusicOnlyText(text) ? hasSpeakableText(text) && durationMs >= MIN_STANDALONE_MUSIC_MS : hasSpeakableText(text));
+		if (kept.length === 1) return [{
+			...kept[0],
+			startMs: line.startMs,
+			durationMs: line.durationMs
+		}];
+		return kept;
+	}
+	function splitOverlongLine(line) {
+		if (line.text.length <= MAX_UNSPLIT_CHARS) return [line];
+		const slice = createLineSlicer(line);
+		const pieces = [];
+		let pieceStart = 0;
+		let pieceEnd = 0;
+		for (const word of line.text.matchAll(/\S+/gu)) {
+			const wordEnd = word.index + word[0].length;
+			if (wordEnd - pieceStart > SPLIT_CHUNK_CHARS && pieceEnd > pieceStart) {
+				pieces.push(slice(pieceStart, pieceEnd));
+				pieceStart = word.index;
+			}
+			pieceEnd = wordEnd;
+		}
+		pieces.push(slice(pieceStart, pieceEnd));
+		return pieces;
+	}
+	function collapseMusic(lines) {
+		const result = [];
+		let musicEndMs = Number.NEGATIVE_INFINITY;
+		for (const line of lines) {
+			if (NOTES_ONLY_RE.test(line.text)) continue;
+			if (!isMusicOnlyText(line.text)) {
+				result.push(line);
+				continue;
+			}
+			const endMs = line.startMs + line.durationMs;
+			const continuesSection = line.startMs - musicEndMs <= MUSIC_SECTION_GAP_MS;
+			musicEndMs = Math.max(musicEndMs, endMs);
+			if (!continuesSection) {
+				result.push({ ...line });
+				continue;
+			}
+			const previous = result[result.length - 1];
+			if (previous && isMusicOnlyText(previous.text)) previous.durationMs = Math.max(previous.durationMs, endMs - previous.startMs);
+		}
+		return result;
+	}
+	function cleanupCuesForVoiceOver(lines) {
+		return collapseMusic(lines.flatMap(separateMusicTags).flatMap(splitOverlongLine));
+	}
+	// src/modules/translateText/consts.ts
+	var TRANSLATE_TEXT_SERVICES = ["msedge", "yandexbrowser"];
+	var DEFAULT_TRANSLATION_SERVICE = "msedge";
+	var DETECT_SERVICES = [...TRANSLATE_TEXT_SERVICES, "rust-server"];
+	var DEFAULT_DETECT_SERVICE = "msedge";
+	var FOSWLY_TRANSLATE_URL = "https://translate-backend.transly.eu.cc/v2";
+	var DETECT_RUST_SERVER_URL = "https://rust-server-531j.onrender.com/detect";
+	var GOOGLE_GTX_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single";
+	var GOOGLE_GTX_BATCH_URL = "https://translate.googleapis.com/translate_a/t";
+	var MSEDGE_TRANSLATE_URL = "https://edge.microsoft.com/translate/translatetext";
+	var MYMEMORY_TRANSLATE_URL = "https://api.mymemory.translated.net/get";
+	// src/modules/translateText/service.ts
+	var SETTINGS_CACHE_TTL_MS = 5e3;
+	var IMMUTABLE_LOOKUP_CACHE_TTL_MS = Number.MAX_SAFE_INTEGER;
+	var BATCH_TIMEOUT_MS = 1e4;
+	var BATCH_MAX_LINES = 100;
+	var BATCH_MAX_CHARS = 9e3;
+	async function requestLineBatch(url, init, expectedLines) {
+		const { signal, cleanup } = createTimeoutSignal(BATCH_TIMEOUT_MS);
+		try {
+			const res = await GM_fetch(url, {
+				...init,
+				method: "POST",
+				timeout: BATCH_TIMEOUT_MS,
+				signal
+			});
+			const data = res.ok ? await res.json() : void 0;
+			if (Array.isArray(data) && data.length === expectedLines) return data;
+			logger_default.warn(`[translateLines] ${url} rejected the batch: ${res.status}`);
+		} catch (err) {
+			logger_default.warn(`[translateLines] ${url} failed:`, toErrorMessage(err));
+		} finally {
+			cleanup();
+		}
+	}
+	function createCachedSetting(key, allowed, fallback) {
+		let value = null;
+		let cachedAt = 0;
+		return async () => {
+			const now = Date.now();
+			if (value && now - cachedAt < SETTINGS_CACHE_TTL_MS) return value;
+			const stored = await votStorage.get(key, fallback);
+			value = allowed.includes(stored) ? stored : fallback;
+			cachedAt = now;
+			return value;
+		};
+	}
+	var getTranslationService = createCachedSetting("translationService", TRANSLATE_TEXT_SERVICES, DEFAULT_TRANSLATION_SERVICE);
+	var getDetectService = createCachedSetting("detectService", DETECT_SERVICES, DEFAULT_DETECT_SERVICE);
+	var isFOSWLYError = (data) => {
+		return Object.hasOwn(data, "error");
+	};
+	var GoogleFreeTranslateAPI = {
+		async translateSingle(text, fromLang, toLang) {
+			if (!text.trim()) return text;
+			try {
+				const sl = !fromLang || fromLang === "auto" ? "auto" : fromLang;
+				const tl = sanitizeTargetLang(toLang, "uk");
+				const res = await GM_fetch(`${GOOGLE_GTX_TRANSLATE_URL}?${new URLSearchParams({
+					client: "gtx",
+					sl,
+					tl,
+					dt: "t",
+					q: text
+				}).toString()}`, {
+					timeout: 5e3,
+					responseCache: {
+						ttlMs: IMMUTABLE_LOOKUP_CACHE_TTL_MS,
+						cacheName: "vot-google-gtx-v1",
+						allowStaleOnError: true
+					}
+				});
+				if (!res.ok) return void 0;
+				const data = await res.json();
+				if (!Array.isArray(data) || !Array.isArray(data[0])) return void 0;
+				return data[0].map((part) => Array.isArray(part) ? String(part[0] ?? "") : "").join("") || void 0;
+			} catch (err) {
+				logger_default.warn("[GoogleFreeTranslateAPI] failed:", toErrorMessage(err));
+				return;
+			}
+		},
+		async translateBatch(texts, fromLang, toLang) {
+			return (await requestLineBatch(`${GOOGLE_GTX_BATCH_URL}?${new URLSearchParams({
+				client: "gtx",
+				sl: fromLang || "auto",
+				tl: toLang
+			})}`, {
+				headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+				body: new URLSearchParams(texts.map((text) => ["q", text])).toString()
+			}, texts.length))?.map((item) => String((Array.isArray(item) ? item[0] : item) ?? ""));
+		},
+		async detect(text) {
+			if (!text.trim()) return void 0;
+			try {
+				const res = await GM_fetch(`${GOOGLE_GTX_TRANSLATE_URL}?${new URLSearchParams({
+					client: "gtx",
+					sl: "auto",
+					tl: "uk",
+					dt: "t",
+					q: text.slice(0, 350)
+				}).toString()}`, { timeout: 4e3 });
+				if (!res.ok) return void 0;
+				const data = await res.json();
+				if (Array.isArray(data) && typeof data[2] === "string" && data[2]) return data[2].toLowerCase().split(/[-_]/)[0];
+				return;
+			} catch {
+				return;
+			}
+		}
+	};
+	var DirectEdgeTranslateAPI = { async translateBatch(texts, fromLang, toLang) {
+		return (await requestLineBatch(`${MSEDGE_TRANSLATE_URL}?${new URLSearchParams({
+			from: fromLang === "auto" ? "" : fromLang,
+			to: toLang,
+			isEnterpriseClient: "false"
+		})}`, {
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(texts)
+		}, texts.length))?.map((item) => item?.translations?.[0]?.text ?? "");
+	} };
+	var MyMemoryFreeAPI = { async translateSingle(text, fromLang, toLang) {
+		if (!text.trim()) return text;
+		try {
+			const sl = !fromLang || fromLang === "auto" ? "en" : fromLang;
+			const tl = sanitizeTargetLang(toLang, "uk");
+			const res = await GM_fetch(`${MYMEMORY_TRANSLATE_URL}?${new URLSearchParams({
+				q: text.slice(0, 480),
+				langpair: `${sl}|${tl}`
+			}).toString()}`, { timeout: 4500 });
+			if (!res.ok) return void 0;
+			const translated = (await res.json())?.responseData?.translatedText;
+			return typeof translated === "string" && translated.trim() ? translated : void 0;
+		} catch {
+			return;
+		}
+	} };
+	var FOSWLYTranslateAPI = new class {
+		async request(path, opts = {}) {
+			try {
+				const data = await (await GM_fetch(`${FOSWLY_TRANSLATE_URL}${path}`, {
+					timeout: 3e3,
+					responseCache: {
+						ttlMs: IMMUTABLE_LOOKUP_CACHE_TTL_MS,
+						cacheName: "vot-foswly-api-v1",
+						allowStaleOnError: true
+					},
+					...opts
+				})).json();
+				if (isFOSWLYError(data)) throw new Error(data.error);
+				return data;
+			} catch (error) {
+				logger_default.error(`Failed to get data from FOSWLY Translate API, because ${toErrorMessage(error)}`);
+				return;
+			}
+		}
+		async translateMultiple(text, lang, service) {
+			const result = await this.request("/translate", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					text,
+					lang,
+					service
+				})
+			});
+			return result ? result.translations : void 0;
+		}
+		async translate(text, lang, service) {
+			const result = await this.request(`/translate?${new URLSearchParams({
+				text,
+				lang,
+				service
+			})}`);
+			return result ? result.translations[0] : void 0;
+		}
+		async detect(text, service) {
+			const result = await this.request(`/detect?${new URLSearchParams({
+				text,
+				service
+			})}`);
+			return result ? result.lang : void 0;
+		}
+	}();
+	var RustServerAPI = { async detect(text) {
+		try {
+			return await (await GM_fetch(DETECT_RUST_SERVER_URL, {
+				method: "POST",
+				body: text,
+				timeout: 3e3,
+				responseCache: {
+					ttlMs: IMMUTABLE_LOOKUP_CACHE_TTL_MS,
+					cacheName: "vot-rust-detect-v1",
+					allowStaleOnError: true
+				}
+			})).text();
+		} catch (error) {
+			logger_default.error(`Error getting lang from text, because ${toErrorMessage(error)}`);
+			return;
+		}
+	} };
+	function chunkLineIndexes(indexes, texts) {
+		const chunks = [];
+		let chars = 0;
+		for (const index of indexes) {
+			const current = chunks[chunks.length - 1];
+			if (current && current.length < BATCH_MAX_LINES && chars + texts[index].length <= BATCH_MAX_CHARS) {
+				current.push(index);
+				chars += texts[index].length;
+			} else {
+				chunks.push([index]);
+				chars = texts[index].length;
+			}
+		}
+		return chunks;
+	}
+	async function getLineBatchTranslators() {
+		const service = await getTranslationService();
+		return [...(service === "msedge" ? [DirectEdgeTranslateAPI, GoogleFreeTranslateAPI] : [GoogleFreeTranslateAPI, DirectEdgeTranslateAPI]).map((api) => (texts, from, to) => api.translateBatch(texts, from, to)), (texts, from, to) => FOSWLYTranslateAPI.translateMultiple(texts, from && from !== "auto" ? `${from}-${to}` : to, service)];
+	}
+	async function translateLines(texts, fromLang = "", toLang = "uk") {
+		const to = sanitizeTargetLang(toLang, "uk");
+		const from = fromLang.toLowerCase().split(/[-_]/)[0];
+		if (from === to) return [...texts];
+		const results = texts.map((text) => text.trim() ? void 0 : text);
+		for (const translateBatch of await getLineBatchTranslators()) {
+			const missing = [...texts.keys()].filter((i) => results[i] === void 0);
+			for (const chunk of chunkLineIndexes(missing, texts)) {
+				const translated = await translateBatch(chunk.map((i) => texts[i]), from, to);
+				if (translated?.length !== chunk.length) break;
+				chunk.forEach((lineIndex, k) => {
+					results[lineIndex] = translated[k].trim() || void 0;
+				});
+			}
+		}
+		return results;
+	}
+	async function translate(text, fromLang = "", toLang = "uk") {
+		const safeToLang = sanitizeTargetLang(toLang, "uk");
+		const normalizedFrom = fromLang ? fromLang.toLowerCase().split(/[-_]/)[0] : "";
+		if (normalizedFrom && safeToLang && normalizedFrom === safeToLang) return text;
+		if (Array.isArray(text)) return (await translateLines(text, normalizedFrom, safeToLang)).map((line, i) => line ?? text[i]);
+		const service = await getTranslationService();
+		const langPair = normalizedFrom && normalizedFrom !== "auto" && safeToLang ? `${normalizedFrom}-${safeToLang}` : safeToLang;
+		if (service === "msedge") {
+			const edgeBatch = await DirectEdgeTranslateAPI.translateBatch([text], normalizedFrom, safeToLang);
+			if (edgeBatch?.[0]) return edgeBatch[0];
+			const googleSingle = await GoogleFreeTranslateAPI.translateSingle(text, normalizedFrom, safeToLang);
+			if (googleSingle) return googleSingle;
+			const foswly = await FOSWLYTranslateAPI.translate(text, langPair, "msedge");
+			if (foswly) return foswly;
+		} else {
+			const googleSingle = await GoogleFreeTranslateAPI.translateSingle(text, normalizedFrom, safeToLang);
+			if (googleSingle) return googleSingle;
+			const edgeBatch = await DirectEdgeTranslateAPI.translateBatch([text], normalizedFrom, safeToLang);
+			if (edgeBatch?.[0]) return edgeBatch[0];
+			const foswly = await FOSWLYTranslateAPI.translate(text, langPair, service);
+			if (foswly) return foswly;
+		}
+		return await MyMemoryFreeAPI.translateSingle(text, normalizedFrom, safeToLang) ?? text;
+	}
+	async function detect(text) {
+		const service = await getDetectService();
+		const googleDetected = await GoogleFreeTranslateAPI.detect(text);
+		if (googleDetected) return googleDetected;
+		switch (service) {
+			case "yandexbrowser":
+			case "msedge": {
+				const detected = await FOSWLYTranslateAPI.detect(text, service);
+				if (detected) return detected;
+				return await RustServerAPI.detect(text) ?? "en";
+			}
+			case "rust-server": return await RustServerAPI.detect(text) ?? await FOSWLYTranslateAPI.detect(text, "msedge") ?? "en";
+			default: return "en";
+		}
+	}
+	// src/utils/number.ts
+	function clamp$1(value, min = 0, max = 100) {
+		if (Number.isNaN(value) || max < min) return min;
+		return Math.min(Math.max(value, min), max);
+	}
+	// src/subtitles/segmenter.ts
+	var HAS_SEGMENTER = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function";
+	var DEFAULT_CACHE_LOCALE = "und";
+	var segmenterCache = new Map();
+	var resolvedLocaleCache = new Map();
+	var canonicalizeLocale = (locale) => {
+		if (!locale) return void 0;
+		try {
+			return Intl.getCanonicalLocales(locale)[0];
+		} catch {
+			return;
+		}
+	};
+	var resolveSegmenterLocale = (locale) => {
+		const cacheKey = locale ?? DEFAULT_CACHE_LOCALE;
+		if (resolvedLocaleCache.has(cacheKey)) return resolvedLocaleCache.get(cacheKey);
+		const canonicalLocale = canonicalizeLocale(locale);
+		if (!canonicalLocale) {
+			resolvedLocaleCache.set(cacheKey, void 0);
+			return;
+		}
+		const resolvedLocale = Intl.Segmenter.supportedLocalesOf([canonicalLocale])[0];
+		resolvedLocaleCache.set(cacheKey, resolvedLocale);
+		return resolvedLocale;
+	};
+	var getSegmenter = (locale, granularity) => {
+		const resolvedLocale = resolveSegmenterLocale(locale);
+		const cacheKey = `${granularity}:${resolvedLocale ?? DEFAULT_CACHE_LOCALE}`;
+		const cached = segmenterCache.get(cacheKey);
+		if (cached) return cached;
+		const segmenter = new Intl.Segmenter(resolvedLocale, { granularity });
+		segmenterCache.set(cacheKey, segmenter);
+		return segmenter;
+	};
+	var fallbackSegmentText = (text) => {
+		const result = [];
+		const regex = /([\p{L}\p{N}]+)|([^\p{L}\p{N}]+)/gu;
+		let match = regex.exec(text);
+		while (match !== null) {
+			result.push({
+				text: match[0],
+				index: match.index,
+				isWordLike: match[1] !== void 0
+			});
+			match = regex.exec(text);
+		}
+		return result;
+	};
+	var fallbackSegmentSentences = (text) => {
+		const result = [];
+		const regex = /[^.!?\n]+(?:[.!?\n]+\s*)*|.+/gu;
+		let match = regex.exec(text);
+		while (match !== null) {
+			if (!match[0]) break;
+			result.push({
+				text: match[0],
+				index: match.index
+			});
+			match = regex.exec(text);
+		}
+		return result;
+	};
+	var SPLITTABLE_TEXT_RE = /^[\p{L}\p{N}\p{P}\p{S} ]*$/u;
+	var SPACE_OR_CHUNK_RE = / +|[^ ]+/gu;
+	var SIMPLE_CHUNK_RE = /^([a-zа-яёіїєґ]+|[0-9]+)([,.?!]?)$/iu;
+	var segmentWithIntl = (segmenter, text, offset) => Array.from(segmenter.segment(text), (part) => ({
+		text: part.segment,
+		index: part.index + offset,
+		isWordLike: Boolean(part.isWordLike)
+	}));
+	var segmentText = (text, locale) => {
+		if (!text) return [];
+		if (!HAS_SEGMENTER) return fallbackSegmentText(text);
+		const segmenter = getSegmenter(locale, "word");
+		if (!SPLITTABLE_TEXT_RE.test(text)) return segmentWithIntl(segmenter, text, 0);
+		const result = [];
+		for (const { 0: chunk, index } of text.matchAll(SPACE_OR_CHUNK_RE)) {
+			const simple = SIMPLE_CHUNK_RE.exec(chunk);
+			if (chunk.startsWith(" ")) result.push({
+				text: chunk,
+				index,
+				isWordLike: false
+			});
+			else if (simple) {
+				const [, word, punctuation] = simple;
+				result.push({
+					text: word,
+					index,
+					isWordLike: true
+				});
+				if (punctuation) result.push({
+					text: punctuation,
+					index: index + word.length,
+					isWordLike: false
+				});
+			} else result.push(...segmentWithIntl(segmenter, chunk, index));
+		}
+		return result;
+	};
+	var segmentSentences = (text, locale) => {
+		if (!text) return [];
+		if (HAS_SEGMENTER) return Array.from(getSegmenter(locale, "sentence").segment(text), (part) => ({
+			text: part.segment,
+			index: part.index
+		}));
+		return fallbackSegmentSentences(text);
+	};
+	// src/subtitles/textSpacing.ts
+	var WHITESPACE_RE$1 = /\s/u;
+	var NO_SPACE_BEFORE_RE = /^[,.:;!?%)\]}>»]/u;
+	var NO_SPACE_AFTER_RE = /[([{<«'"-]$/u;
+	var CJK_CHAR_RE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+	var shouldInsertSpaceBetweenTextFragments = (leftText, rightText) => {
+		const leftLastChar = leftText.at(-1) ?? "";
+		const rightFirstChar = rightText[0] ?? "";
+		if (!leftLastChar || !rightFirstChar) return false;
+		if (WHITESPACE_RE$1.test(leftLastChar) || WHITESPACE_RE$1.test(rightFirstChar)) return false;
+		if (NO_SPACE_AFTER_RE.test(leftLastChar) || NO_SPACE_BEFORE_RE.test(rightFirstChar)) return false;
+		if (CJK_CHAR_RE.test(leftLastChar) && CJK_CHAR_RE.test(rightFirstChar)) return false;
+		return true;
+	};
+	// src/subtitles/autoMerge.ts
+	var WHITESPACE_RE = /\s/u;
+	var hasVisibleText = (value) => Boolean(value.trim());
+	var buildNormalizedLineSpans = (lines) => {
+		let streamText = "";
+		let previousText = "";
+		const spans = [];
+		for (const line of lines) {
+			const normalizedText = line.text.trim();
+			if (!normalizedText) continue;
+			if (streamText && shouldInsertSpaceBetweenTextFragments(previousText, normalizedText)) streamText += " ";
+			const start = streamText.length;
+			streamText += normalizedText;
+			const end = streamText.length;
+			spans.push({
+				line: {
+					...line,
+					text: normalizedText
+				},
+				text: normalizedText,
+				start,
+				end
+			});
+			previousText = normalizedText;
+		}
+		return {
+			streamText,
+			spans
+		};
+	};
+	var trimSentenceRange = (streamText, start, end) => {
+		let trimmedStart = start;
+		let trimmedEnd = end;
+		while (trimmedStart < trimmedEnd && WHITESPACE_RE.test(streamText[trimmedStart] ?? "")) trimmedStart += 1;
+		while (trimmedEnd > trimmedStart && WHITESPACE_RE.test(streamText[trimmedEnd - 1] ?? "")) trimmedEnd -= 1;
+		if (trimmedStart >= trimmedEnd) return null;
+		return {
+			start: trimmedStart,
+			end: trimmedEnd
+		};
+	};
+	var sliceLineToken = (span, rangeStart, rangeEnd) => {
+		const overlapStart = Math.max(rangeStart, span.start);
+		const overlapEnd = Math.min(rangeEnd, span.end);
+		if (overlapStart >= overlapEnd) return null;
+		const localStart = overlapStart - span.start;
+		const localEnd = overlapEnd - span.start;
+		const text = span.text.slice(localStart, localEnd);
+		if (!text) return null;
+		const textLength = Math.max(span.text.length, 1);
+		const startMs = span.line.startMs + Math.round(span.line.durationMs * localStart / textLength);
+		const endMs = span.line.startMs + Math.round(span.line.durationMs * localEnd / textLength);
+		return {
+			text,
+			startMs,
+			durationMs: Math.max(0, endMs - startMs),
+			isWordLike: hasVisibleText(text)
+		};
+	};
+	var buildSentenceLine = (streamText, spans, segment) => {
+		const rawStart = segment.index;
+		const trimmedRange = trimSentenceRange(streamText, rawStart, rawStart + segment.text.length);
+		if (!trimmedRange) return null;
+		const text = streamText.slice(trimmedRange.start, trimmedRange.end);
+		if (!hasVisibleText(text)) return null;
+		const tokens = [];
+		let speakerId = "0";
+		for (const span of spans) {
+			const token = sliceLineToken(span, trimmedRange.start, trimmedRange.end);
+			if (!token) continue;
+			if (tokens.length === 0) speakerId = span.line.speakerId;
+			tokens.push(token);
+		}
+		if (!tokens.length) return null;
+		const startMs = Math.min(...tokens.map((token) => token.startMs));
+		const endMs = Math.max(...tokens.map((token) => token.startMs + Math.max(0, token.durationMs)));
+		return {
+			text,
+			startMs,
+			durationMs: Math.max(0, endMs - startMs),
+			speakerId,
+			tokens
+		};
+	};
+	var mergeAutoGeneratedSubtitleLines = (lines, locale) => {
+		const { streamText, spans } = buildNormalizedLineSpans(lines);
+		if (!streamText || !spans.length) return [];
+		const sentenceLines = [];
+		let firstSpan = 0;
+		for (const segment of segmentSentences(streamText, locale)) {
+			const segmentEnd = segment.index + segment.text.length;
+			while (firstSpan < spans.length && spans[firstSpan].end <= segment.index) firstSpan += 1;
+			let endSpan = firstSpan;
+			while (endSpan < spans.length && spans[endSpan].start < segmentEnd) endSpan += 1;
+			const line = buildSentenceLine(streamText, spans.slice(firstSpan, endSpan), segment);
+			if (line) sentenceLines.push(line);
+		}
+		return sentenceLines.length ? sentenceLines : spans.map(({ line }) => line);
+	};
+	// src/subtitles/inlineStyle.ts
+	var SAFE_CSS_COLOR_NAME_RE = /^[a-z]+$/iu;
+	var SAFE_HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/iu;
+	var SAFE_CSS_FUNCTION_COLOR_RE = /^(?:rgba?|hsla?)\([\d.,%\s/+_-]+\)$/iu;
+	var SAFE_CLASS_NAME_RE = /^[a-z0-9_-]+$/iu;
+	var COLOR_CACHE_LIMIT = 256;
+	var colorCache = new Map();
+	var normalizedCache = new WeakMap();
+	var cssTextCache = new WeakMap();
+	var normalizeClassNames = (classes) => {
+		if (!classes?.length) return void 0;
+		const normalized = Array.from(new Set(classes.map((value) => value.trim()).filter((value) => value && SAFE_CLASS_NAME_RE.test(value)))).sort((left, right) => left.localeCompare(right));
+		return normalized.length ? normalized : void 0;
+	};
+	var normalizeCssColorValue = (value) => {
+		const cached = colorCache.get(value);
+		if (cached !== void 0 || colorCache.has(value)) return cached;
+		const result = computeNormalizedCssColorValue(value);
+		if (colorCache.size >= COLOR_CACHE_LIMIT) colorCache.clear();
+		colorCache.set(value, result);
+		return result;
+	};
+	var computeNormalizedCssColorValue = (value) => {
+		const normalized = value.trim();
+		if (!normalized) return void 0;
+		if (SAFE_HEX_COLOR_RE.test(normalized)) return normalized.toLowerCase();
+		if (SAFE_CSS_COLOR_NAME_RE.test(normalized)) return normalized.toLowerCase();
+		if (SAFE_CSS_FUNCTION_COLOR_RE.test(normalized)) return normalized;
+	};
+	var computeNormalizedSubtitleInlineStyle = (style) => {
+		const normalized = {};
+		if (style.italic) normalized.italic = true;
+		if (style.bold) normalized.bold = true;
+		if (style.underline) normalized.underline = true;
+		const normalizedColor = typeof style.color === "string" ? normalizeCssColorValue(style.color) : void 0;
+		if (normalizedColor) normalized.color = normalizedColor;
+		const normalizedClasses = normalizeClassNames(style.classes);
+		if (normalizedClasses) normalized.classes = normalizedClasses;
+		return Object.keys(normalized).length ? normalized : void 0;
+	};
+	var normalizeSubtitleInlineStyle = (style) => {
+		if (!style) return void 0;
+		const cached = normalizedCache.get(style);
+		if (cached !== void 0 || normalizedCache.has(style)) return cached;
+		const normalized = computeNormalizedSubtitleInlineStyle(style);
+		normalizedCache.set(style, normalized);
+		return normalized;
+	};
+	var sanitizeSubtitleInlineStyle = (value) => {
+		if (!value || typeof value !== "object") return void 0;
+		const raw = value;
+		return normalizeSubtitleInlineStyle({
+			italic: raw.italic === true,
+			bold: raw.bold === true,
+			underline: raw.underline === true,
+			color: typeof raw.color === "string" ? raw.color : void 0,
+			classes: Array.isArray(raw.classes) ? raw.classes.filter((entry) => typeof entry === "string") : void 0
+		});
+	};
+	var subtitleInlineStylesEqual = (left, right) => {
+		if (left === right) return true;
+		const leftNormalized = normalizeSubtitleInlineStyle(left);
+		const rightNormalized = normalizeSubtitleInlineStyle(right);
+		if (leftNormalized === rightNormalized) return true;
+		const leftClasses = leftNormalized?.classes ?? [];
+		const rightClasses = rightNormalized?.classes ?? [];
+		return Boolean(leftNormalized?.italic) === Boolean(rightNormalized?.italic) && Boolean(leftNormalized?.bold) === Boolean(rightNormalized?.bold) && Boolean(leftNormalized?.underline) === Boolean(rightNormalized?.underline) && (leftNormalized?.color ?? "") === (rightNormalized?.color ?? "") && leftClasses.length === rightClasses.length && leftClasses.every((value, index) => value === rightClasses[index]);
+	};
+	var buildSubtitleInlineStyleCssText = (style) => {
+		if (!style) return "";
+		const cached = cssTextCache.get(style);
+		if (cached !== void 0) return cached;
+		const normalized = normalizeSubtitleInlineStyle(style);
+		const cssText = normalized?.color ? `--vot-subtitles-inline-color:${normalized.color};` : "";
+		cssTextCache.set(style, cssText);
+		return cssText;
+	};
+	// src/subtitles/displayModel.ts
+	var LEADING_SPEAKER_MARKER_RE = /^(\s*)>>\s*/u;
+	var ATTACHED_TIME_WORD_RE = /(\d{1,2}:\d{2}(?::\d{2})?)(?=[\p{L}\p{M}])/gu;
+	var LETTER_OR_MARK_RUN_RE = /[\p{L}\p{M}]+/uy;
+	var DIGIT_RUN_RE = /\d+/y;
+	var ASS_DIRECTIVE_RE = /\\[^\\]+/gu;
+	var ASS_STYLE_TOGGLE_RE = /^\\([ibu])([01])$/u;
+	var ASS_PRIMARY_COLOR_RE = /^\\(?:1?c|c)&H([0-9a-f]{6,8})&$/iu;
+	var ASS_STYLE_RESET_RE = /^\\r[^\\}]*$/u;
+	var COMPLEX_DISPLAY_CONTROL_RE = /[<{\\]/u;
+	var cloneMutableInlineStyle = (style) => ({
+		italic: style.italic,
+		bold: style.bold,
+		underline: style.underline,
+		color: style.color,
+		classes: [...style.classes]
+	});
+	var assignMutableInlineStyle = (target, source) => {
+		target.italic = source.italic;
+		target.bold = source.bold;
+		target.underline = source.underline;
+		target.color = source.color;
+		target.classes = [...source.classes];
+	};
+	var resetMutableInlineStyle = (style) => {
+		style.italic = false;
+		style.bold = false;
+		style.underline = false;
+		style.color = void 0;
+		style.classes = [];
+	};
+	var toTokenStyle = (style) => normalizeSubtitleInlineStyle({
+		italic: style.italic,
+		bold: style.bold,
+		underline: style.underline,
+		color: style.color,
+		classes: style.classes
+	});
+	var pushSegment = (segments, text, style) => {
+		if (!text) return;
+		const tokenStyle = toTokenStyle(style);
+		const previous = segments.at(-1);
+		if (previous && subtitleInlineStylesEqual(previous.style, tokenStyle)) {
+			previous.text += text;
+			return;
+		}
+		segments.push({
+			text,
+			style: tokenStyle
+		});
+	};
+	var isHtmlTagSpace = (char) => char === " " || char === "	";
+	var isAsciiAlphaNumeric = (char) => {
+		const code = char.codePointAt(0) ?? -1;
+		return code >= 48 && code <= 57 || code >= 65 && code <= 90 || code >= 97 && code <= 122;
+	};
+	var parseHtmlTagToken = (text) => {
+		if (!text.startsWith("<")) return null;
+		let index = 1;
+		while (isHtmlTagSpace(text[index] ?? "")) index += 1;
+		const isClosing = text[index] === "/";
+		if (isClosing) {
+			index += 1;
+			while (isHtmlTagSpace(text[index] ?? "")) index += 1;
+		}
+		const tagNameStart = index;
+		while (isAsciiAlphaNumeric(text[index] ?? "")) index += 1;
+		if (index === tagNameStart) return null;
+		const tagEndIndex = text.indexOf(">", index);
+		if (tagEndIndex < 0) return null;
+		return {
+			tagName: text.slice(tagNameStart, index).toLowerCase(),
+			attrsRaw: text.slice(index, tagEndIndex),
+			isClosing,
+			length: tagEndIndex + 1
+		};
+	};
+	var parseAssColorToCssHex = (value) => {
+		const normalized = value.trim();
+		if (!/^[0-9a-f]{6,8}$/iu.test(normalized)) return;
+		const bgr = normalized.slice(-6);
+		const blue = bgr.slice(0, 2);
+		const green = bgr.slice(2, 4);
+		return normalizeCssColorValue(`#${bgr.slice(4, 6)}${green}${blue}`);
+	};
+	var applyAssStyleDirective = (directive, style) => {
+		const toggleMatch = ASS_STYLE_TOGGLE_RE.exec(directive.trim());
+		if (toggleMatch) {
+			const enabled = toggleMatch[2] === "1";
+			if (toggleMatch[1] === "i") {
+				style.italic = enabled;
+				return;
+			}
+			if (toggleMatch[1] === "b") {
+				style.bold = enabled;
+				return;
+			}
+			if (toggleMatch[1] === "u") {
+				style.underline = enabled;
+				return;
+			}
+		}
+		if (ASS_STYLE_RESET_RE.test(directive.trim())) {
+			resetMutableInlineStyle(style);
+			return;
+		}
+		const colorMatch = ASS_PRIMARY_COLOR_RE.exec(directive.trim());
+		if (colorMatch) style.color = parseAssColorToCssHex(colorMatch[1]);
+	};
+	var applyAssOverrideBlock = (rawDirectives, style) => {
+		const directives = rawDirectives.match(ASS_DIRECTIVE_RE) ?? [];
+		for (const directive of directives) applyAssStyleDirective(directive, style);
+	};
+	var normalizeLeadingSpeakerMarker = (segments) => {
+		for (const segment of segments) {
+			if (!segment.text) continue;
+			const normalized = segment.text.replace(LEADING_SPEAKER_MARKER_RE, "$1");
+			segment.text = normalized;
+			if (normalized.length > 0) break;
+		}
+		while (segments[0]?.text === "") segments.shift();
+	};
+	var normalizeAttachedTimeExpressions = (segments) => {
+		for (const segment of segments) {
+			if (!segment.text) continue;
+			segment.text = segment.text.replaceAll(ATTACHED_TIME_WORD_RE, "$1 ");
+		}
+	};
+	var normalizeAttachedWordNumberExpressions = (segments) => {
+		for (const segment of segments) {
+			if (!segment.text) continue;
+			segment.text = normalizeAttachedWordNumberExpression(segment.text);
+		}
+	};
+	var isAsciiCodeLike = (letters) => /^[A-Za-z]{1,3}$/u.test(letters) || letters.length === 1 && letters === letters.toLocaleUpperCase() && letters !== letters.toLocaleLowerCase();
+	var readRunEndIndex = (text, startIndex, regex) => {
+		regex.lastIndex = startIndex;
+		return regex.exec(text) ? regex.lastIndex : startIndex;
+	};
+	var getNextCodePointIndex = (text, startIndex) => {
+		return startIndex + ((text.codePointAt(startIndex) ?? 0) > 65535 ? 2 : 1);
+	};
+	var formatAttachedWordNumberMatch = (match, letters, digits, lettersFirst) => {
+		if (isAsciiCodeLike(letters)) return match;
+		return lettersFirst ? `${letters} ${digits}` : `${digits} ${letters}`;
+	};
+	var normalizeAttachedWordNumberExpression = (text) => {
+		const parts = [];
+		for (let index = 0; index < text.length;) {
+			const lettersEnd = readRunEndIndex(text, index, LETTER_OR_MARK_RUN_RE);
+			if (lettersEnd > index) {
+				const digitsEnd = readRunEndIndex(text, lettersEnd, DIGIT_RUN_RE);
+				if (digitsEnd > lettersEnd) {
+					const letters = text.slice(index, lettersEnd);
+					const digits = text.slice(lettersEnd, digitsEnd);
+					const match = text.slice(index, digitsEnd);
+					parts.push(formatAttachedWordNumberMatch(match, letters, digits, true));
+					index = digitsEnd;
+					continue;
+				}
+				parts.push(text.slice(index, lettersEnd));
+				index = lettersEnd;
+				continue;
+			} else {
+				const digitsEnd = readRunEndIndex(text, index, DIGIT_RUN_RE);
+				if (digitsEnd > index) {
+					const lettersEndAfterDigits = readRunEndIndex(text, digitsEnd, LETTER_OR_MARK_RUN_RE);
+					if (lettersEndAfterDigits > digitsEnd) {
+						const digits = text.slice(index, digitsEnd);
+						const letters = text.slice(digitsEnd, lettersEndAfterDigits);
+						const match = text.slice(index, lettersEndAfterDigits);
+						parts.push(formatAttachedWordNumberMatch(match, letters, digits, false));
+						index = lettersEndAfterDigits;
+						continue;
+					}
+					parts.push(text.slice(index, digitsEnd));
+					index = digitsEnd;
+					continue;
+				}
+			}
+			const nextIndex = getNextCodePointIndex(text, index);
+			parts.push(text.slice(index, nextIndex));
+			index = nextIndex;
+		}
+		return parts.join("");
+	};
+	var extractHtmlTagClasses = (attrsRaw) => {
+		const normalized = attrsRaw.trim();
+		if (!normalized.startsWith(".")) return;
+		const classNames = normalized.split(/\s+/u, 1)[0].split(".").filter(Boolean);
+		return classNames.length ? classNames : void 0;
+	};
+	var extractHtmlFontColor = (attrsRaw) => {
+		const match = /\bcolor\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/iu.exec(attrsRaw);
+		const rawColor = match?.[1] ?? match?.[2] ?? match?.[3];
+		return rawColor ? normalizeCssColorValue(rawColor) : void 0;
+	};
+	var popHtmlStyleFrame = (tagName, stack, activeStyle) => {
+		for (let i = stack.length - 1; i >= 0; i -= 1) {
+			if (stack[i].tagName !== tagName) continue;
+			const [frame] = stack.splice(i, 1);
+			if (!frame) return;
+			assignMutableInlineStyle(activeStyle, frame.previousStyle);
+			return;
+		}
+		if (tagName === "b") {
+			activeStyle.bold = false;
+			return;
+		}
+		if (tagName === "i") {
+			activeStyle.italic = false;
+			return;
+		}
+		if (tagName === "u") {
+			activeStyle.underline = false;
+			return;
+		}
+		if (tagName === "font") {
+			activeStyle.color = void 0;
+			return;
+		}
+		if (tagName === "c") activeStyle.classes = [];
+	};
+	var applyHtmlTagStyle = (htmlTag, segments, activeStyle, styleStack) => {
+		const { attrsRaw, isClosing, tagName } = htmlTag;
+		if (tagName === "br") {
+			pushSegment(segments, "\n", activeStyle);
+			return;
+		}
+		if (isClosing) {
+			popHtmlStyleFrame(tagName, styleStack, activeStyle);
+			return;
+		}
+		if (![
+			"b",
+			"i",
+			"u",
+			"font",
+			"c"
+		].includes(tagName)) return;
+		styleStack.push({
+			tagName,
+			previousStyle: cloneMutableInlineStyle(activeStyle)
+		});
+		if (tagName === "b") {
+			activeStyle.bold = true;
+			return;
+		}
+		if (tagName === "i") {
+			activeStyle.italic = true;
+			return;
+		}
+		if (tagName === "u") {
+			activeStyle.underline = true;
+			return;
+		}
+		if (tagName === "font") {
+			const color = extractHtmlFontColor(attrsRaw);
+			if (color) activeStyle.color = color;
+			return;
+		}
+		activeStyle.classes = extractHtmlTagClasses(attrsRaw) ?? [];
+	};
+	var consumeDisplayControlToken = (rawText, cursor, segments, activeStyle, styleStack) => {
+		const remainder = rawText.slice(cursor);
+		if (remainder.startsWith(String.raw`\N`) || remainder.startsWith(String.raw`\n`)) {
+			pushSegment(segments, "\n", activeStyle);
+			return cursor + 2;
+		}
+		if (remainder.startsWith(String.raw`\h`)) {
+			pushSegment(segments, " ", activeStyle);
+			return cursor + 2;
+		}
+		if (remainder.startsWith("\n")) {
+			pushSegment(segments, "\n", activeStyle);
+			return cursor + 1;
+		}
+		if (remainder.startsWith("{")) {
+			const assOverrideEndIndex = remainder.indexOf("}", 1);
+			if (assOverrideEndIndex > 0) {
+				applyAssOverrideBlock(remainder.slice(1, assOverrideEndIndex), activeStyle);
+				return cursor + assOverrideEndIndex + 1;
+			}
+		}
+		const htmlTag = parseHtmlTagToken(remainder);
+		if (!htmlTag) return null;
+		applyHtmlTagStyle(htmlTag, segments, activeStyle, styleStack);
+		return cursor + htmlTag.length;
+	};
+	var buildStyledSpans = (segments) => {
+		const styledSpans = [];
+		let text = "";
+		for (const segment of segments) {
+			if (!segment.text) continue;
+			const start = text.length;
+			text += segment.text;
+			styledSpans.push({
+				start,
+				end: text.length,
+				style: segment.style
+			});
+		}
+		return {
+			text,
+			styledSpans
+		};
+	};
+	var prepareDisplayText = (text) => {
+		const normalized = text.replaceAll("\xA0", " ");
+		const leadingTrim = normalized.length - normalized.trimStart().length;
+		const trimmedEnd = Math.max(leadingTrim, normalized.trimEnd().length);
+		return {
+			text: normalized.slice(leadingTrim, trimmedEnd),
+			leadingTrim
+		};
+	};
+	var trimStyledDisplayResult = (text, styledSpans) => {
+		const { text: finalText, leadingTrim } = prepareDisplayText(text);
+		return {
+			text: finalText,
+			styledSpans: styledSpans.map((span) => ({
+				start: Math.max(0, span.start - leadingTrim),
+				end: Math.max(0, span.end - leadingTrim),
+				style: span.style
+			})).filter((span) => span.end > span.start && span.start < finalText.length).map((span) => ({
+				...span,
+				end: Math.min(span.end, finalText.length)
+			}))
+		};
+	};
+	var trimPlainDisplayText = (text) => {
+		const { text: trimmed } = prepareDisplayText(text);
+		return trimmed;
+	};
+	var buildPlainDisplayModel = (rawText) => ({
+		text: trimPlainDisplayText(normalizeAttachedWordNumberExpression(rawText.replace(LEADING_SPEAKER_MARKER_RE, "$1").replaceAll(ATTACHED_TIME_WORD_RE, "$1 "))),
+		styledSpans: []
+	});
+	var buildStyledDisplayModel = (rawText) => {
+		if (!rawText) return {
+			text: "",
+			styledSpans: []
+		};
+		if (!COMPLEX_DISPLAY_CONTROL_RE.test(rawText)) return buildPlainDisplayModel(rawText);
+		const segments = [];
+		const activeStyle = {
+			italic: false,
+			bold: false,
+			underline: false,
+			color: void 0,
+			classes: []
+		};
+		const styleStack = [];
+		let cursor = 0;
+		while (cursor < rawText.length) {
+			const nextCursor = consumeDisplayControlToken(rawText, cursor, segments, activeStyle, styleStack);
+			if (nextCursor !== null) {
+				cursor = nextCursor;
+				continue;
+			}
+			pushSegment(segments, rawText[cursor], activeStyle);
+			cursor += 1;
+		}
+		normalizeLeadingSpeakerMarker(segments);
+		normalizeAttachedTimeExpressions(segments);
+		normalizeAttachedWordNumberExpressions(segments);
+		const built = buildStyledSpans(segments);
+		return trimStyledDisplayResult(built.text, built.styledSpans);
+	};
+	var spanOrderCache = new WeakMap();
+	var areSpansSortedAndDisjoint = (spans) => {
+		const cached = spanOrderCache.get(spans);
+		if (cached?.length === spans.length) return cached.sorted;
+		let sorted = true;
+		let previousEnd = Number.NEGATIVE_INFINITY;
+		for (const span of spans) {
+			if (!(span.start < span.end) || !(previousEnd <= span.start)) {
+				sorted = false;
+				break;
+			}
+			previousEnd = span.end;
+		}
+		spanOrderCache.set(spans, {
+			length: spans.length,
+			sorted
+		});
+		return sorted;
+	};
+	var getStyleForRange = (styledSpans, start, end) => {
+		if (!styledSpans?.length || end <= start) return;
+		if (styledSpans.length <= 16 || !areSpansSortedAndDisjoint(styledSpans)) return styledSpans.find((span) => start < span.end && end > span.start && span.style)?.style;
+		let low = 0;
+		let high = styledSpans.length;
+		while (low < high) {
+			const mid = low + high >>> 1;
+			if (styledSpans[mid].end > start) high = mid;
+			else low = mid + 1;
+		}
+		for (let index = low; index < styledSpans.length; index += 1) {
+			const span = styledSpans[index];
+			if (!(end > span.start)) break;
+			if (span.style) return span.style;
+		}
+	};
+	// src/subtitles/standards.ts
+	var BOM = "﻿";
+	var SRT_TIMING_RE = /^[ \t]*(?<start>\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})[ \t]*-->[ \t]*(?<end>\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})[ \t]*$/u;
+	var VTT_TIMESTAMP_RE = /^(?:\d{2}:)?\d{2}:\d{2}\.\d{3}$/u;
+	var isSpaceOrTab = (char) => char === " " || char === "	";
+	var indexOfSpaceOrTab = (value) => {
+		const spaceIndex = value.indexOf(" ");
+		const tabIndex = value.indexOf("	");
+		if (spaceIndex === -1) return tabIndex;
+		if (tabIndex === -1) return spaceIndex;
+		return Math.min(spaceIndex, tabIndex);
+	};
+	var trimStartSpaceOrTab = (value) => {
+		let startIndex = 0;
+		while (startIndex < value.length && isSpaceOrTab(value[startIndex])) startIndex += 1;
+		return value.slice(startIndex);
+	};
+	var parseVttTimingParts = (line) => {
+		const arrowIndex = line.indexOf("-->");
+		if (arrowIndex <= 0) return null;
+		const beforeArrow = line.slice(0, arrowIndex);
+		if (!isSpaceOrTab(beforeArrow.at(-1) ?? "")) return null;
+		const start = beforeArrow.trimEnd();
+		const afterArrow = line.slice(arrowIndex + 3);
+		if (!isSpaceOrTab(afterArrow[0] ?? "")) return null;
+		const endAndSettings = trimStartSpaceOrTab(afterArrow);
+		const settingsSeparatorIndex = indexOfSpaceOrTab(endAndSettings);
+		const end = settingsSeparatorIndex === -1 ? endAndSettings : endAndSettings.slice(0, settingsSeparatorIndex);
+		const settings = settingsSeparatorIndex === -1 ? "" : trimStartSpaceOrTab(endAndSettings.slice(settingsSeparatorIndex));
+		if (!VTT_TIMESTAMP_RE.test(start) || !VTT_TIMESTAMP_RE.test(end) || settingsSeparatorIndex !== -1 && (!settings || /^\s/u.test(settings))) return null;
+		return {
+			start,
+			end,
+			settings
+		};
+	};
+	var isVttTimingLine = (line) => parseVttTimingParts(line) != null;
+	var extractAssOverrideTags = (rawText) => {
+		const overrideTags = [];
+		let cursor = 0;
+		while (cursor < rawText.length) {
+			const startIndex = rawText.indexOf("{", cursor);
+			if (startIndex === -1) break;
+			const endIndex = rawText.indexOf("}", startIndex + 1);
+			if (endIndex === -1) break;
+			overrideTags.push(rawText.slice(startIndex, endIndex + 1));
+			cursor = endIndex + 1;
+		}
+		return overrideTags;
+	};
+	var normalizeNewlines = (value) => value.replace(BOM, "").replaceAll(/\r\n?/gu, "\n");
+	var padMilliseconds = (value) => value.length >= 3 ? value.slice(0, 3) : value.padEnd(3, "0");
+	var parseClockTime = (value, millisecondsLength) => {
+		const parts = value.trim().split(":");
+		if (parts.length < 2 || parts.length > 3) return null;
+		const [hoursRaw, minutesRaw, secondsRaw] = parts.length === 2 ? ["00", ...parts] : parts;
+		const [secondsPart, millisecondsPart = "0"] = secondsRaw.split(/[.,]/u);
+		if (!/^\d+$/u.test(hoursRaw) || !/^\d{2}$/u.test(minutesRaw) || !/^\d{2}$/u.test(secondsPart) || !/^\d+$/u.test(millisecondsPart)) return null;
+		const hours = Number(hoursRaw);
+		const minutes = Number(minutesRaw);
+		const seconds = Number(secondsPart);
+		const milliseconds = Number(padMilliseconds(millisecondsPart).slice(0, millisecondsLength));
+		if (!Number.isFinite(hours) || !Number.isFinite(minutes) || !Number.isFinite(seconds) || minutes > 59 || seconds > 59) return null;
+		return ((hours * 60 + minutes) * 60 + seconds) * 1e3 + milliseconds;
+	};
+	var formatClockTime = (totalMs, { delimiter, allowOptionalHours, fractionDigits }) => {
+		const { hours, minutes, seconds, milliseconds } = splitTimestampParts(totalMs, Math.round);
+		const fraction = milliseconds.toString().padStart(3, "0").slice(0, fractionDigits);
+		return `${allowOptionalHours && hours === 0 ? "" : `${hours.toString().padStart(2, "0")}:`}${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}${delimiter}${fraction}`;
+	};
+	var splitTimestampParts = (totalMs, normalizeMs) => {
+		const safeMs = Math.max(0, normalizeMs(totalMs));
+		return {
+			hours: Math.floor(safeMs / 36e5),
+			minutes: Math.floor(safeMs % 36e5 / 6e4),
+			seconds: Math.floor(safeMs % 6e4 / 1e3),
+			milliseconds: safeMs % 1e3
+		};
+	};
+	var formatAssTime = (totalMs) => {
+		const { hours, minutes, seconds, milliseconds } = splitTimestampParts(totalMs, Math.round);
+		const centiseconds = Math.floor(milliseconds / 10);
+		return `${hours}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}.${centiseconds.toString().padStart(2, "0")}`;
+	};
+	var parseAssTime = (value) => {
+		const match = /^(?<hours>\d+):(?<minutes>\d{2}):(?<seconds>\d{2})\.(?<centiseconds>\d{2})$/u.exec(value.trim());
+		if (!match?.groups) return null;
+		const hours = Number(match.groups.hours);
+		const minutes = Number(match.groups.minutes);
+		const seconds = Number(match.groups.seconds);
+		const centiseconds = Number(match.groups.centiseconds);
+		if (minutes > 59 || seconds > 59 || !Number.isFinite(hours) || !Number.isFinite(centiseconds)) return null;
+		return ((hours * 60 + minutes) * 60 + seconds) * 1e3 + centiseconds * 10;
+	};
+	var normalizeSubtitleTextForDisplay = (value) => buildStyledDisplayModel(value).text;
+	var getSubtitleLineEndMs = (line) => line.startMs + Math.max(0, line.durationMs);
+	var getCueDurationMs = (startMs, endMs) => Math.max(0, endMs - startMs);
+	var toComparableSubtitleOrder = (subtitles) => Array.from(subtitles).sort((left, right) => {
+		const startDiff = left.line.startMs - right.line.startMs;
+		if (startDiff !== 0) return startDiff;
+		const endDiff = getSubtitleLineEndMs(left.line) - getSubtitleLineEndMs(right.line);
+		if (endDiff !== 0) return endDiff;
+		return left.index - right.index;
+	}).map(({ line }) => line);
+	var trimEmptyBoundaryLines = (lines) => {
+		let start = 0;
+		let end = lines.length;
+		while (start < end && lines[start] === "") start += 1;
+		while (end > start && lines[end - 1] === "") end -= 1;
+		return lines.slice(start, end);
+	};
+	var parseCueSettings = (rawSettings) => {
+		const raw = rawSettings.trim();
+		if (!raw) return void 0;
+		const values = {};
+		for (const token of raw.split(/\s+/u)) {
+			const separatorIndex = token.indexOf(":");
+			if (separatorIndex <= 0) continue;
+			values[token.slice(0, separatorIndex)] = token.slice(separatorIndex + 1);
+		}
+		return {
+			raw,
+			values
+		};
+	};
+	var extractVttVoice = (payload) => {
+		return /^[ \t]*<v(?:\.\S+)?(?:[ \t]+(\S[^>]*))?>/iu.exec(payload)?.[1]?.trim() || void 0;
+	};
+	var isSrtCueStart = (lines, index) => {
+		const current = lines[index]?.trim() ?? "";
+		const next = lines[index + 1]?.trim() ?? "";
+		return SRT_TIMING_RE.test(current) || /^\d+$/u.test(current) && SRT_TIMING_RE.test(next);
+	};
+	var getSrtTimingLineIndex = (lines, cursor) => /^\d+$/u.test(lines[cursor]?.trim() ?? "") && SRT_TIMING_RE.test(lines[cursor + 1]?.trim() ?? "") ? cursor + 1 : cursor;
+	var parseSrtTiming = (lines, timingLineIndex) => {
+		const timingMatch = SRT_TIMING_RE.exec(lines[timingLineIndex]?.trim() ?? "");
+		if (!timingMatch?.groups) return null;
+		const startMs = parseClockTime(timingMatch.groups.start, 3);
+		const endMs = parseClockTime(timingMatch.groups.end, 3);
+		return startMs == null || endMs == null || endMs < startMs ? null : {
+			startMs,
+			endMs
+		};
+	};
+	var readSrtPayload = (lines, startCursor) => {
+		let cursor = startCursor;
+		const payloadLines = [];
+		while (cursor < lines.length) {
+			if (lines[cursor].trim() === "") {
+				if (isSrtCueStart(lines, cursor + 1)) break;
+				cursor += 1;
+				continue;
+			}
+			if (payloadLines.length > 0 && isSrtCueStart(lines, cursor)) break;
+			payloadLines.push(lines[cursor]);
+			cursor += 1;
+		}
+		return {
+			rawText: trimEmptyBoundaryLines(payloadLines).join("\n"),
+			nextCursor: cursor
+		};
+	};
+	var createStyledCueDraft = (index, { rawText, startMs, endMs, speakerId, displayModel, metadata }) => ({
+		index,
+		line: {
+			text: displayModel.text,
+			startMs,
+			durationMs: getCueDurationMs(startMs, endMs),
+			speakerId,
+			tokens: [],
+			metadata: {
+				rawText,
+				styledSpans: displayModel.styledSpans,
+				...metadata
+			}
+		}
+	});
+	var createEmptyVttResult = () => ({
+		format: "vtt",
+		subtitles: [],
+		metadata: { vtt: {
+			headerText: "",
+			blocks: []
+		} }
+	});
+	var isWebVttDocumentBlock = (line) => line.startsWith("NOTE") || line === "STYLE" || line === "REGION";
+	var resolveVttCueIdentity = (lines, cursor) => {
+		if (!isVttTimingLine(lines[cursor] ?? "") && isVttTimingLine(lines[cursor + 1] ?? "")) return {
+			cueId: lines[cursor],
+			timingCursor: cursor + 1
+		};
+		return {
+			cueId: void 0,
+			timingCursor: cursor
+		};
+	};
+	var parseVttTiming = (line) => {
+		const timingParts = parseVttTimingParts(line);
+		if (!timingParts) return null;
+		const startMs = parseClockTime(timingParts.start, 3);
+		const endMs = parseClockTime(timingParts.end, 3);
+		if (startMs == null || endMs == null || endMs < startMs) return null;
+		return {
+			startMs,
+			endMs,
+			settingsRaw: timingParts.settings
+		};
+	};
+	var readUntilBlankLine = (lines, startCursor) => {
+		const blockLines = [];
+		let cursor = startCursor;
+		while (cursor < lines.length && lines[cursor].trim() !== "") {
+			blockLines.push(lines[cursor]);
+			cursor += 1;
+		}
+		return {
+			lines: blockLines,
+			nextCursor: cursor
+		};
+	};
+	var parseAssEventFormatFields = (formatLine) => formatLine.slice(7).split(",").map((field) => field.trim());
+	var ensureAssEventFields = (eventFields, metadata) => eventFields.length || !metadata.eventFormat ? eventFields : parseAssEventFormatFields(metadata.eventFormat);
+	var buildAssEventRecord = (eventFields, value) => {
+		const values = splitAssFields(value, eventFields.length);
+		return Object.fromEntries(eventFields.map((field, fieldIndex) => [field, values[fieldIndex] ?? ""]));
+	};
+	var applyAssStyleSectionLine = (metadata, line) => {
+		if (line.startsWith("Format:")) {
+			metadata.styleFormat = line;
+			return;
+		}
+		if (line.startsWith("Style:")) {
+			metadata.styleLines.push(line);
+			return;
+		}
+		metadata.preEventLines.push(line);
+	};
+	var createAssCueDraft = (index, event) => {
+		const startMs = parseAssTime(event.Start ?? "");
+		const endMs = parseAssTime(event.End ?? "");
+		if (startMs == null || endMs == null || endMs < startMs) return null;
+		const rawText = event.Text ?? "";
+		const displayModel = buildStyledDisplayModel(rawText);
+		const assMetadata = {
+			kind: "dialogue",
+			layer: event.Layer ?? "0",
+			style: event.Style ?? "Default",
+			name: event.Name ?? "",
+			marginL: event.MarginL ?? "0",
+			marginR: event.MarginR ?? "0",
+			marginV: event.MarginV ?? "0",
+			effect: event.Effect ?? "",
+			rawText,
+			overrideTags: extractAssOverrideTags(rawText)
+		};
+		return {
+			index,
+			line: createStyledCueDraft(index, {
+				rawText,
+				startMs,
+				endMs,
+				speakerId: assMetadata.name || "0",
+				displayModel,
+				metadata: { ass: assMetadata }
+			}).line
+		};
+	};
+	var processAssEventLine = (metadata, line, index, eventFields) => {
+		if (line.startsWith("Format:")) return {
+			eventFields: parseAssEventFormatFields(line),
+			cue: null
+		};
+		if (!line.includes(":")) {
+			metadata.preEventLines.push(line);
+			return {
+				eventFields,
+				cue: null
+			};
+		}
+		const separatorIndex = line.indexOf(":");
+		const kind = line.slice(0, separatorIndex).trim();
+		const value = line.slice(separatorIndex + 1).trim();
+		const resolvedEventFields = ensureAssEventFields(eventFields, metadata);
+		const event = buildAssEventRecord(resolvedEventFields, value);
+		if (kind === "Comment") {
+			metadata.commentLines.push(line);
+			return {
+				eventFields: resolvedEventFields,
+				cue: null
+			};
+		}
+		if (kind !== "Dialogue") {
+			metadata.preEventLines.push(line);
+			return {
+				eventFields: resolvedEventFields,
+				cue: null
+			};
+		}
+		return {
+			eventFields: resolvedEventFields,
+			cue: createAssCueDraft(index, event)
+		};
+	};
+	var parseSrt = (text) => {
+		const lines = normalizeNewlines(text).split("\n");
+		const cues = [];
+		let cursor = 0;
+		let cueIndex = 0;
+		while (cursor < lines.length) {
+			while (cursor < lines.length && lines[cursor].trim() === "") cursor += 1;
+			if (cursor >= lines.length) break;
+			const timingLineIndex = getSrtTimingLineIndex(lines, cursor);
+			const timing = parseSrtTiming(lines, timingLineIndex);
+			if (!timing) {
+				cursor += 1;
+				continue;
+			}
+			const payload = readSrtPayload(lines, timingLineIndex + 1);
+			cursor = payload.nextCursor;
+			const rawText = payload.rawText;
+			const displayModel = buildStyledDisplayModel(rawText);
+			cues.push(createStyledCueDraft(cueIndex, {
+				rawText,
+				startMs: timing.startMs,
+				endMs: timing.endMs,
+				speakerId: "0",
+				displayModel
+			}));
+			cueIndex += 1;
+		}
+		return {
+			format: "srt",
+			subtitles: toComparableSubtitleOrder(cues)
+		};
+	};
+	var resolveSerializedText = (processed, line, format) => {
+		if (processed.format === format) return line.metadata?.rawText ?? line.text;
+		if (format === "ass") return line.text.replaceAll("\n", String.raw`\N`);
+		return line.text;
+	};
+	var serializeSrt = (processed) => processed.subtitles.map((line, index) => {
+		const rawText = resolveSerializedText(processed, line, "srt");
+		const endMs = getSubtitleLineEndMs(line);
+		return [
+			String(index + 1),
+			`${formatClockTime(line.startMs, {
+				delimiter: ",",
+				allowOptionalHours: false,
+				fractionDigits: 3
+			})} --> ${formatClockTime(endMs, {
+				delimiter: ",",
+				allowOptionalHours: false,
+				fractionDigits: 3
+			})}`,
+			rawText
+		].join("\n");
+	}).join("\n\n");
+	var pushWebVttBlock = (blocks, cueIndex, lines) => {
+		blocks.push({
+			cueIndex,
+			lines
+		});
+	};
+	var parseVtt = (text) => {
+		const lines = normalizeNewlines(text).split("\n");
+		const headerLine = lines[0] ?? "";
+		if (!headerLine.startsWith("WEBVTT")) return createEmptyVttResult();
+		const metadata = {
+			headerText: headerLine.slice(6).trim(),
+			blocks: []
+		};
+		const cues = [];
+		let cursor = 1;
+		while (cursor < lines.length) {
+			while (cursor < lines.length && lines[cursor].trim() === "") cursor += 1;
+			if (cursor >= lines.length) break;
+			if (isWebVttDocumentBlock(lines[cursor])) {
+				const block = readUntilBlankLine(lines, cursor);
+				cursor = block.nextCursor;
+				pushWebVttBlock(metadata.blocks, cues.length, block.lines);
+				continue;
+			}
+			const identity = resolveVttCueIdentity(lines, cursor);
+			const timing = parseVttTiming(lines[identity.timingCursor] ?? "");
+			if (!timing) {
+				cursor += 1;
+				continue;
+			}
+			const payload = readUntilBlankLine(lines, identity.timingCursor + 1);
+			cursor = payload.nextCursor;
+			const payloadLines = payload.lines;
+			const rawText = payloadLines.join("\n");
+			const displayModel = buildStyledDisplayModel(rawText);
+			const voice = extractVttVoice(rawText);
+			cues.push({
+				index: cues.length,
+				line: createStyledCueDraft(cues.length, {
+					rawText,
+					startMs: timing.startMs,
+					endMs: timing.endMs,
+					speakerId: voice ?? "0",
+					displayModel,
+					metadata: { vtt: {
+						cueId: identity.cueId,
+						settings: parseCueSettings(timing.settingsRaw),
+						voice,
+						rawPayload: payloadLines
+					} }
+				}).line
+			});
+		}
+		return {
+			format: "vtt",
+			subtitles: toComparableSubtitleOrder(cues),
+			metadata: { vtt: metadata }
+		};
+	};
+	var serializeVttTiming = (line) => {
+		const endMs = getSubtitleLineEndMs(line);
+		const settings = line.metadata?.vtt?.settings?.raw;
+		const settingsSuffix = settings ? ` ${settings}` : "";
+		return `${formatClockTime(line.startMs, {
+			delimiter: ".",
+			allowOptionalHours: true,
+			fractionDigits: 3
+		})} --> ${formatClockTime(endMs, {
+			delimiter: ".",
+			allowOptionalHours: true,
+			fractionDigits: 3
+		})}${settingsSuffix}`;
+	};
+	var serializeVtt = (processed) => {
+		const metadata = processed.metadata?.vtt;
+		const sections = [`WEBVTT${metadata?.headerText ? ` ${metadata.headerText}` : ""}`];
+		const blocksByIndex = new Map();
+		for (const block of metadata?.blocks ?? []) {
+			const existing = blocksByIndex.get(block.cueIndex) ?? [];
+			existing.push(block.lines);
+			blocksByIndex.set(block.cueIndex, existing);
+		}
+		const emitBlocks = (cueIndex) => {
+			for (const lines of blocksByIndex.get(cueIndex) ?? []) sections.push(lines.join("\n"));
+		};
+		emitBlocks(0);
+		processed.subtitles.forEach((line, index) => {
+			const cueId = line.metadata?.vtt?.cueId;
+			const cueSections = [
+				...cueId ? [cueId] : [],
+				serializeVttTiming(line),
+				(processed.format === "vtt" ? line.metadata?.vtt?.rawPayload : line.text.split("\n"))?.join("\n") ?? line.text
+			];
+			sections.push(cueSections.join("\n"));
+			emitBlocks(index + 1);
+		});
+		return sections.filter(Boolean).join("\n\n");
+	};
+	var splitAssFields = (value, fieldCount) => {
+		if (fieldCount <= 1) return [value];
+		const fields = [];
+		let cursor = 0;
+		for (let i = 0; i < fieldCount - 1; i += 1) {
+			const separatorIndex = value.indexOf(",", cursor);
+			if (separatorIndex < 0) {
+				fields.push(value.slice(cursor).trim());
+				cursor = value.length;
+				break;
+			}
+			fields.push(value.slice(cursor, separatorIndex).trim());
+			cursor = separatorIndex + 1;
+		}
+		fields.push(value.slice(cursor).trim());
+		return fields;
+	};
+	var createEmptyAssMetadata = () => ({
+		scriptInfoLines: [],
+		styleFormat: "",
+		styleLines: [],
+		eventFormat: "",
+		preEventLines: [],
+		commentLines: []
+	});
+	var createDefaultAssMetadata = (title = "Exported subtitles") => ({
+		scriptInfoLines: [
+			`Title: ${title}`,
+			"ScriptType: v4.00+",
+			"WrapStyle: 0",
+			"ScaledBorderAndShadow: yes"
+		],
+		styleFormat: "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+		styleLines: ["Style: Default,Arial,42,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,0,2,20,20,20,1"],
+		eventFormat: "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+		preEventLines: [],
+		commentLines: []
+	});
+	var parseAss = (text) => {
+		const lines = normalizeNewlines(text).split("\n");
+		const metadata = createEmptyAssMetadata();
+		const cues = [];
+		let currentSection = "";
+		let eventFields = [];
+		lines.forEach((line, index) => {
+			const trimmed = line.trim();
+			if (!trimmed) return;
+			const sectionMatch = /^\[(.+)\]$/u.exec(trimmed);
+			if (sectionMatch) {
+				currentSection = sectionMatch[1];
+				return;
+			}
+			if (currentSection === "Script Info") {
+				metadata.scriptInfoLines.push(line);
+				return;
+			}
+			if (currentSection === "V4+ Styles" || currentSection === "V4 Styles") {
+				applyAssStyleSectionLine(metadata, line);
+				return;
+			}
+			if (currentSection === "Events") {
+				if (line.startsWith("Format:")) metadata.eventFormat = line;
+				const result = processAssEventLine(metadata, line, index, eventFields);
+				eventFields = result.eventFields;
+				if (result.cue) cues.push(result.cue);
+			}
+		});
+		return {
+			format: "ass",
+			subtitles: toComparableSubtitleOrder(cues),
+			metadata: { ass: metadata }
+		};
+	};
+	var serializeAssDialogue = (line) => {
+		const ass = line.metadata?.ass;
+		const endMs = getSubtitleLineEndMs(line);
+		const rawText = ass?.rawText ?? line.metadata?.rawText ?? line.text.replaceAll("\n", String.raw`\N`);
+		return [
+			ass?.kind === "comment" ? "Comment" : "Dialogue",
+			": ",
+			[
+				ass?.layer ?? "0",
+				formatAssTime(line.startMs),
+				formatAssTime(endMs),
+				ass?.style ?? "Default",
+				ass?.name ?? "",
+				ass?.marginL ?? "0",
+				ass?.marginR ?? "0",
+				ass?.marginV ?? "0",
+				ass?.effect ?? "",
+				rawText
+			].join(",")
+		].join("");
+	};
+	var withAssTitle = (metadata, assTitle) => {
+		if (!assTitle) return metadata;
+		const titleLine = `Title: ${assTitle}`;
+		const scriptInfoLines = [...metadata.scriptInfoLines];
+		const existingIndex = scriptInfoLines.findIndex((line) => line.startsWith("Title:"));
+		if (existingIndex >= 0) {
+			if (scriptInfoLines[existingIndex] === "Title: Exported subtitles") scriptInfoLines[existingIndex] = titleLine;
+		} else scriptInfoLines.unshift(titleLine);
+		return {
+			...metadata,
+			scriptInfoLines
+		};
+	};
+	var serializeAss = (processed, options) => {
+		const sourceMetadata = processed.metadata?.ass;
+		const metadata = withAssTitle(sourceMetadata && sourceMetadata.scriptInfoLines.length > 0 && sourceMetadata.styleFormat && sourceMetadata.styleLines.length > 0 && sourceMetadata.eventFormat ? sourceMetadata : createDefaultAssMetadata(options?.assTitle), options?.assTitle);
+		return [
+			"[Script Info]",
+			...metadata.scriptInfoLines,
+			"",
+			"[V4+ Styles]",
+			metadata.styleFormat,
+			...metadata.styleLines,
+			...metadata.preEventLines,
+			"",
+			"[Events]",
+			metadata.eventFormat,
+			...metadata.commentLines,
+			...processed.subtitles.map((line) => serializeAssDialogue({
+				...line,
+				metadata: processed.format === "ass" ? line.metadata : {
+					...line.metadata,
+					rawText: resolveSerializedText(processed, line, "ass")
+				}
+			}))
+		].join("\n").trim();
+	};
+	var parseSubtitleText = (text, format) => {
+		if (format === "srt") return parseSrt(text);
+		if (format === "vtt") return parseVtt(text);
+		return parseAss(text);
+	};
+	var sortProcessedSubtitles = (processed) => ({
+		...processed,
+		subtitles: toComparableSubtitleOrder(processed.subtitles.map((line, index) => ({
+			index,
+			line
+		})))
+	});
+	var toSubtitlesData = (processed) => {
+		const subtitles = processed.subtitles.map((line) => ({
+			text: line.text,
+			startMs: line.startMs,
+			durationMs: line.durationMs,
+			speakerId: line.speakerId,
+			tokens: line.tokens.map((token) => ({
+				text: token.text,
+				startMs: token.startMs,
+				durationMs: token.durationMs
+			}))
+		}));
+		return {
+			containsTokens: subtitles.some((line) => line.tokens.length > 0),
+			subtitles
+		};
+	};
+	var serializeProcessedSubtitles = (processed, format, options) => {
+		if (format === "json") return toSubtitlesData(processed);
+		if (format === "srt") return serializeSrt(processed);
+		if (format === "vtt") return serializeVtt(processed);
+		return serializeAss(processed, options);
+	};
+	// src/utils/guards.ts
+	function isObjectLike(value) {
+		return value !== null && typeof value === "object";
+	}
+	function isRecord(value) {
+		return isObjectLike(value) && !Array.isArray(value);
+	}
+	// src/types/subtitles.ts
+	var subtitleFormats = [...subtitlesFormats, "ass"];
+	var subtitleFontFamilies = [
+		"default-sans",
+		"arial",
+		"helvetica",
+		"roboto",
+		"verdana",
+		"open-sans",
+		"poppins",
+		"lato",
+		"montserrat",
+		"barlow"
+	];
+	var subtitleBaseFontFamilyCSS = `"Segoe UI", system-ui, sans-serif`;
+	var subtitleFontFamilyCss = {
+		"default-sans": `"Roboto", ${subtitleBaseFontFamilyCSS}`,
+		arial: `Arial, "Helvetica Neue", Helvetica, sans-serif`,
+		helvetica: `"Helvetica Neue", Helvetica, Arial, sans-serif`,
+		roboto: `"Roboto", ${subtitleBaseFontFamilyCSS}`,
+		verdana: `Verdana, Geneva, sans-serif`,
+		"open-sans": `"Open Sans", ${subtitleBaseFontFamilyCSS}`,
+		poppins: `"Poppins", ${subtitleBaseFontFamilyCSS}`,
+		lato: `"Lato", ${subtitleBaseFontFamilyCSS}`,
+		montserrat: `"Montserrat", ${subtitleBaseFontFamilyCSS}`,
+		barlow: `"Barlow", ${subtitleBaseFontFamilyCSS}`
+	};
+	// src/subtitles/types.ts
+	var subtitleFormatsSet = new Set(subtitleFormats);
+	function isSubtitleFormat(value) {
+		return typeof value === "string" && subtitleFormatsSet.has(value);
+	}
+	function parseSubtitleDescriptor(value) {
+		if (!isRecord(value)) return null;
+		const format = value.format;
+		if (typeof value.source !== "string" || typeof value.language !== "string" || typeof value.url !== "string" || !isSubtitleFormat(format)) return null;
+		return {
+			source: value.source,
+			format,
+			language: value.language,
+			url: value.url,
+			translatedFromLanguage: typeof value.translatedFromLanguage === "string" ? value.translatedFromLanguage : void 0,
+			isAutoGenerated: typeof value.isAutoGenerated === "boolean" ? value.isAutoGenerated : void 0
+		};
+	}
+	function isBuiltInSubtitleFontFamily(fontFamily) {
+		return subtitleFontFamilies.includes(fontFamily);
+	}
+	// src/subtitles/processor.ts
+	var toFiniteNumber = (value) => typeof value === "number" && Number.isFinite(value) ? value : 0;
+	var toNonNegativeNumber = (value) => Math.max(0, toFiniteNumber(value));
+	var appendYoutubePoTokenParams = (inputUrl) => {
+		const poToken = YoutubeHelper.getPoToken();
+		if (!poToken) return inputUrl;
+		let normalizedPoToken = poToken;
+		for (let i = 0; i < 10; i += 1) {
+			let nextValue;
+			try {
+				nextValue = decodeURIComponent(normalizedPoToken);
+			} catch {
+				break;
+			}
+			if (nextValue === normalizedPoToken) break;
+			normalizedPoToken = nextValue;
+		}
+		const deviceParamsRaw = YoutubeHelper.getDeviceParams();
+		const normalizedDeviceParams = typeof deviceParamsRaw === "string" ? deviceParamsRaw.replace(/^[?&]+/u, "") : "";
+		try {
+			const parsed = new URL(inputUrl);
+			parsed.searchParams.set("potc", "1");
+			parsed.searchParams.set("pot", normalizedPoToken);
+			if (normalizedDeviceParams) {
+				const deviceParams = new URLSearchParams(normalizedDeviceParams);
+				for (const [key, value] of deviceParams.entries()) parsed.searchParams.set(key, value);
+			}
+			return parsed.toString();
+		} catch {
+			const separator = inputUrl.includes("?") ? "&" : "?";
+			const serializedDeviceParams = normalizedDeviceParams ? `&${normalizedDeviceParams}` : "";
+			return `${inputUrl}${separator}potc=1&pot=${encodeURIComponent(normalizedPoToken)}${serializedDeviceParams}`;
+		}
+	};
+	var compareNumbers = (left, right) => left - right;
+	var compareStrings = (left, right) => {
+		if (left < right) return -1;
+		if (left > right) return 1;
+		return 0;
+	};
+	var compareRankArrays = (left, right) => {
+		const length = Math.min(left.length, right.length);
+		for (let i = 0; i < length; i += 1) {
+			const diff = left[i] - right[i];
+			if (diff !== 0) return diff;
+		}
+		if (left.length !== right.length) return left.length - right.length;
+		return 0;
+	};
+	var getYandexTranslationKindRank = (isYandex, requestLanguageRank, isTranslated) => {
+		if (!isYandex) return 0;
+		if (requestLanguageRank === 0) return isTranslated ? 1 : 0;
+		return isTranslated ? 0 : 1;
+	};
+	var getTranslatedFromRequestRank = (isYandex, isTranslated, translatedFromLanguage, requestLang) => {
+		if (!isYandex || !isTranslated) return 0;
+		return translatedFromLanguage === requestLang ? 0 : 1;
+	};
+	var buildSubtitleRank = (descriptor, requestLang) => {
+		const isYandex = descriptor.source === "yandex";
+		const sourceRank = isYandex ? 0 : 1;
+		const uiLanguageRank = descriptor.language === lang ? 0 : 1;
+		const isTranslated = Boolean(descriptor.translatedFromLanguage);
+		const requestLanguageRank = requestLang && descriptor.language === requestLang ? 0 : 1;
+		return [
+			sourceRank,
+			uiLanguageRank,
+			getYandexTranslationKindRank(isYandex, requestLanguageRank, isTranslated),
+			getTranslatedFromRequestRank(isYandex, isTranslated, descriptor.translatedFromLanguage, requestLang),
+			isYandex && !isTranslated ? requestLanguageRank : 0,
+			isYandex ? 0 : Number(Boolean(descriptor.isAutoGenerated))
+		];
+	};
+	var rankSubtitle = (descriptor, index, requestLang) => ({
+		descriptor,
+		index,
+		rank: buildSubtitleRank(descriptor, requestLang),
+		language: descriptor.language,
+		translatedFromLanguage: descriptor.translatedFromLanguage ?? "",
+		source: descriptor.source,
+		url: descriptor.url,
+		isAutoGenerated: Number(Boolean(descriptor.isAutoGenerated))
+	});
+	var sortSubtitles = (subtitles, requestLang) => {
+		const ranked = subtitles.map((descriptor, index) => rankSubtitle(descriptor, index, requestLang));
+		ranked.sort((left, right) => {
+			const rankDiff = compareRankArrays(left.rank, right.rank);
+			if (rankDiff !== 0) return rankDiff;
+			const descriptorOrder = compareStrings(left.language, right.language) || compareStrings(left.translatedFromLanguage, right.translatedFromLanguage) || compareStrings(left.source, right.source) || compareStrings(left.url, right.url) || compareNumbers(left.isAutoGenerated, right.isAutoGenerated);
+			if (descriptorOrder !== 0) return descriptorOrder;
+			return compareNumbers(left.index, right.index);
+		});
+		return ranked.map((entry) => entry.descriptor);
+	};
+	var resolveTokenWordLike = (value, text) => {
+		if (typeof value === "boolean") return value;
+		return Boolean(text.trim());
+	};
+	var sanitizeStyledSpan = (span) => {
+		if (!span || typeof span !== "object") return null;
+		const raw = span;
+		const start = toNonNegativeNumber(raw.start);
+		const end = toNonNegativeNumber(raw.end);
+		if (end <= start) return null;
+		return {
+			start,
+			end,
+			style: sanitizeSubtitleInlineStyle(raw.style)
+		};
+	};
+	var sanitizeLineMetadata = (value) => {
+		if (!value || typeof value !== "object") return;
+		const raw = value;
+		const metadata = {};
+		if (typeof raw.rawText === "string") metadata.rawText = raw.rawText;
+		const styledSpans = Array.isArray(raw.styledSpans) ? raw.styledSpans.map(sanitizeStyledSpan).filter((span) => span !== null) : [];
+		if (styledSpans.length) metadata.styledSpans = styledSpans;
+		if (raw.vtt && typeof raw.vtt === "object") metadata.vtt = raw.vtt;
+		if (raw.ass && typeof raw.ass === "object") metadata.ass = raw.ass;
+		return Object.keys(metadata).length ? metadata : void 0;
+	};
+	var sanitizeToken = (token) => {
+		if (!token || typeof token !== "object") return {
+			text: "",
+			startMs: 0,
+			durationMs: 0,
+			isWordLike: false
+		};
+		const raw = token;
+		const text = typeof raw.text === "string" ? raw.text : "";
+		return {
+			text,
+			startMs: toNonNegativeNumber(raw.startMs),
+			durationMs: toNonNegativeNumber(raw.durationMs),
+			isWordLike: resolveTokenWordLike(raw.isWordLike, text),
+			style: sanitizeSubtitleInlineStyle(raw.style)
+		};
+	};
+	var sanitizeLine = (line) => {
+		if (!line || typeof line !== "object") return {
+			text: "",
+			startMs: 0,
+			durationMs: 0,
+			speakerId: "0",
+			tokens: []
+		};
+		const raw = line;
+		const tokens = Array.isArray(raw.tokens) ? raw.tokens.map(sanitizeToken) : [];
+		return {
+			text: typeof raw.text === "string" ? raw.text : "",
+			startMs: toNonNegativeNumber(raw.startMs),
+			durationMs: toNonNegativeNumber(raw.durationMs),
+			speakerId: typeof raw.speakerId === "string" ? raw.speakerId : "0",
+			tokens,
+			metadata: sanitizeLineMetadata(raw.metadata)
+		};
+	};
+	var ensureProcessedSubtitles = (input) => {
+		if (!input || typeof input !== "object") return {
+			format: "json",
+			subtitles: []
+		};
+		const payload = input;
+		const subtitles = Array.isArray(payload.subtitles) ? payload.subtitles.map(sanitizeLine) : [];
+		return {
+			format: payload.format ?? "json",
+			subtitles
+		};
+	};
+	var getYoutubeEventDurationMs = (event, nextEvent) => {
+		if (!nextEvent) return Math.max(0, event.dDurationMs);
+		if (event.tStartMs + event.dDurationMs <= nextEvent.tStartMs) return Math.max(0, event.dDurationMs);
+		return Math.max(0, nextEvent.tStartMs - event.tStartMs);
+	};
+	var buildYoutubeSourceTokens = (event, segs, durationMs) => {
+		const sourceTokens = [];
+		let text = "";
+		let previousRawText = "";
+		for (let j = 0; j < segs.length; j += 1) {
+			const segment = segs[j];
+			const rawText = typeof segment.utf8 === "string" ? segment.utf8 : "";
+			if (!rawText) continue;
+			const offset = clamp$1(segment.tOffsetMs ?? 0, 0, durationMs);
+			const nextSegment = segs[j + 1];
+			const tokenDuration = (nextSegment ? clamp$1(nextSegment.tOffsetMs ?? offset, offset, durationMs) : durationMs) - offset;
+			if (text && shouldInsertSpaceBetweenTextFragments(previousRawText, rawText)) {
+				sourceTokens.push({
+					text: " ",
+					startMs: event.tStartMs + offset,
+					durationMs: 0,
+					isWordLike: false
+				});
+				text += " ";
+			}
+			sourceTokens.push({
+				text: rawText,
+				startMs: event.tStartMs + offset,
+				durationMs: tokenDuration,
+				isWordLike: Boolean(rawText.trim())
+			});
+			text += rawText;
+			previousRawText = rawText;
+		}
+		return {
+			text,
+			sourceTokens
+		};
+	};
+	var hasPositiveDuration = (token) => token.durationMs > 0;
+	var normalizeLineText = (line) => {
+		if (line.text) return normalizeSubtitleTextForDisplay(line.text);
+		if (!line.tokens.length) return "";
+		return normalizeSubtitleTextForDisplay(line.tokens.map((token) => token.text).join(""));
+	};
+	var allocateTimingsByLength = (texts, startMs, durationMs) => {
+		if (!texts.length) return [];
+		const safeDuration = Math.max(0, durationMs);
+		const weights = texts.map((text) => Math.max(text.length, 1));
+		const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+		const prefixWeights = new Array(weights.length + 1).fill(0);
+		for (let i = 0; i < weights.length; i += 1) prefixWeights[i + 1] = prefixWeights[i] + weights[i];
+		const timings = [];
+		for (let i = 0; i < texts.length; i += 1) {
+			const from = Math.round(safeDuration * prefixWeights[i] / totalWeight);
+			const to = i === texts.length - 1 ? safeDuration : Math.round(safeDuration * prefixWeights[i + 1] / totalWeight);
+			timings.push({
+				startMs: startMs + from,
+				durationMs: Math.max(0, to - from)
+			});
+		}
+		return timings;
+	};
+	var splitSegmentText = (text) => {
+		const slices = [];
+		let sliceStart = 0;
+		for (let index = 0; index < text.length; index += 1) {
+			if (text[index] !== "\n") continue;
+			if (sliceStart < index) slices.push({
+				text: text.slice(sliceStart, index),
+				startOffset: sliceStart,
+				endOffset: index
+			});
+			slices.push({
+				text: "\n",
+				startOffset: index,
+				endOffset: index + 1
+			});
+			sliceStart = index + 1;
+		}
+		if (sliceStart < text.length) slices.push({
+			text: text.slice(sliceStart),
+			startOffset: sliceStart,
+			endOffset: text.length
+		});
+		return slices.length ? slices : [{
+			text,
+			startOffset: 0,
+			endOffset: text.length
+		}];
+	};
+	var getNormalizedTokenText = (tokens) => normalizeSubtitleTextForDisplay(tokens.map((token) => token.text).join(""));
+	var normalizeExistingTokensForDisplay = (tokens) => {
+		const normalizedTokens = [];
+		for (const token of tokens) {
+			if (!token.text.includes("\n")) {
+				normalizedTokens.push(token);
+				continue;
+			}
+			const slices = splitSegmentText(token.text);
+			const sliceTimings = allocateTimingsByLength(slices.map((slice) => slice.text === "\n" ? "" : slice.text), token.startMs, token.durationMs);
+			for (let index = 0; index < slices.length; index += 1) {
+				const slice = slices[index];
+				const isLineBreak = slice.text === "\n";
+				normalizedTokens.push({
+					...token,
+					text: slice.text,
+					startMs: sliceTimings[index]?.startMs ?? token.startMs,
+					durationMs: isLineBreak ? 0 : sliceTimings[index]?.durationMs ?? 0,
+					isWordLike: isLineBreak ? false : token.isWordLike
+				});
+			}
+		}
+		return normalizedTokens;
+	};
+	var canReuseExistingTokens = (line, descriptor, lineText) => {
+		if (!lineText || !line.tokens.length || descriptor.source === "youtube") return false;
+		if (line.metadata?.styledSpans?.length && !line.tokens.some((token) => token.style)) return false;
+		return getNormalizedTokenText(line.tokens) === lineText;
+	};
+	var collectSourceTimedWords = (sourceTokens, locale) => {
+		const timedWords = [];
+		for (const token of sourceTokens) {
+			const normalizedTokenText = normalizeSubtitleTextForDisplay(token.text);
+			if (!normalizedTokenText || !hasPositiveDuration(token)) continue;
+			const segmentedWords = segmentText(normalizedTokenText, locale).filter((segment) => segment.isWordLike && segment.text.trim());
+			if (!segmentedWords.length) continue;
+			const segmentTimings = allocateTimingsByLength(segmentedWords.map((segment) => segment.text), token.startMs, token.durationMs);
+			timedWords.push(...segmentTimings);
+		}
+		return timedWords;
+	};
+	var buildDirectSegmentToken = (segment, segmentStartMs, segmentDurationMs, styledSpans) => ({
+		text: segment.text,
+		startMs: segmentStartMs,
+		durationMs: segmentDurationMs,
+		isWordLike: segment.isWordLike,
+		style: getStyleForRange(styledSpans, segment.index, segment.index + segment.text.length)
+	});
+	var buildSegmentSliceTokens = (segment, segmentStartMs, segmentDurationMs, styledSpans) => {
+		const slices = splitSegmentText(segment.text);
+		if (slices.length === 1 && slices[0].text === segment.text) return [buildDirectSegmentToken(segment, segmentStartMs, segmentDurationMs, styledSpans)];
+		const sliceTimings = allocateTimingsByLength(slices.map((slice) => slice.text === "\n" ? "" : slice.text), segmentStartMs, segmentDurationMs);
+		return slices.map((slice, sliceIndex) => {
+			const isLineBreak = slice.text === "\n";
+			return {
+				text: slice.text,
+				startMs: sliceTimings[sliceIndex]?.startMs ?? segmentStartMs,
+				durationMs: isLineBreak ? 0 : sliceTimings[sliceIndex]?.durationMs ?? 0,
+				isWordLike: !isLineBreak && segment.isWordLike,
+				style: isLineBreak ? void 0 : getStyleForRange(styledSpans, segment.index + slice.startOffset, segment.index + slice.endOffset)
+			};
+		});
+	};
+	var collectWordIndices = (tokens) => tokens.reduce((indices, token, index) => {
+		if (token.isWordLike && token.text.trim()) indices.push(index);
+		return indices;
+	}, []);
+	var applySourceWordTimings = (tokens, sourceTimedWords) => {
+		if (!sourceTimedWords.length) return tokens;
+		const wordIndices = collectWordIndices(tokens);
+		if (!wordIndices.length) return tokens;
+		const totalTargetWords = wordIndices.length;
+		for (let i = 0; i < totalTargetWords; i += 1) {
+			const targetIndex = wordIndices[i];
+			const sourceIndex = Math.floor(i * sourceTimedWords.length / totalTargetWords);
+			const sourceTiming = sourceTimedWords[Math.min(sourceIndex, sourceTimedWords.length - 1)];
+			tokens[targetIndex] = {
+				...tokens[targetIndex],
+				startMs: sourceTiming.startMs,
+				durationMs: sourceTiming.durationMs
+			};
+		}
+		return tokens;
+	};
+	var buildLineTokens = (line, descriptor, lineText) => {
+		if (!lineText) return [];
+		if (canReuseExistingTokens(line, descriptor, lineText)) return normalizeExistingTokensForDisplay(line.tokens);
+		const locale = descriptor.language;
+		const styledSpans = line.metadata?.styledSpans ?? buildStyledDisplayModel(line.metadata?.rawText ?? line.text ?? lineText).styledSpans;
+		const segments = segmentText(lineText, locale);
+		if (!segments.length) return [];
+		const baseTimings = allocateTimingsByLength(segments.map((segment) => segment.text), line.startMs, line.durationMs);
+		const nextTokens = [];
+		for (let index = 0; index < segments.length; index += 1) {
+			const segment = segments[index];
+			const segmentStartMs = baseTimings[index]?.startMs ?? line.startMs;
+			const segmentDurationMs = baseTimings[index]?.durationMs ?? 0;
+			nextTokens.push(...buildSegmentSliceTokens(segment, segmentStartMs, segmentDurationMs, styledSpans));
+		}
+		return applySourceWordTimings(nextTokens, collectSourceTimedWords(line.tokens, locale));
+	};
+	var isTextSubtitleFormat = (format) => format === "vtt" || format === "srt" || format === "ass";
+	var fetchRawSubtitles = async (url, format) => {
+		const response = await GM_fetch(url, { timeout: 7e3 });
+		return isTextSubtitleFormat(format) ? response.text() : response.json();
+	};
+	var parseRawSubtitles = (rawSubtitles, format) => isTextSubtitleFormat(format) ? parseSubtitleText(rawSubtitles, format) : rawSubtitles;
+	var normalizeFetchedSubtitles = (rawSubtitles, descriptor) => {
+		if (descriptor.source === "youtube") return SubtitlesProcessor.formatYoutubeSubtitles(rawSubtitles, Boolean(descriptor.isAutoGenerated));
+		if (descriptor.format === "srt" || descriptor.format === "vtt" || descriptor.format === "ass") return sortProcessedSubtitles(ensureProcessedSubtitles(rawSubtitles));
+		return sortProcessedSubtitles(ensureProcessedSubtitles(rawSubtitles));
+	};
+	var processFetchedSubtitles = (subtitles, descriptor) => {
+		const maybeMerged = SubtitlesProcessor.autoMerge(subtitles, descriptor);
+		return {
+			...maybeMerged,
+			subtitles: SubtitlesProcessor.processTokens(maybeMerged, descriptor)
+		};
+	};
+	var buildYandexSubtitles = (response) => {
+		const subtitles = [];
+		const seenOriginal = new Set();
+		for (const subtitle of response.subtitles ?? []) {
+			if (subtitle.language && !seenOriginal.has(subtitle.language)) {
+				seenOriginal.add(subtitle.language);
+				subtitles.push({
+					source: "yandex",
+					format: "json",
+					language: subtitle.language,
+					url: subtitle.url
+				});
+			}
+			if (!subtitle.translatedLanguage) continue;
+			subtitles.push({
+				source: "yandex",
+				format: "json",
+				language: subtitle.translatedLanguage,
+				translatedFromLanguage: subtitle.language,
+				url: subtitle.translatedUrl ?? subtitle.url
+			});
+		}
+		return subtitles;
+	};
+	var SubtitlesRequestError = class extends Error {
+		fallbackSubtitles;
+		constructor(message, fallbackSubtitles, cause) {
+			super(message, { cause });
+			this.name = "SubtitlesRequestError";
+			this.fallbackSubtitles = fallbackSubtitles;
+		}
+	};
+	var SubtitlesProcessor = {
+		processTokens(subtitles, descriptor) {
+			const lines = [];
+			for (const line of subtitles.subtitles) {
+				const text = normalizeLineText(line);
+				const tokens = buildLineTokens(line, descriptor, text);
+				lines.push({
+					...line,
+					text,
+					tokens
+				});
+			}
+			return lines;
+		},
+		formatYoutubeSubtitles(subtitles, isAsr = false) {
+			const events = subtitles.events ?? [];
+			if (!events.length) {
+				logger_default.error("Invalid YouTube subtitles format:", subtitles);
+				return {
+					format: "json",
+					subtitles: []
+				};
+			}
+			const processed = [];
+			for (let i = 0; i < events.length; i += 1) {
+				const event = events[i];
+				const segs = event.segs;
+				if (!segs?.length) continue;
+				const nextEvent = events[i + 1];
+				const durationMs = getYoutubeEventDurationMs(event, nextEvent);
+				const { text, sourceTokens } = buildYoutubeSourceTokens(event, segs, durationMs);
+				const normalizedText = text.trim();
+				if (!normalizedText) continue;
+				processed.push({
+					text: normalizedText,
+					startMs: event.tStartMs,
+					durationMs,
+					speakerId: "0",
+					tokens: isAsr ? sourceTokens : []
+				});
+			}
+			return {
+				format: "json",
+				subtitles: processed
+			};
+		},
+		autoMerge(subtitles, descriptor) {
+			if (!descriptor.isAutoGenerated) return subtitles;
+			if (subtitles.subtitles.length < 2 || !subtitles.subtitles.some((line) => line.tokens.length > 0)) return subtitles;
+			return {
+				...subtitles,
+				subtitles: mergeAutoGeneratedSubtitleLines(subtitles.subtitles, descriptor.language)
+			};
+		},
+		async fetchSubtitles(descriptorInput, errorContext = {}) {
+			const descriptor = parseSubtitleDescriptor(descriptorInput);
+			if (!descriptor) return {
+				format: "json",
+				subtitles: []
+			};
+			const { source, format } = descriptor;
+			let { url } = descriptor;
+			if (source === "youtube") url = appendYoutubePoTokenParams(url);
+			let operation = "fetchSubtitles";
+			try {
+				const rawSubtitles = await fetchRawSubtitles(url, format);
+				operation = "parseSubtitles";
+				const subtitlesWithTokens = processFetchedSubtitles(normalizeFetchedSubtitles(parseRawSubtitles(rawSubtitles, format), descriptor), descriptor);
+				debug.log("Processed subtitles:", subtitlesWithTokens);
+				return subtitlesWithTokens;
+			} catch (error) {
+				logger_default.error("Failed to process subtitles:", error);
+				captureException(error, {
+					source: "subtitles",
+					operation,
+					dedupeKey: errorContext.dedupeKey,
+					tags: {
+						...errorContext.tags,
+						subtitles_source: source,
+						subtitles_format: format
+					}
+				});
+				return {
+					format: "json",
+					subtitles: []
+				};
+			}
+		},
+		async getSubtitles(client, videoData) {
+			const { host, url, detectedLanguage: requestLang, videoId, duration, subtitles: extraSubtitles = [] } = videoData;
+			try {
+				const requestPayload = {
+					videoData: {
+						host,
+						url,
+						videoId,
+						duration
+					},
+					requestLang
+				};
+				const res = await Promise.race([client.getSubtitles(requestPayload), new Promise((_, reject) => {
+					setTimeout(() => reject(new Error("Timeout")), 5e3);
+				})]);
+				debug.log("Subtitles response:", res);
+				if (res.waiting) logger_default.error("Failed to get Yandex subtitles");
+				return sortSubtitles([...buildYandexSubtitles(res), ...extraSubtitles], requestLang);
+			} catch (error) {
+				let message = "Error in getSubtitles function";
+				if (error instanceof Error && error.message === "Timeout") message = "Failed to get Yandex subtitles: timeout";
+				logger_default.error(message, error);
+				throw new SubtitlesRequestError(message, sortSubtitles(extraSubtitles, requestLang), error);
+			}
+		}
+	};
+	// src/modules/freePipeline/voices.ts
+	var LANGUAGE_VOICE_CONFIGS = {
+		uk: {
+			bcp47: "uk-UA",
+			edgeVoices: ["uk-UA-OstapNeural", "uk-UA-PolinaNeural"],
+			edgeMaleVoices: ["uk-UA-OstapNeural"],
+			edgeFemaleVoices: ["uk-UA-PolinaNeural"],
+			chromeKeywords: [
+				"Google українська",
+				"Ukrainian",
+				"Українська",
+				"uk-UA"
+			],
+			charsPerSecond: 14.5
+		},
+		en: {
+			bcp47: "en-US",
+			edgeVoices: [
+				"en-US-GuyNeural",
+				"en-US-AriaNeural",
+				"en-US-ChristopherNeural",
+				"en-US-JennyNeural",
+				"en-US-EricNeural",
+				"en-US- MichelleNeural"
+			],
+			edgeMaleVoices: [
+				"en-US-GuyNeural",
+				"en-US-ChristopherNeural",
+				"en-US-EricNeural"
+			],
+			edgeFemaleVoices: [
+				"en-US-AriaNeural",
+				"en-US-JennyNeural",
+				"en-US-MichelleNeural"
+			],
+			chromeKeywords: [
+				"Google US English",
+				"Google UK English Male",
+				"Google UK English Female",
+				"English"
+			],
+			charsPerSecond: 15
+		},
+		pl: {
+			bcp47: "pl-PL",
+			edgeVoices: ["pl-PL-MarekNeural", "pl-PL-ZofiaNeural"],
+			edgeMaleVoices: ["pl-PL-MarekNeural"],
+			edgeFemaleVoices: ["pl-PL-ZofiaNeural"],
+			chromeKeywords: [
+				"Google polski",
+				"Polish",
+				"pl-PL"
+			],
+			charsPerSecond: 14.5
+		},
+		de: {
+			bcp47: "de-DE",
+			edgeVoices: [
+				"de-DE-ConradNeural",
+				"de-DE-KatjaNeural",
+				"de-DE-KillianNeural",
+				"de-DE-AmalaNeural"
+			],
+			edgeMaleVoices: ["de-DE-ConradNeural", "de-DE-KillianNeural"],
+			edgeFemaleVoices: ["de-DE-KatjaNeural", "de-DE-AmalaNeural"],
+			chromeKeywords: [
+				"Google Deutsch",
+				"German",
+				"de-DE"
+			],
+			charsPerSecond: 14.5
+		},
+		fr: {
+			bcp47: "fr-FR",
+			edgeVoices: [
+				"fr-FR-HenriNeural",
+				"fr-FR-DeniseNeural",
+				"fr-FR-AlainNeural",
+				"fr-FR-EloiseNeural"
+			],
+			edgeMaleVoices: ["fr-FR-HenriNeural", "fr-FR-AlainNeural"],
+			edgeFemaleVoices: ["fr-FR-DeniseNeural", "fr-FR-EloiseNeural"],
+			chromeKeywords: [
+				"Google français",
+				"French",
+				"fr-FR"
+			],
+			charsPerSecond: 15
+		},
+		es: {
+			bcp47: "es-ES",
+			edgeVoices: ["es-ES-AlvaroNeural", "es-ES-ElviraNeural"],
+			edgeMaleVoices: ["es-ES-AlvaroNeural"],
+			edgeFemaleVoices: ["es-ES-ElviraNeural"],
+			chromeKeywords: [
+				"Google español",
+				"Spanish",
+				"es-ES"
+			],
+			charsPerSecond: 15.5
+		},
+		it: {
+			bcp47: "it-IT",
+			edgeVoices: [
+				"it-IT-DiegoNeural",
+				"it-IT-ElsaNeural",
+				"it-IT-IsabellaNeural"
+			],
+			edgeMaleVoices: ["it-IT-DiegoNeural"],
+			edgeFemaleVoices: ["it-IT-ElsaNeural", "it-IT-IsabellaNeural"],
+			chromeKeywords: [
+				"Google italiano",
+				"Italian",
+				"it-IT"
+			],
+			charsPerSecond: 15
+		},
+		pt: {
+			bcp47: "pt-BR",
+			edgeVoices: ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural"],
+			edgeMaleVoices: ["pt-BR-AntonioNeural"],
+			edgeFemaleVoices: ["pt-BR-FranciscaNeural"],
+			chromeKeywords: [
+				"Google português",
+				"Portuguese",
+				"pt-BR"
+			],
+			charsPerSecond: 15
+		},
+		cs: {
+			bcp47: "cs-CZ",
+			edgeVoices: ["cs-CZ-AntoninNeural", "cs-CZ-VlastaNeural"],
+			edgeMaleVoices: ["cs-CZ-AntoninNeural"],
+			edgeFemaleVoices: ["cs-CZ-VlastaNeural"],
+			chromeKeywords: [
+				"Google čeština",
+				"Czech",
+				"cs-CZ"
+			],
+			charsPerSecond: 14.2
+		},
+		sk: {
+			bcp47: "sk-SK",
+			edgeVoices: ["sk-SK-LukasNeural", "sk-SK-ViktoriaNeural"],
+			edgeMaleVoices: ["sk-SK-LukasNeural"],
+			edgeFemaleVoices: ["sk-SK-ViktoriaNeural"],
+			chromeKeywords: ["Slovak", "sk-SK"],
+			charsPerSecond: 14.2
+		},
+		bg: {
+			bcp47: "bg-BG",
+			edgeVoices: ["bg-BG-BorislavNeural", "bg-BG-KalinaNeural"],
+			edgeMaleVoices: ["bg-BG-BorislavNeural"],
+			edgeFemaleVoices: ["bg-BG-KalinaNeural"],
+			chromeKeywords: ["Bulgarian", "bg-BG"],
+			charsPerSecond: 14.2
+		},
+		ro: {
+			bcp47: "ro-RO",
+			edgeVoices: ["ro-RO-EmilNeural", "ro-RO-AlinaNeural"],
+			edgeMaleVoices: ["ro-RO-EmilNeural"],
+			edgeFemaleVoices: ["ro-RO-AlinaNeural"],
+			chromeKeywords: ["Romanian", "ro-RO"],
+			charsPerSecond: 14.8
+		},
+		hu: {
+			bcp47: "hu-HU",
+			edgeVoices: ["hu-HU-TamasNeural", "hu-HU-NoemiNeural"],
+			edgeMaleVoices: ["hu-HU-TamasNeural"],
+			edgeFemaleVoices: ["hu-HU-NoemiNeural"],
+			chromeKeywords: ["Hungarian", "hu-HU"],
+			charsPerSecond: 14
+		},
+		nl: {
+			bcp47: "nl-NL",
+			edgeVoices: ["nl-NL-MaartenNeural", "nl-NL-ColetteNeural"],
+			edgeMaleVoices: ["nl-NL-MaartenNeural"],
+			edgeFemaleVoices: ["nl-NL-ColetteNeural"],
+			chromeKeywords: [
+				"Google Nederlands",
+				"Dutch",
+				"nl-NL"
+			],
+			charsPerSecond: 14.8
+		},
+		sv: {
+			bcp47: "sv-SE",
+			edgeVoices: ["sv-SE-MattiasNeural", "sv-SE-SofieNeural"],
+			edgeMaleVoices: ["sv-SE-MattiasNeural"],
+			edgeFemaleVoices: ["sv-SE-SofieNeural"],
+			chromeKeywords: ["Swedish", "sv-SE"],
+			charsPerSecond: 14.5
+		},
+		da: {
+			bcp47: "da-DK",
+			edgeVoices: ["da-DK-JeppeNeural", "da-DK-ChristelNeural"],
+			edgeMaleVoices: ["da-DK-JeppeNeural"],
+			edgeFemaleVoices: ["da-DK-ChristelNeural"],
+			chromeKeywords: ["Danish", "da-DK"],
+			charsPerSecond: 14.5
+		},
+		fi: {
+			bcp47: "fi-FI",
+			edgeVoices: ["fi-FI-HarriNeural", "fi-FI-NooraNeural"],
+			edgeMaleVoices: ["fi-FI-HarriNeural"],
+			edgeFemaleVoices: ["fi-FI-NooraNeural"],
+			chromeKeywords: ["Finnish", "fi-FI"],
+			charsPerSecond: 13.8
+		},
+		no: {
+			bcp47: "nb-NO",
+			edgeVoices: ["nb-NO-FinnNeural", "nb-NO-PernilleNeural"],
+			edgeMaleVoices: ["nb-NO-FinnNeural"],
+			edgeFemaleVoices: ["nb-NO-PernilleNeural"],
+			chromeKeywords: ["Norwegian", "nb-NO"],
+			charsPerSecond: 14.5
+		},
+		el: {
+			bcp47: "el-GR",
+			edgeVoices: ["el-GR-NestorasNeural", "el-GR-AthinaNeural"],
+			edgeMaleVoices: ["el-GR-NestorasNeural"],
+			edgeFemaleVoices: ["el-GR-AthinaNeural"],
+			chromeKeywords: ["Greek", "el-GR"],
+			charsPerSecond: 14.5
+		},
+		tr: {
+			bcp47: "tr-TR",
+			edgeVoices: ["tr-TR-AhmetNeural", "tr-TR-EmelNeural"],
+			edgeMaleVoices: ["tr-TR-AhmetNeural"],
+			edgeFemaleVoices: ["tr-TR-EmelNeural"],
+			chromeKeywords: ["Turkish", "tr-TR"],
+			charsPerSecond: 14.5
+		},
+		zh: {
+			bcp47: "zh-CN",
+			edgeVoices: ["zh-CN-YunxiNeural", "zh-CN-XiaoxiaoNeural"],
+			edgeMaleVoices: ["zh-CN-YunxiNeural"],
+			edgeFemaleVoices: ["zh-CN-XiaoxiaoNeural"],
+			chromeKeywords: [
+				"Google 普通话",
+				"Chinese",
+				"zh-CN"
+			],
+			charsPerSecond: 6.2
+		},
+		ja: {
+			bcp47: "ja-JP",
+			edgeVoices: ["ja-JP-KeitaNeural", "ja-JP-NanamiNeural"],
+			edgeMaleVoices: ["ja-JP-KeitaNeural"],
+			edgeFemaleVoices: ["ja-JP-NanamiNeural"],
+			chromeKeywords: [
+				"Google 日本語",
+				"Japanese",
+				"ja-JP"
+			],
+			charsPerSecond: 7.5
+		},
+		ko: {
+			bcp47: "ko-KR",
+			edgeVoices: ["ko-KR-InJoonNeural", "ko-KR-SunHiNeural"],
+			edgeMaleVoices: ["ko-KR-InJoonNeural"],
+			edgeFemaleVoices: ["ko-KR-SunHiNeural"],
+			chromeKeywords: [
+				"Google 한국의",
+				"Korean",
+				"ko-KR"
+			],
+			charsPerSecond: 7.2
+		},
+		ar: {
+			bcp47: "ar-SA",
+			edgeVoices: ["ar-SA-HamedNeural", "ar-SA-ZariyahNeural"],
+			edgeMaleVoices: ["ar-SA-HamedNeural"],
+			edgeFemaleVoices: ["ar-SA-ZariyahNeural"],
+			chromeKeywords: ["Arabic", "ar-SA"],
+			charsPerSecond: 13.5
+		},
+		kk: {
+			bcp47: "kk-KZ",
+			edgeVoices: ["kk-KZ-DauletNeural", "kk-KZ-AigulNeural"],
+			edgeMaleVoices: ["kk-KZ-DauletNeural"],
+			edgeFemaleVoices: ["kk-KZ-AigulNeural"],
+			chromeKeywords: ["Kazakh", "kk-KZ"],
+			charsPerSecond: 14
+		},
+		hi: {
+			bcp47: "hi-IN",
+			edgeVoices: ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural"],
+			edgeMaleVoices: ["hi-IN-MadhurNeural"],
+			edgeFemaleVoices: ["hi-IN-SwaraNeural"],
+			chromeKeywords: [
+				"Google हिन्दी",
+				"Hindi",
+				"hi-IN"
+			],
+			charsPerSecond: 14
+		},
+		id: {
+			bcp47: "id-ID",
+			edgeVoices: ["id-ID-ArdiNeural", "id-ID-GadisNeural"],
+			edgeMaleVoices: ["id-ID-ArdiNeural"],
+			edgeFemaleVoices: ["id-ID-GadisNeural"],
+			chromeKeywords: [
+				"Google Bahasa Indonesia",
+				"Indonesian",
+				"id-ID"
+			],
+			charsPerSecond: 15
+		},
+		vi: {
+			bcp47: "vi-VN",
+			edgeVoices: ["vi-VN-NamMinhNeural", "vi-VN-HoaiMyNeural"],
+			edgeMaleVoices: ["vi-VN-NamMinhNeural"],
+			edgeFemaleVoices: ["vi-VN-HoaiMyNeural"],
+			chromeKeywords: ["Vietnamese", "vi-VN"],
+			charsPerSecond: 14.5
+		},
+		th: {
+			bcp47: "th-TH",
+			edgeVoices: ["th-TH-NiwatNeural", "th-TH-PremwadeeNeural"],
+			edgeMaleVoices: ["th-TH-NiwatNeural"],
+			edgeFemaleVoices: ["th-TH-PremwadeeNeural"],
+			chromeKeywords: ["Thai", "th-TH"],
+			charsPerSecond: 13
+		},
+		he: {
+			bcp47: "he-IL",
+			edgeVoices: ["he-IL-AvriNeural", "he-IL-HilaNeural"],
+			edgeMaleVoices: ["he-IL-AvriNeural"],
+			edgeFemaleVoices: ["he-IL-HilaNeural"],
+			chromeKeywords: ["Hebrew", "he-IL"],
+			charsPerSecond: 14
+		}
+	};
+	function getVoiceConfigForTargetLang(langCode) {
+		return LANGUAGE_VOICE_CONFIGS[sanitizeTargetLang(langCode, "uk")] ?? LANGUAGE_VOICE_CONFIGS.uk;
+	}
+	function formatSpeakerDescriptor(gender, genderIndex, globalId = 0) {
+		return `${gender === "female" ? "female" : "male"}:${Math.max(0, Math.floor(genderIndex) || 0)}:${Math.max(0, Math.floor(globalId) || 0)}`;
+	}
+	function parseSpeakerDescriptor(rawSpeakerId) {
+		if (typeof rawSpeakerId === "string" && rawSpeakerId.includes(":")) {
+			const parts = rawSpeakerId.split(":");
+			const gender = parts[0] === "female" || parts[0] === "f" ? "female" : "male";
+			const genderIndex = Math.max(0, Number.parseInt(parts[1] || "0", 10) || 0);
+			return {
+				gender,
+				genderIndex,
+				globalId: Math.max(0, Number.parseInt(parts[2] || String(genderIndex), 10) || 0)
+			};
+		}
+		const num = Math.max(0, typeof rawSpeakerId === "number" ? Math.floor(rawSpeakerId) : Number.parseInt(String(rawSpeakerId || "0"), 10) || 0);
+		return {
+			gender: num % 2 === 1 ? "female" : "male",
+			genderIndex: Math.floor(num / 2),
+			globalId: num
+		};
+	}
+	function pickEdgeNeuralVoice(langCode, speakerIdOrIndex = 0) {
+		const config = getVoiceConfigForTargetLang(langCode);
+		const desc = parseSpeakerDescriptor(speakerIdOrIndex);
+		const pool = desc.gender === "female" ? config.edgeFemaleVoices : config.edgeMaleVoices;
+		if (pool && pool.length > 0) return pool[desc.genderIndex % pool.length];
+		return config.edgeVoices[desc.globalId % config.edgeVoices.length];
+	}
+	function getSpeakerTimbreProfile(speakerIdOrIndex, engine) {
+		const desc = parseSpeakerDescriptor(speakerIdOrIndex);
+		const variant = desc.genderIndex % 4;
+		if (engine === "edge") {
+			const edgeOffsetsSemitones = [
+				0,
+				1.35,
+				-1.35,
+				.75
+			];
+			const edgeWebSpeechPitches = [
+				1,
+				1.09,
+				.91,
+				1.05
+			];
+			const eqFreqs = desc.gender === "male" ? [
+				220,
+				1650,
+				180,
+				2400
+			] : [
+				2600,
+				3400,
+				420,
+				2900
+			];
+			return {
+				gender: desc.gender,
+				genderIndex: desc.genderIndex,
+				pitchSemitones: edgeOffsetsSemitones[variant],
+				eqFrequencyHz: eqFreqs[variant],
+				eqGainDb: [
+					0,
+					2.5,
+					3,
+					2
+				][variant],
+				eqType: [
+					"peaking",
+					"peaking",
+					"lowshelf",
+					"highshelf"
+				][variant],
+				webSpeechPitch: edgeWebSpeechPitches[variant]
+			};
+		}
+		if (desc.gender === "male") return {
+			gender: "male",
+			genderIndex: desc.genderIndex,
+			pitchSemitones: [
+				-3.2,
+				-2.1,
+				-4.2,
+				-2.7
+			][variant],
+			eqFrequencyHz: [
+				210,
+				1550,
+				175,
+				1950
+			][variant],
+			eqGainDb: [
+				4.2,
+				2.8,
+				5,
+				3.2
+			][variant],
+			eqType: [
+				"lowshelf",
+				"peaking",
+				"lowshelf",
+				"peaking"
+			][variant],
+			webSpeechPitch: [
+				.88,
+				.94,
+				.82,
+				.91
+			][variant]
+		};
+		return {
+			gender: "female",
+			genderIndex: desc.genderIndex,
+			pitchSemitones: [
+				0,
+				1.45,
+				-1.25,
+				.8
+			][variant],
+			eqFrequencyHz: [
+				2600,
+				3500,
+				380,
+				2950
+			][variant],
+			eqGainDb: [
+				1.2,
+				3,
+				2.8,
+				2.2
+			][variant],
+			eqType: [
+				"peaking",
+				"highshelf",
+				"lowshelf",
+				"peaking"
+			][variant],
+			webSpeechPitch: [
+				1,
+				1.1,
+				.92,
+				1.05
+			][variant]
+		};
+	}
+	function getMultiSpeakerPitch(speakerIdOrIndex, distinctVoicesCount) {
+		const profile = getSpeakerTimbreProfile(speakerIdOrIndex, "edge");
+		if (distinctVoicesCount > 1 && profile.genderIndex === 0) return 1;
+		return profile.webSpeechPitch;
+	}
+	// src/modules/freePipeline/freeStt.ts
+	var DIALOGUE_TURN_RE = /^\s*(?:[-–—―]|>>|\[[^\]]+\]|[A-ZА-ЯІЇЄҐ][a-zа-яіїєґ0-9_ ]{1,18}:)\s*/u;
+	var EXPLICIT_FEMALE_TAG_RE = /\b(?:woman|girl|female|lady|mother|mom|mum|wife|sister|daughter|actress|queen|princess|waitress|hostess|narrator\s*f|she|her|жінка|дівчина|дівчинка|ведуча|авторка|мати|мама|сестра|дружина|донька|акторка|пані|міс|місіс|бабуся|подруга|mary|sarah|emma|olivia|ava|sophia|emily|jessica|ashley|amanda|alice|claire|anna|maria|olena|iryna|natalia|tetiana|oksana|yulia|kateryna|daryna|alina|Вікторія|Олена|Анна|Марія|Ірина|Наталія|Тетяна|Оксана|Юлія|Катерина|Дарина|Аліна|Софія)\b/iu;
+	var EXPLICIT_MALE_TAG_RE = /\b(?:man|boy|male|guy|father|dad|husband|brother|son|actor|king|prince|waiter|host|narrator\s*m|he|him|чоловік|хлопець|хлопчик|ведучий|автор|батько|тато|брат|син|актор|пан|містер|сер|дідусь|друг|john|michael|david|james|robert|william|richard|thomas|daniel|matthew|alex|alexander|andrew|peter|paul|mark|kevin|brian|oleksandr|andrii|dmytro|serhii|ivan|maksym|artem|vladyslav|богдан|олександр|андрій|дмитро|сергій|іван|максим|артем|владислав|михайло|павло|петро|василь|юрій|володимир|ігор|віктор|тарас)\b/iu;
+	var FIRST_PERSON_FEMALE_RE = /(?:\bя\s+(?:не\s+|б\s+|би\s+|вже\s+|ще\s+|так\s+|дуже\s+|просто\s+|завжди\s+|ніколи\s+|тоді\s+|теж\s+|також\s+)?(?:була|зробила|сказала|пішла|прийшла|бачила|чула|знала|думала|хотіла|могла|змогла|мала|взяла|дала|стала|жила|працювала|почала|закінчила|зрозуміла|побачила|почула|знайшла|втратила|купила|продала|написала|прочитала|попросила|відповіла|запитала|вирішила|спробувала|забула|згадала|чекала|шукала|боялася|переживала|кохала|любила|рада|впевнена|готова|винна|змушена|повинна|сама|щаслива|втомлена|вдячна|згодна)\b|\b(?:була|зробила|сказала|пішла|прийшла|бачила|думала|хотіла|вирішила|побачила|почула|зрозуміла)\s+я\b|\bI\s+am\s+a\s+(?:woman|girl|mother|mom|wife|sister|daughter|lady|actress)\b|\bas\s+a\s+(?:woman|girl|mother|mom|wife)\b)/iu;
+	var FIRST_PERSON_MALE_RE = /(?:\bя\s+(?:не\s+|б\s+|би\s+|вже\s+|ще\s+|так\s+|дуже\s+|просто\s+|завжди\s+|ніколи\s+|тоді\s+|теж\s+|також\s+)?(?:був|зробив|сказав|пішов|прийшов|бачив|чув|знав|думав|хотів|міг|зміг|мав|взяв|дав|став|жив|працював|почав|закінчив|зрозумів|побачив|почув|знайшов|втратив|купив|продав|написав|прочитав|попросив|відповів|запитав|вирішив|спробував|забув|згадав|чекав|шукав|боявся|переживав|кохав|любив|радий|впевнений|готовий|винен|змушений|повинен|сам|щасливий|втомлений|вдячний|згоден)\b|\b(?:був|зробив|сказав|пішов|прийшов|бачив|думав|хотів|вирішив|побачив|почув|зрозумів)\s+я\b|\bI\s+am\s+a\s+(?:man|guy|boy|father|dad|husband|brother|son|actor)\b|\bas\s+a\s+(?:man|guy|father|dad|husband)\b)/iu;
+	var SECOND_PERSON_FEMALE_RE = /\b(?:ти\s+(?:не\s+|вже\s+|ще\s+)?(?:була|зробила|сказала|пішла|прийшла|бачила|чула|знала|думала|хотіла|могла|мала|стала|рада|впевнена|готова|сама|права)|дорога|милая|подруго|сестро|мамо|донечко|пані|міс)\b/iu;
+	var SECOND_PERSON_MALE_RE = /\b(?:ти\s+(?:не\s+|вже\s+|ще\s+)?(?:був|зробив|сказав|пішов|прийшов|бачив|чув|знав|думав|хотів|міг|мав|став|радий|впевнений|готовий|сам|правий)|дорогий|друже|брате|тату|синку|пане|містере|сер)\b/iu;
+	var READY_LOOKAHEAD_CUES = 15;
+	var BACKGROUND_BATCH_PAUSE_MS = 180;
+	var RETRY_BASE_DELAY_MS = 2e3;
+	var RETRY_MAX_DELAY_MS = 3e4;
+	var MAX_REQUIRED_CUE_ATTEMPTS = 4;
+	function detectGenderFromText(text, speakerTag) {
+		if (speakerTag) {
+			if (EXPLICIT_FEMALE_TAG_RE.test(speakerTag)) return "female";
+			if (EXPLICIT_MALE_TAG_RE.test(speakerTag)) return "male";
+			const cleanTag = speakerTag.trim().toLowerCase();
+			if (/^[а-яіїєґ]{3,14}[ая]$/u.test(cleanTag) && ![
+				"микола",
+				"ілля",
+				"лука",
+				"кузьма",
+				"сава",
+				"фома"
+			].includes(cleanTag)) return "female";
+		}
+		let femaleScore = 0;
+		let maleScore = 0;
+		if (FIRST_PERSON_FEMALE_RE.test(text)) femaleScore += 3;
+		if (FIRST_PERSON_MALE_RE.test(text)) maleScore += 3;
+		const bracketMatch = /^\s*\[([^\]]+)\]/u.exec(text);
+		if (bracketMatch?.[1]) {
+			if (EXPLICIT_FEMALE_TAG_RE.test(bracketMatch[1])) femaleScore += 4;
+			if (EXPLICIT_MALE_TAG_RE.test(bracketMatch[1])) maleScore += 4;
+		}
+		if (femaleScore === 0 && maleScore === 0) return null;
+		return femaleScore > maleScore ? "female" : "male";
+	}
+	function detectAddresseeGenderFromText(text) {
+		const isFem = SECOND_PERSON_FEMALE_RE.test(text);
+		const isMale = SECOND_PERSON_MALE_RE.test(text);
+		if (isFem && !isMale) return "female";
+		if (isMale && !isFem) return "male";
+		return null;
+	}
+	function assignMultiVoiceSpeakers(lines, sourceLines) {
+		if (!lines?.length) return [];
+		const turns = [];
+		const namedClusterMap = new Map();
+		let nextClusterId = 0;
+		let currentClusterId = 0;
+		const recentConversationWindow = [0];
+		for (let i = 0; i < lines.length; i++) {
+			const line = lines[i];
+			const raw = (line.text || "").trim();
+			const sourceText = sourceLines?.[i]?.text || "";
+			const combinedText = `${raw} ${sourceText}`;
+			const prev = i > 0 ? lines[i - 1] : void 0;
+			const gapMs = prev ? line.startMs - (prev.startMs + prev.durationMs) : 0;
+			const prevEndedWithQuestion = prev ? /\?\s*$/u.test((prev.text || "").trim()) : false;
+			const explicitName = (/^\[?([A-ZА-ЯІЇЄҐ][a-zа-яіїєґ0-9_ ]{1,16})\]?:\s+/u.exec(raw) ?? /^\[?([A-ZА-ЯІЇЄҐ][a-zа-яіїєґ0-9_ ]{1,16})\]?:\s+/u.exec(sourceText))?.[1]?.trim();
+			const hasDialogueMarker = DIALOGUE_TURN_RE.test(raw) || DIALOGUE_TURN_RE.test(sourceText);
+			const selfGender = detectGenderFromText(combinedText, explicitName);
+			const addresseeGender = detectAddresseeGenderFromText(combinedText);
+			const turnBreak = i > 0 && (Boolean(explicitName) || hasDialogueMarker || prevEndedWithQuestion || gapMs > 1800);
+			if (explicitName) {
+				const key = explicitName.toLowerCase();
+				if (!namedClusterMap.has(key)) namedClusterMap.set(key, nextClusterId++);
+				currentClusterId = namedClusterMap.get(key);
+			} else if (i === 0) currentClusterId = nextClusterId++;
+			else if (turnBreak) {
+				const prevTurn = turns[i - 1];
+				if (gapMs > 4200 && hasDialogueMarker && recentConversationWindow.length >= 2) {
+					const thirdCandidate = (currentClusterId + 1) % 4;
+					if (thirdCandidate >= nextClusterId) nextClusterId = thirdCandidate + 1;
+					currentClusterId = thirdCandidate;
+				} else if (selfGender && prevTurn.selfGender && selfGender === prevTurn.selfGender && (hasDialogueMarker || prevEndedWithQuestion)) currentClusterId = recentConversationWindow.find((id) => id !== prevTurn.clusterId) ?? nextClusterId++;
+				else {
+					if (nextClusterId < 2) nextClusterId = 2;
+					if (hasDialogueMarker && i >= 2 && DIALOGUE_TURN_RE.test(lines[i - 1].text || "") && DIALOGUE_TURN_RE.test(lines[i - 2].text || "") && gapMs < 1400) {
+						if (nextClusterId < 3) nextClusterId = 3;
+						currentClusterId = (prevTurn.clusterId + 1) % 3;
+					} else currentClusterId = prevTurn.clusterId === recentConversationWindow[0] ? recentConversationWindow[1] ?? 1 : recentConversationWindow[0];
+				}
+			}
+			if (!recentConversationWindow.includes(currentClusterId)) {
+				recentConversationWindow.unshift(currentClusterId);
+				if (recentConversationWindow.length > 4) recentConversationWindow.pop();
+			}
+			const cleanedText = raw.replace(/^\s*(?:[-–—―]|>>)\s*/u, "").trim() || raw;
+			turns.push({
+				line,
+				sourceText,
+				cleanedText,
+				explicitName,
+				turnBreak,
+				gapMs,
+				prevEndedWithQuestion,
+				selfGender,
+				addresseeGender,
+				clusterId: currentClusterId
+			});
+		}
+		const clusterVotes = new Map();
+		for (let i = 0; i < turns.length; i++) {
+			const t = turns[i];
+			if (!clusterVotes.has(t.clusterId)) clusterVotes.set(t.clusterId, {
+				male: 0,
+				female: 0,
+				explicitName: t.explicitName
+			});
+			const votes = clusterVotes.get(t.clusterId);
+			if (t.selfGender === "female") votes.female += 3;
+			if (t.selfGender === "male") votes.male += 3;
+			if (t.addresseeGender) {
+				const neighbor = i > 0 && turns[i - 1].clusterId !== t.clusterId ? turns[i - 1] : i + 1 < turns.length && turns[i + 1].clusterId !== t.clusterId ? turns[i + 1] : void 0;
+				if (neighbor) {
+					if (!clusterVotes.has(neighbor.clusterId)) clusterVotes.set(neighbor.clusterId, {
+						male: 0,
+						female: 0
+					});
+					const nVotes = clusterVotes.get(neighbor.clusterId);
+					if (t.addresseeGender === "female") nVotes.female += 2;
+					if (t.addresseeGender === "male") nVotes.male += 2;
+				}
+			}
+		}
+		const clusterDescriptorMap = new Map();
+		let maleCounter = 0;
+		let femaleCounter = 0;
+		const sortedClusters = Array.from(clusterVotes.keys()).sort((a, b) => a - b);
+		for (const cid of sortedClusters) {
+			const votes = clusterVotes.get(cid);
+			let resolvedGender;
+			if (votes.female > votes.male) resolvedGender = "female";
+			else if (votes.male > votes.female) resolvedGender = "male";
+			else resolvedGender = cid % 2 === 1 ? "female" : "male";
+			const genderIdx = resolvedGender === "female" ? femaleCounter++ : maleCounter++;
+			clusterDescriptorMap.set(cid, formatSpeakerDescriptor(resolvedGender, genderIdx, cid));
+		}
+		return turns.map((t) => {
+			let descriptor = clusterDescriptorMap.get(t.clusterId) ?? formatSpeakerDescriptor("male", 0, 0);
+			if (t.selfGender && !descriptor.startsWith(`${t.selfGender}:`)) {
+				const genderIdx = t.clusterId % 3;
+				descriptor = formatSpeakerDescriptor(t.selfGender, genderIdx, t.clusterId);
+			}
+			return {
+				...t.line,
+				text: t.cleanedText,
+				speakerId: descriptor
+			};
+		});
+	}
+	function coalesceCuesForLipSync(rawLines) {
+		const lines = cleanupCuesForVoiceOver(rawLines ?? []);
+		if (lines.length <= 1) return lines;
+		const normalized = lines.map((line, idx) => {
+			const next = idx + 1 < lines.length ? lines[idx + 1] : void 0;
+			const maxNonOverlapping = next ? Math.max(400, next.startMs - line.startMs) : Math.max(800, line.durationMs);
+			const effectiveDuration = next ? Math.min(Math.max(500, line.durationMs), maxNonOverlapping) : Math.max(800, line.durationMs);
+			return {
+				...line,
+				text: (line.text || "").trim(),
+				durationMs: effectiveDuration
+			};
+		});
+		const merged = [];
+		for (const line of normalized) {
+			const text = line.text;
+			if (!text) continue;
+			const last = merged[merged.length - 1];
+			const hasTurnPrefix = DIALOGUE_TURN_RE.test(text);
+			if (last && !hasTurnPrefix && !isMusicOnlyText(text) && !isMusicOnlyText(last.text) && last.speakerId === line.speakerId && line.startMs - (last.startMs + last.durationMs) <= 750 && last.text.length + text.length <= 190 && last.durationMs + line.durationMs <= 6e3 && !/[.!?…]\s*$/u.test(last.text)) {
+				const newEndMs = Math.max(last.startMs + last.durationMs, line.startMs + line.durationMs);
+				last.text = `${last.text} ${text}`.replace(/\s+/gu, " ").trim();
+				last.durationMs = Math.max(600, newEndMs - last.startMs);
+				last.tokens = [
+					...last.tokens ?? [],
+					{
+						text: " ",
+						startMs: line.startMs,
+						durationMs: 0,
+						isWordLike: false
+					},
+					...line.tokens ?? []
+				];
+			} else merged.push({
+				...line,
+				text,
+				durationMs: Math.max(600, line.durationMs)
+			});
+		}
+		return merged;
+	}
+	function stripTurnMarker(text) {
+		return text.replace(/^\s*(?:[-–—―]|>>)\s*/u, "").trim() || text;
+	}
+	function clampSegmentDurationMs(minutes) {
+		const safeMinutes = Number.isFinite(minutes) ? Number(minutes) : 15;
+		return Math.min(120, Math.max(5, safeMinutes)) * 60 * 1e3;
+	}
+	var SegmentedSubtitleTranslator = class {
+		sourceTexts;
+		targetLines;
+		translatedFlags;
+		pendingByCue = new Map();
+		sourceLang;
+		descriptor;
+		segmentDurationMs;
+		playheadIndex = 0;
+		playheadMs = 0;
+		backgroundRunning = false;
+		stopped = false;
+		failedAttempts = 0;
+		retryNotBeforeMs = 0;
+		constructor(options) {
+			this.sourceTexts = options.sourceTexts;
+			this.targetLines = options.targetLines;
+			this.translatedFlags = Uint8Array.from(options.sourceTexts, (text) => hasSpeakableText(text) ? 0 : 1);
+			this.sourceLang = options.sourceLang;
+			this.descriptor = options.descriptor;
+			this.segmentDurationMs = clampSegmentDurationMs(options.segmentDurationMinutes);
+		}
+		setSegmentDurationMinutes(minutes) {
+			this.segmentDurationMs = clampSegmentDurationMs(minutes);
+		}
+		stop() {
+			this.stopped = true;
+		}
+		isCueTranslated(index) {
+			return this.translatedFlags[index] === 1;
+		}
+		findCueIndexNearMs(timeMs) {
+			if (this.targetLines.length === 0) return 0;
+			let low = 0;
+			let high = this.targetLines.length - 1;
+			while (low <= high) {
+				const mid = low + high >>> 1;
+				const cue = this.targetLines[mid];
+				if (cue.startMs + cue.durationMs < timeMs) low = mid + 1;
+				else if (cue.startMs > timeMs) high = mid - 1;
+				else return mid;
+			}
+			return Math.min(this.targetLines.length - 1, Math.max(0, low));
+		}
+		isIdle(index) {
+			return !this.isCueTranslated(index) && !this.pendingByCue.has(index);
+		}
+		async translateRange(startIndex, endIndexExclusive) {
+			if (Date.now() < this.retryNotBeforeMs) return;
+			const indexes = [];
+			const end = Math.min(this.targetLines.length, endIndexExclusive);
+			for (let i = Math.max(0, startIndex); i < end; i++) if (this.isIdle(i)) indexes.push(i);
+			if (indexes.length === 0) return;
+			const batch = this.translateCues(indexes).finally(() => {
+				for (const index of indexes) this.pendingByCue.delete(index);
+			});
+			for (const index of indexes) this.pendingByCue.set(index, batch);
+			await batch;
+		}
+		async translateCues(indexes) {
+			let translatedCount = 0;
+			try {
+				const translated = await translateLines(indexes.map((index) => this.sourceTexts[index]), this.sourceLang, this.descriptor.language);
+				indexes.forEach((cueIndex, k) => {
+					const text = translated[k];
+					if (!text) return;
+					this.applyTranslation(cueIndex, text);
+					translatedCount += 1;
+				});
+			} catch (err) {
+				logger_default.warn("[SegmentedSTT] Range translation error:", err);
+			}
+			if (translatedCount > 0) {
+				this.failedAttempts = 0;
+				return;
+			}
+			const delayMs = Math.min(RETRY_MAX_DELAY_MS, RETRY_BASE_DELAY_MS * 2 ** this.failedAttempts);
+			this.failedAttempts += 1;
+			this.retryNotBeforeMs = Date.now() + delayMs;
+			logger_default.warn(`[SegmentedSTT] Translation failed, retry in ${delayMs} ms`);
+		}
+		applyTranslation(cueIndex, translatedText) {
+			const line = this.targetLines[cueIndex];
+			const text = stripTurnMarker(translatedText.trim());
+			const [rendered] = SubtitlesProcessor.processTokens({
+				format: "json",
+				subtitles: [{
+					...line,
+					text,
+					metadata: void 0
+				}]
+			}, this.descriptor);
+			Object.assign(line, rendered);
+			this.translatedFlags[cueIndex] = 1;
+			const detectedGender = detectGenderFromText(`${text} ${this.sourceTexts[cueIndex]}`);
+			const currentId = line.speakerId || "male:0:0";
+			if (detectedGender && !currentId.startsWith(`${detectedGender}:`)) {
+				const globalId = Number.parseInt(currentId.split(":")[2] || "0", 10) || 0;
+				line.speakerId = formatSpeakerDescriptor(detectedGender, globalId % 3, globalId);
+			}
+		}
+		async requireCueTranslation(index) {
+			for (let attempt = 0; attempt < MAX_REQUIRED_CUE_ATTEMPTS; attempt++) {
+				const waitMs = this.retryNotBeforeMs - Date.now();
+				if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
+				await this.translateRange(index, index + 100);
+				await this.pendingByCue.get(index);
+				if (this.isCueTranslated(index)) return;
+			}
+			throw new Error("Machine translation services are unavailable");
+		}
+		async ensureTranslatedAtTimeMs(timeMs) {
+			if (this.targetLines.length === 0) return;
+			this.stopped = false;
+			const pivot = this.findCueIndexNearMs(timeMs);
+			this.playheadIndex = pivot;
+			this.playheadMs = timeMs;
+			const lookaheadEnd = Math.min(this.targetLines.length, pivot + READY_LOOKAHEAD_CUES);
+			for (let i = pivot; i < lookaheadEnd; i++) if (this.isIdle(i)) {
+				await this.translateRange(pivot, pivot + 80);
+				break;
+			}
+			await this.pendingByCue.get(pivot);
+			this.translateAhead();
+		}
+		findIdleCueAhead() {
+			const horizonMs = this.playheadMs + this.segmentDurationMs;
+			for (let i = this.playheadIndex; i < this.targetLines.length && this.targetLines[i].startMs <= horizonMs; i++) if (this.isIdle(i)) return i;
+			return -1;
+		}
+		async translateAhead() {
+			if (this.backgroundRunning) return;
+			this.backgroundRunning = true;
+			try {
+				while (!this.stopped && Date.now() >= this.retryNotBeforeMs) {
+					const start = this.findIdleCueAhead();
+					if (start === -1) break;
+					await this.translateRange(start, start + 100);
+					await new Promise((r) => setTimeout(r, BACKGROUND_BATCH_PAUSE_MS));
+				}
+			} finally {
+				this.backgroundRunning = false;
+			}
+		}
+	};
+	var segmentedTranslatorBySubs = new WeakMap();
+	function getSegmentedTranslatorForSubtitles(subs) {
+		if (!subs) return null;
+		return segmentedTranslatorBySubs.get(subs) ?? null;
+	}
+	var freeSubtitlesOrigin = new WeakMap();
+	function getFreeSubtitlesOrigin(videoId, targetLang) {
+		return `${videoId}|${sanitizeTargetLang(targetLang, "uk")}`;
+	}
+	function isFreeSubtitlesFor(subs, videoId, targetLang) {
+		return !!subs && freeSubtitlesOrigin.get(subs) === getFreeSubtitlesOrigin(videoId, targetLang);
+	}
+	var followedSubtitles = new WeakSet();
+	function translateSubtitlesDuringPlayback(videoHandler, subs) {
+		const translator = getSegmentedTranslatorForSubtitles(subs);
+		if (!translator || followedSubtitles.has(subs)) return;
+		followedSubtitles.add(subs);
+		const video = videoHandler.video;
+		const onTimeUpdate = () => {
+			if (videoHandler.yandexSubtitles !== subs) {
+				video.removeEventListener("timeupdate", onTimeUpdate);
+				followedSubtitles.delete(subs);
+				return;
+			}
+			translator.ensureTranslatedAtTimeMs(video.currentTime * 1e3);
+		};
+		video.addEventListener("timeupdate", onTimeUpdate);
+	}
+	async function translateSubtitleTrack(lines, source, requestLang, targetLang, initialTimeMs, segmentDurationMinutes) {
+		const sourceLang = (source.language || requestLang || "auto").toLowerCase().split(/[-_]/)[0];
+		const cues = coalesceCuesForLipSync(lines);
+		const isTranslated = sourceLang !== targetLang;
+		const descriptor = {
+			...source,
+			language: targetLang,
+			...isTranslated && { translatedFromLanguage: source.language }
+		};
+		const finalize = (translatedCues) => ({
+			format: "json",
+			subtitles: SubtitlesProcessor.processTokens({
+				format: "json",
+				subtitles: assignMultiVoiceSpeakers(translatedCues, cues)
+			}, descriptor)
+		});
+		if (!isTranslated || cues.length === 0) return finalize(cues);
+		const sourceTexts = cues.map((cue) => cue.text);
+		if (cues.length <= 120) {
+			const translated = await translateLines(sourceTexts, sourceLang, targetLang);
+			if (translated.every((text) => text !== void 0)) return finalize(cues.map((cue, i) => ({
+				...cue,
+				text: translated[i] ?? cue.text,
+				metadata: void 0
+			})));
+		}
+		const processed = {
+			format: "json",
+			subtitles: assignMultiVoiceSpeakers(cues, cues)
+		};
+		const translator = new SegmentedSubtitleTranslator({
+			sourceTexts,
+			targetLines: processed.subtitles,
+			sourceLang,
+			descriptor,
+			segmentDurationMinutes
+		});
+		await translator.ensureTranslatedAtTimeMs(initialTimeMs);
+		if (!translator.isCueTranslated(translator.findCueIndexNearMs(initialTimeMs))) throw new Error("Machine translation services are unavailable");
+		segmentedTranslatorBySubs.set(processed, translator);
+		return processed;
+	}
+	var resolvedSubtitlesByHandler = new WeakMap();
+	async function resolveFreeTranslatedSubtitlesForVideo(videoHandler, requestLang, responseLang) {
+		const videoId = videoHandler.videoData?.videoId;
+		if (!videoId) return null;
+		const targetLang = sanitizeTargetLang(responseLang, "uk");
+		const origin = getFreeSubtitlesOrigin(videoId, targetLang);
+		const key = `${origin}|${requestLang}`;
+		let entry = resolvedSubtitlesByHandler.get(videoHandler);
+		if (entry?.key !== key) {
+			entry = {
+				key,
+				subtitles: loadFreeTranslatedSubtitles(videoHandler, requestLang, targetLang)
+			};
+			resolvedSubtitlesByHandler.set(videoHandler, entry);
+		}
+		const subtitles = await entry.subtitles;
+		if (subtitles) freeSubtitlesOrigin.set(subtitles, origin);
+		else if (resolvedSubtitlesByHandler.get(videoHandler) === entry) resolvedSubtitlesByHandler.delete(videoHandler);
+		return subtitles;
+	}
+	async function loadFreeTranslatedSubtitles(videoHandler, requestLang, targetLang) {
+		const isRealTrack = (descriptor) => !String(descriptor?.url || "").startsWith("vot-free-subs://");
+		const videoSubtitles = (videoHandler.videoData?.subtitles ?? []).filter(isRealTrack);
+		const isTargetTrack = (descriptor) => descriptor?.language?.toLowerCase().split(/[-_]/)[0] === targetLang;
+		const translateTrack = async (descriptor) => {
+			if (!descriptor) return null;
+			const fetched = await SubtitlesProcessor.fetchSubtitles(descriptor);
+			if (fetched.subtitles.length === 0) return null;
+			return await translateSubtitleTrack(fetched.subtitles, descriptor, requestLang, targetLang, Math.max(0, (videoHandler.video?.currentTime || 0) * 1e3), videoHandler.data?.translationSegmentMinutes ?? 15);
+		};
+		if (videoHandler.site.host === "youtube") try {
+			const descriptors = [
+				...YoutubeHelper.getSubtitles(targetLang) ?? [],
+				...YoutubeHelper.getSubtitles(requestLang === "auto" ? "en" : requestLang) ?? [],
+				...videoSubtitles
+			];
+			const subtitles = await translateTrack(descriptors.find(isTargetTrack)) ?? await translateTrack(descriptors.find((d) => !d.translatedFromLanguage) ?? descriptors[0]);
+			if (subtitles) return subtitles;
+		} catch (err) {
+			logger_default.warn("[FreeSTT] Failed to resolve YouTube captions:", err);
+		}
+		const candidates = [...Array.isArray(videoHandler.subtitles) ? videoHandler.subtitles : [], ...videoSubtitles].filter(isRealTrack);
+		try {
+			return await translateTrack(candidates.find(isTargetTrack) ?? candidates[0]);
+		} catch (err) {
+			logger_default.warn("[FreeSTT] Failed to use the existing subtitle track:", err);
+			return null;
+		}
+	}
+	// src/modules/freePipeline/freeTts.ts
+	var DEFAULT_LIP_SYNC_SETTINGS = {
+		ttsAdaptiveSpeed: true,
+		ttsSpeedUp: true,
+		ttsMaxSpeed: 130,
+		ttsSlowDownVideo: true,
+		ttsMinVideoSpeed: 85,
+		ttsLipSyncTolerance: 0
+	};
+	var EDGE_TRUSTED_CLIENT_TOKEN = "6A5AA1D4EAFF4E9FB37E23D68491D6F4";
+	var EDGE_SEC_MS_GEC_VERSION = `1-155.0.4283.45`;
+	var WIN_EPOCH_OFFSET_SEC = 11644473600;
+	var GOOGLE_TTS_MAX_CHARS = 175;
+	var MAX_SYNTH_AUDIO_CACHE_ITEMS = 80;
+	var synthesizedAudioCache = new Map();
+	var synthesizedAudioInFlight = new Map();
+	var directPageEdgeWsFailed = typeof navigator !== "undefined" && /Chrome\//i.test(navigator.userAgent) && !/Edg\//i.test(navigator.userAgent);
+	function getSynthCacheKey(text, targetLang, speakerId, preferEngine) {
+		const desc = parseSpeakerDescriptor(speakerId);
+		return `${preferEngine}|${targetLang}|${desc.gender}:${desc.genderIndex}|${text.trim()}`;
+	}
+	function setSynthCache(key, value) {
+		synthesizedAudioCache.set(key, value);
+		while (synthesizedAudioCache.size > MAX_SYNTH_AUDIO_CACHE_ITEMS) {
+			const oldest = synthesizedAudioCache.keys().next().value;
+			if (typeof oldest !== "string") break;
+			synthesizedAudioCache.delete(oldest);
+		}
+	}
+	function normalizeLipSyncSettings(raw) {
+		return {
+			ttsAdaptiveSpeed: raw?.ttsAdaptiveSpeed ?? DEFAULT_LIP_SYNC_SETTINGS.ttsAdaptiveSpeed,
+			ttsSpeedUp: raw?.ttsSpeedUp ?? DEFAULT_LIP_SYNC_SETTINGS.ttsSpeedUp,
+			ttsMaxSpeed: Math.min(200, Math.max(100, Number.isFinite(raw?.ttsMaxSpeed) ? Number(raw?.ttsMaxSpeed) : DEFAULT_LIP_SYNC_SETTINGS.ttsMaxSpeed)),
+			ttsSlowDownVideo: raw?.ttsSlowDownVideo ?? DEFAULT_LIP_SYNC_SETTINGS.ttsSlowDownVideo,
+			ttsMinVideoSpeed: Math.min(100, Math.max(50, Number.isFinite(raw?.ttsMinVideoSpeed) ? Number(raw?.ttsMinVideoSpeed) : DEFAULT_LIP_SYNC_SETTINGS.ttsMinVideoSpeed)),
+			ttsLipSyncTolerance: Math.min(50, Math.max(-50, Number.isFinite(raw?.ttsLipSyncTolerance) ? Number(raw?.ttsLipSyncTolerance) : DEFAULT_LIP_SYNC_SETTINGS.ttsLipSyncTolerance))
+		};
+	}
+	function computeLipSyncPlaybackPlan(options) {
+		const cfg = normalizeLipSyncSettings(options.lipSyncSettings);
+		const safeBaseVideoRate = Math.min(4, Math.max(.25, Number.isFinite(options.baseVideoPlaybackRate) && options.baseVideoPlaybackRate > 0 ? options.baseVideoPlaybackRate : 1));
+		const rawSlotSec = Math.max(.35, options.slotDurationMs / 1e3);
+		const baseSlotRealTimeSec = rawSlotSec / safeBaseVideoRate;
+		const naturalSec = Math.max(.2, options.naturalAudioDurationSec);
+		const maxAllowedMultiplier = cfg.ttsSpeedUp || cfg.ttsAdaptiveSpeed ? Math.max(1, cfg.ttsMaxSpeed / 100) : 1;
+		const requiredMultiplierForExactSlot = naturalSec / baseSlotRealTimeSec;
+		if (requiredMultiplierForExactSlot <= maxAllowedMultiplier) {
+			let stage1Multiplier = 1;
+			if (requiredMultiplierForExactSlot > 1) stage1Multiplier = cfg.ttsAdaptiveSpeed || cfg.ttsSpeedUp ? requiredMultiplierForExactSlot : 1;
+			else if (cfg.ttsAdaptiveSpeed && requiredMultiplierForExactSlot < .85) stage1Multiplier = Math.max(.92, requiredMultiplierForExactSlot);
+			const ttsRate = Math.min(2.5, Math.max(.5, safeBaseVideoRate * stage1Multiplier));
+			const effectiveDurationSec = naturalSec / ttsRate;
+			if (effectiveDurationSec <= baseSlotRealTimeSec + .02) return {
+				ttsRate: Number(ttsRate.toFixed(3)),
+				recommendedVideoRate: Number(safeBaseVideoRate.toFixed(3)),
+				effectiveDurationSec: Number(effectiveDurationSec.toFixed(3)),
+				fallbackStage: 1,
+				leadInMs: 0,
+				allowedTailMs: 0
+			};
+		}
+		let ttsMultiplier = maxAllowedMultiplier;
+		let ttsRate = Math.min(2.5, Math.max(.5, safeBaseVideoRate * ttsMultiplier));
+		let effectiveDurationSec = naturalSec / ttsRate;
+		const minAllowedVideoRate = safeBaseVideoRate * (cfg.ttsSlowDownVideo ? Math.min(1, Math.max(.5, cfg.ttsMinVideoSpeed / 100)) : 1);
+		const idealVideoRateForExactMatch = rawSlotSec / effectiveDurationSec;
+		if (cfg.ttsSlowDownVideo && idealVideoRateForExactMatch >= minAllowedVideoRate) {
+			const recommendedVideoRate = Math.min(safeBaseVideoRate, idealVideoRateForExactMatch);
+			return {
+				ttsRate: Number(ttsRate.toFixed(3)),
+				recommendedVideoRate: Number(recommendedVideoRate.toFixed(3)),
+				effectiveDurationSec: Number(effectiveDurationSec.toFixed(3)),
+				fallbackStage: 2,
+				leadInMs: 0,
+				allowedTailMs: 0
+			};
+		}
+		const recommendedVideoRate = cfg.ttsSlowDownVideo ? minAllowedVideoRate : safeBaseVideoRate;
+		const stretchedVideoSlotSec = rawSlotSec / recommendedVideoRate;
+		const residualOverflowSec = Math.max(0, effectiveDurationSec - stretchedVideoSlotSec);
+		const tol = cfg.ttsLipSyncTolerance;
+		let leadInMs = 0;
+		let allowedTailMs = 0;
+		if (tol < 0) {
+			const absRatio = Math.abs(tol) / 100;
+			leadInMs = Math.round(Math.min(800, residualOverflowSec * 1e3 * .5, absRatio * 1200));
+			const extraSpeedFactor = 1 + absRatio * .35;
+			const neededExtra = naturalSec / Math.max(.25, stretchedVideoSlotSec + leadInMs / 1e3) / safeBaseVideoRate;
+			ttsMultiplier = Math.min(maxAllowedMultiplier * extraSpeedFactor, Math.max(maxAllowedMultiplier, neededExtra));
+			ttsRate = Math.min(2.5, Math.max(.5, safeBaseVideoRate * ttsMultiplier));
+			effectiveDurationSec = naturalSec / ttsRate;
+		} else {
+			const posRatio = Math.max(.1, tol / 100);
+			allowedTailMs = Math.round(Math.min(1800, Math.max(residualOverflowSec * 1e3, rawSlotSec * 1e3 * posRatio)));
+		}
+		return {
+			ttsRate: Number(ttsRate.toFixed(3)),
+			recommendedVideoRate: Number(recommendedVideoRate.toFixed(3)),
+			effectiveDurationSec: Number(effectiveDurationSec.toFixed(3)),
+			fallbackStage: 3,
+			leadInMs,
+			allowedTailMs
+		};
+	}
+	function timeStretchAudioBufferWsola(ctx, inputBuffer, tempoFactor) {
+		const safeTempo = Math.min(2.4, Math.max(.45, tempoFactor));
+		if (Math.abs(safeTempo - 1) < .025) return inputBuffer;
+		const sampleRate = inputBuffer.sampleRate;
+		const numChannels = inputBuffer.numberOfChannels;
+		const inLength = inputBuffer.length;
+		const outLength = Math.max(128, Math.round(inLength / safeTempo));
+		const windowSize = Math.max(256, Math.round(sampleRate * .024));
+		const halfWindow = windowSize >> 1;
+		const searchRadius = Math.max(32, Math.round(sampleRate * .008));
+		const hann = new Float32Array(windowSize);
+		for (let i = 0; i < windowSize; i++) hann[i] = .5 * (1 - Math.cos(2 * Math.PI * i / (windowSize - 1)));
+		const outputBuffer = ctx.createBuffer(numChannels, outLength, sampleRate);
+		for (let ch = 0; ch < numChannels; ch++) {
+			const inData = inputBuffer.getChannelData(ch);
+			const outData = outputBuffer.getChannelData(ch);
+			const normData = new Float32Array(outLength);
+			let outPos = 0;
+			let inPos = 0;
+			while (outPos + windowSize < outLength) {
+				const expectedInPos = Math.round(outPos * safeTempo);
+				let bestOffset = 0;
+				if (outPos > 0 && expectedInPos + windowSize + searchRadius < inLength) {
+					let bestCorr = -Infinity;
+					const minShift = Math.max(-searchRadius, -expectedInPos);
+					const maxShift = Math.min(searchRadius, inLength - windowSize - expectedInPos);
+					const step = 4;
+					for (let shift = minShift; shift <= maxShift; shift += step) {
+						const candStart = expectedInPos + shift;
+						let corr = 0;
+						for (let k = 0; k < halfWindow; k += 4) corr += outData[outPos + k] * inData[candStart + k];
+						if (corr > bestCorr) {
+							bestCorr = corr;
+							bestOffset = shift;
+						}
+					}
+				}
+				inPos = Math.min(Math.max(0, expectedInPos + bestOffset), Math.max(0, inLength - windowSize));
+				for (let i = 0; i < windowSize; i++) {
+					const w = hann[i];
+					outData[outPos + i] += inData[inPos + i] * w;
+					normData[outPos + i] += w;
+				}
+				outPos += halfWindow;
+			}
+			for (let i = 0; i < outLength; i++) if (normData[i] > 1e-4) outData[i] /= normData[i];
+			else if (i < inLength) outData[i] = inData[Math.min(inLength - 1, Math.round(i * safeTempo))];
+		}
+		return outputBuffer;
+	}
+	function base64ToUint8Array(base64) {
+		try {
+			const cleaned = base64.replace(/[\r\n\s]/g, "");
+			const binary = atob(cleaned);
+			if (binary.length <= 64) return null;
+			const bytes = new Uint8Array(binary.length);
+			for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+			return bytes;
+		} catch {
+			return null;
+		}
+	}
+	function uint8ArrayToBase64(bytes) {
+		let binary = "";
+		const chunkSize = 32768;
+		for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+		return btoa(binary);
+	}
+	function extractMp3BytesFromGoogleBatchExecute(rawResponseText) {
+		if (!rawResponseText || !rawResponseText.includes("jQ1olc")) return null;
+		for (const line of rawResponseText.split(/\r?\n/)) {
+			const trimmed = line.trim();
+			if (!trimmed.startsWith("[[")) continue;
+			try {
+				const parsed = JSON.parse(trimmed);
+				if (!Array.isArray(parsed)) continue;
+				for (const entry of parsed) if (Array.isArray(entry) && entry[0] === "wrb.fr" && entry[1] === "jQ1olc" && typeof entry[2] === "string") {
+					const inner = JSON.parse(entry[2]);
+					if (Array.isArray(inner) && typeof inner[0] === "string" && inner[0]) {
+						const decoded = base64ToUint8Array(inner[0]);
+						if (decoded) return decoded;
+					}
+				}
+			} catch {}
+		}
+		const regexMatch = /"jQ1olc"\s*,\s*"\[\s*\\"([A-Za-z0-9+/=_\\-]+)\\"/u.exec(rawResponseText);
+		if (regexMatch?.[1]) return base64ToUint8Array(regexMatch[1].replaceAll("\\u003d", "="));
+		return null;
+	}
+	function isEdgeVoice(voice) {
+		const name = (voice.name || "").toLowerCase();
+		const uri = (voice.voiceURI || "").toLowerCase();
+		return name.includes("microsoft") || name.includes("natural") || uri.includes("microsoft") || uri.includes("edge");
+	}
+	function isChromeGoogleVoice(voice) {
+		const name = (voice.name || "").toLowerCase();
+		const uri = (voice.voiceURI || "").toLowerCase();
+		return name.includes("google") || uri.includes("google") || uri.includes("chrome");
+	}
+	var KNOWN_MALE_VOICE_KEYWORDS = [
+		"ostap",
+		"guy",
+		"christopher",
+		"eric",
+		"marek",
+		"conrad",
+		"killian",
+		"henri",
+		"alain",
+		"alvaro",
+		"diego",
+		"antonio",
+		"antonin",
+		"lukas",
+		"borislav",
+		"emil",
+		"tamas",
+		"maarten",
+		"mattias",
+		"jeppe",
+		"harri",
+		"finn",
+		"nestoras",
+		"ahmet",
+		"yunxi",
+		"keita",
+		"injoon",
+		"hamed",
+		"daulet",
+		"madhur",
+		"ardi",
+		"namminh",
+		"niwat",
+		"avri",
+		"male",
+		"david",
+		"mark",
+		"george",
+		"daniel",
+		"james",
+		"richard",
+		"pavel",
+		"stefan",
+		"anatol"
+	];
+	var KNOWN_FEMALE_VOICE_KEYWORDS = [
+		"polina",
+		"aria",
+		"jenny",
+		"michelle",
+		"zofia",
+		"katja",
+		"amala",
+		"denise",
+		"eloise",
+		"elvira",
+		"elsa",
+		"isabella",
+		"francisca",
+		"vlasta",
+		"viktoria",
+		"kalina",
+		"alina",
+		"noemi",
+		"colette",
+		"sofie",
+		"christel",
+		"noora",
+		"pernille",
+		"athina",
+		"emel",
+		"xiaoxiao",
+		"nanami",
+		"sunhi",
+		"zariyah",
+		"aigul",
+		"swara",
+		"gadis",
+		"hoaimy",
+		"premwadee",
+		"hila",
+		"female",
+		"zira",
+		"hazel",
+		"susan",
+		"helena",
+		"irina",
+		"natalia",
+		"lesya"
+	];
+	function detectWebSpeechVoiceGender(voice) {
+		const label = `${voice.name || ""} ${voice.voiceURI || ""}`.toLowerCase();
+		if (KNOWN_FEMALE_VOICE_KEYWORDS.some((kw) => label.includes(kw))) return "female";
+		if (KNOWN_MALE_VOICE_KEYWORDS.some((kw) => label.includes(kw))) return "male";
+		return null;
+	}
+	function pickGenderMatchedWebSpeechVoice(pool, speakerId) {
+		const desc = parseSpeakerDescriptor(speakerId);
+		const genderMatched = pool.filter((v) => detectWebSpeechVoiceGender(v) === desc.gender);
+		if (genderMatched.length > 0) return genderMatched[desc.genderIndex % genderMatched.length];
+		return pool[desc.globalId % pool.length];
+	}
+	function voiceMatchesLang(voice, targetLang) {
+		const safeLang = sanitizeTargetLang(targetLang, "uk").toLowerCase();
+		const voiceLang = (voice.lang || "").toLowerCase().replace("_", "-");
+		if (!voiceLang || voiceLang.startsWith("ru")) return false;
+		return voiceLang === safeLang || voiceLang.startsWith(`${safeLang}-`);
+	}
+	var cachedWebSpeechVoices = [];
+	var voicesLoadedPromise = null;
+	async function ensureWebSpeechVoices() {
+		if (typeof globalThis.speechSynthesis === "undefined") return [];
+		const immediate = globalThis.speechSynthesis.getVoices();
+		if (immediate.length > 0) {
+			cachedWebSpeechVoices = immediate.filter((v) => !(v.lang || "").toLowerCase().startsWith("ru"));
+			return cachedWebSpeechVoices;
+		}
+		if (voicesLoadedPromise) return voicesLoadedPromise;
+		voicesLoadedPromise = new Promise((resolve) => {
+			let settled = false;
+			const finish = () => {
+				if (settled) return;
+				settled = true;
+				cachedWebSpeechVoices = (globalThis.speechSynthesis?.getVoices?.() ?? []).filter((v) => !(v.lang || "").toLowerCase().startsWith("ru"));
+				resolve(cachedWebSpeechVoices);
+			};
+			try {
+				globalThis.speechSynthesis.addEventListener("voiceschanged", finish, { once: true });
+			} catch {}
+			setTimeout(finish, 450);
+		});
+		return voicesLoadedPromise;
+	}
+	async function hasNativeWebSpeechVoiceForLang(targetLang) {
+		const voices = await ensureWebSpeechVoices();
+		const safeLang = sanitizeTargetLang(targetLang, "uk");
+		return voices.some((v) => voiceMatchesLang(v, safeLang));
+	}
+	function selectWebSpeechVoicePool(voices, targetLang, preferEngine) {
+		const matching = voices.filter((v) => voiceMatchesLang(v, targetLang));
+		const edgeVoices = matching.filter(isEdgeVoice).sort((a, b) => {
+			return (a.name.toLowerCase().includes("natural") ? 0 : 1) - (b.name.toLowerCase().includes("natural") ? 0 : 1);
+		});
+		const chromeVoices = matching.filter(isChromeGoogleVoice);
+		const otherVoices = matching.filter((v) => !isEdgeVoice(v) && !isChromeGoogleVoice(v));
+		if (preferEngine === "edge") {
+			const primaryPool = edgeVoices.length > 0 ? edgeVoices : chromeVoices.length > 0 ? chromeVoices : otherVoices;
+			return {
+				primaryPool,
+				fallbackPool: edgeVoices.length > 0 && chromeVoices.length > 0 ? chromeVoices : otherVoices.length > 0 ? otherVoices : primaryPool
+			};
+		}
+		const primaryPool = chromeVoices.length > 0 ? chromeVoices : edgeVoices.length > 0 ? edgeVoices : otherVoices;
+		return {
+			primaryPool,
+			fallbackPool: chromeVoices.length > 0 && edgeVoices.length > 0 ? edgeVoices : otherVoices.length > 0 ? otherVoices : primaryPool
+		};
+	}
+	async function generateEdgeSecMsGec() {
+		let ticks = Math.floor(Date.now() / 1e3) + WIN_EPOCH_OFFSET_SEC;
+		ticks -= ticks % 300;
+		const strToHash = `${(ticks * 1e7).toFixed(0)}${EDGE_TRUSTED_CLIENT_TOKEN}`;
+		const data = new TextEncoder().encode(strToHash);
+		const hashBuffer = await globalThis.crypto.subtle.digest("SHA-256", data);
+		return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+	}
+	function escapeSsml(text) {
+		return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&apos;");
+	}
+	function splitTextIntoTtsChunks(text, maxChars = GOOGLE_TTS_MAX_CHARS) {
+		const cleaned = String(text || "").replace(/\s+/gu, " ").trim();
+		if (!cleaned) return [];
+		if (cleaned.length <= maxChars) return [cleaned];
+		const chunks = [];
+		let remaining = cleaned;
+		while (remaining.length > maxChars) {
+			let splitIdx = -1;
+			const slice = remaining.slice(0, maxChars + 1);
+			for (let i = slice.length - 1; i >= Math.floor(maxChars * .45); i--) if (/[.!?…]/u.test(slice[i]) && (i + 1 === slice.length || slice[i + 1] === " ")) {
+				splitIdx = i + 1;
+				break;
+			}
+			if (splitIdx === -1) {
+				for (let i = slice.length - 1; i >= Math.floor(maxChars * .45); i--) if (/[,;:—–-]/u.test(slice[i]) && (i + 1 === slice.length || slice[i + 1] === " ")) {
+					splitIdx = i + 1;
+					break;
+				}
+			}
+			if (splitIdx === -1) splitIdx = slice.lastIndexOf(" ");
+			if (splitIdx <= 0) splitIdx = maxChars;
+			const part = remaining.slice(0, splitIdx).trim();
+			if (part) chunks.push(part);
+			remaining = remaining.slice(splitIdx).trim();
+		}
+		if (remaining) chunks.push(remaining);
+		return chunks;
+	}
+	async function requestExtensionBackgroundTts(payload, signal) {
+		if (typeof globalThis.window === "undefined" || typeof globalThis.CustomEvent === "undefined") return null;
+		if (!(globalThis.__VOT_EXT_BG_BRIDGE__ === true)) return null;
+		const reqId = `vot_tts_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+		return await new Promise((resolve) => {
+			let settled = false;
+			const finish = (bytes) => {
+				if (settled) return;
+				settled = true;
+				clearTimeout(timer);
+				globalThis.window.removeEventListener("vot-ext-tts-response", onResponse);
+				resolve(bytes);
+			};
+			const onResponse = (event) => {
+				const detail = event?.detail;
+				if (!detail || detail.reqId !== reqId) return;
+				if (detail.ok && typeof detail.base64 === "string" && detail.base64) {
+					finish(base64ToUint8Array(detail.base64));
+					return;
+				}
+				finish(null);
+			};
+			const timer = setTimeout(() => finish(null), 3500);
+			signal?.addEventListener("abort", () => finish(null), { once: true });
+			globalThis.window.addEventListener("vot-ext-tts-response", onResponse);
+			globalThis.window.dispatchEvent(new CustomEvent("vot-ext-tts-request", { detail: {
+				reqId,
+				...payload
+			} }));
+		});
+	}
+	async function synthesizeEdgeNeuralAudio(text, targetLang, speakerId = 0, speechRate = 1, signal) {
+		if (!text.trim()) return null;
+		const safeLang = sanitizeTargetLang(targetLang, "uk");
+		const bgBytes = await requestExtensionBackgroundTts({
+			engine: "edge",
+			text,
+			targetLang: safeLang,
+			speakerId,
+			speechRate
+		}, signal);
+		if (bgBytes) return bgBytes;
+		if (directPageEdgeWsFailed || typeof WebSocket === "undefined") return null;
+		const config = getVoiceConfigForTargetLang(safeLang);
+		const voiceName = pickEdgeNeuralVoice(safeLang, speakerId);
+		const desc = parseSpeakerDescriptor(speakerId);
+		const pitchOffsetsHz = [
+			"+0Hz",
+			"+14Hz",
+			"-14Hz",
+			"+7Hz"
+		];
+		const pitchStr = pitchOffsetsHz[desc.genderIndex % pitchOffsetsHz.length];
+		const ratePercent = Math.round((Math.min(1.5, Math.max(.75, speechRate)) - 1) * 100);
+		const rateStr = ratePercent >= 0 ? `+${ratePercent}%` : `${ratePercent}%`;
+		const requestId = globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID().replaceAll("-", "") : `${Date.now()}abcdef123456`;
+		try {
+			const wsUrl = `wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1?Ocp-Apim-Subscription-Key=${EDGE_TRUSTED_CLIENT_TOKEN}&Sec-MS-GEC=${await generateEdgeSecMsGec()}&Sec-MS-GEC-Version=${EDGE_SEC_MS_GEC_VERSION}&ConnectionId=${requestId}`;
+			return await new Promise((resolve) => {
+				const audioChunks = [];
+				let settled = false;
+				const ws = new WebSocket(wsUrl);
+				ws.binaryType = "arraybuffer";
+				const finish = (result, markBlocked = false) => {
+					if (settled) return;
+					settled = true;
+					if (markBlocked && !result) directPageEdgeWsFailed = true;
+					clearTimeout(timeoutId);
+					try {
+						ws.close();
+					} catch {}
+					resolve(result);
+				};
+				const timeoutId = setTimeout(() => finish(null, true), 1500);
+				signal?.addEventListener("abort", () => finish(null, false), { once: true });
+				ws.onopen = () => {
+					const configHeader = `X-Timestamp:${new Date().toUTCString()}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n` + JSON.stringify({ context: { synthesis: { audio: {
+						metadataoptions: {
+							sentenceBoundaryEnabled: "false",
+							wordBoundaryEnabled: "false"
+						},
+						outputFormat: "audio-24khz-48kbitrate-mono-mp3"
+					} } } });
+					ws.send(configHeader);
+					const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${config.bcp47}'><voice name='${voiceName}'><prosody pitch='${pitchStr}' rate='${rateStr}' volume='+0%'>${escapeSsml(text)}</prosody></voice></speak>`;
+					const ssmlMessage = `X-RequestId:${requestId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${new Date().toUTCString()}Z\r\nPath:ssml\r\n\r\n` + ssml;
+					ws.send(ssmlMessage);
+				};
+				ws.onmessage = (event) => {
+					if (typeof event.data === "string") {
+						if (event.data.includes("Path:turn.end")) {
+							if (audioChunks.length === 0) {
+								finish(null, true);
+								return;
+							}
+							const totalLen = audioChunks.reduce((acc, c) => acc + c.byteLength, 0);
+							const merged = new Uint8Array(totalLen);
+							let offset = 0;
+							for (const chunk of audioChunks) {
+								merged.set(chunk, offset);
+								offset += chunk.byteLength;
+							}
+							finish(merged, false);
+						}
+					} else if (event.data instanceof ArrayBuffer) {
+						const view = new DataView(event.data);
+						if (event.data.byteLength < 2) return;
+						const headerLen = view.getUint16(0, false);
+						const audioOffset = 2 + headerLen;
+						if (event.data.byteLength > audioOffset) {
+							if (new TextDecoder().decode(new Uint8Array(event.data, 2, headerLen)).includes("Path:audio")) audioChunks.push(new Uint8Array(event.data.slice(audioOffset)));
+						}
+					}
+				};
+				ws.onerror = () => finish(null, true);
+				ws.onclose = () => {
+					if (!settled) finish(audioChunks.length > 0 ? audioChunks[0] : null, audioChunks.length === 0);
+				};
+			});
+		} catch (err) {
+			directPageEdgeWsFailed = true;
+			logger_default.warn("[FreeTTS] Edge neural WebSocket fallback error:", err);
+			return null;
+		}
+	}
+	async function fetchGoogleBatchExecuteTtsChunk(chunkText, safeLang, signal) {
+		try {
+			const rpcUrl = "https://translate.google.com/_/TranslateWebserverUi/data/batchexecute?rpcids=jQ1olc&bl=boq_translate-webserver_20240115.08_p0&hl=uk&soc-app=1&soc-platform=1&soc-device=1&_reqid=106543&rt=c";
+			const rpcPayload = [[[
+				"jQ1olc",
+				JSON.stringify([
+					chunkText,
+					safeLang,
+					null,
+					"null"
+				]),
+				null,
+				"generic"
+			]]];
+			const res = await GM_fetch(rpcUrl, {
+				method: "POST",
+				headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+				body: `f.req=${encodeURIComponent(JSON.stringify(rpcPayload))}&`,
+				timeout: 4500,
+				signal,
+				forceGmXhr: true
+			});
+			if (!res.ok) return null;
+			return extractMp3BytesFromGoogleBatchExecute(await res.text());
+		} catch {
+			return null;
+		}
+	}
+	async function fetchSingleChromeGoogleTtsChunk(chunkText, safeLang, speakerId = 0, signal) {
+		const bgBytes = await requestExtensionBackgroundTts({
+			engine: "chrome",
+			text: chunkText,
+			targetLang: safeLang,
+			speakerId,
+			speechRate: 1
+		}, signal);
+		if (bgBytes) return bgBytes;
+		const batchBytes = await fetchGoogleBatchExecuteTtsChunk(chunkText, safeLang, signal);
+		if (batchBytes) return batchBytes;
+		const urls = [
+			`https://translate.google.com/translate_tts?${new URLSearchParams({
+				ie: "UTF-8",
+				q: chunkText,
+				tl: safeLang,
+				total: "1",
+				idx: "0",
+				textlen: String(chunkText.length),
+				client: "tw-ob",
+				prev: "input",
+				ttsspeed: "1"
+			}).toString()}`,
+			`https://translate.google.com/translate_tts?${new URLSearchParams({
+				ie: "UTF-8",
+				tl: safeLang,
+				client: "gtx",
+				q: chunkText
+			}).toString()}`,
+			`https://clients5.google.com/translate_tts?${new URLSearchParams({
+				ie: "UTF-8",
+				client: "dict-chrome-ex",
+				tl: safeLang,
+				q: chunkText
+			}).toString()}`
+		];
+		for (const url of urls) try {
+			const res = await GM_fetch(url, {
+				timeout: 4500,
+				signal,
+				forceGmXhr: true
+			});
+			if (!res.ok) continue;
+			const buf = await res.arrayBuffer();
+			if (buf.byteLength > 64) return new Uint8Array(buf);
+		} catch {}
+		return null;
+	}
+	async function synthesizeChromeGoogleAudio(text, targetLang, speakerId = 0, signal) {
+		if (!text.trim()) return null;
+		const safeLang = sanitizeTargetLang(targetLang, "uk");
+		const chunks = splitTextIntoTtsChunks(text, GOOGLE_TTS_MAX_CHARS);
+		if (!chunks.length) return null;
+		try {
+			const validBuffers = (await Promise.all(chunks.map((chunk) => fetchSingleChromeGoogleTtsChunk(chunk, safeLang, speakerId, signal)))).filter((b) => b !== null);
+			if (validBuffers.length === 0) return null;
+			if (validBuffers.length === 1) return validBuffers[0];
+			const totalLength = validBuffers.reduce((sum, b) => sum + b.byteLength, 0);
+			const merged = new Uint8Array(totalLength);
+			let offset = 0;
+			for (const buf of validBuffers) {
+				merged.set(buf, offset);
+				offset += buf.byteLength;
+			}
+			return merged;
+		} catch {
+			return null;
+		}
+	}
+	async function synthesizeCueAudioWithBidirectionalFallback(text, targetLang, speakerId, preferEngine, speechRate = 1, signal) {
+		const safeLang = sanitizeTargetLang(targetLang, "uk");
+		const cacheKey = getSynthCacheKey(text, safeLang, speakerId, preferEngine);
+		const cached = synthesizedAudioCache.get(cacheKey);
+		if (cached) return cached;
+		const inflight = synthesizedAudioInFlight.get(cacheKey);
+		if (inflight && !signal) return await inflight;
+		const task = (async () => {
+			const isChromeBrowser = typeof navigator !== "undefined" && /Chrome\//i.test(navigator.userAgent) && !/Edg\//i.test(navigator.userAgent);
+			if (preferEngine === "edge" && !isChromeBrowser) {
+				const edgeBytes = await synthesizeEdgeNeuralAudio(text, safeLang, speakerId, 1, signal);
+				if (edgeBytes) {
+					const res = {
+						audioBytes: edgeBytes,
+						engine: "edge"
+					};
+					setSynthCache(cacheKey, res);
+					return res;
+				}
+			}
+			const chromeBytes = await synthesizeChromeGoogleAudio(text, safeLang, speakerId, signal);
+			if (chromeBytes) {
+				const res = {
+					audioBytes: chromeBytes,
+					engine: "chrome"
+				};
+				setSynthCache(cacheKey, res);
+				return res;
+			}
+			const edgeBytes = await synthesizeEdgeNeuralAudio(text, safeLang, speakerId, 1, signal);
+			if (edgeBytes) {
+				const res = {
+					audioBytes: edgeBytes,
+					engine: "edge"
+				};
+				setSynthCache(cacheKey, res);
+				return res;
+			}
+			return null;
+		})();
+		if (!signal) synthesizedAudioInFlight.set(cacheKey, task);
+		try {
+			return await task;
+		} finally {
+			if (synthesizedAudioInFlight.get(cacheKey) === task) synthesizedAudioInFlight.delete(cacheKey);
+		}
+	}
+	function prefetchCueAudio(text, targetLang, speakerId, preferEngine) {
+		if (!text.trim()) return;
+		const safeLang = sanitizeTargetLang(targetLang, "uk");
+		const cacheKey = getSynthCacheKey(text, safeLang, speakerId, preferEngine);
+		if (synthesizedAudioCache.has(cacheKey) || synthesizedAudioInFlight.has(cacheKey)) return;
+		synthesizeCueAudioWithBidirectionalFallback(text, safeLang, speakerId, preferEngine, 1).catch(() => void 0);
+	}
+	var sharedTtsAudioContext = null;
+	var unlockListenersInstalled = false;
+	function installAudioContextUnlockListeners() {
+		if (unlockListenersInstalled || typeof document === "undefined") return;
+		unlockListenersInstalled = true;
+		const unlock = () => {
+			if (sharedTtsAudioContext && sharedTtsAudioContext.state === "suspended") sharedTtsAudioContext.resume().catch(() => void 0);
+		};
+		document.addEventListener("pointerdown", unlock, {
+			capture: true,
+			passive: true
+		});
+		document.addEventListener("click", unlock, {
+			capture: true,
+			passive: true
+		});
+		document.addEventListener("keydown", unlock, {
+			capture: true,
+			passive: true
+		});
+	}
+	function unlockFreeTtsAudioContext(provided) {
+		installAudioContextUnlockListeners();
+		const ctx = getOrCreateTtsAudioContext(provided);
+		if (ctx && ctx.state === "suspended") ctx.resume().catch(() => void 0);
+	}
+	function getOrCreateTtsAudioContext(provided) {
+		installAudioContextUnlockListeners();
+		if (provided && provided.state !== "closed") {
+			if (provided.state === "running" || !sharedTtsAudioContext) sharedTtsAudioContext = provided;
+		}
+		if (sharedTtsAudioContext && sharedTtsAudioContext.state !== "closed") return sharedTtsAudioContext;
+		const AudioCtx = globalThis.AudioContext ?? globalThis.webkitAudioContext;
+		if (!AudioCtx) return null;
+		try {
+			sharedTtsAudioContext = new AudioCtx();
+			return sharedTtsAudioContext;
+		} catch {
+			return null;
+		}
+	}
+	async function playAudioBytesWithWebAudioOrElement(audioBytes, engine, durationMs, videoPlaybackRate, lipSyncSettings, estimatedDurationSec, speakerId, volume, audioContext, signal, activePlaybackRef, onStart, onEnd) {
+		const timbre = getSpeakerTimbreProfile(speakerId, engine);
+		const ctx = getOrCreateTtsAudioContext(audioContext);
+		if (ctx) try {
+			if (ctx.state === "suspended") await Promise.race([ctx.resume().catch(() => void 0), new Promise((r) => setTimeout(r, 180))]);
+			if (ctx.state === "running") {
+				const copyBuffer = new ArrayBuffer(audioBytes.byteLength);
+				new Uint8Array(copyBuffer).set(audioBytes);
+				const decodedBuffer = await ctx.decodeAudioData(copyBuffer);
+				if (signal?.aborted) return false;
+				const exactPlan = computeLipSyncPlaybackPlan({
+					naturalAudioDurationSec: decodedBuffer.duration || estimatedDurationSec,
+					slotDurationMs: durationMs,
+					baseVideoPlaybackRate: videoPlaybackRate,
+					lipSyncSettings
+				});
+				const pitchRatio = Math.pow(2, timbre.pitchSemitones / 12);
+				const processedBuffer = timeStretchAudioBufferWsola(ctx, decodedBuffer, exactPlan.ttsRate / pitchRatio);
+				return await new Promise((resolve) => {
+					const source = ctx.createBufferSource();
+					const eqFilter = ctx.createBiquadFilter();
+					const gainNode = ctx.createGain();
+					source.buffer = processedBuffer;
+					source.playbackRate.value = pitchRatio;
+					eqFilter.type = timbre.eqType;
+					eqFilter.frequency.value = timbre.eqFrequencyHz;
+					eqFilter.gain.value = timbre.eqGainDb;
+					gainNode.gain.value = Math.min(9, Math.max(0, volume));
+					source.connect(eqFilter);
+					eqFilter.connect(gainNode);
+					gainNode.connect(ctx.destination);
+					let settled = false;
+					const cleanup = (ok) => {
+						if (settled) return;
+						settled = true;
+						try {
+							source.disconnect();
+							eqFilter.disconnect();
+							gainNode.disconnect();
+						} catch {}
+						if (activePlaybackRef?.current?.stop === stopFn) activePlaybackRef.current = null;
+						onEnd?.();
+						resolve(ok);
+					};
+					const stopFn = () => {
+						try {
+							source.stop();
+						} catch {}
+						cleanup(false);
+					};
+					if (activePlaybackRef) activePlaybackRef.current = {
+						stop: stopFn,
+						setVolume: (nextVol) => {
+							gainNode.gain.value = Math.min(9, Math.max(0, nextVol));
+						}
+					};
+					signal?.addEventListener("abort", stopFn, { once: true });
+					source.onended = () => cleanup(true);
+					onStart?.(exactPlan);
+					source.start(0);
+				});
+			}
+		} catch (err) {
+			logger_default.warn("[FreeTTS] WebAudio decode failed, falling back to Audio element:", err);
+		}
+		const fallbackPlan = computeLipSyncPlaybackPlan({
+			naturalAudioDurationSec: estimatedDurationSec,
+			slotDurationMs: durationMs,
+			baseVideoPlaybackRate: videoPlaybackRate,
+			lipSyncSettings
+		});
+		return await new Promise((resolve) => {
+			const dataUrl = `data:audio/mpeg;base64,${uint8ArrayToBase64(audioBytes)}`;
+			const audio = new Audio(dataUrl);
+			audio.volume = Math.min(1, Math.max(0, volume));
+			audio.preservesPitch = true;
+			audio.playbackRate = fallbackPlan.ttsRate;
+			let settled = false;
+			const cleanup = (ok) => {
+				if (settled) return;
+				settled = true;
+				if (activePlaybackRef?.current?.stop === stopFn) activePlaybackRef.current = null;
+				onEnd?.();
+				resolve(ok);
+			};
+			const stopFn = () => {
+				try {
+					audio.pause();
+					audio.src = "";
+				} catch {}
+				cleanup(false);
+			};
+			if (activePlaybackRef) activePlaybackRef.current = {
+				stop: stopFn,
+				setVolume: (nextVol) => {
+					audio.volume = Math.min(1, Math.max(0, nextVol));
+				}
+			};
+			audio.onloadedmetadata = () => {
+				if (Number.isFinite(audio.duration) && audio.duration > .1) {
+					const metaPlan = computeLipSyncPlaybackPlan({
+						naturalAudioDurationSec: audio.duration,
+						slotDurationMs: durationMs,
+						baseVideoPlaybackRate: videoPlaybackRate,
+						lipSyncSettings
+					});
+					audio.playbackRate = metaPlan.ttsRate;
+				}
+			};
+			signal?.addEventListener("abort", stopFn, { once: true });
+			audio.onplay = () => {
+				const playPlan = computeLipSyncPlaybackPlan({
+					naturalAudioDurationSec: Number.isFinite(audio.duration) && audio.duration > .1 ? audio.duration : estimatedDurationSec,
+					slotDurationMs: durationMs,
+					baseVideoPlaybackRate: videoPlaybackRate,
+					lipSyncSettings
+				});
+				audio.playbackRate = playPlan.ttsRate;
+				onStart?.(playPlan);
+			};
+			audio.onended = () => cleanup(true);
+			audio.onerror = () => cleanup(false);
+			audio.play().catch(() => cleanup(false));
+		});
+	}
+	async function speakCueWithBidirectionalFallback(options, activePlaybackRef) {
+		const { text, targetLang, speakerId, preferEngine, durationMs, videoPlaybackRate, volume, lipSyncSettings, audioContext, signal, onStart, onEnd } = options;
+		if (!text.trim() || signal?.aborted) return false;
+		const safeLang = sanitizeTargetLang(targetLang, "uk");
+		const config = getVoiceConfigForTargetLang(safeLang);
+		const cleanLength = text.replace(/\s+/gu, " ").trim().length;
+		const estimatedDurationSec = Math.max(.35, cleanLength / config.charsPerSecond);
+		const initialPlan = computeLipSyncPlaybackPlan({
+			naturalAudioDurationSec: estimatedDurationSec,
+			slotDurationMs: durationMs,
+			baseVideoPlaybackRate: videoPlaybackRate,
+			lipSyncSettings
+		});
+		const clampedVolume = Math.min(1, Math.max(0, volume));
+		const { primaryPool, fallbackPool } = selectWebSpeechVoicePool(await ensureWebSpeechVoices(), safeLang, preferEngine);
+		const tryWebSpeechPool = (pool) => {
+			if (typeof globalThis.speechSynthesis === "undefined" || typeof globalThis.SpeechSynthesisUtterance === "undefined" || pool.length === 0) return Promise.resolve(false);
+			return new Promise((resolve) => {
+				let settled = false;
+				let started = false;
+				const selectedVoice = pickGenderMatchedWebSpeechVoice(pool, speakerId);
+				const utterance = new SpeechSynthesisUtterance(text);
+				utterance.voice = selectedVoice;
+				utterance.lang = selectedVoice.lang || config.bcp47;
+				utterance.rate = initialPlan.ttsRate;
+				utterance.pitch = getMultiSpeakerPitch(speakerId, pool.length);
+				utterance.volume = clampedVolume;
+				const finish = (ok) => {
+					if (settled) return;
+					settled = true;
+					clearTimeout(startTimeoutId);
+					clearTimeout(maxDurationTimeoutId);
+					if (started) onEnd?.();
+					resolve(ok);
+				};
+				const onAbort = () => {
+					try {
+						globalThis.speechSynthesis.cancel();
+					} catch {}
+					finish(false);
+				};
+				signal?.addEventListener("abort", onAbort, { once: true });
+				const startTimeoutId = setTimeout(() => {
+					if (!started) {
+						try {
+							globalThis.speechSynthesis.cancel();
+						} catch {}
+						finish(false);
+					}
+				}, 1400);
+				const maxDurationTimeoutId = setTimeout(() => finish(true), Math.max(15e3, durationMs + 25e3));
+				utterance.onstart = () => {
+					started = true;
+					clearTimeout(startTimeoutId);
+					onStart?.(initialPlan);
+				};
+				utterance.onend = () => finish(true);
+				utterance.onerror = () => finish(false);
+				try {
+					globalThis.speechSynthesis.cancel();
+					globalThis.speechSynthesis.speak(utterance);
+				} catch {
+					finish(false);
+				}
+			});
+		};
+		if (primaryPool.length > 0) {
+			const okPrimary = await tryWebSpeechPool(primaryPool);
+			if (okPrimary || signal?.aborted) return okPrimary;
+		}
+		if (fallbackPool.length > 0 && fallbackPool !== primaryPool) {
+			const okFallback = await tryWebSpeechPool(fallbackPool);
+			if (okFallback || signal?.aborted) return okFallback;
+		}
+		const netAudio = await synthesizeCueAudioWithBidirectionalFallback(text, safeLang, speakerId, preferEngine, initialPlan.ttsRate);
+		if (!netAudio || signal?.aborted) return false;
+		return await playAudioBytesWithWebAudioOrElement(netAudio.audioBytes, netAudio.engine, durationMs, videoPlaybackRate, lipSyncSettings, estimatedDurationSec, speakerId, volume, audioContext, signal, activePlaybackRef, onStart, onEnd);
+	}
+	// src/modules/freePipeline/freeLipSyncPlayer.ts
+	var FREE_TTS_URL_PREFIX = "vot-free://";
+	function isFreeTtsUrl(url) {
+		return typeof url === "string" && url.startsWith("vot-free://");
+	}
+	function buildFreeTtsUrl(options) {
+		const safeTarget = sanitizeTargetLang(options.responseLang, "uk");
+		const mode = options.useLivelyVoice ? "live" : "standard";
+		return `${FREE_TTS_URL_PREFIX}${encodeURIComponent(options.videoId)}/${encodeURIComponent(options.requestLang || "auto")}/${encodeURIComponent(safeTarget)}/${mode}`;
+	}
+	function parseFreeTtsUrl(url) {
+		if (!isFreeTtsUrl(url)) return null;
+		const [videoId = "", requestLang = "auto", responseLang = "uk", mode = "live"] = url.slice(11).split("/").map((part) => decodeURIComponent(part));
+		return {
+			videoId,
+			requestLang,
+			responseLang: sanitizeTargetLang(responseLang, "uk"),
+			useLivelyVoice: mode === "live"
+		};
+	}
+	var VideoAcousticGenderDetector = class {
+		analyser = null;
+		sourceNode = null;
+		timeDomainBuf = null;
+		sampleRate = 48e3;
+		malePitchClusters = [];
+		femalePitchClusters = [];
+		attach(video, ctx) {
+			this.detach();
+			if (!video || !ctx || ctx.state === "closed") return;
+			try {
+				const capVideo = video;
+				const stream = capVideo.captureStream?.() ?? capVideo.mozCaptureStream?.();
+				if (!stream || stream.getAudioTracks().length === 0) return;
+				this.sampleRate = ctx.sampleRate || 48e3;
+				this.sourceNode = ctx.createMediaStreamSource(stream);
+				this.analyser = ctx.createAnalyser();
+				this.analyser.fftSize = 2048;
+				this.timeDomainBuf = new Float32Array(this.analyser.fftSize);
+				this.sourceNode.connect(this.analyser);
+			} catch {
+				this.detach();
+			}
+		}
+		detach() {
+			try {
+				this.sourceNode?.disconnect();
+				this.analyser?.disconnect();
+			} catch {}
+			this.sourceNode = null;
+			this.analyser = null;
+			this.timeDomainBuf = null;
+		}
+		detectCurrentVoiceDescriptor(fallbackSpeakerId) {
+			if (!this.analyser || !this.timeDomainBuf) return null;
+			try {
+				this.analyser.getFloatTimeDomainData(this.timeDomainBuf);
+				const buf = this.timeDomainBuf;
+				let rms = 0;
+				for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+				rms = Math.sqrt(rms / buf.length);
+				if (rms < .015) return null;
+				const minLag = Math.max(8, Math.floor(this.sampleRate / 290));
+				const maxLag = Math.min(buf.length >> 1, Math.ceil(this.sampleRate / 82));
+				let bestLag = -1;
+				let bestCorr = 0;
+				const windowLen = buf.length >> 1;
+				for (let lag = minLag; lag <= maxLag; lag++) {
+					let sum = 0;
+					let normA = 0;
+					let normB = 0;
+					for (let i = 0; i < windowLen; i += 2) {
+						const a = buf[i];
+						const b = buf[i + lag];
+						sum += a * b;
+						normA += a * a;
+						normB += b * b;
+					}
+					const denom = Math.sqrt(normA * normB);
+					const corr = denom > 1e-6 ? sum / denom : 0;
+					if (corr > bestCorr) {
+						bestCorr = corr;
+						bestLag = lag;
+					}
+				}
+				if (bestLag <= 0 || bestCorr < .55) return null;
+				const f0 = this.sampleRate / bestLag;
+				if (f0 < 82 || f0 > 290) return null;
+				const detectedGender = f0 < 162 ? "male" : "female";
+				const clusters = detectedGender === "female" ? this.femalePitchClusters : this.malePitchClusters;
+				const thresholdHz = detectedGender === "female" ? 22 : 18;
+				let genderIdx = clusters.findIndex((c) => Math.abs(c - f0) <= thresholdHz);
+				if (genderIdx === -1) {
+					if (clusters.length < 4) {
+						clusters.push(f0);
+						genderIdx = clusters.length - 1;
+					} else {
+						let bestDist = Infinity;
+						genderIdx = 0;
+						for (let i = 0; i < clusters.length; i++) {
+							const d = Math.abs(clusters[i] - f0);
+							if (d < bestDist) {
+								bestDist = d;
+								genderIdx = i;
+							}
+						}
+					}
+				} else clusters[genderIdx] = clusters[genderIdx] * .8 + f0 * .2;
+				const parsedFallback = parseSpeakerDescriptor(fallbackSpeakerId);
+				return formatSpeakerDescriptor(detectedGender, genderIdx, parsedFallback.globalId);
+			} catch {
+				return null;
+			}
+		}
+	};
+	var FreeLipSyncController = class {
+		videoHandler;
+		acousticDetector = new VideoAcousticGenderDetector();
+		segmentedTranslator = null;
+		cues = [];
+		targetLang = "uk";
+		sourceLang = "auto";
+		preferEngine = "edge";
+		activeUrl = "";
+		activeCueIndex = -1;
+		spokenCueIndex = -1;
+		cueAbortController = null;
+		speakingNow = false;
+		cueBusy = false;
+		cueBusySinceMs = 0;
+		storedVolume = 1;
+		needsNetworkPreload = false;
+		userPlaybackRate = 1;
+		appliedLipSyncVideoRate = 1;
+		isInternalRateChange = false;
+		activePlaybackRef = { current: null };
+		boundVideo = null;
+		onVideoTimeUpdate = () => {
+			this.syncToVideoTime("timeupdate");
+		};
+		onVideoPlay = () => {
+			this.syncToVideoTime("playing");
+		};
+		onVideoPause = () => {
+			this.cancelCurrentUtterance();
+		};
+		onVideoSeeked = () => {
+			this.cancelCurrentUtterance();
+			this.resetCuePosition();
+			const currentMs = (this.videoHandler.video?.currentTime || 0) * 1e3;
+			if (this.segmentedTranslator) {
+				this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs).then(() => {
+					if (this.activeUrl && this.boundVideo && !this.boundVideo.paused) this.syncToVideoTime("seeked");
+				});
+				return;
+			}
+			this.syncToVideoTime("seeked");
+		};
+		onVideoRateChange = () => {
+			const video = this.videoHandler.video;
+			if (!video) return;
+			if (this.isInternalRateChange || Math.abs(video.playbackRate - this.appliedLipSyncVideoRate) < .015) return;
+			this.userPlaybackRate = video.playbackRate > 0 ? video.playbackRate : 1;
+			this.appliedLipSyncVideoRate = this.userPlaybackRate;
+		};
+		constructor(videoHandler) {
+			this.videoHandler = videoHandler;
+		}
+		get isActive() {
+			return Boolean(this.activeUrl);
+		}
+		get isSpeakingCue() {
+			return this.speakingNow;
+		}
+		get src() {
+			return this.activeUrl;
+		}
+		get volume() {
+			return this.storedVolume;
+		}
+		set volume(val) {
+			this.storedVolume = Math.min(9, Math.max(0, Number.isFinite(val) ? val : 1));
+			if (this.activePlaybackRef.current) this.activePlaybackRef.current.setVolume(this.storedVolume);
+		}
+		getLipSyncSettings() {
+			const data = this.videoHandler.data;
+			return normalizeLipSyncSettings(data);
+		}
+		applyInternalVideoPlaybackRate(rate) {
+			const video = this.videoHandler.video;
+			if (!video) return;
+			const clamped = Math.min(4, Math.max(.25, Number(rate.toFixed(3))));
+			if (Math.abs(video.playbackRate - clamped) < .01) return;
+			this.isInternalRateChange = true;
+			this.appliedLipSyncVideoRate = clamped;
+			try {
+				video.playbackRate = clamped;
+			} catch {} finally {
+				setTimeout(() => {
+					this.isInternalRateChange = false;
+				}, 60);
+			}
+		}
+		restoreUserVideoPlaybackRate() {
+			if (this.userPlaybackRate > 0) this.applyInternalVideoPlaybackRate(this.userPlaybackRate);
+		}
+		attachVideoListeners(video) {
+			this.detachVideoListeners();
+			this.boundVideo = video;
+			this.userPlaybackRate = video.playbackRate > 0 ? video.playbackRate : 1;
+			this.appliedLipSyncVideoRate = this.userPlaybackRate;
+			this.acousticDetector.attach(video, this.videoHandler.getAudioContext());
+			video.addEventListener("timeupdate", this.onVideoTimeUpdate);
+			video.addEventListener("playing", this.onVideoPlay);
+			video.addEventListener("play", this.onVideoPlay);
+			video.addEventListener("pause", this.onVideoPause);
+			video.addEventListener("waiting", this.onVideoPause);
+			video.addEventListener("ended", this.onVideoPause);
+			video.addEventListener("seeked", this.onVideoSeeked);
+			video.addEventListener("ratechange", this.onVideoRateChange);
+		}
+		detachVideoListeners() {
+			if (!this.boundVideo) return;
+			this.acousticDetector.detach();
+			this.restoreUserVideoPlaybackRate();
+			this.boundVideo.removeEventListener("timeupdate", this.onVideoTimeUpdate);
+			this.boundVideo.removeEventListener("playing", this.onVideoPlay);
+			this.boundVideo.removeEventListener("play", this.onVideoPlay);
+			this.boundVideo.removeEventListener("pause", this.onVideoPause);
+			this.boundVideo.removeEventListener("waiting", this.onVideoPause);
+			this.boundVideo.removeEventListener("ended", this.onVideoPause);
+			this.boundVideo.removeEventListener("seeked", this.onVideoSeeked);
+			this.boundVideo.removeEventListener("ratechange", this.onVideoRateChange);
+			this.boundVideo = null;
+		}
+		resetCuePosition() {
+			this.activeCueIndex = -1;
+			this.spokenCueIndex = -1;
+		}
+		cancelCurrentUtterance() {
+			const abortController = this.cueAbortController;
+			this.cueAbortController = null;
+			abortController?.abort();
+			this.speakingNow = false;
+			this.cueBusy = false;
+			this.cueBusySinceMs = 0;
+			this.restoreUserVideoPlaybackRate();
+			if (this.activePlaybackRef.current) {
+				try {
+					this.activePlaybackRef.current.stop();
+				} catch {}
+				this.activePlaybackRef.current = null;
+			}
+			if (typeof globalThis.speechSynthesis !== "undefined") try {
+				globalThis.speechSynthesis.cancel();
+			} catch {}
+		}
+		preloadAroundIndex(startIdx) {
+			if (!this.needsNetworkPreload || this.cues.length === 0) return;
+			const base = Math.max(0, startIdx);
+			for (let i = base; i < Math.min(this.cues.length, base + 6); i++) {
+				if (this.segmentedTranslator && !this.segmentedTranslator.isCueTranslated(i)) continue;
+				const c = this.cues[i];
+				prefetchCueAudio(c.text, this.targetLang, c.speakerId || "male:0:0", this.preferEngine);
+			}
+		}
+		async activate(freeUrl, preloadedSubtitles) {
+			const parsed = parseFreeTtsUrl(freeUrl);
+			if (!parsed) return false;
+			unlockFreeTtsAudioContext(this.videoHandler.getAudioContext());
+			this.stop();
+			this.activeUrl = freeUrl;
+			this.sourceLang = parsed.requestLang;
+			this.targetLang = parsed.responseLang;
+			this.preferEngine = parsed.useLivelyVoice ? "edge" : "chrome";
+			const resolvedSubs = isFreeSubtitlesFor(preloadedSubtitles, parsed.videoId, this.targetLang) ? preloadedSubtitles : await resolveFreeTranslatedSubtitlesForVideo(this.videoHandler, this.sourceLang, this.targetLang);
+			if (!resolvedSubs || resolvedSubs.subtitles.length === 0) {
+				logger_default.warn("[FreeLipSyncController] No subtitles found for free TTS");
+				this.activeUrl = "";
+				return false;
+			}
+			this.cues = resolvedSubs.subtitles;
+			this.segmentedTranslator = getSegmentedTranslatorForSubtitles(resolvedSubs);
+			this.videoHandler.yandexSubtitles = resolvedSubs;
+			this.needsNetworkPreload = !await hasNativeWebSpeechVoiceForLang(this.targetLang);
+			if (this.needsNetworkPreload) {
+				const currentMs = (this.videoHandler.video?.currentTime || 0) * 1e3;
+				const firstUpcoming = Math.max(0, this.cues.findIndex((c) => c.startMs + c.durationMs >= currentMs));
+				this.preloadAroundIndex(firstUpcoming);
+				const firstCue = this.cues[firstUpcoming];
+				if (firstCue && this.segmentedTranslator?.isCueTranslated(firstUpcoming) !== false) await Promise.race([synthesizeCueAudioWithBidirectionalFallback(firstCue.text, this.targetLang, firstCue.speakerId || "male:0:0", this.preferEngine, 1), new Promise((r) => setTimeout(r, 900))]);
+			}
+			this.attachVideoListeners(this.videoHandler.video);
+			if (!this.videoHandler.video.paused && !this.videoHandler.video.ended) this.syncToVideoTime("playing");
+			return true;
+		}
+		findCueIndexAtMs(timeMs, leadInAllowanceMs = 80) {
+			let low = 0;
+			let high = this.cues.length - 1;
+			while (low <= high) {
+				const mid = low + high >>> 1;
+				const cue = this.cues[mid];
+				const cueStart = cue.startMs;
+				const cueEnd = cue.startMs + cue.durationMs;
+				if (timeMs < cueStart - leadInAllowanceMs) high = mid - 1;
+				else if (timeMs > cueEnd) low = mid + 1;
+				else return mid;
+			}
+			return -1;
+		}
+		syncToVideoTime(mode = "timeupdate") {
+			const video = this.videoHandler.video;
+			if (!video || !this.activeUrl) return;
+			if (mode === "pause" || mode === "waiting" || mode === "ended" || video.paused || video.ended) {
+				this.cancelCurrentUtterance();
+				return;
+			}
+			if (this.cues.length === 0) return;
+			const lipSyncSettings = this.getLipSyncSettings();
+			const earlyLeadInAllowanceMs = lipSyncSettings.ttsLipSyncTolerance < 0 ? Math.min(600, Math.abs(lipSyncSettings.ttsLipSyncTolerance) * 10) : 80;
+			const currentMs = video.currentTime * 1e3;
+			let translationReady;
+			if (this.segmentedTranslator) {
+				const segMins = this.videoHandler.data?.translationSegmentMinutes;
+				this.segmentedTranslator.setSegmentDurationMinutes(segMins);
+				translationReady = this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs);
+			}
+			let cueIndex = this.findCueIndexAtMs(currentMs, earlyLeadInAllowanceMs);
+			if (!this.cueBusy && this.activeCueIndex >= 0 && this.activeCueIndex + 1 < this.cues.length) {
+				const nextSequential = this.cues[this.activeCueIndex + 1];
+				const tailWindowMs = lipSyncSettings.ttsLipSyncTolerance > 0 ? 1e3 + lipSyncSettings.ttsLipSyncTolerance * 18 : 1200;
+				if (currentMs >= nextSequential.startMs - earlyLeadInAllowanceMs && currentMs <= nextSequential.startMs + nextSequential.durationMs + tailWindowMs) cueIndex = this.activeCueIndex + 1;
+			}
+			if (cueIndex === -1 || cueIndex === this.spokenCueIndex) return;
+			if (cueIndex === this.activeCueIndex && this.cueBusy) return;
+			if (mode === "timeupdate" && this.cueBusy) {
+				const busyElapsed = Date.now() - this.cueBusySinceMs;
+				if (this.speakingNow ? busyElapsed < 3e4 : busyElapsed < 5e3) {
+					this.preloadAroundIndex(cueIndex);
+					return;
+				}
+			}
+			const translator = this.segmentedTranslator;
+			if (translator && !translator.isCueTranslated(cueIndex)) {
+				translationReady?.then(() => {
+					if (translator === this.segmentedTranslator && translator.isCueTranslated(cueIndex) && this.boundVideo && !this.boundVideo.paused && !this.cueBusy) this.syncToVideoTime("timeupdate");
+				});
+				return;
+			}
+			const cue = this.cues[cueIndex];
+			if (!hasSpeakableText(cue.text)) return;
+			const nextCue = cueIndex + 1 < this.cues.length ? this.cues[cueIndex + 1] : void 0;
+			const slotEndMs = nextCue ? Math.max(cue.startMs + cue.durationMs, nextCue.startMs) : cue.startMs + Math.max(cue.durationMs, 2500);
+			const slotDurationMs = Math.max(500, slotEndMs - cue.startMs);
+			const elapsedInCueMs = Math.max(0, currentMs - cue.startMs);
+			if (!lipSyncSettings.ttsAdaptiveSpeed && elapsedInCueMs > slotDurationMs * .92 && slotDurationMs > 900) return;
+			this.cancelCurrentUtterance();
+			this.activeCueIndex = cueIndex;
+			this.cueBusy = true;
+			this.cueBusySinceMs = Date.now();
+			this.preloadAroundIndex(cueIndex + 1);
+			const acousticDescriptor = this.acousticDetector.detectCurrentVoiceDescriptor(cue.speakerId);
+			const resolvedSpeakerId = acousticDescriptor || cue.speakerId || "male:0:0";
+			if (acousticDescriptor) cue.speakerId = acousticDescriptor;
+			const effectiveDurationMs = Math.max(400, slotEndMs - Math.max(cue.startMs, currentMs));
+			const abortController = new AbortController();
+			this.cueAbortController = abortController;
+			speakCueWithBidirectionalFallback({
+				text: cue.text,
+				targetLang: this.targetLang,
+				speakerId: resolvedSpeakerId,
+				preferEngine: this.preferEngine,
+				durationMs: effectiveDurationMs,
+				videoPlaybackRate: this.userPlaybackRate,
+				volume: this.storedVolume,
+				lipSyncSettings,
+				audioContext: this.videoHandler.getAudioContext(),
+				signal: abortController.signal,
+				onStart: (timingInfo) => {
+					if (this.cueAbortController === abortController) {
+						this.speakingNow = true;
+						if (lipSyncSettings.ttsSlowDownVideo && timingInfo.fallbackStage >= 2) this.applyInternalVideoPlaybackRate(timingInfo.recommendedVideoRate);
+						else this.restoreUserVideoPlaybackRate();
+					}
+				},
+				onEnd: () => {
+					if (this.cueAbortController === abortController) {
+						this.speakingNow = false;
+						this.cueBusy = false;
+						this.spokenCueIndex = cueIndex;
+						this.restoreUserVideoPlaybackRate();
+						if (this.activeUrl && this.boundVideo && !this.boundVideo.paused) this.syncToVideoTime("timeupdate");
+					}
+				}
+			}, this.activePlaybackRef).then((ok) => {
+				if (!ok && this.cueAbortController === abortController) {
+					this.speakingNow = false;
+					this.cueBusy = false;
+					this.restoreUserVideoPlaybackRate();
+				}
+			});
+		}
+		async exportSynthesizedTrackBlob(onProgress, signal) {
+			if (this.cues.length === 0) return null;
+			const chunks = [];
+			const total = this.cues.length;
+			for (let i = 0; i < total; i += 1) {
+				if (signal?.aborted) return null;
+				if (this.segmentedTranslator && !this.segmentedTranslator.isCueTranslated(i)) await this.segmentedTranslator.requireCueTranslation(i);
+				const cue = this.cues[i];
+				const synthesized = await synthesizeCueAudioWithBidirectionalFallback(cue.text, this.targetLang, cue.speakerId || "male:0:0", this.preferEngine, 1, signal);
+				if (synthesized?.audioBytes) chunks.push(synthesized.audioBytes);
+				onProgress?.(Math.round((i + 1) / total * 100));
+			}
+			if (chunks.length === 0) return null;
+			return new Blob(chunks, { type: "audio/mpeg" });
+		}
+		stop() {
+			this.cancelCurrentUtterance();
+			this.segmentedTranslator?.stop();
+			this.segmentedTranslator = null;
+			this.detachVideoListeners();
+			this.activeUrl = "";
+			this.resetCuePosition();
+			this.cues = [];
+		}
+	};
+	var controllerByVideoHandler = new WeakMap();
+	function getFreeLipSyncController(videoHandler) {
+		let ctrl = controllerByVideoHandler.get(videoHandler);
+		if (!ctrl) {
+			ctrl = new FreeLipSyncController(videoHandler);
+			controllerByVideoHandler.set(videoHandler, ctrl);
+		}
+		return ctrl;
+	}
 	// src/modules/fullscreen/helper.ts
 	var FullscreenHelper = class FullscreenHelper {
 		container;
@@ -14281,1698 +19151,6 @@ var vot = (function(exports) {
 			this.fullscreenChangeListeners.clear();
 		}
 	};
-	// src/modules/translateText/consts.ts
-	var TRANSLATE_TEXT_SERVICES = ["msedge", "yandexbrowser"];
-	var DEFAULT_TRANSLATION_SERVICE = "msedge";
-	var DETECT_SERVICES = [...TRANSLATE_TEXT_SERVICES, "rust-server"];
-	var DEFAULT_DETECT_SERVICE = "msedge";
-	var FOSWLY_TRANSLATE_URL = "https://translate-backend.transly.eu.cc/v2";
-	var DETECT_RUST_SERVER_URL = "https://rust-server-531j.onrender.com/detect";
-	var GOOGLE_GTX_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single";
-	var MSEDGE_AUTH_URL = "https://edge.microsoft.com/translate/auth";
-	var MSEDGE_TRANSLATE_URL = "https://api-edge.cognitive.microsofttranslator.com/translate";
-	var MYMEMORY_TRANSLATE_URL = "https://api.mymemory.translated.net/get";
-	// src/modules/translateText/service.ts
-	var SETTINGS_CACHE_TTL_MS = 5e3;
-	var IMMUTABLE_LOOKUP_CACHE_TTL_MS = Number.MAX_SAFE_INTEGER;
-	var EDGE_TOKEN_TTL_MS = 8 * 60 * 1e3;
-	var cachedEdgeToken = null;
-	var cachedEdgeTokenAt = 0;
-	function createCachedSetting(key, allowed, fallback) {
-		let value = null;
-		let cachedAt = 0;
-		return async () => {
-			const now = Date.now();
-			if (value && now - cachedAt < SETTINGS_CACHE_TTL_MS) return value;
-			const stored = await votStorage.get(key, fallback);
-			value = allowed.includes(stored) ? stored : fallback;
-			cachedAt = now;
-			return value;
-		};
-	}
-	var getTranslationService = createCachedSetting("translationService", TRANSLATE_TEXT_SERVICES, DEFAULT_TRANSLATION_SERVICE);
-	var getDetectService = createCachedSetting("detectService", DETECT_SERVICES, DEFAULT_DETECT_SERVICE);
-	var isFOSWLYError = (data) => Object.hasOwn(data, "error");
-	var GoogleFreeTranslateAPI = {
-		async translateSingle(text, fromLang, toLang) {
-			if (!String(text || "").trim()) return text;
-			try {
-				const sl = !fromLang || fromLang === "auto" ? "auto" : fromLang;
-				const tl = sanitizeTargetLang(toLang, "uk");
-				const params = new URLSearchParams({ client: "gtx", sl, tl, dt: "t", q: text });
-				const res = await GM_fetch(`${GOOGLE_GTX_TRANSLATE_URL}?${params.toString()}`, {
-					timeout: 5e3,
-					forceGmXhr: true,
-					responseCache: { ttlMs: IMMUTABLE_LOOKUP_CACHE_TTL_MS, cacheName: "vot-google-gtx-v1", allowStaleOnError: true }
-				});
-				if (!res.ok) return;
-				const data = await res.json();
-				if (!Array.isArray(data) || !Array.isArray(data[0])) return;
-				const translated = data[0].map((part) => Array.isArray(part) ? String(part[0] ?? "") : "").join("");
-				return translated || void 0;
-			} catch (err) {
-				logger_default.warn("[GoogleFreeTranslateAPI] failed:", toErrorMessage(err));
-				return;
-			}
-		},
-		async translateBatch(texts, fromLang, toLang) {
-			if (!texts.length) return [];
-			const SEPARATOR = "\n ||| \n";
-			const CHUNK_CHAR_LIMIT = 3600;
-			const results = [];
-			let batch = [];
-			let batchLen = 0;
-			const flushBatch = async (items) => {
-				if (!items.length) return true;
-				const joined = items.join(SEPARATOR);
-				const translatedJoined = await this.translateSingle(joined, fromLang, toLang);
-				if (!translatedJoined) return false;
-				const parts = translatedJoined.split(/\n?\s*\|\|\|\s*\n?/u);
-				if (parts.length === items.length) {
-					results.push(...parts.map((p) => p.trim()));
-					return true;
-				}
-				const singleTranslated = await Promise.all(items.map(async (item) => (await this.translateSingle(item, fromLang, toLang)) ?? item));
-				results.push(...singleTranslated);
-				return true;
-			};
-			for (const item of texts) {
-				if (batch.length > 0 && batchLen + item.length > CHUNK_CHAR_LIMIT) {
-					if (!await flushBatch(batch)) return;
-					batch = [];
-					batchLen = 0;
-				}
-				batch.push(item);
-				batchLen += item.length + SEPARATOR.length;
-			}
-			if (batch.length > 0 && !await flushBatch(batch)) return;
-			return results;
-		},
-		async detect(text) {
-			if (!String(text || "").trim()) return;
-			try {
-				const params = new URLSearchParams({ client: "gtx", sl: "auto", tl: "uk", dt: "t", q: String(text).slice(0, 350) });
-				const res = await GM_fetch(`${GOOGLE_GTX_TRANSLATE_URL}?${params.toString()}`, { timeout: 4e3, forceGmXhr: true });
-				if (!res.ok) return;
-				const data = await res.json();
-				if (Array.isArray(data) && typeof data[2] === "string" && data[2]) return data[2].toLowerCase().split(/[-_]/)[0];
-			} catch {}
-		}
-	};
-	var DirectEdgeTranslateAPI = {
-		async getToken() {
-			const now = Date.now();
-			if (cachedEdgeToken && now - cachedEdgeTokenAt < EDGE_TOKEN_TTL_MS) return cachedEdgeToken;
-			try {
-				const res = await GM_fetch(MSEDGE_AUTH_URL, { method: "GET", timeout: 4e3, forceGmXhr: true });
-				if (!res.ok) return;
-				const token = (await res.text()).trim();
-				if (!token) return;
-				cachedEdgeToken = token;
-				cachedEdgeTokenAt = now;
-				return token;
-			} catch {}
-		},
-		async translateBatch(texts, fromLang, toLang) {
-			if (!texts.length) return [];
-			const token = await this.getToken();
-			if (!token) return;
-			try {
-				const tl = sanitizeTargetLang(toLang, "uk");
-				const params = new URLSearchParams({ "api-version": "3.0", to: tl });
-				if (fromLang && fromLang !== "auto") params.set("from", fromLang);
-				const CHUNK_SIZE = 50;
-				const out = [];
-				for (let i = 0; i < texts.length; i += CHUNK_SIZE) {
-					const slice = texts.slice(i, i + CHUNK_SIZE);
-					const res = await GM_fetch(`${MSEDGE_TRANSLATE_URL}?${params.toString()}`, {
-						method: "POST",
-						forceGmXhr: true,
-						headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-						body: JSON.stringify(slice.map((t) => ({ Text: t }))),
-						timeout: 6e3
-					});
-					if (!res.ok) return;
-					const json = await res.json();
-					if (!Array.isArray(json)) return;
-					for (const item of json) {
-						const translatedText = item?.translations?.[0]?.text;
-						if (typeof translatedText !== "string") return;
-						out.push(translatedText);
-					}
-				}
-				return out;
-			} catch {}
-		}
-	};
-	var MyMemoryFreeAPI = {
-		async translateSingle(text, fromLang, toLang) {
-			if (!String(text || "").trim()) return text;
-			try {
-				const sl = !fromLang || fromLang === "auto" ? "en" : fromLang;
-				const tl = sanitizeTargetLang(toLang, "uk");
-				const params = new URLSearchParams({ q: String(text).slice(0, 480), langpair: `${sl}|${tl}` });
-				const res = await GM_fetch(`${MYMEMORY_TRANSLATE_URL}?${params.toString()}`, { timeout: 4500, forceGmXhr: true });
-				if (!res.ok) return;
-				const data = await res.json();
-				const translated = data?.responseData?.translatedText;
-				return typeof translated === "string" && translated.trim() ? translated : void 0;
-			} catch {}
-		}
-	};
-	var FOSWLYTranslateAPI = new class {
-		async request(path, opts = {}) {
-			try {
-				const data = await (await GM_fetch(`${FOSWLY_TRANSLATE_URL}${path}`, {
-					timeout: 3e3,
-					responseCache: { ttlMs: IMMUTABLE_LOOKUP_CACHE_TTL_MS, cacheName: "vot-foswly-api-v1", allowStaleOnError: true },
-					...opts
-				})).json();
-				if (isFOSWLYError(data)) throw new Error(data.error);
-				return data;
-			} catch (error) {
-				logger_default.error(`Failed to get data from FOSWLY Translate API, because ${toErrorMessage(error)}`);
-				return;
-			}
-		}
-		async translateMultiple(text, lang, service) {
-			const result = await this.request("/translate", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ text, lang, service })
-			});
-			return result ? result.translations : void 0;
-		}
-		async translate(text, lang, service) {
-			const result = await this.request(`/translate?${new URLSearchParams({ text, lang, service })}`);
-			return result ? result.translations[0] : void 0;
-		}
-		async detect(text, service) {
-			const result = await this.request(`/detect?${new URLSearchParams({ text, service })}`);
-			return result ? result.lang : void 0;
-		}
-	}();
-	var RustServerAPI = {
-		async detect(text) {
-			try {
-				return await (await GM_fetch(DETECT_RUST_SERVER_URL, {
-					method: "POST",
-					body: text,
-					timeout: 3e3,
-					responseCache: { ttlMs: IMMUTABLE_LOOKUP_CACHE_TTL_MS, cacheName: "vot-rust-detect-v1", allowStaleOnError: true }
-				})).text();
-			} catch (error) {
-				logger_default.error(`Error getting lang from text, because ${toErrorMessage(error)}`);
-				return;
-			}
-		}
-	};
-	async function translate(text, fromLang = "", toLang = "uk") {
-		const safeToLang = sanitizeTargetLang(toLang, "uk");
-		const normalizedFrom = fromLang ? String(fromLang).toLowerCase().split(/[-_]/)[0] : "";
-		if (normalizedFrom && safeToLang && normalizedFrom === safeToLang) return text;
-		const service = await getTranslationService();
-		const langPair = normalizedFrom && normalizedFrom !== "auto" && safeToLang ? `${normalizedFrom}-${safeToLang}` : safeToLang;
-		if (Array.isArray(text)) {
-			if (service === "msedge") {
-				const edgeDirect = await DirectEdgeTranslateAPI.translateBatch(text, normalizedFrom, safeToLang);
-				if (edgeDirect && edgeDirect.length === text.length) return edgeDirect;
-				const googleFallback = await GoogleFreeTranslateAPI.translateBatch(text, normalizedFrom, safeToLang);
-				if (googleFallback && googleFallback.length === text.length) return googleFallback;
-			} else {
-				const googleRes = await GoogleFreeTranslateAPI.translateBatch(text, normalizedFrom, safeToLang);
-				if (googleRes && googleRes.length === text.length) return googleRes;
-				const edgeFallback = await DirectEdgeTranslateAPI.translateBatch(text, normalizedFrom, safeToLang);
-				if (edgeFallback && edgeFallback.length === text.length) return edgeFallback;
-			}
-			const foswly = await FOSWLYTranslateAPI.translateMultiple(text, langPair, service === "msedge" ? "msedge" : service);
-			if (foswly && foswly.length === text.length) return foswly;
-			return text;
-		}
-		if (service === "msedge") {
-			const edgeBatch = await DirectEdgeTranslateAPI.translateBatch([text], normalizedFrom, safeToLang);
-			if (edgeBatch?.[0]) return edgeBatch[0];
-			const googleSingle = await GoogleFreeTranslateAPI.translateSingle(text, normalizedFrom, safeToLang);
-			if (googleSingle) return googleSingle;
-		} else {
-			const googleSingle = await GoogleFreeTranslateAPI.translateSingle(text, normalizedFrom, safeToLang);
-			if (googleSingle) return googleSingle;
-			const edgeBatch = await DirectEdgeTranslateAPI.translateBatch([text], normalizedFrom, safeToLang);
-			if (edgeBatch?.[0]) return edgeBatch[0];
-		}
-		const foswly = await FOSWLYTranslateAPI.translate(text, langPair, service === "msedge" ? "msedge" : service);
-		if (foswly) return foswly;
-		return (await MyMemoryFreeAPI.translateSingle(text, normalizedFrom, safeToLang)) ?? text;
-	}
-	async function detect(text) {
-		const googleDetected = await GoogleFreeTranslateAPI.detect(text);
-		if (googleDetected) return googleDetected;
-		const service = await getDetectService();
-		switch (service) {
-			case "yandexbrowser":
-			case "msedge":
-				return (await FOSWLYTranslateAPI.detect(text, service)) ?? (await RustServerAPI.detect(text)) ?? "en";
-			case "rust-server":
-				return (await RustServerAPI.detect(text)) ?? (await FOSWLYTranslateAPI.detect(text, "msedge")) ?? "en";
-			default:
-				return "en";
-		}
-	}
-	// src/modules/freePipeline/voices.ts
-	var LANGUAGE_VOICE_CONFIGS = {
-		uk: { bcp47: "uk-UA", edgeVoices: ["uk-UA-OstapNeural", "uk-UA-PolinaNeural"], edgeMaleVoices: ["uk-UA-OstapNeural"], edgeFemaleVoices: ["uk-UA-PolinaNeural"], chromeKeywords: ["Google українська", "Ukrainian", "Українська", "uk-UA"], charsPerSecond: 14.5 },
-		en: { bcp47: "en-US", edgeVoices: ["en-US-GuyNeural", "en-US-AriaNeural", "en-US-ChristopherNeural", "en-US-JennyNeural", "en-US-EricNeural", "en-US-MichelleNeural"], edgeMaleVoices: ["en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-EricNeural"], edgeFemaleVoices: ["en-US-AriaNeural", "en-US-JennyNeural", "en-US-MichelleNeural"], chromeKeywords: ["Google US English", "Google UK English Male", "Google UK English Female", "English"], charsPerSecond: 15.0 },
-		pl: { bcp47: "pl-PL", edgeVoices: ["pl-PL-MarekNeural", "pl-PL-ZofiaNeural"], edgeMaleVoices: ["pl-PL-MarekNeural"], edgeFemaleVoices: ["pl-PL-ZofiaNeural"], chromeKeywords: ["Google polski", "Polish", "pl-PL"], charsPerSecond: 14.5 },
-		de: { bcp47: "de-DE", edgeVoices: ["de-DE-ConradNeural", "de-DE-KatjaNeural", "de-DE-KillianNeural", "de-DE-AmalaNeural"], edgeMaleVoices: ["de-DE-ConradNeural", "de-DE-KillianNeural"], edgeFemaleVoices: ["de-DE-KatjaNeural", "de-DE-AmalaNeural"], chromeKeywords: ["Google Deutsch", "German", "de-DE"], charsPerSecond: 14.5 },
-		fr: { bcp47: "fr-FR", edgeVoices: ["fr-FR-HenriNeural", "fr-FR-DeniseNeural", "fr-FR-AlainNeural", "fr-FR-EloiseNeural"], edgeMaleVoices: ["fr-FR-HenriNeural", "fr-FR-AlainNeural"], edgeFemaleVoices: ["fr-FR-DeniseNeural", "fr-FR-EloiseNeural"], chromeKeywords: ["Google français", "French", "fr-FR"], charsPerSecond: 15.0 },
-		es: { bcp47: "es-ES", edgeVoices: ["es-ES-AlvaroNeural", "es-ES-ElviraNeural"], edgeMaleVoices: ["es-ES-AlvaroNeural"], edgeFemaleVoices: ["es-ES-ElviraNeural"], chromeKeywords: ["Google español", "Spanish", "es-ES"], charsPerSecond: 15.5 },
-		it: { bcp47: "it-IT", edgeVoices: ["it-IT-DiegoNeural", "it-IT-ElsaNeural", "it-IT-IsabellaNeural"], edgeMaleVoices: ["it-IT-DiegoNeural"], edgeFemaleVoices: ["it-IT-ElsaNeural", "it-IT-IsabellaNeural"], chromeKeywords: ["Google italiano", "Italian", "it-IT"], charsPerSecond: 15.0 },
-		pt: { bcp47: "pt-BR", edgeVoices: ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural"], edgeMaleVoices: ["pt-BR-AntonioNeural"], edgeFemaleVoices: ["pt-BR-FranciscaNeural"], chromeKeywords: ["Google português", "Portuguese", "pt-BR"], charsPerSecond: 15.0 },
-		cs: { bcp47: "cs-CZ", edgeVoices: ["cs-CZ-AntoninNeural", "cs-CZ-VlastaNeural"], edgeMaleVoices: ["cs-CZ-AntoninNeural"], edgeFemaleVoices: ["cs-CZ-VlastaNeural"], chromeKeywords: ["Google čeština", "Czech", "cs-CZ"], charsPerSecond: 14.2 },
-		sk: { bcp47: "sk-SK", edgeVoices: ["sk-SK-LukasNeural", "sk-SK-ViktoriaNeural"], edgeMaleVoices: ["sk-SK-LukasNeural"], edgeFemaleVoices: ["sk-SK-ViktoriaNeural"], chromeKeywords: ["Slovak", "sk-SK"], charsPerSecond: 14.2 },
-		bg: { bcp47: "bg-BG", edgeVoices: ["bg-BG-BorislavNeural", "bg-BG-KalinaNeural"], edgeMaleVoices: ["bg-BG-BorislavNeural"], edgeFemaleVoices: ["bg-BG-KalinaNeural"], chromeKeywords: ["Bulgarian", "bg-BG"], charsPerSecond: 14.2 },
-		ro: { bcp47: "ro-RO", edgeVoices: ["ro-RO-EmilNeural", "ro-RO-AlinaNeural"], edgeMaleVoices: ["ro-RO-EmilNeural"], edgeFemaleVoices: ["ro-RO-AlinaNeural"], chromeKeywords: ["Romanian", "ro-RO"], charsPerSecond: 14.8 },
-		hu: { bcp47: "hu-HU", edgeVoices: ["hu-HU-TamasNeural", "hu-HU-NoemiNeural"], edgeMaleVoices: ["hu-HU-TamasNeural"], edgeFemaleVoices: ["hu-HU-NoemiNeural"], chromeKeywords: ["Hungarian", "hu-HU"], charsPerSecond: 14.0 },
-		nl: { bcp47: "nl-NL", edgeVoices: ["nl-NL-MaartenNeural", "nl-NL-ColetteNeural"], edgeMaleVoices: ["nl-NL-MaartenNeural"], edgeFemaleVoices: ["nl-NL-ColetteNeural"], chromeKeywords: ["Google Nederlands", "Dutch", "nl-NL"], charsPerSecond: 14.8 },
-		sv: { bcp47: "sv-SE", edgeVoices: ["sv-SE-MattiasNeural", "sv-SE-SofieNeural"], edgeMaleVoices: ["sv-SE-MattiasNeural"], edgeFemaleVoices: ["sv-SE-SofieNeural"], chromeKeywords: ["Swedish", "sv-SE"], charsPerSecond: 14.5 },
-		da: { bcp47: "da-DK", edgeVoices: ["da-DK-JeppeNeural", "da-DK-ChristelNeural"], edgeMaleVoices: ["da-DK-JeppeNeural"], edgeFemaleVoices: ["da-DK-ChristelNeural"], chromeKeywords: ["Danish", "da-DK"], charsPerSecond: 14.5 },
-		fi: { bcp47: "fi-FI", edgeVoices: ["fi-FI-HarriNeural", "fi-FI-NooraNeural"], edgeMaleVoices: ["fi-FI-HarriNeural"], edgeFemaleVoices: ["fi-FI-NooraNeural"], chromeKeywords: ["Finnish", "fi-FI"], charsPerSecond: 13.8 },
-		no: { bcp47: "nb-NO", edgeVoices: ["nb-NO-FinnNeural", "nb-NO-PernilleNeural"], edgeMaleVoices: ["nb-NO-FinnNeural"], edgeFemaleVoices: ["nb-NO-PernilleNeural"], chromeKeywords: ["Norwegian", "nb-NO"], charsPerSecond: 14.5 },
-		el: { bcp47: "el-GR", edgeVoices: ["el-GR-NestorasNeural", "el-GR-AthinaNeural"], edgeMaleVoices: ["el-GR-NestorasNeural"], edgeFemaleVoices: ["el-GR-AthinaNeural"], chromeKeywords: ["Greek", "el-GR"], charsPerSecond: 14.5 },
-		tr: { bcp47: "tr-TR", edgeVoices: ["tr-TR-AhmetNeural", "tr-TR-EmelNeural"], edgeMaleVoices: ["tr-TR-AhmetNeural"], edgeFemaleVoices: ["tr-TR-EmelNeural"], chromeKeywords: ["Turkish", "tr-TR"], charsPerSecond: 14.5 },
-		zh: { bcp47: "zh-CN", edgeVoices: ["zh-CN-YunxiNeural", "zh-CN-XiaoxiaoNeural"], edgeMaleVoices: ["zh-CN-YunxiNeural"], edgeFemaleVoices: ["zh-CN-XiaoxiaoNeural"], chromeKeywords: ["Google 普通话", "Chinese", "zh-CN"], charsPerSecond: 6.2 },
-		ja: { bcp47: "ja-JP", edgeVoices: ["ja-JP-KeitaNeural", "ja-JP-NanamiNeural"], edgeMaleVoices: ["ja-JP-KeitaNeural"], edgeFemaleVoices: ["ja-JP-NanamiNeural"], chromeKeywords: ["Google 日本語", "Japanese", "ja-JP"], charsPerSecond: 7.5 },
-		ko: { bcp47: "ko-KR", edgeVoices: ["ko-KR-InJoonNeural", "ko-KR-SunHiNeural"], edgeMaleVoices: ["ko-KR-InJoonNeural"], edgeFemaleVoices: ["ko-KR-SunHiNeural"], chromeKeywords: ["Google 한국의", "Korean", "ko-KR"], charsPerSecond: 7.2 },
-		ar: { bcp47: "ar-SA", edgeVoices: ["ar-SA-HamedNeural", "ar-SA-ZariyahNeural"], edgeMaleVoices: ["ar-SA-HamedNeural"], edgeFemaleVoices: ["ar-SA-ZariyahNeural"], chromeKeywords: ["Arabic", "ar-SA"], charsPerSecond: 13.5 },
-		kk: { bcp47: "kk-KZ", edgeVoices: ["kk-KZ-DauletNeural", "kk-KZ-AigulNeural"], edgeMaleVoices: ["kk-KZ-DauletNeural"], edgeFemaleVoices: ["kk-KZ-AigulNeural"], chromeKeywords: ["Kazakh", "kk-KZ"], charsPerSecond: 14.0 },
-		hi: { bcp47: "hi-IN", edgeVoices: ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural"], edgeMaleVoices: ["hi-IN-MadhurNeural"], edgeFemaleVoices: ["hi-IN-SwaraNeural"], chromeKeywords: ["Google हिन्दी", "Hindi", "hi-IN"], charsPerSecond: 14.0 },
-		id: { bcp47: "id-ID", edgeVoices: ["id-ID-ArdiNeural", "id-ID-GadisNeural"], edgeMaleVoices: ["id-ID-ArdiNeural"], edgeFemaleVoices: ["id-ID-GadisNeural"], chromeKeywords: ["Google Bahasa Indonesia", "Indonesian", "id-ID"], charsPerSecond: 15.0 },
-		vi: { bcp47: "vi-VN", edgeVoices: ["vi-VN-NamMinhNeural", "vi-VN-HoaiMyNeural"], edgeMaleVoices: ["vi-VN-NamMinhNeural"], edgeFemaleVoices: ["vi-VN-HoaiMyNeural"], chromeKeywords: ["Vietnamese", "vi-VN"], charsPerSecond: 14.5 },
-		th: { bcp47: "th-TH", edgeVoices: ["th-TH-NiwatNeural", "th-TH-PremwadeeNeural"], edgeMaleVoices: ["th-TH-NiwatNeural"], edgeFemaleVoices: ["th-TH-PremwadeeNeural"], chromeKeywords: ["Thai", "th-TH"], charsPerSecond: 13.0 },
-		he: { bcp47: "he-IL", edgeVoices: ["he-IL-AvriNeural", "he-IL-HilaNeural"], edgeMaleVoices: ["he-IL-AvriNeural"], edgeFemaleVoices: ["he-IL-HilaNeural"], chromeKeywords: ["Hebrew", "he-IL"], charsPerSecond: 14.0 }
-	};
-	function getVoiceConfigForTargetLang(langCode) {
-		const safeLang = sanitizeTargetLang(langCode, "uk");
-		return LANGUAGE_VOICE_CONFIGS[safeLang] ?? LANGUAGE_VOICE_CONFIGS.uk;
-	}
-	function formatSpeakerDescriptor(gender, genderIndex, globalId = 0) {
-		const safeGender = gender === "female" ? "female" : "male";
-		const safeIdx = Math.max(0, Math.floor(genderIndex) || 0);
-		const safeGlobal = Math.max(0, Math.floor(globalId) || 0);
-		return `${safeGender}:${safeIdx}:${safeGlobal}`;
-	}
-	function parseSpeakerDescriptor(rawSpeakerId) {
-		if (typeof rawSpeakerId === "string" && rawSpeakerId.includes(":")) {
-			const parts = rawSpeakerId.split(":");
-			const gender = parts[0] === "female" || parts[0] === "f" ? "female" : "male";
-			const genderIndex = Math.max(0, Number.parseInt(parts[1] || "0", 10) || 0);
-			const globalId = Math.max(0, Number.parseInt(parts[2] || String(genderIndex), 10) || 0);
-			return { gender, genderIndex, globalId };
-		}
-		const num = Math.max(0, typeof rawSpeakerId === "number" ? Math.floor(rawSpeakerId) : Number.parseInt(String(rawSpeakerId || "0"), 10) || 0);
-		return { gender: num % 2 === 1 ? "female" : "male", genderIndex: Math.floor(num / 2), globalId: num };
-	}
-	function pickEdgeNeuralVoice(langCode, speakerIdOrIndex = 0) {
-		const config = getVoiceConfigForTargetLang(langCode);
-		const desc = parseSpeakerDescriptor(speakerIdOrIndex);
-		const pool = desc.gender === "female" ? config.edgeFemaleVoices : config.edgeMaleVoices;
-		if (pool && pool.length > 0) return pool[desc.genderIndex % pool.length];
-		return config.edgeVoices[desc.globalId % config.edgeVoices.length];
-	}
-	function getSpeakerTimbreProfile(speakerIdOrIndex, engine) {
-		const desc = parseSpeakerDescriptor(speakerIdOrIndex);
-		const variant = desc.genderIndex % 4;
-		if (engine === "edge") {
-			const edgeOffsetsSemitones = [0, 1.35, -1.35, 0.75];
-			const edgeWebSpeechPitches = [1.0, 1.09, 0.91, 1.05];
-			const eqFreqs = desc.gender === "male" ? [220, 1650, 180, 2400] : [2600, 3400, 420, 2900];
-			const eqGains = [0, 2.5, 3.0, 2.0];
-			const eqTypes = ["peaking", "peaking", "lowshelf", "highshelf"];
-			return { gender: desc.gender, genderIndex: desc.genderIndex, pitchSemitones: edgeOffsetsSemitones[variant], eqFrequencyHz: eqFreqs[variant], eqGainDb: eqGains[variant], eqType: eqTypes[variant], webSpeechPitch: edgeWebSpeechPitches[variant] };
-		}
-		if (desc.gender === "male") {
-			const maleSemitones = [-3.2, -2.1, -4.2, -2.7];
-			const maleEqFreqs = [210, 1550, 175, 1950];
-			const maleEqGains = [4.2, 2.8, 5.0, 3.2];
-			const maleEqTypes = ["lowshelf", "peaking", "lowshelf", "peaking"];
-			const maleWebPitches = [0.88, 0.94, 0.82, 0.91];
-			return { gender: "male", genderIndex: desc.genderIndex, pitchSemitones: maleSemitones[variant], eqFrequencyHz: maleEqFreqs[variant], eqGainDb: maleEqGains[variant], eqType: maleEqTypes[variant], webSpeechPitch: maleWebPitches[variant] };
-		}
-		const femaleSemitones = [0, 1.45, -1.25, 0.8];
-		const femaleEqFreqs = [2600, 3500, 380, 2950];
-		const femaleEqGains = [1.2, 3.0, 2.8, 2.2];
-		const femaleEqTypes = ["peaking", "highshelf", "lowshelf", "peaking"];
-		const femaleWebPitches = [1.0, 1.1, 0.92, 1.05];
-		return { gender: "female", genderIndex: desc.genderIndex, pitchSemitones: femaleSemitones[variant], eqFrequencyHz: femaleEqFreqs[variant], eqGainDb: femaleEqGains[variant], eqType: femaleEqTypes[variant], webSpeechPitch: femaleWebPitches[variant] };
-	}
-	function getMultiSpeakerPitch(speakerIdOrIndex, distinctVoicesCount) {
-		const profile = getSpeakerTimbreProfile(speakerIdOrIndex, "edge");
-		if (distinctVoicesCount > 1 && profile.genderIndex === 0) return 1.0;
-		return profile.webSpeechPitch;
-	}
-	var DEFAULT_LIP_SYNC_SETTINGS = {
-		ttsAdaptiveSpeed: true,
-		ttsSpeedUp: true,
-		ttsMaxSpeed: 130,
-		ttsSlowDownVideo: true,
-		ttsMinVideoSpeed: 85,
-		ttsLipSyncTolerance: 0
-	};
-	function normalizeLipSyncSettings(raw) {
-		return {
-			ttsAdaptiveSpeed: raw?.ttsAdaptiveSpeed ?? DEFAULT_LIP_SYNC_SETTINGS.ttsAdaptiveSpeed,
-			ttsSpeedUp: raw?.ttsSpeedUp ?? DEFAULT_LIP_SYNC_SETTINGS.ttsSpeedUp,
-			ttsMaxSpeed: Math.min(200, Math.max(100, Number.isFinite(raw?.ttsMaxSpeed) ? Number(raw.ttsMaxSpeed) : DEFAULT_LIP_SYNC_SETTINGS.ttsMaxSpeed)),
-			ttsSlowDownVideo: raw?.ttsSlowDownVideo ?? DEFAULT_LIP_SYNC_SETTINGS.ttsSlowDownVideo,
-			ttsMinVideoSpeed: Math.min(100, Math.max(50, Number.isFinite(raw?.ttsMinVideoSpeed) ? Number(raw.ttsMinVideoSpeed) : DEFAULT_LIP_SYNC_SETTINGS.ttsMinVideoSpeed)),
-			ttsLipSyncTolerance: Math.min(50, Math.max(-50, Number.isFinite(raw?.ttsLipSyncTolerance) ? Number(raw.ttsLipSyncTolerance) : DEFAULT_LIP_SYNC_SETTINGS.ttsLipSyncTolerance))
-		};
-	}
-	function computeLipSyncPlaybackPlan(options) {
-		const cfg = normalizeLipSyncSettings(options.lipSyncSettings);
-		const safeBaseVideoRate = Math.min(4.0, Math.max(0.25, Number.isFinite(options.baseVideoPlaybackRate) && options.baseVideoPlaybackRate > 0 ? options.baseVideoPlaybackRate : 1.0));
-		const rawSlotSec = Math.max(0.35, options.slotDurationMs / 1e3);
-		const baseSlotRealTimeSec = rawSlotSec / safeBaseVideoRate;
-		const naturalSec = Math.max(0.2, options.naturalAudioDurationSec);
-		const maxAllowedMultiplier = cfg.ttsSpeedUp || cfg.ttsAdaptiveSpeed ? Math.max(1.0, cfg.ttsMaxSpeed / 100) : 1.0;
-		const requiredMultiplierForExactSlot = naturalSec / baseSlotRealTimeSec;
-		if (requiredMultiplierForExactSlot <= maxAllowedMultiplier) {
-			let stage1Multiplier = 1.0;
-			if (requiredMultiplierForExactSlot > 1.0) {
-				stage1Multiplier = cfg.ttsAdaptiveSpeed || cfg.ttsSpeedUp ? requiredMultiplierForExactSlot : 1.0;
-			} else if (cfg.ttsAdaptiveSpeed && requiredMultiplierForExactSlot < 0.85) {
-				stage1Multiplier = Math.max(0.92, requiredMultiplierForExactSlot);
-			}
-			const ttsRate = Math.min(2.5, Math.max(0.5, safeBaseVideoRate * stage1Multiplier));
-			const effectiveDurationSec = naturalSec / ttsRate;
-			if (effectiveDurationSec <= baseSlotRealTimeSec + 0.02) {
-				return { ttsRate: Number(ttsRate.toFixed(3)), recommendedVideoRate: Number(safeBaseVideoRate.toFixed(3)), effectiveDurationSec: Number(effectiveDurationSec.toFixed(3)), fallbackStage: 1, leadInMs: 0, allowedTailMs: 0 };
-			}
-		}
-		let ttsMultiplier = maxAllowedMultiplier;
-		let ttsRate = Math.min(2.5, Math.max(0.5, safeBaseVideoRate * ttsMultiplier));
-		let effectiveDurationSec = naturalSec / ttsRate;
-		const minVideoRateRatio = cfg.ttsSlowDownVideo ? Math.min(1.0, Math.max(0.5, cfg.ttsMinVideoSpeed / 100)) : 1.0;
-		const minAllowedVideoRate = safeBaseVideoRate * minVideoRateRatio;
-		const idealVideoRateForExactMatch = rawSlotSec / effectiveDurationSec;
-		if (cfg.ttsSlowDownVideo && idealVideoRateForExactMatch >= minAllowedVideoRate) {
-			const recommendedVideoRate = Math.min(safeBaseVideoRate, idealVideoRateForExactMatch);
-			return { ttsRate: Number(ttsRate.toFixed(3)), recommendedVideoRate: Number(recommendedVideoRate.toFixed(3)), effectiveDurationSec: Number(effectiveDurationSec.toFixed(3)), fallbackStage: 2, leadInMs: 0, allowedTailMs: 0 };
-		}
-		const recommendedVideoRate = cfg.ttsSlowDownVideo ? minAllowedVideoRate : safeBaseVideoRate;
-		const stretchedVideoSlotSec = rawSlotSec / recommendedVideoRate;
-		const residualOverflowSec = Math.max(0, effectiveDurationSec - stretchedVideoSlotSec);
-		const tol = cfg.ttsLipSyncTolerance;
-		let leadInMs = 0, allowedTailMs = 0;
-		if (tol < 0) {
-			const absRatio = Math.abs(tol) / 100;
-			leadInMs = Math.round(Math.min(800, residualOverflowSec * 1e3 * 0.5, absRatio * 1200));
-			const extraSpeedFactor = 1 + absRatio * 0.35;
-			const neededExtra = naturalSec / Math.max(0.25, stretchedVideoSlotSec + leadInMs / 1e3) / safeBaseVideoRate;
-			ttsMultiplier = Math.min(maxAllowedMultiplier * extraSpeedFactor, Math.max(maxAllowedMultiplier, neededExtra));
-			ttsRate = Math.min(2.5, Math.max(0.5, safeBaseVideoRate * ttsMultiplier));
-			effectiveDurationSec = naturalSec / ttsRate;
-		} else {
-			const posRatio = Math.max(0.1, tol / 100);
-			allowedTailMs = Math.round(Math.min(1800, Math.max(residualOverflowSec * 1e3, rawSlotSec * 1e3 * posRatio)));
-		}
-		return { ttsRate: Number(ttsRate.toFixed(3)), recommendedVideoRate: Number(recommendedVideoRate.toFixed(3)), effectiveDurationSec: Number(effectiveDurationSec.toFixed(3)), fallbackStage: 3, leadInMs, allowedTailMs };
-	}
-	function computeLipSyncSpeechRate(text, durationMs, videoPlaybackRate, targetLang, lipSyncSettings) {
-		const cleanLength = String(text || "").replace(/\s+/gu, " ").trim().length;
-		const config = getVoiceConfigForTargetLang(targetLang);
-		const estimatedDurationSec = Math.max(0.35, cleanLength / config.charsPerSecond);
-		return computeLipSyncPlaybackPlan({ naturalAudioDurationSec: estimatedDurationSec, slotDurationMs: durationMs, baseVideoPlaybackRate: videoPlaybackRate, lipSyncSettings }).ttsRate;
-	}
-	function timeStretchAudioBufferWsola(ctx, inputBuffer, tempoFactor) {
-		const safeTempo = Math.min(2.4, Math.max(0.45, tempoFactor));
-		if (Math.abs(safeTempo - 1.0) < 0.025) return inputBuffer;
-		const sampleRate = inputBuffer.sampleRate;
-		const numChannels = inputBuffer.numberOfChannels;
-		const inLength = inputBuffer.length;
-		const outLength = Math.max(128, Math.round(inLength / safeTempo));
-		const windowSize = Math.max(256, Math.round(sampleRate * 0.024));
-		const halfWindow = windowSize >> 1;
-		const searchRadius = Math.max(32, Math.round(sampleRate * 0.008));
-		const hann = new Float32Array(windowSize);
-		for (let i = 0; i < windowSize; i++) hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (windowSize - 1)));
-		const outputBuffer = ctx.createBuffer(numChannels, outLength, sampleRate);
-		for (let ch = 0; ch < numChannels; ch++) {
-			const inData = inputBuffer.getChannelData(ch);
-			const outData = outputBuffer.getChannelData(ch);
-			const normData = new Float32Array(outLength);
-			let outPos = 0, inPos = 0;
-			while (outPos + windowSize < outLength) {
-				const expectedInPos = Math.round(outPos * safeTempo);
-				let bestOffset = 0;
-				if (outPos > 0 && expectedInPos + windowSize + searchRadius < inLength) {
-					let bestCorr = -Infinity;
-					const minShift = Math.max(-searchRadius, -expectedInPos);
-					const maxShift = Math.min(searchRadius, inLength - windowSize - expectedInPos);
-					for (let shift = minShift; shift <= maxShift; shift += 4) {
-						const candStart = expectedInPos + shift;
-						let corr = 0;
-						for (let k = 0; k < halfWindow; k += 4) corr += outData[outPos + k] * inData[candStart + k];
-						if (corr > bestCorr) { bestCorr = corr; bestOffset = shift; }
-					}
-				}
-				inPos = Math.min(Math.max(0, expectedInPos + bestOffset), Math.max(0, inLength - windowSize));
-				for (let i = 0; i < windowSize; i++) {
-					const w = hann[i];
-					outData[outPos + i] += inData[inPos + i] * w;
-					normData[outPos + i] += w;
-				}
-				outPos += halfWindow;
-			}
-			for (let i = 0; i < outLength; i++) {
-				if (normData[i] > 1e-4) outData[i] /= normData[i];
-				else if (i < inLength) outData[i] = inData[Math.min(inLength - 1, Math.round(i * safeTempo))];
-			}
-		}
-		return outputBuffer;
-	}
-	function base64ToUint8Array(base64) {
-		try {
-			const cleaned = String(base64 || "").replace(/[\r\n\s]/g, "");
-			const binary = atob(cleaned);
-			if (binary.length <= 64) return null;
-			const bytes = new Uint8Array(binary.length);
-			for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-			return bytes;
-		} catch { return null; }
-	}
-	function uint8ArrayToBase64(bytes) {
-		let binary = "";
-		const chunkSize = 0x8000;
-		for (let i = 0; i < bytes.length; i += chunkSize) {
-			binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-		}
-		return btoa(binary);
-	}
-	function extractMp3BytesFromGoogleBatchExecute(rawResponseText) {
-		if (!rawResponseText || !rawResponseText.includes("jQ1olc")) return null;
-		for (const line of String(rawResponseText).split(/\r?\n/)) {
-			const trimmed = line.trim();
-			if (!trimmed.startsWith("[[")) continue;
-			try {
-				const parsed = JSON.parse(trimmed);
-				if (!Array.isArray(parsed)) continue;
-				for (const entry of parsed) {
-					if (Array.isArray(entry) && entry[0] === "wrb.fr" && entry[1] === "jQ1olc" && typeof entry[2] === "string") {
-						const inner = JSON.parse(entry[2]);
-						if (Array.isArray(inner) && typeof inner[0] === "string" && inner[0]) {
-							const decoded = base64ToUint8Array(inner[0]);
-							if (decoded) return decoded;
-						}
-					}
-				}
-			} catch {}
-		}
-		const regexMatch = /"jQ1olc"\s*,\s*"\[\s*\\"([A-Za-z0-9+/=_\\-]+)\\"/u.exec(rawResponseText);
-		if (regexMatch?.[1]) {
-			return base64ToUint8Array(regexMatch[1].replaceAll("\\u003d", "="));
-		}
-		return null;
-	}
-	function isEdgeVoice(voice) {
-		const name = (voice.name || "").toLowerCase();
-		const uri = (voice.voiceURI || "").toLowerCase();
-		return name.includes("microsoft") || name.includes("natural") || uri.includes("microsoft") || uri.includes("edge");
-	}
-	function isChromeGoogleVoice(voice) {
-		const name = (voice.name || "").toLowerCase();
-		const uri = (voice.voiceURI || "").toLowerCase();
-		return name.includes("google") || uri.includes("google") || uri.includes("chrome");
-	}
-	var KNOWN_MALE_VOICE_KEYWORDS = ["ostap","guy","christopher","eric","marek","conrad","killian","henri","alain","alvaro","diego","antonio","antonin","lukas","borislav","emil","tamas","maarten","mattias","jeppe","harri","finn","nestoras","ahmet","yunxi","keita","injoon","hamed","daulet","madhur","ardi","namminh","niwat","avri","male","david","mark","george","daniel","james","richard","pavel","stefan","anatol"];
-	var KNOWN_FEMALE_VOICE_KEYWORDS = ["polina","aria","jenny","michelle","zofia","katja","amala","denise","eloise","elvira","elsa","isabella","francisca","vlasta","viktoria","kalina","alina","noemi","colette","sofie","christel","noora","pernille","athina","emel","xiaoxiao","nanami","sunhi","zariyah","aigul","swara","gadis","hoaimy","premwadee","hila","female","zira","hazel","susan","helena","irina","natalia","lesya"];
-	function detectWebSpeechVoiceGender(voice) {
-		const label = `${voice.name || ""} ${voice.voiceURI || ""}`.toLowerCase();
-		if (KNOWN_FEMALE_VOICE_KEYWORDS.some((kw) => label.includes(kw))) return "female";
-		if (KNOWN_MALE_VOICE_KEYWORDS.some((kw) => label.includes(kw))) return "male";
-		return null;
-	}
-	function pickGenderMatchedWebSpeechVoice(pool, speakerId) {
-		const desc = parseSpeakerDescriptor(speakerId);
-		const genderMatched = pool.filter((v) => detectWebSpeechVoiceGender(v) === desc.gender);
-		if (genderMatched.length > 0) return genderMatched[desc.genderIndex % genderMatched.length];
-		return pool[desc.globalId % pool.length];
-	}
-	function voiceMatchesLang(voice, targetLang) {
-		const safeLang = sanitizeTargetLang(targetLang, "uk").toLowerCase();
-		const voiceLang = (voice.lang || "").toLowerCase().replace("_", "-");
-		if (!voiceLang || voiceLang.startsWith("ru")) return false;
-		return voiceLang === safeLang || voiceLang.startsWith(`${safeLang}-`);
-	}
-	var cachedWebSpeechVoices = [];
-	var voicesLoadedPromise = null;
-	var synthesizedAudioCache = new Map();
-	var synthesizedAudioInFlight = new Map();
-	var directPageEdgeWsFailed = typeof navigator !== "undefined" && /Chrome\//i.test(navigator.userAgent) && !/Edg\//i.test(navigator.userAgent);
-	function getSynthCacheKey(text, targetLang, speakerId, preferEngine) {
-		const desc = parseSpeakerDescriptor(speakerId);
-		return `${preferEngine}|${targetLang}|${desc.gender}:${desc.genderIndex}|${String(text || "").trim()}`;
-	}
-	function setSynthCache(key, value) {
-		synthesizedAudioCache.set(key, value);
-		while (synthesizedAudioCache.size > 80) {
-			const oldest = synthesizedAudioCache.keys().next().value;
-			if (typeof oldest !== "string") break;
-			synthesizedAudioCache.delete(oldest);
-		}
-	}
-	async function ensureWebSpeechVoices() {
-		if (typeof globalThis.speechSynthesis === "undefined") return [];
-		const immediate = globalThis.speechSynthesis.getVoices();
-		if (immediate.length > 0) {
-			cachedWebSpeechVoices = immediate.filter((v) => !(v.lang || "").toLowerCase().startsWith("ru"));
-			return cachedWebSpeechVoices;
-		}
-		if (voicesLoadedPromise) return voicesLoadedPromise;
-		voicesLoadedPromise = new Promise((resolve) => {
-			let settled = false;
-			const finish = () => {
-				if (settled) return;
-				settled = true;
-				const list = globalThis.speechSynthesis?.getVoices?.() ?? [];
-				cachedWebSpeechVoices = list.filter((v) => !(v.lang || "").toLowerCase().startsWith("ru"));
-				resolve(cachedWebSpeechVoices);
-			};
-			try { globalThis.speechSynthesis.addEventListener("voiceschanged", finish, { once: true }); } catch {}
-			setTimeout(finish, 450);
-		});
-		return voicesLoadedPromise;
-	}
-	async function hasNativeWebSpeechVoiceForLang(targetLang) {
-		const voices = await ensureWebSpeechVoices();
-		const safeLang = sanitizeTargetLang(targetLang, "uk");
-		return voices.some((v) => voiceMatchesLang(v, safeLang));
-	}
-	function selectWebSpeechVoicePool(voices, targetLang, preferEngine) {
-		const matching = voices.filter((v) => voiceMatchesLang(v, targetLang));
-		const edgeVoices = matching.filter(isEdgeVoice).sort((a, b) => (a.name.toLowerCase().includes("natural") ? 0 : 1) - (b.name.toLowerCase().includes("natural") ? 0 : 1));
-		const chromeVoices = matching.filter(isChromeGoogleVoice);
-		const otherVoices = matching.filter((v) => !isEdgeVoice(v) && !isChromeGoogleVoice(v));
-		if (preferEngine === "edge") {
-			const primaryPool = edgeVoices.length > 0 ? edgeVoices : chromeVoices.length > 0 ? chromeVoices : otherVoices;
-			const fallbackPool = edgeVoices.length > 0 && chromeVoices.length > 0 ? chromeVoices : otherVoices.length > 0 ? otherVoices : primaryPool;
-			return { primaryPool, fallbackPool };
-		}
-		const primaryPool = chromeVoices.length > 0 ? chromeVoices : edgeVoices.length > 0 ? edgeVoices : otherVoices;
-		const fallbackPool = chromeVoices.length > 0 && edgeVoices.length > 0 ? edgeVoices : otherVoices.length > 0 ? otherVoices : primaryPool;
-		return { primaryPool, fallbackPool };
-	}
-	function splitTextIntoTtsChunks(text, maxChars = 175) {
-		const cleaned = String(text || "").replace(/\s+/gu, " ").trim();
-		if (!cleaned) return [];
-		if (cleaned.length <= maxChars) return [cleaned];
-		const chunks = [];
-		let remaining = cleaned;
-		while (remaining.length > maxChars) {
-			let splitIdx = -1;
-			const slice = remaining.slice(0, maxChars + 1);
-			for (let i = slice.length - 1; i >= Math.floor(maxChars * 0.45); i--) {
-				if (/[.!?…]/u.test(slice[i]) && (i + 1 === slice.length || slice[i + 1] === " ")) { splitIdx = i + 1; break; }
-			}
-			if (splitIdx === -1) {
-				for (let i = slice.length - 1; i >= Math.floor(maxChars * 0.45); i--) {
-					if (/[,;:—–-]/u.test(slice[i]) && (i + 1 === slice.length || slice[i + 1] === " ")) { splitIdx = i + 1; break; }
-				}
-			}
-			if (splitIdx === -1) splitIdx = slice.lastIndexOf(" ");
-			if (splitIdx <= 0) splitIdx = maxChars;
-			const part = remaining.slice(0, splitIdx).trim();
-			if (part) chunks.push(part);
-			remaining = remaining.slice(splitIdx).trim();
-		}
-		if (remaining) chunks.push(remaining);
-		return chunks;
-	}
-	async function requestExtensionBackgroundTts(payload, signal) {
-		if (typeof globalThis.window === "undefined" || typeof globalThis.CustomEvent === "undefined") return null;
-		if (globalThis.__VOT_EXT_BG_BRIDGE__ !== true) return null;
-		const reqId = `vot_tts_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
-		return await new Promise((resolve) => {
-			let settled = false;
-			const finish = (bytes) => {
-				if (settled) return;
-				settled = true;
-				clearTimeout(timer);
-				globalThis.window.removeEventListener("vot-ext-tts-response", onResponse);
-				resolve(bytes);
-			};
-			const onResponse = (event) => {
-				const detail = event?.detail;
-				if (!detail || detail.reqId !== reqId) return;
-				if (detail.ok && typeof detail.base64 === "string" && detail.base64) {
-					finish(base64ToUint8Array(detail.base64));
-					return;
-				}
-				finish(null);
-			};
-			const timer = setTimeout(() => finish(null), 3500);
-			signal?.addEventListener("abort", () => finish(null), { once: true });
-			globalThis.window.addEventListener("vot-ext-tts-response", onResponse);
-			globalThis.window.dispatchEvent(new CustomEvent("vot-ext-tts-request", { detail: { reqId, ...payload } }));
-		});
-	}
-	async function synthesizeEdgeNeuralAudio(text, targetLang, speakerId = 0, speechRate = 1.0, signal) {
-		if (!String(text || "").trim()) return null;
-		const safeLang = sanitizeTargetLang(targetLang, "uk");
-		const bgBytes = await requestExtensionBackgroundTts({ engine: "edge", text, targetLang: safeLang, speakerId, speechRate }, signal);
-		if (bgBytes) return bgBytes;
-		if (directPageEdgeWsFailed || typeof WebSocket === "undefined") return null;
-		const config = getVoiceConfigForTargetLang(safeLang);
-		const voiceName = pickEdgeNeuralVoice(safeLang, speakerId);
-		const desc = parseSpeakerDescriptor(speakerId);
-		const pitchOffsetsHz = ["+0Hz", "+14Hz", "-14Hz", "+7Hz"];
-		const pitchStr = pitchOffsetsHz[desc.genderIndex % pitchOffsetsHz.length];
-		const ratePercent = Math.round((Math.min(1.5, Math.max(0.75, speechRate)) - 1) * 100);
-		const rateStr = ratePercent >= 0 ? `+${ratePercent}%` : `${ratePercent}%`;
-		const requestId = globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID().replaceAll("-", "") : `${Date.now()}abcdef123456`;
-		try {
-			let ticks = Math.floor(Date.now() / 1e3) + 11644473600;
-			ticks -= ticks % 300;
-			const strToHash = `${(ticks * 1e7).toFixed(0)}6A5AA1D4EAFF4E9FB37E23D68491D6F4`;
-			const hashBuffer = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(strToHash));
-			const secMsGec = Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-			const wsUrl = `wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1?Ocp-Apim-Subscription-Key=6A5AA1D4EAFF4E9FB37E23D68491D6F4&Sec-MS-GEC=${secMsGec}&Sec-MS-GEC-Version=1-155.0.4283.45&ConnectionId=${requestId}`;
-			return await new Promise((resolve) => {
-				const audioChunks = [];
-				let settled = false;
-				const ws = new WebSocket(wsUrl);
-				ws.binaryType = "arraybuffer";
-				const finish = (result, markBlocked = false) => {
-					if (settled) return;
-					settled = true;
-					if (markBlocked && !result) directPageEdgeWsFailed = true;
-					clearTimeout(timeoutId);
-					try { ws.close(); } catch {}
-					resolve(result);
-				};
-				const timeoutId = setTimeout(() => finish(null, true), 1500);
-				signal?.addEventListener("abort", () => finish(null, false), { once: true });
-				ws.onopen = () => {
-					ws.send(`X-Timestamp:${new Date().toUTCString()}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n` + JSON.stringify({ context: { synthesis: { audio: { metadataoptions: { sentenceBoundaryEnabled: "false", wordBoundaryEnabled: "false" }, outputFormat: "audio-24khz-48kbitrate-mono-mp3" } } } }));
-					const escaped = String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
-					const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${config.bcp47}'><voice name='${voiceName}'><prosody pitch='${pitchStr}' rate='${rateStr}' volume='+0%'>${escaped}</prosody></voice></speak>`;
-					ws.send(`X-RequestId:${requestId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${new Date().toUTCString()}Z\r\nPath:ssml\r\n\r\n${ssml}`);
-				};
-				ws.onmessage = (event) => {
-					if (typeof event.data === "string") {
-						if (event.data.includes("Path:turn.end")) {
-							if (!audioChunks.length) return finish(null, true);
-							const totalLen = audioChunks.reduce((acc, c) => acc + c.byteLength, 0);
-							const merged = new Uint8Array(totalLen);
-							let offset = 0;
-							for (const chunk of audioChunks) { merged.set(chunk, offset); offset += chunk.byteLength; }
-							finish(merged, false);
-						}
-					} else if (event.data instanceof ArrayBuffer && event.data.byteLength > 2) {
-						const view = new DataView(event.data);
-						const headerLen = view.getUint16(0, false);
-						const audioOffset = 2 + headerLen;
-						if (event.data.byteLength > audioOffset) {
-							const headerText = new TextDecoder().decode(new Uint8Array(event.data, 2, headerLen));
-							if (headerText.includes("Path:audio")) audioChunks.push(new Uint8Array(event.data.slice(audioOffset)));
-						}
-					}
-				};
-				ws.onerror = () => finish(null, true);
-				ws.onclose = () => { if (!settled) finish(audioChunks.length ? audioChunks[0] : null, !audioChunks.length); };
-			});
-		} catch { directPageEdgeWsFailed = true; return null; }
-	}
-	async function fetchGoogleBatchExecuteTtsChunk(chunkText, safeLang, signal) {
-		try {
-			const rpcUrl = "https://translate.google.com/_/TranslateWebserverUi/data/batchexecute?rpcids=jQ1olc&bl=boq_translate-webserver_20240115.08_p0&hl=uk&soc-app=1&soc-platform=1&soc-device=1&_reqid=106543&rt=c";
-			const rpcPayload = [[["jQ1olc", JSON.stringify([chunkText, safeLang, null, "null"]), null, "generic"]]];
-			const body = `f.req=${encodeURIComponent(JSON.stringify(rpcPayload))}&`;
-			const res = await GM_fetch(rpcUrl, {
-				method: "POST",
-				headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-				body,
-				timeout: 4500,
-				signal,
-				forceGmXhr: true
-			});
-			if (!res.ok) return null;
-			const text = await res.text();
-			return extractMp3BytesFromGoogleBatchExecute(text);
-		} catch { return null; }
-	}
-	async function fetchSingleChromeGoogleTtsChunk(chunkText, safeLang, speakerId = 0, signal) {
-		const bgBytes = await requestExtensionBackgroundTts({ engine: "chrome", text: chunkText, targetLang: safeLang, speakerId, speechRate: 1.0 }, signal);
-		if (bgBytes) return bgBytes;
-		const batchBytes = await fetchGoogleBatchExecuteTtsChunk(chunkText, safeLang, signal);
-		if (batchBytes) return batchBytes;
-		const urls = [
-			`https://translate.google.com/translate_tts?${new URLSearchParams({ ie: "UTF-8", q: chunkText, tl: safeLang, total: "1", idx: "0", textlen: String(chunkText.length), client: "tw-ob", prev: "input", ttsspeed: "1" }).toString()}`,
-			`https://translate.google.com/translate_tts?${new URLSearchParams({ ie: "UTF-8", tl: safeLang, client: "gtx", q: chunkText }).toString()}`,
-			`https://clients5.google.com/translate_tts?${new URLSearchParams({ ie: "UTF-8", client: "dict-chrome-ex", tl: safeLang, q: chunkText }).toString()}`
-		];
-		for (const url of urls) {
-			try {
-				const res = await GM_fetch(url, { timeout: 4500, signal, forceGmXhr: true });
-				if (!res.ok) continue;
-				const buf = await res.arrayBuffer();
-				if (buf.byteLength > 64) return new Uint8Array(buf);
-			} catch {}
-		}
-		return null;
-	}
-	async function synthesizeChromeGoogleAudio(text, targetLang, speakerId = 0, signal) {
-		if (!String(text || "").trim()) return null;
-		const safeLang = sanitizeTargetLang(targetLang, "uk");
-		const chunks = splitTextIntoTtsChunks(text, 175);
-		if (!chunks.length) return null;
-		try {
-			const buffers = await Promise.all(chunks.map((chunk) => fetchSingleChromeGoogleTtsChunk(chunk, safeLang, speakerId, signal)));
-			const valid = buffers.filter((b) => b !== null);
-			if (!valid.length) return null;
-			if (valid.length === 1) return valid[0];
-			const totalLength = valid.reduce((sum, b) => sum + b.byteLength, 0);
-			const merged = new Uint8Array(totalLength);
-			let offset = 0;
-			for (const buf of valid) { merged.set(chunk, offset); offset += buf.byteLength; }
-			return merged;
-		} catch { return null; }
-	}
-	async function synthesizeCueAudioWithBidirectionalFallback(text, targetLang, speakerId, preferEngine, speechRate = 1.0, signal) {
-		const safeLang = sanitizeTargetLang(targetLang, "uk");
-		const cacheKey = getSynthCacheKey(text, safeLang, speakerId, preferEngine);
-		const cached = synthesizedAudioCache.get(cacheKey);
-		if (cached) return cached;
-		const inflight = synthesizedAudioInFlight.get(cacheKey);
-		if (inflight && !signal) return await inflight;
-		const task = (async () => {
-			const isChromeBrowser = typeof navigator !== "undefined" && /Chrome\//i.test(navigator.userAgent) && !/Edg\//i.test(navigator.userAgent);
-			if (preferEngine === "edge" && !isChromeBrowser) {
-				const edgeBytes = await synthesizeEdgeNeuralAudio(text, safeLang, speakerId, 1.0, signal);
-				if (edgeBytes) { const res = { audioBytes: edgeBytes, engine: "edge" }; setSynthCache(cacheKey, res); return res; }
-			}
-			const chromeBytes = await synthesizeChromeGoogleAudio(text, safeLang, speakerId, signal);
-			if (chromeBytes) { const res = { audioBytes: chromeBytes, engine: "chrome" }; setSynthCache(cacheKey, res); return res; }
-			const edgeBytes = await synthesizeEdgeNeuralAudio(text, safeLang, speakerId, 1.0, signal);
-			if (edgeBytes) { const res = { audioBytes: edgeBytes, engine: "edge" }; setSynthCache(cacheKey, res); return res; }
-			return null;
-		})();
-		if (!signal) synthesizedAudioInFlight.set(cacheKey, task);
-		try { return await task; } finally { if (synthesizedAudioInFlight.get(cacheKey) === task) synthesizedAudioInFlight.delete(cacheKey); }
-	}
-	function prefetchCueAudio(text, targetLang, speakerId, preferEngine) {
-		if (!String(text || "").trim()) return;
-		const safeLang = sanitizeTargetLang(targetLang, "uk");
-		const cacheKey = getSynthCacheKey(text, safeLang, speakerId, preferEngine);
-		if (synthesizedAudioCache.has(cacheKey) || synthesizedAudioInFlight.has(cacheKey)) return;
-		synthesizeCueAudioWithBidirectionalFallback(text, safeLang, speakerId, preferEngine, 1.0).catch(() => void 0);
-	}
-	var sharedTtsAudioContext = null;
-	var unlockListenersInstalled = false;
-	function installAudioContextUnlockListeners() {
-		if (unlockListenersInstalled || typeof document === "undefined") return;
-		unlockListenersInstalled = true;
-		const unlock = () => {
-			if (sharedTtsAudioContext && sharedTtsAudioContext.state === "suspended") {
-				sharedTtsAudioContext.resume().catch(() => void 0);
-			}
-		};
-		document.addEventListener("pointerdown", unlock, { capture: true, passive: true });
-		document.addEventListener("click", unlock, { capture: true, passive: true });
-		document.addEventListener("keydown", unlock, { capture: true, passive: true });
-	}
-	function unlockFreeTtsAudioContext(provided) {
-		installAudioContextUnlockListeners();
-		const ctx = getOrCreateTtsAudioContext(provided);
-		if (ctx && ctx.state === "suspended") {
-			ctx.resume().catch(() => void 0);
-		}
-	}
-	function getOrCreateTtsAudioContext(provided) {
-		installAudioContextUnlockListeners();
-		if (provided && provided.state !== "closed") {
-			if (provided.state === "running" || !sharedTtsAudioContext) sharedTtsAudioContext = provided;
-		}
-		if (sharedTtsAudioContext && sharedTtsAudioContext.state !== "closed") return sharedTtsAudioContext;
-		const AudioCtx = globalThis.AudioContext ?? globalThis.webkitAudioContext;
-		if (!AudioCtx) return null;
-		try { sharedTtsAudioContext = new AudioCtx(); return sharedTtsAudioContext; } catch { return null; }
-	}
-	async function playAudioBytesWithWebAudioOrElement(audioBytes, engine, durationMs, videoPlaybackRate, lipSyncSettings, estimatedDurationSec, speakerId, volume, audioContext, signal, activePlaybackRef, onStart, onEnd) {
-		const timbre = getSpeakerTimbreProfile(speakerId, engine);
-		const ctx = getOrCreateTtsAudioContext(audioContext);
-		if (ctx) {
-			try {
-				if (ctx.state === "suspended") {
-					await Promise.race([ctx.resume().catch(() => void 0), new Promise((r) => setTimeout(r, 180))]);
-				}
-				if (ctx.state === "running") {
-					const copyBuffer = new ArrayBuffer(audioBytes.byteLength);
-					new Uint8Array(copyBuffer).set(audioBytes);
-					const decodedBuffer = await ctx.decodeAudioData(copyBuffer);
-					if (signal?.aborted) return false;
-					const exactPlan = computeLipSyncPlaybackPlan({
-						naturalAudioDurationSec: decodedBuffer.duration || estimatedDurationSec,
-						slotDurationMs: durationMs,
-						baseVideoPlaybackRate: videoPlaybackRate,
-						lipSyncSettings
-					});
-					const pitchRatio = Math.pow(2, timbre.pitchSemitones / 12);
-					const wsolaTempo = exactPlan.ttsRate / pitchRatio;
-					const processedBuffer = timeStretchAudioBufferWsola(ctx, decodedBuffer, wsolaTempo);
-					return await new Promise((resolve) => {
-						const source = ctx.createBufferSource();
-						const eqFilter = ctx.createBiquadFilter();
-						const gainNode = ctx.createGain();
-						source.buffer = processedBuffer;
-						source.playbackRate.value = pitchRatio;
-						eqFilter.type = timbre.eqType;
-						eqFilter.frequency.value = timbre.eqFrequencyHz;
-						eqFilter.gain.value = timbre.eqGainDb;
-						gainNode.gain.value = Math.min(9, Math.max(0, volume));
-						source.connect(eqFilter);
-						eqFilter.connect(gainNode);
-						gainNode.connect(ctx.destination);
-						let settled = false;
-						const cleanup = (ok) => {
-							if (settled) return;
-							settled = true;
-							try { source.disconnect(); eqFilter.disconnect(); gainNode.disconnect(); } catch {}
-							if (activePlaybackRef?.current?.stop === stopFn) activePlaybackRef.current = null;
-							onEnd?.();
-							resolve(ok);
-						};
-						const stopFn = () => { try { source.stop(); } catch {} cleanup(false); };
-						if (activePlaybackRef) activePlaybackRef.current = { stop: stopFn, setVolume: (nextVol) => { gainNode.gain.value = Math.min(9, Math.max(0, nextVol)); } };
-						signal?.addEventListener("abort", stopFn, { once: true });
-						source.onended = () => cleanup(true);
-						onStart?.(exactPlan);
-						source.start(0);
-					});
-				}
-			} catch {}
-		}
-		const fallbackPlan = computeLipSyncPlaybackPlan({
-			naturalAudioDurationSec: estimatedDurationSec,
-			slotDurationMs: durationMs,
-			baseVideoPlaybackRate: videoPlaybackRate,
-			lipSyncSettings
-		});
-		return await new Promise((resolve) => {
-			const dataUrl = `data:audio/mpeg;base64,${uint8ArrayToBase64(audioBytes)}`;
-			const audio = new Audio(dataUrl);
-			audio.volume = Math.min(1, Math.max(0, volume));
-			audio.preservesPitch = true;
-			audio.playbackRate = fallbackPlan.ttsRate;
-			let settled = false;
-			const cleanup = (ok) => {
-				if (settled) return;
-				settled = true;
-				if (activePlaybackRef?.current?.stop === stopFn) activePlaybackRef.current = null;
-				onEnd?.();
-				resolve(ok);
-			};
-			const stopFn = () => { try { audio.pause(); audio.src = ""; } catch {} cleanup(false); };
-			if (activePlaybackRef) activePlaybackRef.current = { stop: stopFn, setVolume: (nextVol) => { audio.volume = Math.min(1, Math.max(0, nextVol)); } };
-			audio.onloadedmetadata = () => {
-				if (Number.isFinite(audio.duration) && audio.duration > 0.1) {
-					const metaPlan = computeLipSyncPlaybackPlan({ naturalAudioDurationSec: audio.duration, slotDurationMs: durationMs, baseVideoPlaybackRate: videoPlaybackRate, lipSyncSettings });
-					audio.playbackRate = metaPlan.ttsRate;
-				}
-			};
-			signal?.addEventListener("abort", stopFn, { once: true });
-			audio.onplay = () => {
-				const actualDur = Number.isFinite(audio.duration) && audio.duration > 0.1 ? audio.duration : estimatedDurationSec;
-				const playPlan = computeLipSyncPlaybackPlan({ naturalAudioDurationSec: actualDur, slotDurationMs: durationMs, baseVideoPlaybackRate: videoPlaybackRate, lipSyncSettings });
-				audio.playbackRate = playPlan.ttsRate;
-				onStart?.(playPlan);
-			};
-			audio.onended = () => cleanup(true);
-			audio.onerror = () => cleanup(false);
-			audio.play().catch(() => cleanup(false));
-		});
-	}
-	async function speakCueWithBidirectionalFallback(options, activePlaybackRef) {
-		const { text, targetLang, speakerId, preferEngine, durationMs, videoPlaybackRate, volume, lipSyncSettings, audioContext, signal, onStart, onEnd } = options;
-		if (!String(text || "").trim() || signal?.aborted) return false;
-		const safeLang = sanitizeTargetLang(targetLang, "uk");
-		const config = getVoiceConfigForTargetLang(safeLang);
-		const cleanLength = String(text || "").replace(/\s+/gu, " ").trim().length;
-		const estimatedDurationSec = Math.max(0.35, cleanLength / config.charsPerSecond);
-		const initialPlan = computeLipSyncPlaybackPlan({
-			naturalAudioDurationSec: estimatedDurationSec,
-			slotDurationMs: durationMs,
-			baseVideoPlaybackRate: videoPlaybackRate,
-			lipSyncSettings
-		});
-		const clampedVolume = Math.min(1, Math.max(0, volume));
-		const voices = await ensureWebSpeechVoices();
-		const { primaryPool, fallbackPool } = selectWebSpeechVoicePool(voices, safeLang, preferEngine);
-		const tryWebSpeechPool = (pool) => {
-			if (typeof globalThis.speechSynthesis === "undefined" || typeof globalThis.SpeechSynthesisUtterance === "undefined" || !pool.length) return Promise.resolve(false);
-			return new Promise((resolve) => {
-				let settled = false;
-				let started = false;
-				const selectedVoice = pickGenderMatchedWebSpeechVoice(pool, speakerId);
-				const utterance = new SpeechSynthesisUtterance(text);
-				utterance.voice = selectedVoice;
-				utterance.lang = selectedVoice.lang || config.bcp47;
-				utterance.rate = initialPlan.ttsRate;
-				utterance.pitch = getMultiSpeakerPitch(speakerId, pool.length);
-				utterance.volume = clampedVolume;
-				const finish = (ok) => {
-					if (settled) return;
-					settled = true;
-					clearTimeout(startTimeoutId);
-					clearTimeout(maxDurationTimeoutId);
-					if (started) onEnd?.();
-					resolve(ok);
-				};
-				signal?.addEventListener("abort", () => { try { globalThis.speechSynthesis.cancel(); } catch {} finish(false); }, { once: true });
-				const startTimeoutId = setTimeout(() => { if (!started) { try { globalThis.speechSynthesis.cancel(); } catch {} finish(false); } }, 1400);
-				const maxDurationTimeoutId = setTimeout(() => finish(true), Math.max(15e3, durationMs + 25e3));
-				utterance.onstart = () => { started = true; clearTimeout(startTimeoutId); onStart?.(initialPlan); };
-				utterance.onend = () => finish(true);
-				utterance.onerror = () => finish(false);
-				try { globalThis.speechSynthesis.cancel(); globalThis.speechSynthesis.speak(utterance); } catch { finish(false); }
-			});
-		};
-		if (primaryPool.length > 0) {
-			const okPrimary = await tryWebSpeechPool(primaryPool);
-			if (okPrimary || signal?.aborted) return okPrimary;
-		}
-		if (fallbackPool.length > 0 && fallbackPool !== primaryPool) {
-			const okFallback = await tryWebSpeechPool(fallbackPool);
-			if (okFallback || signal?.aborted) return okFallback;
-		}
-		const netAudio = await synthesizeCueAudioWithBidirectionalFallback(text, safeLang, speakerId, preferEngine, initialPlan.ttsRate);
-		if (!netAudio || signal?.aborted) return false;
-		return await playAudioBytesWithWebAudioOrElement(netAudio.audioBytes, netAudio.engine, durationMs, videoPlaybackRate, lipSyncSettings, estimatedDurationSec, speakerId, volume, audioContext, signal, activePlaybackRef, onStart, onEnd);
-	}
-	var DIALOGUE_TURN_RE = /^\s*(?:[-–—―]|>>|\[[^\]]+\]|[A-ZА-ЯІЇЄҐ][a-zа-яіїєґ0-9_ ]{1,18}:)\s*/u;
-	var EXPLICIT_FEMALE_TAG_RE = /\b(?:woman|girl|female|lady|mother|mom|mum|wife|sister|daughter|actress|queen|princess|waitress|hostess|narrator\s*f|she|her|жінка|дівчина|дівчинка|ведуча|авторка|мати|мама|сестра|дружина|донька|акторка|пані|міс|місіс|бабуся|подруга|mary|sarah|emma|olivia|ava|sophia|emily|jessica|ashley|amanda|alice|claire|anna|maria|olena|iryna|natalia|tetiana|oksana|yulia|kateryna|daryna|alina|Вікторія|Олена|Анна|Марія|Ірина|Наталія|Тетяна|Оксана|Юлія|Катерина|Дарина|Аліна|Софія)\b/iu;
-	var EXPLICIT_MALE_TAG_RE = /\b(?:man|boy|male|guy|father|dad|husband|brother|son|actor|king|prince|waiter|host|narrator\s*m|he|him|чоловік|хлопець|хлопчик|ведучий|автор|батько|тато|брат|син|актор|пан|містер|сер|дідусь|друг|john|michael|david|james|robert|william|richard|thomas|daniel|matthew|alex|alexander|andrew|peter|paul|mark|kevin|brian|oleksandr|andrii|dmytro|serhii|ivan|maksym|artem|vladyslav|богдан|олександр|андрій|дмитро|сергій|іван|максим|артем|владислав|михайло|павло|петро|василь|юрій|володимир|ігор|віктор|тарас)\b/iu;
-	var FIRST_PERSON_FEMALE_RE = /(?:\bя\s+(?:не\s+|б\s+|би\s+|вже\s+|ще\s+|так\s+|дуже\s+|просто\s+|завжди\s+|ніколи\s+|тоді\s+|теж\s+|також\s+)?(?:була|зробила|сказала|пішла|прийшла|бачила|чула|знала|думала|хотіла|могла|змогла|мала|взяла|дала|стала|жила|працювала|почала|закінчила|зрозуміла|побачила|почула|знайшла|втратила|купила|продала|написала|прочитала|попросила|відповіла|запитала|вирішила|спробувала|забула|згадала|чекала|шукала|боялася|переживала|кохала|любила|рада|впевнена|готова|винна|змушена|повинна|сама|щаслива|втомлена|вдячна|згодна)\b|\b(?:була|зробила|сказала|пішла|прийшла|бачила|думала|хотіла|вирішила|побачила|почула|зрозуміла)\s+я\b|\bI\s+am\s+a\s+(?:woman|girl|mother|mom|wife|sister|daughter|lady|actress)\b|\bas\s+a\s+(?:woman|girl|mother|mom|wife)\b)/iu;
-	var FIRST_PERSON_MALE_RE = /(?:\bя\s+(?:не\s+|б\s+|би\s+|вже\s+|ще\s+|так\s+|дуже\s+|просто\s+|завжди\s+|ніколи\s+|тоді\s+|теж\s+|також\s+)?(?:був|зробив|сказав|пішов|прийшов|бачив|чув|знав|думав|хотів|міг|зміг|мав|взяв|дав|став|жив|працював|почав|закінчив|зрозумів|побачив|почув|знайшов|втратив|купив|продав|написав|прочитав|попросив|відповів|запитав|вирішив|спробував|забув|згадав|чекав|шукав|боявся|переживав|кохав|любив|радий|впевнений|готовий|винен|змушений|повинен|сам|щасливий|втомлений|вдячний|згоден)\b|\b(?:був|зробив|сказав|пішов|прийшов|бачив|думав|хотів|вирішив|побачив|почув|зрозумів)\s+я\b|\bI\s+am\s+a\s+(?:man|guy|boy|father|dad|husband|brother|son|actor)\b|\bas\s+a\s+(?:man|guy|father|dad|husband)\b)/iu;
-	var SECOND_PERSON_FEMALE_RE = /\b(?:ти\s+(?:не\s+|вже\s+|ще\s+)?(?:була|зробила|сказала|пішла|прийшла|бачила|чула|знала|думала|хотіла|могла|мала|стала|рада|впевнена|готова|сама|права)|дорога|милая|подруго|сестро|мамо|донечко|пані|міс)\b/iu;
-	var SECOND_PERSON_MALE_RE = /\b(?:ти\s+(?:не\s+|вже\s+|ще\s+)?(?:був|зробив|сказав|пішов|прийшов|бачив|чув|знав|думав|хотів|міг|мав|став|радий|впевнений|готовий|сам|правий)|дорогий|друже|брате|тату|синку|пане|містере|сер)\b/iu;
-	function detectGenderFromText(text, speakerTag) {
-		if (speakerTag) {
-			if (EXPLICIT_FEMALE_TAG_RE.test(speakerTag)) return "female";
-			if (EXPLICIT_MALE_TAG_RE.test(speakerTag)) return "male";
-			const cleanTag = String(speakerTag).trim().toLowerCase();
-			if (/^[а-яіїєґ]{3,14}[ая]$/u.test(cleanTag) && !["микола", "ілля", "лука", "кузьма", "сава", "фома"].includes(cleanTag)) return "female";
-		}
-		let femaleScore = 0, maleScore = 0;
-		if (FIRST_PERSON_FEMALE_RE.test(text)) femaleScore += 3;
-		if (FIRST_PERSON_MALE_RE.test(text)) maleScore += 3;
-		const bracketMatch = /^\s*\[([^\]]+)\]/u.exec(text);
-		if (bracketMatch?.[1]) {
-			if (EXPLICIT_FEMALE_TAG_RE.test(bracketMatch[1])) femaleScore += 4;
-			if (EXPLICIT_MALE_TAG_RE.test(bracketMatch[1])) maleScore += 4;
-		}
-		if (femaleScore === 0 && maleScore === 0) return null;
-		return femaleScore > maleScore ? "female" : "male";
-	}
-	function detectAddresseeGenderFromText(text) {
-		const isFem = SECOND_PERSON_FEMALE_RE.test(text);
-		const isMale = SECOND_PERSON_MALE_RE.test(text);
-		if (isFem && !isMale) return "female";
-		if (isMale && !isFem) return "male";
-		return null;
-	}
-	function assignMultiVoiceSpeakers(lines, sourceLines) {
-		if (!lines?.length) return [];
-		const turns = [];
-		const namedClusterMap = new Map();
-		let nextClusterId = 0, currentClusterId = 0;
-		const recentConversationWindow = [0];
-		for (let i = 0; i < lines.length; i++) {
-			const line = lines[i];
-			const raw = String(line.text || "").trim();
-			const sourceText = sourceLines?.[i]?.text || "";
-			const combinedText = `${raw} ${sourceText}`;
-			const prev = i > 0 ? lines[i - 1] : void 0;
-			const gapMs = prev ? line.startMs - (prev.startMs + prev.durationMs) : 0;
-			const prevEndedWithQuestion = prev ? /\?\s*$/u.test(String(prev.text || "").trim()) : false;
-			const namedMatch = /^\[?([A-ZА-ЯІЇЄҐ][a-zа-яіїєґ0-9_ ]{1,16})\]?:\s+/u.exec(raw) ?? /^\[?([A-ZА-ЯІЇЄҐ][a-zа-яіїєґ0-9_ ]{1,16})\]?:\s+/u.exec(sourceText);
-			const explicitName = namedMatch?.[1]?.trim();
-			const hasDialogueMarker = DIALOGUE_TURN_RE.test(raw) || DIALOGUE_TURN_RE.test(sourceText);
-			const selfGender = detectGenderFromText(combinedText, explicitName);
-			const addresseeGender = detectAddresseeGenderFromText(combinedText);
-			const turnBreak = i > 0 && (Boolean(explicitName) || hasDialogueMarker || prevEndedWithQuestion || gapMs > 1800);
-			if (explicitName) {
-				const key = explicitName.toLowerCase();
-				if (!namedClusterMap.has(key)) namedClusterMap.set(key, nextClusterId++);
-				currentClusterId = namedClusterMap.get(key);
-			} else if (i === 0) {
-				currentClusterId = nextClusterId++;
-			} else if (turnBreak) {
-				const prevTurn = turns[i - 1];
-				if (gapMs > 4200 && hasDialogueMarker && recentConversationWindow.length >= 2) {
-					const thirdCandidate = (currentClusterId + 1) % 4;
-					if (thirdCandidate >= nextClusterId) nextClusterId = thirdCandidate + 1;
-					currentClusterId = thirdCandidate;
-				} else if (selfGender && prevTurn.selfGender && selfGender === prevTurn.selfGender && (hasDialogueMarker || prevEndedWithQuestion)) {
-					const altCluster = recentConversationWindow.find((id) => id !== prevTurn.clusterId) ?? nextClusterId++;
-					currentClusterId = altCluster;
-				} else {
-					if (nextClusterId < 2) nextClusterId = 2;
-					if (hasDialogueMarker && i >= 2 && DIALOGUE_TURN_RE.test(lines[i - 1].text || "") && DIALOGUE_TURN_RE.test(lines[i - 2].text || "") && gapMs < 1400) {
-						if (nextClusterId < 3) nextClusterId = 3;
-						currentClusterId = (prevTurn.clusterId + 1) % 3;
-					} else {
-						currentClusterId = prevTurn.clusterId === recentConversationWindow[0] ? (recentConversationWindow[1] ?? 1) : recentConversationWindow[0];
-					}
-				}
-			}
-			if (!recentConversationWindow.includes(currentClusterId)) {
-				recentConversationWindow.unshift(currentClusterId);
-				if (recentConversationWindow.length > 4) recentConversationWindow.pop();
-			}
-			const cleanedText = raw.replace(/^\s*(?:[-–—―]|>>)\s*/u, "").trim() || raw;
-			turns.push({ line, sourceText, cleanedText, explicitName, turnBreak, gapMs, prevEndedWithQuestion, selfGender, addresseeGender, clusterId: currentClusterId });
-		}
-		const clusterVotes = new Map();
-		for (let i = 0; i < turns.length; i++) {
-			const t = turns[i];
-			if (!clusterVotes.has(t.clusterId)) clusterVotes.set(t.clusterId, { male: 0, female: 0, explicitName: t.explicitName });
-			const votes = clusterVotes.get(t.clusterId);
-			if (t.selfGender === "female") votes.female += 3;
-			if (t.selfGender === "male") votes.male += 3;
-			if (t.addresseeGender) {
-				const neighbor = i > 0 && turns[i - 1].clusterId !== t.clusterId ? turns[i - 1] : (i + 1 < turns.length && turns[i + 1].clusterId !== t.clusterId ? turns[i + 1] : void 0);
-				if (neighbor) {
-					if (!clusterVotes.has(neighbor.clusterId)) clusterVotes.set(neighbor.clusterId, { male: 0, female: 0 });
-					const nVotes = clusterVotes.get(neighbor.clusterId);
-					if (t.addresseeGender === "female") nVotes.female += 2;
-					if (t.addresseeGender === "male") nVotes.male += 2;
-				}
-			}
-		}
-		const clusterDescriptorMap = new Map();
-		let maleCounter = 0, femaleCounter = 0;
-		for (const cid of Array.from(clusterVotes.keys()).sort((a, b) => a - b)) {
-			const votes = clusterVotes.get(cid);
-			const resolvedGender = votes.female > votes.male ? "female" : (votes.male > votes.female ? "male" : (cid % 2 === 1 ? "female" : "male"));
-			const genderIdx = resolvedGender === "female" ? femaleCounter++ : maleCounter++;
-			clusterDescriptorMap.set(cid, formatSpeakerDescriptor(resolvedGender, genderIdx, cid));
-		}
-		return turns.map((t) => {
-			let descriptor = clusterDescriptorMap.get(t.clusterId) ?? formatSpeakerDescriptor("male", 0, 0);
-			if (t.selfGender && !descriptor.startsWith(`${t.selfGender}:`)) {
-				descriptor = formatSpeakerDescriptor(t.selfGender, t.clusterId % 3, t.clusterId);
-			}
-			return { ...t.line, text: t.cleanedText, speakerId: descriptor };
-		});
-	}
-	function coalesceCuesForLipSync(lines) {
-		if (!lines || lines.length <= 1) return lines ?? [];
-		const normalized = lines.map((line, idx) => {
-			const next = idx + 1 < lines.length ? lines[idx + 1] : void 0;
-			const maxNonOverlapping = next ? Math.max(400, next.startMs - line.startMs) : Math.max(800, line.durationMs);
-			const effectiveDuration = next ? Math.min(Math.max(500, line.durationMs), maxNonOverlapping) : Math.max(800, line.durationMs);
-			return { ...line, text: String(line.text || "").trim(), durationMs: effectiveDuration };
-		});
-		const merged = [];
-		for (const line of normalized) {
-			const text = line.text;
-			if (!text) continue;
-			const last = merged[merged.length - 1];
-			const hasTurnPrefix = DIALOGUE_TURN_RE.test(text);
-			if (last && !hasTurnPrefix && last.speakerId === line.speakerId && line.startMs - (last.startMs + last.durationMs) <= 750 && last.text.length + text.length <= 190 && last.durationMs + line.durationMs <= 6e3 && !/[.!?…]\s*$/u.test(last.text)) {
-				const newEndMs = Math.max(last.startMs + last.durationMs, line.startMs + line.durationMs);
-				last.text = `${last.text} ${text}`.replace(/\s+/gu, " ").trim();
-				last.durationMs = Math.max(600, newEndMs - last.startMs);
-				last.tokens = [...(last.tokens ?? []), ...(line.tokens ?? [])];
-			} else {
-				merged.push({ ...line, text, durationMs: Math.max(600, line.durationMs) });
-			}
-		}
-		return merged;
-	}
-	var DEFAULT_SEGMENT_DURATION_MINUTES = 15;
-	var DEFAULT_SEGMENT_DURATION_MS = 9e5;
-	var INSTANT_BOOT_CUES_COUNT = 80;
-	var SEGMENT_SUB_BATCH_CUES = 100;
-	var SEGMENTED_PIPELINE_THRESHOLD_CUES = 120;
-	var SegmentedSubtitleTranslator = class {
-		constructor(options) {
-			this.sourceLines = options.sourceLines;
-			this.targetLines = options.targetLines;
-			this.translatedFlags = new Uint8Array(options.targetLines.length);
-			this.sourceLang = options.sourceLang;
-			this.targetLang = options.targetLang;
-			const mins = Math.min(120, Math.max(5, Number.isFinite(options.segmentDurationMinutes) ? Number(options.segmentDurationMinutes) : DEFAULT_SEGMENT_DURATION_MINUTES));
-			this.segmentDurationMs = mins * 6e4;
-			this.activeSegmentIndex = -1;
-			this.backgroundRunning = false;
-			this.stopped = false;
-			this.inFlightRangePromise = null;
-		}
-		setSegmentDurationMinutes(minutes) {
-			const mins = Math.min(120, Math.max(5, Number.isFinite(minutes) ? Number(minutes) : DEFAULT_SEGMENT_DURATION_MINUTES));
-			this.segmentDurationMs = mins * 6e4;
-		}
-		stop() { this.stopped = true; }
-		isCueTranslated(index) { return this.translatedFlags[index] === 1; }
-		findCueIndexNearMs(timeMs) {
-			if (!this.targetLines.length) return 0;
-			let low = 0, high = this.targetLines.length - 1;
-			while (low <= high) {
-				const mid = (low + high) >>> 1;
-				const cue = this.targetLines[mid];
-				if (cue.startMs + cue.durationMs < timeMs) low = mid + 1;
-				else if (cue.startMs > timeMs) high = mid - 1;
-				else return mid;
-			}
-			return Math.min(this.targetLines.length - 1, Math.max(0, low));
-		}
-		async translateRange(startIndex, endIndexExclusive) {
-			if (this.stopped || !this.targetLines.length) return;
-			const start = Math.max(0, startIndex);
-			const end = Math.min(this.targetLines.length, endIndexExclusive);
-			if (start >= end) return;
-			const indicesToTranslate = [];
-			const textsToTranslate = [];
-			for (let i = start; i < end; i++) {
-				if (this.translatedFlags[i] === 0) {
-					indicesToTranslate.push(i);
-					textsToTranslate.push(this.sourceLines[i].text);
-				}
-			}
-			if (!indicesToTranslate.length) return;
-			try {
-				const translated = await translate(textsToTranslate, this.sourceLang, this.targetLang);
-				const translatedArr = Array.isArray(translated) ? translated : [String(translated)];
-				for (let k = 0; k < indicesToTranslate.length; k++) {
-					const cueIdx = indicesToTranslate[k];
-					const newText = String(translatedArr[k] ?? this.sourceLines[cueIdx].text).trim() || this.sourceLines[cueIdx].text;
-					const cleanedText = newText.replace(/^\s*(?:[-–—―]|>>)\s*/u, "").trim() || newText;
-					this.targetLines[cueIdx].text = cleanedText;
-					this.translatedFlags[cueIdx] = 1;
-					const detectedGender = detectGenderFromText(`${cleanedText} ${this.sourceLines[cueIdx].text}`);
-					if (detectedGender) {
-						const currentId = this.targetLines[cueIdx].speakerId || "male:0:0";
-						if (!currentId.startsWith(`${detectedGender}:`)) {
-							const parts = currentId.split(":");
-							const globalId = Number.parseInt(parts[2] || "0", 10) || 0;
-							this.targetLines[cueIdx].speakerId = formatSpeakerDescriptor(detectedGender, globalId % 3, globalId);
-						}
-					}
-				}
-			} catch {}
-		}
-		async ensureTranslatedAtTimeMs(timeMs) {
-			if (this.stopped || !this.targetLines.length) return;
-			const pivotIdx = this.findCueIndexNearMs(timeMs);
-			let needsImmediateBoot = false;
-			const checkEnd = Math.min(this.targetLines.length, pivotIdx + 15);
-			for (let i = pivotIdx; i < checkEnd; i++) {
-				if (this.translatedFlags[i] === 0) { needsImmediateBoot = true; break; }
-			}
-			if (needsImmediateBoot) {
-				const bootEnd = Math.min(this.targetLines.length, pivotIdx + INSTANT_BOOT_CUES_COUNT);
-				if (this.inFlightRangePromise) await Promise.race([this.inFlightRangePromise, new Promise((r) => setTimeout(r, 300))]);
-				this.inFlightRangePromise = this.translateRange(pivotIdx, bootEnd);
-				await this.inFlightRangePromise;
-				this.inFlightRangePromise = null;
-			}
-			const targetSegment = Math.floor(Math.max(0, timeMs) / this.segmentDurationMs);
-			const offsetInSegmentMs = Math.max(0, timeMs) % this.segmentDurationMs;
-			const preloadNextThresholdMs = Math.max(this.segmentDurationMs - 18e4, Math.floor(this.segmentDurationMs * 0.75));
-			if (targetSegment !== this.activeSegmentIndex || !this.backgroundRunning) {
-				this.activeSegmentIndex = targetSegment;
-				void this.runSegmentBackgroundLoop(targetSegment);
-			} else if (offsetInSegmentMs >= preloadNextThresholdMs) {
-				void this.runSegmentBackgroundLoop(targetSegment + 1);
-			}
-		}
-		async runSegmentBackgroundLoop(hourSegmentIndex) {
-			if (this.stopped || this.backgroundRunning) return;
-			this.backgroundRunning = true;
-			try {
-				const segStartMs = hourSegmentIndex * this.segmentDurationMs;
-				const segEndMs = segStartMs + this.segmentDurationMs;
-				const startIdx = this.findCueIndexNearMs(segStartMs);
-				let endIdx = startIdx;
-				while (endIdx < this.targetLines.length && this.targetLines[endIdx].startMs <= segEndMs) endIdx++;
-				for (let batchStart = startIdx; batchStart < endIdx; batchStart += SEGMENT_SUB_BATCH_CUES) {
-					if (this.stopped) break;
-					if (this.activeSegmentIndex !== hourSegmentIndex && this.activeSegmentIndex !== hourSegmentIndex - 1) break;
-					const batchEnd = Math.min(endIdx, batchStart + SEGMENT_SUB_BATCH_CUES);
-					await this.translateRange(batchStart, batchEnd);
-					await new Promise((r) => setTimeout(r, 180));
-				}
-			} finally {
-				this.backgroundRunning = false;
-			}
-		}
-	};
-	var segmentedTranslatorBySubs = new WeakMap();
-	function getSegmentedTranslatorForSubtitles(subs) {
-		if (!subs) return null;
-		return segmentedTranslatorBySubs.get(subs) ?? null;
-	}
-	async function translateSubtitleLinesFree(lines, sourceLang, targetLang, initialTimeMs = 0, segmentDurationMinutes = DEFAULT_SEGMENT_DURATION_MINUTES) {
-		const safeTarget = sanitizeTargetLang(targetLang, "uk");
-		const normalizedSource = String(sourceLang || "auto").toLowerCase().split(/[-_]/)[0];
-		const coalescedSource = coalesceCuesForLipSync(lines);
-		if (!coalescedSource.length || (normalizedSource !== "auto" && normalizedSource === safeTarget)) {
-			return { lines: assignMultiVoiceSpeakers(coalescedSource, coalescedSource), segmentedTranslator: null };
-		}
-		if (coalescedSource.length <= SEGMENTED_PIPELINE_THRESHOLD_CUES) {
-			const texts = coalescedSource.map((l) => l.text);
-			const translated = await translate(texts, normalizedSource, safeTarget);
-			const translatedArr = Array.isArray(translated) ? translated : [String(translated)];
-			const translatedRawLines = coalescedSource.map((line, idx) => ({ ...line, text: String(translatedArr[idx] ?? line.text).trim() || line.text }));
-			return { lines: assignMultiVoiceSpeakers(translatedRawLines, coalescedSource), segmentedTranslator: null };
-		}
-		const initialDiarized = assignMultiVoiceSpeakers(coalescedSource.map((l) => ({ ...l })), coalescedSource);
-		const segmentedTranslator = new SegmentedSubtitleTranslator({ sourceLines: coalescedSource, targetLines: initialDiarized, sourceLang: normalizedSource, targetLang: safeTarget, segmentDurationMinutes });
-		await segmentedTranslator.ensureTranslatedAtTimeMs(initialTimeMs);
-		return { lines: initialDiarized, segmentedTranslator };
-	}
-	async function resolveFreeTranslatedSubtitlesForVideo(videoHandler, requestLang, responseLang) {
-		const safeTargetLang = sanitizeTargetLang(responseLang, "uk");
-		const videoData = videoHandler.videoData;
-		if (!videoData) return null;
-		const currentTimeMs = Math.max(0, (videoHandler.video?.currentTime || 0) * 1e3);
-		const segmentDurationMinutes = videoHandler.data?.translationSegmentMinutes ?? DEFAULT_SEGMENT_DURATION_MINUTES;
-		if (videoHandler.site.host === "youtube") {
-			try {
-				const ytTargetSubs = YoutubeHelper.getSubtitles(safeTargetLang) ?? [];
-				const ytOriginalSubs = YoutubeHelper.getSubtitles(requestLang === "auto" ? "en" : requestLang) ?? [];
-				const allDescriptors = [...ytTargetSubs, ...ytOriginalSubs, ...(videoData.subtitles ?? [])];
-				const directTargetDescriptor = allDescriptors.find((d) => d?.language?.toLowerCase().split(/[-_]/)[0] === safeTargetLang);
-				if (directTargetDescriptor) {
-					const fetched = await SubtitlesProcessor.fetchSubtitles(directTargetDescriptor);
-					if (fetched.subtitles.length > 0) {
-						const coalesced = coalesceCuesForLipSync(fetched.subtitles);
-						const withSpeakers = assignMultiVoiceSpeakers(coalesced, coalesced);
-						return { format: "json", subtitles: SubtitlesProcessor.processTokens({ format: "json", subtitles: withSpeakers }, { ...directTargetDescriptor, language: safeTargetLang }) };
-					}
-				}
-				const sourceDescriptor = allDescriptors.find((d) => !d.translatedFromLanguage) ?? allDescriptors[0];
-				if (sourceDescriptor) {
-					const fetchedSource = await SubtitlesProcessor.fetchSubtitles(sourceDescriptor);
-					if (fetchedSource.subtitles.length > 0) {
-						const { lines: translatedLines, segmentedTranslator } = await translateSubtitleLinesFree(fetchedSource.subtitles, sourceDescriptor.language || requestLang, safeTargetLang, currentTimeMs, segmentDurationMinutes);
-						const processed = { format: "json", subtitles: SubtitlesProcessor.processTokens({ format: "json", subtitles: translatedLines }, { ...sourceDescriptor, language: safeTargetLang, translatedFromLanguage: sourceDescriptor.language }) };
-						if (segmentedTranslator) segmentedTranslatorBySubs.set(processed, segmentedTranslator);
-						return processed;
-					}
-				}
-			} catch {}
-		}
-		const candidateList = [...(Array.isArray(videoHandler.subtitles) ? videoHandler.subtitles : []), ...(Array.isArray(videoData.subtitles) ? videoData.subtitles : [])];
-		const chosenDescriptor = candidateList.find((d) => d?.language?.toLowerCase().split(/[-_]/)[0] === safeTargetLang) ?? candidateList[0];
-		if (chosenDescriptor && !String(chosenDescriptor.url || "").startsWith("vot-free-subs://")) {
-			const fetched = await SubtitlesProcessor.fetchSubtitles(chosenDescriptor);
-			if (fetched.subtitles.length > 0) {
-				const coalesced = coalesceCuesForLipSync(fetched.subtitles);
-				if (chosenDescriptor.language?.toLowerCase().split(/[-_]/)[0] === safeTargetLang) {
-					const lines = assignMultiVoiceSpeakers(coalesced, coalesced);
-					return { format: "json", subtitles: SubtitlesProcessor.processTokens({ format: "json", subtitles: lines }, { ...chosenDescriptor, language: safeTargetLang }) };
-				}
-				const { lines, segmentedTranslator } = await translateSubtitleLinesFree(fetched.subtitles, chosenDescriptor.language || requestLang, safeTargetLang, currentTimeMs, segmentDurationMinutes);
-				const processed = { format: "json", subtitles: SubtitlesProcessor.processTokens({ format: "json", subtitles: lines }, { ...chosenDescriptor, language: safeTargetLang }) };
-				if (segmentedTranslator) segmentedTranslatorBySubs.set(processed, segmentedTranslator);
-				return processed;
-			}
-		}
-		return null;
-	}
-	var FREE_TTS_URL_PREFIX = "vot-free://";
-	function isFreeTtsUrl(url) { return typeof url === "string" && url.startsWith(FREE_TTS_URL_PREFIX); }
-	function buildFreeTtsUrl(options) {
-		const safeTarget = sanitizeTargetLang(options.responseLang, "uk");
-		const mode = options.useLivelyVoice ? "live" : "standard";
-		return `${FREE_TTS_URL_PREFIX}${encodeURIComponent(options.videoId)}/${encodeURIComponent(options.requestLang || "auto")}/${encodeURIComponent(safeTarget)}/${mode}`;
-	}
-	function parseFreeTtsUrl(url) {
-		if (!isFreeTtsUrl(url)) return null;
-		const [videoId = "", requestLang = "auto", responseLang = "uk", mode = "live"] = url.slice(FREE_TTS_URL_PREFIX.length).split("/").map((p) => decodeURIComponent(p));
-		return { videoId, requestLang, responseLang: sanitizeTargetLang(responseLang, "uk"), useLivelyVoice: mode === "live" };
-	}
-	var VideoAcousticGenderDetector = class {
-		constructor() {
-			this.analyser = null;
-			this.sourceNode = null;
-			this.timeDomainBuf = null;
-			this.sampleRate = 48e3;
-			this.malePitchClusters = [];
-			this.femalePitchClusters = [];
-		}
-		attach(video, ctx) {
-			this.detach();
-			if (!video || !ctx || ctx.state === "closed") return;
-			try {
-				const stream = video.captureStream?.() ?? video.mozCaptureStream?.();
-				if (!stream || !stream.getAudioTracks().length) return;
-				this.sampleRate = ctx.sampleRate || 48e3;
-				this.sourceNode = ctx.createMediaStreamSource(stream);
-				this.analyser = ctx.createAnalyser();
-				this.analyser.fftSize = 2048;
-				this.timeDomainBuf = new Float32Array(this.analyser.fftSize);
-				this.sourceNode.connect(this.analyser);
-			} catch { this.detach(); }
-		}
-		detach() {
-			try { this.sourceNode?.disconnect(); this.analyser?.disconnect(); } catch {}
-			this.sourceNode = null;
-			this.analyser = null;
-			this.timeDomainBuf = null;
-		}
-		detectCurrentVoiceDescriptor(fallbackSpeakerId) {
-			if (!this.analyser || !this.timeDomainBuf) return null;
-			try {
-				this.analyser.getFloatTimeDomainData(this.timeDomainBuf);
-				const buf = this.timeDomainBuf;
-				let rms = 0;
-				for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
-				rms = Math.sqrt(rms / buf.length);
-				if (rms < 0.015) return null;
-				const minLag = Math.max(8, Math.floor(this.sampleRate / 290));
-				const maxLag = Math.min(buf.length >> 1, Math.ceil(this.sampleRate / 82));
-				let bestLag = -1, bestCorr = 0;
-				const windowLen = buf.length >> 1;
-				for (let lag = minLag; lag <= maxLag; lag++) {
-					let sum = 0, normA = 0, normB = 0;
-					for (let i = 0; i < windowLen; i += 2) {
-						const a = buf[i], b = buf[i + lag];
-						sum += a * b; normA += a * a; normB += b * b;
-					}
-					const denom = Math.sqrt(normA * normB);
-					const corr = denom > 1e-6 ? sum / denom : 0;
-					if (corr > bestCorr) { bestCorr = corr; bestLag = lag; }
-				}
-				if (bestLag <= 0 || bestCorr < 0.55) return null;
-				const f0 = this.sampleRate / bestLag;
-				if (f0 < 82 || f0 > 290) return null;
-				const detectedGender = f0 < 162 ? "male" : "female";
-				const clusters = detectedGender === "female" ? this.femalePitchClusters : this.malePitchClusters;
-				const thresholdHz = detectedGender === "female" ? 22 : 18;
-				let genderIdx = clusters.findIndex((c) => Math.abs(c - f0) <= thresholdHz);
-				if (genderIdx === -1) {
-					if (clusters.length < 4) { clusters.push(f0); genderIdx = clusters.length - 1; }
-					else {
-						let bestDist = Infinity; genderIdx = 0;
-						for (let i = 0; i < clusters.length; i++) {
-							const d = Math.abs(clusters[i] - f0);
-							if (d < bestDist) { bestDist = d; genderIdx = i; }
-						}
-					}
-				} else {
-					clusters[genderIdx] = clusters[genderIdx] * 0.8 + f0 * 0.2;
-				}
-				const parsedFallback = parseSpeakerDescriptor(fallbackSpeakerId);
-				return formatSpeakerDescriptor(detectedGender, genderIdx, parsedFallback.globalId);
-			} catch { return null; }
-		}
-	};
-	var FreeLipSyncController = class {
-		constructor(videoHandler) {
-			this.videoHandler = videoHandler;
-			this.acousticDetector = new VideoAcousticGenderDetector();
-			this.segmentedTranslator = null;
-			this.cues = [];
-			this.targetLang = "uk";
-			this.sourceLang = "auto";
-			this.preferEngine = "edge";
-			this.activeUrl = "";
-			this.activeCueIndex = -1;
-			this.cueAbortController = null;
-			this.speakingNow = false;
-			this.cueBusy = false;
-			this.cueBusySinceMs = 0;
-			this.storedVolume = 1.0;
-			this.needsNetworkPreload = false;
-			this.userPlaybackRate = 1.0;
-			this.appliedLipSyncVideoRate = 1.0;
-			this.isInternalRateChange = false;
-			this.activePlaybackRef = { current: null };
-			this.boundVideo = null;
-			this.onVideoTimeUpdate = () => this.syncToVideoTime("timeupdate");
-			this.onVideoPlay = () => this.syncToVideoTime("playing");
-			this.onVideoPause = () => this.cancelCurrentUtterance();
-			this.onVideoSeeked = () => {
-				this.cancelCurrentUtterance();
-				this.activeCueIndex = -1;
-				const currentMs = (this.videoHandler.video?.currentTime || 0) * 1e3;
-				if (this.segmentedTranslator) {
-					void this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs).then(() => {
-						if (this.activeUrl && this.boundVideo && !this.boundVideo.paused) this.syncToVideoTime("seeked");
-					});
-					return;
-				}
-				this.syncToVideoTime("seeked");
-			};
-			this.onVideoRateChange = () => {
-				const video = this.videoHandler.video;
-				if (!video) return;
-				if (this.isInternalRateChange || Math.abs(video.playbackRate - this.appliedLipSyncVideoRate) < 0.015) return;
-				this.userPlaybackRate = video.playbackRate > 0 ? video.playbackRate : 1.0;
-				this.appliedLipSyncVideoRate = this.userPlaybackRate;
-			};
-		}
-		get isActive() { return Boolean(this.activeUrl); }
-		get isSpeakingCue() { return this.speakingNow; }
-		get src() { return this.activeUrl; }
-		get volume() { return this.storedVolume; }
-		set volume(val) {
-			this.storedVolume = Math.min(9, Math.max(0, Number.isFinite(val) ? val : 1));
-			if (this.activePlaybackRef.current) this.activePlaybackRef.current.setVolume(this.storedVolume);
-		}
-		getLipSyncSettings() {
-			return normalizeLipSyncSettings(this.videoHandler.data);
-		}
-		applyInternalVideoPlaybackRate(rate) {
-			const video = this.videoHandler.video;
-			if (!video) return;
-			const clamped = Math.min(4.0, Math.max(0.25, Number(rate.toFixed(3))));
-			if (Math.abs(video.playbackRate - clamped) < 0.01) return;
-			this.isInternalRateChange = true;
-			this.appliedLipSyncVideoRate = clamped;
-			try { video.playbackRate = clamped; } catch {} finally {
-				setTimeout(() => { this.isInternalRateChange = false; }, 60);
-			}
-		}
-		restoreUserVideoPlaybackRate() {
-			if (this.userPlaybackRate > 0) this.applyInternalVideoPlaybackRate(this.userPlaybackRate);
-		}
-		attachVideoListeners(video) {
-			this.detachVideoListeners();
-			this.boundVideo = video;
-			this.userPlaybackRate = video.playbackRate > 0 ? video.playbackRate : 1.0;
-			this.appliedLipSyncVideoRate = this.userPlaybackRate;
-			this.acousticDetector.attach(video, this.videoHandler.getAudioContext());
-			video.addEventListener("timeupdate", this.onVideoTimeUpdate);
-			video.addEventListener("playing", this.onVideoPlay);
-			video.addEventListener("play", this.onVideoPlay);
-			video.addEventListener("pause", this.onVideoPause);
-			video.addEventListener("waiting", this.onVideoPause);
-			video.addEventListener("ended", this.onVideoPause);
-			video.addEventListener("seeked", this.onVideoSeeked);
-			video.addEventListener("ratechange", this.onVideoRateChange);
-		}
-		detachVideoListeners() {
-			if (!this.boundVideo) return;
-			this.acousticDetector.detach();
-			this.restoreUserVideoPlaybackRate();
-			this.boundVideo.removeEventListener("timeupdate", this.onVideoTimeUpdate);
-			this.boundVideo.removeEventListener("playing", this.onVideoPlay);
-			this.boundVideo.removeEventListener("play", this.onVideoPlay);
-			this.boundVideo.removeEventListener("pause", this.onVideoPause);
-			this.boundVideo.removeEventListener("waiting", this.onVideoPause);
-			this.boundVideo.removeEventListener("ended", this.onVideoPause);
-			this.boundVideo.removeEventListener("seeked", this.onVideoSeeked);
-			this.boundVideo.removeEventListener("ratechange", this.onVideoRateChange);
-			this.boundVideo = null;
-		}
-		cancelCurrentUtterance() {
-			this.cueAbortController?.abort();
-			this.cueAbortController = null;
-			this.speakingNow = false;
-			this.cueBusy = false;
-			this.cueBusySinceMs = 0;
-			this.restoreUserVideoPlaybackRate();
-			if (this.activePlaybackRef.current) {
-				try { this.activePlaybackRef.current.stop(); } catch {}
-				this.activePlaybackRef.current = null;
-			}
-			if (typeof globalThis.speechSynthesis !== "undefined") {
-				try { globalThis.speechSynthesis.cancel(); } catch {}
-			}
-		}
-		preloadAroundIndex(startIdx) {
-			if (!this.needsNetworkPreload || !this.cues.length) return;
-			const base = Math.max(0, startIdx);
-			for (let i = base; i < Math.min(this.cues.length, base + 6); i++) {
-				const c = this.cues[i];
-				prefetchCueAudio(c.text, this.targetLang, c.speakerId || "male:0:0", this.preferEngine);
-			}
-		}
-		async activate(freeUrl, preloadedSubtitles) {
-			const parsed = parseFreeTtsUrl(freeUrl);
-			if (!parsed) return false;
-			unlockFreeTtsAudioContext(this.videoHandler.getAudioContext());
-			this.stop();
-			this.activeUrl = freeUrl;
-			this.sourceLang = parsed.requestLang;
-			this.targetLang = parsed.responseLang;
-			this.preferEngine = parsed.useLivelyVoice ? "edge" : "chrome";
-			const resolvedSubs = preloadedSubtitles ?? (await resolveFreeTranslatedSubtitlesForVideo(this.videoHandler, this.sourceLang, this.targetLang));
-			if (!resolvedSubs || !resolvedSubs.subtitles.length) {
-				this.activeUrl = "";
-				return false;
-			}
-			this.cues = resolvedSubs.subtitles;
-			this.segmentedTranslator = getSegmentedTranslatorForSubtitles(resolvedSubs);
-			this.videoHandler.yandexSubtitles = resolvedSubs;
-			this.needsNetworkPreload = !(await hasNativeWebSpeechVoiceForLang(this.targetLang));
-			if (this.needsNetworkPreload) {
-				const currentMs = (this.videoHandler.video?.currentTime || 0) * 1e3;
-				const firstUpcoming = Math.max(0, this.cues.findIndex((c) => c.startMs + c.durationMs >= currentMs));
-				this.preloadAroundIndex(firstUpcoming);
-				const firstCue = this.cues[firstUpcoming];
-				if (firstCue) {
-					await Promise.race([
-						synthesizeCueAudioWithBidirectionalFallback(firstCue.text, this.targetLang, firstCue.speakerId || "male:0:0", this.preferEngine, 1.0),
-						new Promise((r) => setTimeout(r, 900))
-					]);
-				}
-			}
-			this.attachVideoListeners(this.videoHandler.video);
-			if (!this.videoHandler.video.paused && !this.videoHandler.video.ended) this.syncToVideoTime("playing");
-			return true;
-		}
-		syncToVideoTime(mode = "timeupdate") {
-			const video = this.videoHandler.video;
-			if (!video || !this.activeUrl) return;
-			if (mode === "pause" || mode === "waiting" || mode === "ended" || video.paused || video.ended) {
-				this.cancelCurrentUtterance();
-				return;
-			}
-			if (!this.cues.length) return;
-			const lipSyncSettings = this.getLipSyncSettings();
-			const earlyLeadInAllowanceMs = lipSyncSettings.ttsLipSyncTolerance < 0 ? Math.min(600, Math.abs(lipSyncSettings.ttsLipSyncTolerance) * 10) : 80;
-			const currentMs = video.currentTime * 1e3;
-			if (this.segmentedTranslator) { this.segmentedTranslator.setSegmentDurationMinutes(this.videoHandler.data?.translationSegmentMinutes); void this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs); }
-			let low = 0, high = this.cues.length - 1, cueIndex = -1;
-			while (low <= high) {
-				const mid = (low + high) >>> 1;
-				const c = this.cues[mid];
-				if (currentMs < c.startMs - earlyLeadInAllowanceMs) high = mid - 1;
-				else if (currentMs > c.startMs + c.durationMs) low = mid + 1;
-				else { cueIndex = mid; break; }
-			}
-			if (!this.cueBusy && this.activeCueIndex >= 0 && this.activeCueIndex + 1 < this.cues.length) {
-				const nextSequential = this.cues[this.activeCueIndex + 1];
-				const tailWindowMs = lipSyncSettings.ttsLipSyncTolerance > 0 ? 1e3 + lipSyncSettings.ttsLipSyncTolerance * 18 : 1200;
-				if (currentMs >= nextSequential.startMs - earlyLeadInAllowanceMs && currentMs <= nextSequential.startMs + nextSequential.durationMs + tailWindowMs) {
-					cueIndex = this.activeCueIndex + 1;
-				}
-			}
-			if (cueIndex === -1) return;
-			if (cueIndex === this.activeCueIndex && this.cueBusy) return;
-			if (mode === "timeupdate" && this.cueBusy) {
-				const busyElapsed = Date.now() - this.cueBusySinceMs;
-				if (this.speakingNow ? busyElapsed < 3e4 : busyElapsed < 5e3) {
-					this.preloadAroundIndex(cueIndex);
-					return;
-				}
-			}
-			if (this.segmentedTranslator && !this.segmentedTranslator.isCueTranslated(cueIndex)) {
-				void this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs).then(() => {
-					if (this.activeUrl && this.boundVideo && !this.boundVideo.paused && !this.cueBusy) this.syncToVideoTime("timeupdate");
-				});
-				return;
-			}
-			const cue = this.cues[cueIndex];
-			const nextCue = cueIndex + 1 < this.cues.length ? this.cues[cueIndex + 1] : void 0;
-			const slotEndMs = nextCue ? Math.max(cue.startMs + cue.durationMs, nextCue.startMs) : cue.startMs + Math.max(cue.durationMs, 2500);
-			const slotDurationMs = Math.max(500, slotEndMs - cue.startMs);
-			const elapsedInCueMs = Math.max(0, currentMs - cue.startMs);
-			if (!lipSyncSettings.ttsAdaptiveSpeed && elapsedInCueMs > slotDurationMs * 0.92 && slotDurationMs > 900) return;
-			this.cancelCurrentUtterance();
-			this.activeCueIndex = cueIndex;
-			this.cueBusy = true;
-			this.cueBusySinceMs = Date.now();
-			this.preloadAroundIndex(cueIndex + 1);
-			const acousticDescriptor = this.acousticDetector.detectCurrentVoiceDescriptor(cue.speakerId);
-			const resolvedSpeakerId = acousticDescriptor || cue.speakerId || "male:0:0";
-			if (acousticDescriptor) cue.speakerId = acousticDescriptor;
-			const effectiveDurationMs = Math.max(400, slotEndMs - Math.max(cue.startMs, currentMs));
-			const abortController = new AbortController();
-			this.cueAbortController = abortController;
-			speakCueWithBidirectionalFallback({
-				text: cue.text,
-				targetLang: this.targetLang,
-				speakerId: resolvedSpeakerId,
-				preferEngine: this.preferEngine,
-				durationMs: effectiveDurationMs,
-				videoPlaybackRate: this.userPlaybackRate,
-				volume: this.storedVolume,
-				lipSyncSettings,
-				audioContext: this.videoHandler.getAudioContext(),
-				signal: abortController.signal,
-				onStart: (timingInfo) => {
-					if (this.cueAbortController === abortController) {
-						this.speakingNow = true;
-						if (lipSyncSettings.ttsSlowDownVideo && timingInfo && timingInfo.fallbackStage >= 2) {
-							this.applyInternalVideoPlaybackRate(timingInfo.recommendedVideoRate);
-						} else {
-							this.restoreUserVideoPlaybackRate();
-						}
-					}
-				},
-				onEnd: () => {
-					if (this.cueAbortController === abortController) {
-						this.speakingNow = false;
-						this.cueBusy = false;
-						this.restoreUserVideoPlaybackRate();
-						if (this.activeUrl && this.boundVideo && !this.boundVideo.paused) {
-							this.syncToVideoTime("timeupdate");
-						}
-					}
-				}
-			}, this.activePlaybackRef).then((ok) => {
-				if (!ok && this.cueAbortController === abortController) {
-					this.speakingNow = false;
-					this.cueBusy = false;
-					this.restoreUserVideoPlaybackRate();
-				}
-			});
-		}
-		async exportSynthesizedTrackBlob(onProgress, signal) {
-			if (!this.cues.length) return null;
-			const chunks = [];
-			for (let i = 0; i < this.cues.length; i += 1) {
-				if (signal?.aborted) return null;
-				const cue = this.cues[i];
-				const synthesized = await synthesizeCueAudioWithBidirectionalFallback(cue.text, this.targetLang, cue.speakerId || "male:0:0", this.preferEngine, 1.0, signal);
-				if (synthesized?.audioBytes) chunks.push(synthesized.audioBytes);
-				onProgress?.(Math.round(((i + 1) / this.cues.length) * 100));
-			}
-			return chunks.length ? new Blob(chunks, { type: "audio/mpeg" }) : null;
-		}
-		stop() {
-			this.cancelCurrentUtterance();
-			this.segmentedTranslator?.stop();
-			this.segmentedTranslator = null;
-			this.detachVideoListeners();
-			this.activeUrl = "";
-			this.activeCueIndex = -1;
-			this.cues = [];
-		}
-	};
-	var controllerByVideoHandler = new WeakMap();
-	function getFreeLipSyncController(videoHandler) {
-		let ctrl = controllerByVideoHandler.get(videoHandler);
-		if (!ctrl) { ctrl = new FreeLipSyncController(videoHandler); controllerByVideoHandler.set(videoHandler, ctrl); }
-		return ctrl;
-	}
 	// src/core/overlayMountTargets.ts
 	function resolveOverlayBaseContainer(container, site) {
 		return site.host === "youtube" && site.additionalData !== "mobile" ? container.parentElement ?? container : container;
@@ -16892,669 +20070,6 @@ var vot = (function(exports) {
 			audioFormatCapabilities: audio ? [audio] : [],
 			hdrModeBitmask: 3
 		};
-	}
-	// node_modules/@bufbuild/protobuf/dist/esm/wire/varint.js
-	function varint64read() {
-		const buf = this.buf;
-		let pos = this.pos;
-		let lo = 0;
-		let hi = 0;
-		for (let shift = 0; shift < 28; shift += 7) {
-			const b = buf[pos++];
-			lo |= (b & 127) << shift;
-			if ((b & 128) == 0) {
-				this.pos = pos;
-				this.assertBounds();
-				this.varint64Lo = lo;
-				this.varint64Hi = hi;
-				return;
-			}
-		}
-		const middleByte = buf[pos++];
-		lo |= (middleByte & 15) << 28;
-		hi = (middleByte & 112) >> 4;
-		if ((middleByte & 128) == 0) {
-			this.pos = pos;
-			this.assertBounds();
-			this.varint64Lo = lo;
-			this.varint64Hi = hi;
-			return;
-		}
-		for (let shift = 3; shift <= 31; shift += 7) {
-			const b = buf[pos++];
-			hi |= (b & 127) << shift;
-			if ((b & 128) == 0) {
-				this.pos = pos;
-				this.assertBounds();
-				this.varint64Lo = lo;
-				this.varint64Hi = hi;
-				return;
-			}
-		}
-		throw new Error("invalid varint");
-	}
-	var TWO_PWR_32_DBL = 4294967296;
-	function int64FromString(dec) {
-		const minus = dec[0] === "-";
-		if (minus) dec = dec.slice(1);
-		const base = 1e6;
-		let lowBits = 0;
-		let highBits = 0;
-		function add1e6digit(begin, end) {
-			const digit1e6 = Number(dec.slice(begin, end));
-			highBits *= base;
-			lowBits = lowBits * base + digit1e6;
-			if (lowBits >= TWO_PWR_32_DBL) {
-				highBits = highBits + (lowBits / TWO_PWR_32_DBL | 0);
-				lowBits = lowBits % TWO_PWR_32_DBL;
-			}
-		}
-		add1e6digit(-24, -18);
-		add1e6digit(-18, -12);
-		add1e6digit(-12, -6);
-		add1e6digit(-6);
-		return minus ? negate(lowBits, highBits) : newBits(lowBits, highBits);
-	}
-	function int64ToString(lo, hi) {
-		let bits = newBits(lo, hi);
-		const negative = bits.hi & 2147483648;
-		if (negative) bits = negate(bits.lo, bits.hi);
-		const result = uInt64ToString(bits.lo, bits.hi);
-		return negative ? "-" + result : result;
-	}
-	function uInt64ToString(lo, hi) {
-		({lo, hi} = toUnsigned(lo, hi));
-		if (hi <= 2097151) return String(TWO_PWR_32_DBL * hi + lo);
-		const low = lo & 16777215;
-		const mid = (lo >>> 24 | hi << 8) & 16777215;
-		const high = hi >> 16 & 65535;
-		let digitA = low + mid * 6777216 + high * 6710656;
-		let digitB = mid + high * 8147497;
-		let digitC = high * 2;
-		const base = 1e7;
-		if (digitA >= base) {
-			digitB += Math.floor(digitA / base);
-			digitA %= base;
-		}
-		if (digitB >= base) {
-			digitC += Math.floor(digitB / base);
-			digitB %= base;
-		}
-		return digitC.toString() + decimalFrom1e7WithLeadingZeros(digitB) + decimalFrom1e7WithLeadingZeros(digitA);
-	}
-	function toUnsigned(lo, hi) {
-		return {
-			lo: lo >>> 0,
-			hi: hi >>> 0
-		};
-	}
-	function newBits(lo, hi) {
-		return {
-			lo: lo | 0,
-			hi: hi | 0
-		};
-	}
-	function negate(lowBits, highBits) {
-		highBits = ~highBits;
-		if (lowBits) lowBits = ~lowBits + 1;
-		else highBits += 1;
-		return newBits(lowBits, highBits);
-	}
-	var decimalFrom1e7WithLeadingZeros = (digit1e7) => {
-		const partial = String(digit1e7);
-		return "0000000".slice(partial.length) + partial;
-	};
-	function varint32read() {
-		let b = this.buf[this.pos++];
-		if ((b & 128) === 0) {
-			this.assertBounds();
-			return b;
-		}
-		let result = b & 127;
-		b = this.buf[this.pos++];
-		result |= (b & 127) << 7;
-		if ((b & 128) === 0) {
-			this.assertBounds();
-			return result;
-		}
-		b = this.buf[this.pos++];
-		result |= (b & 127) << 14;
-		if ((b & 128) === 0) {
-			this.assertBounds();
-			return result;
-		}
-		b = this.buf[this.pos++];
-		result |= (b & 127) << 21;
-		if ((b & 128) === 0) {
-			this.assertBounds();
-			return result;
-		}
-		b = this.buf[this.pos++];
-		result |= (b & 15) << 28;
-		for (let readBytes = 5; (b & 128) !== 0 && readBytes < 10; readBytes++) b = this.buf[this.pos++];
-		if ((b & 128) !== 0) throw new Error("invalid varint");
-		this.assertBounds();
-		return result >>> 0;
-	}
-	// node_modules/@bufbuild/protobuf/dist/esm/proto-int64.js
-	var protoInt64 = makeInt64Support();
-	function makeInt64Support() {
-		const dv = new DataView(new ArrayBuffer(8));
-		if (typeof BigInt === "function" && typeof dv.getBigInt64 === "function" && typeof dv.getBigUint64 === "function" && typeof dv.setBigInt64 === "function" && typeof dv.setBigUint64 === "function" && (!!globalThis.Deno || !!globalThis.Bun || typeof process != "object" || typeof process.env != "object" || process.env.BUF_BIGINT_DISABLE !== "1")) {
-			const MIN = BigInt("-9223372036854775808");
-			const MAX = BigInt("9223372036854775807");
-			const UMIN = BigInt("0");
-			const UMAX = BigInt("18446744073709551615");
-			return {
-				zero: BigInt(0),
-				supported: true,
-				parse(value) {
-					const bi = typeof value == "bigint" ? value : BigInt(value);
-					if (bi > MAX || bi < MIN) throw new Error(`invalid int64: ${value}`);
-					return bi;
-				},
-				uParse(value) {
-					const bi = typeof value == "bigint" ? value : BigInt(value);
-					if (bi > UMAX || bi < UMIN) throw new Error(`invalid uint64: ${value}`);
-					return bi;
-				},
-				enc(value) {
-					dv.setBigInt64(0, this.parse(value), true);
-					return {
-						lo: dv.getInt32(0, true),
-						hi: dv.getInt32(4, true)
-					};
-				},
-				uEnc(value) {
-					dv.setBigInt64(0, this.uParse(value), true);
-					return {
-						lo: dv.getInt32(0, true),
-						hi: dv.getInt32(4, true)
-					};
-				},
-				dec(lo, hi) {
-					dv.setInt32(0, lo, true);
-					dv.setInt32(4, hi, true);
-					return dv.getBigInt64(0, true);
-				},
-				uDec(lo, hi) {
-					dv.setInt32(0, lo, true);
-					dv.setInt32(4, hi, true);
-					return dv.getBigUint64(0, true);
-				}
-			};
-		}
-		return {
-			zero: "0",
-			supported: false,
-			parse(value) {
-				if (typeof value != "string") value = value.toString();
-				assertInt64String(value);
-				return value;
-			},
-			uParse(value) {
-				if (typeof value != "string") value = value.toString();
-				assertUInt64String(value);
-				return value;
-			},
-			enc(value) {
-				if (typeof value != "string") value = value.toString();
-				assertInt64String(value);
-				return int64FromString(value);
-			},
-			uEnc(value) {
-				if (typeof value != "string") value = value.toString();
-				assertUInt64String(value);
-				return int64FromString(value);
-			},
-			dec(lo, hi) {
-				return int64ToString(lo, hi);
-			},
-			uDec(lo, hi) {
-				return uInt64ToString(lo, hi);
-			}
-		};
-	}
-	function assertInt64String(value) {
-		if (!/^-?[0-9]+$/.test(value)) throw new Error("invalid int64: " + value);
-	}
-	function assertUInt64String(value) {
-		if (!/^[0-9]+$/.test(value)) throw new Error("invalid uint64: " + value);
-	}
-	// node_modules/@bufbuild/protobuf/dist/esm/wire/text-encoding.js
-	var te$1;
-	function configureTextEncoding(textEncoding) {
-		var _a;
-		te$1 = Object.assign(Object.assign({}, textEncoding), { encodeUtf8Into: (_a = textEncoding.encodeUtf8Into) !== null && _a !== void 0 ? _a : emulateEncodeInto(textEncoding.encodeUtf8.bind(textEncoding)) });
-	}
-	function getTextEncoding() {
-		if (!te$1) {
-			const globals = globalThis;
-			if (!globals.TextEncoder || !globals.TextDecoder) throw new Error("encoding API missing: install TextEncoder and TextDecoder on globalThis");
-			const textEncoder = new globals.TextEncoder();
-			const textDecoder = new globals.TextDecoder();
-			let textDecoderStrict;
-			const config = {
-				encodeUtf8(text) {
-					return textEncoder.encode(text);
-				},
-				decodeUtf8(bytes, strict) {
-					if (strict) {
-						if (!textDecoderStrict) textDecoderStrict = new globals.TextDecoder("utf-8", { fatal: true });
-						return textDecoderStrict.decode(bytes);
-					}
-					return textDecoder.decode(bytes);
-				},
-				checkUtf8(text) {
-					try {
-						return true;
-					} catch (_) {
-						return false;
-					}
-				}
-			};
-			if (textEncoder.encodeInto) config.encodeUtf8Into = textEncoder.encodeInto.bind(textEncoder);
-			const nativeStringIsWellFormed = String.prototype.isWellFormed;
-			if (nativeStringIsWellFormed) config.checkUtf8 = (text) => {
-				return nativeStringIsWellFormed.call(text);
-			};
-			configureTextEncoding(config);
-		}
-		return te$1;
-	}
-	function emulateEncodeInto(encodeUtf8) {
-		return (text, dest) => {
-			const bytes = encodeUtf8(text);
-			dest.set(bytes);
-			return { written: bytes.byteLength };
-		};
-	}
-	// node_modules/@bufbuild/protobuf/dist/esm/wire/binary-encoding.js
-	var WireType;
-	(function(WireType) {
-		WireType[WireType["Varint"] = 0] = "Varint";
-		WireType[WireType["Bit64"] = 1] = "Bit64";
-		WireType[WireType["LengthDelimited"] = 2] = "LengthDelimited";
-		WireType[WireType["StartGroup"] = 3] = "StartGroup";
-		WireType[WireType["EndGroup"] = 4] = "EndGroup";
-		WireType[WireType["Bit32"] = 5] = "Bit32";
-	})(WireType || (WireType = {}));
-	var BinaryWriter = class {
-		constructor(encodeUtf8) {
-			this.stackPos = [];
-			this.encodeUtf8Into = encodeUtf8 ? emulateEncodeInto(encodeUtf8) : getTextEncoding().encodeUtf8Into;
-			this.buffer = EMPTY_BUFFER;
-			this.viewCache = EMPTY_VIEW;
-			this.pos = 0;
-		}
-		ensureCapacity(size) {
-			const required = this.pos + size;
-			if (required > this.buffer.length) {
-				let newLen = this.buffer.length || INITIAL_SIZE;
-				while (newLen < required) newLen *= 2;
-				const newBuf = new Uint8Array(newLen);
-				if (this.pos > 0) newBuf.set(this.buffer);
-				this.buffer = newBuf;
-			}
-		}
-		view() {
-			const bytes = this.buffer;
-			const view = this.viewCache;
-			if (view.byteLength === bytes.byteLength) return view;
-			const newView = new DataView(bytes.buffer);
-			this.viewCache = newView;
-			return newView;
-		}
-		finish() {
-			const result = this.buffer.slice(0, this.pos);
-			this.pos = 0;
-			this.stackPos = [];
-			return result;
-		}
-		fork() {
-			this.stackPos.push(this.pos);
-			this.ensureCapacity(DEFAULT_LEN_PREFIX_SIZE);
-			this.buffer[this.pos++] = 0;
-			return this;
-		}
-		join() {
-			const forkPos = this.stackPos.pop();
-			if (forkPos === void 0) throw new Error("invalid state, fork stack empty");
-			const len = this.pos - forkPos - DEFAULT_LEN_PREFIX_SIZE;
-			const lenPrefixSize = varint32Size(len);
-			if (lenPrefixSize > DEFAULT_LEN_PREFIX_SIZE) {
-				this.ensureCapacity(lenPrefixSize - DEFAULT_LEN_PREFIX_SIZE);
-				this.buffer.copyWithin(forkPos + lenPrefixSize, forkPos + DEFAULT_LEN_PREFIX_SIZE, this.pos);
-			}
-			this.pos = forkPos;
-			this.uint32(len);
-			this.pos += len;
-			return this;
-		}
-		tag(fieldNo, type) {
-			return this.uint32((fieldNo << 3 | type) >>> 0);
-		}
-		raw(chunk) {
-			this.ensureCapacity(chunk.length);
-			this.buffer.set(chunk, this.pos);
-			this.pos += chunk.length;
-			return this;
-		}
-		uint32(value) {
-			assertUInt32(value);
-			this.ensureCapacity(5);
-			if (value < 128) {
-				this.buffer[this.pos++] = value;
-				return this;
-			}
-			while (value > 127) {
-				this.buffer[this.pos++] = value & 127 | 128;
-				value >>>= 7;
-			}
-			this.buffer[this.pos++] = value;
-			return this;
-		}
-		int32(value) {
-			assertInt32(value);
-			if (value >= 0) return this.uint32(value);
-			this.ensureCapacity(10);
-			for (let i = 0; i < 9; i++) {
-				this.buffer[this.pos++] = value & 127 | 128;
-				value >>= 7;
-			}
-			this.buffer[this.pos++] = 1;
-			return this;
-		}
-		bool(value) {
-			this.ensureCapacity(1);
-			this.buffer[this.pos++] = value ? 1 : 0;
-			return this;
-		}
-		bytes(value) {
-			this.uint32(value.byteLength);
-			return this.raw(value);
-		}
-		string(value) {
-			if (typeof value !== "string") value = String(value);
-			const len = value.length;
-			if (len <= ASCII_MAX_LENGTH) {
-				this.ensureCapacity(len + 1);
-				const ascii = this.buffer;
-				let pos = this.pos;
-				ascii[pos++] = len;
-				let i = 0;
-				for (; i < len; i++) {
-					const code = value.charCodeAt(i);
-					if (code > 127) break;
-					ascii[pos++] = code;
-				}
-				if (i == len) {
-					this.pos = pos;
-					return this;
-				}
-			}
-			this.ensureCapacity(len * 3 + 5);
-			const lenPrefixSizeGuess = varint32Size(len);
-			const buf = this.buffer;
-			const start = this.pos;
-			const { written } = this.encodeUtf8Into(value, buf.subarray(start + lenPrefixSizeGuess));
-			const lenPrefixSize = varint32Size(written);
-			if (lenPrefixSize != lenPrefixSizeGuess) buf.copyWithin(start + lenPrefixSize, start + lenPrefixSizeGuess, start + lenPrefixSizeGuess + written);
-			this.uint32(written);
-			this.pos += written;
-			return this;
-		}
-		float(value) {
-			assertFloat32(value);
-			this.ensureCapacity(4);
-			this.view().setFloat32(this.pos, value, true);
-			this.pos += 4;
-			return this;
-		}
-		double(value) {
-			this.ensureCapacity(8);
-			this.view().setFloat64(this.pos, value, true);
-			this.pos += 8;
-			return this;
-		}
-		fixed32(value) {
-			assertUInt32(value);
-			this.ensureCapacity(4);
-			this.view().setUint32(this.pos, value, true);
-			this.pos += 4;
-			return this;
-		}
-		sfixed32(value) {
-			assertInt32(value);
-			this.ensureCapacity(4);
-			this.view().setInt32(this.pos, value, true);
-			this.pos += 4;
-			return this;
-		}
-		sint32(value) {
-			assertInt32(value);
-			return this.uint32((value << 1 ^ value >> 31) >>> 0);
-		}
-		sfixed64(value) {
-			const tc = protoInt64.enc(value);
-			this.ensureCapacity(8);
-			const view = this.view();
-			view.setInt32(this.pos, tc.lo, true);
-			view.setInt32(this.pos + 4, tc.hi, true);
-			this.pos += 8;
-			return this;
-		}
-		fixed64(value) {
-			const tc = protoInt64.uEnc(value);
-			this.ensureCapacity(8);
-			const view = this.view();
-			view.setInt32(this.pos, tc.lo, true);
-			view.setInt32(this.pos + 4, tc.hi, true);
-			this.pos += 8;
-			return this;
-		}
-		int64(value) {
-			const tc = protoInt64.enc(value);
-			return this.writeVarint64(tc.lo, tc.hi);
-		}
-		sint64(value) {
-			const tc = protoInt64.enc(value), sign = tc.hi >> 31, lo = tc.lo << 1 ^ sign, hi = (tc.hi << 1 | tc.lo >>> 31) ^ sign;
-			return this.writeVarint64(lo, hi);
-		}
-		uint64(value) {
-			const tc = protoInt64.uEnc(value);
-			return this.writeVarint64(tc.lo, tc.hi);
-		}
-		writeVarint64(lo, hi) {
-			this.ensureCapacity(10);
-			const buf = this.buffer;
-			let pos = this.pos;
-			for (let i = 0; i < 28; i = i + 7) {
-				const shift = lo >>> i;
-				const hasNext = !(shift >>> 7 == 0 && hi == 0);
-				buf[pos++] = (hasNext ? shift | 128 : shift) & 255;
-				if (!hasNext) {
-					this.pos = pos;
-					return this;
-				}
-			}
-			const splitBits = lo >>> 28 & 15 | (hi & 7) << 4;
-			const hasMoreBits = !(hi >> 3 == 0);
-			buf[pos++] = (hasMoreBits ? splitBits | 128 : splitBits) & 255;
-			if (!hasMoreBits) {
-				this.pos = pos;
-				return this;
-			}
-			for (let i = 3; i < 31; i = i + 7) {
-				const shift = hi >>> i;
-				const hasNext = !(shift >>> 7 == 0);
-				buf[pos++] = (hasNext ? shift | 128 : shift) & 255;
-				if (!hasNext) {
-					this.pos = pos;
-					return this;
-				}
-			}
-			buf[pos++] = hi >>> 31 & 1;
-			this.pos = pos;
-			return this;
-		}
-	};
-	var INITIAL_SIZE = 128;
-	var DEFAULT_LEN_PREFIX_SIZE = 1;
-	var EMPTY_BUFFER = new Uint8Array(0);
-	var EMPTY_VIEW = new DataView(EMPTY_BUFFER.buffer);
-	var ASCII_MAX_LENGTH = 32;
-	function varint32Size(value) {
-		if (value < 128) return 1;
-		if (value < 16384) return 2;
-		if (value < 2097152) return 3;
-		if (value < 268435456) return 4;
-		return 5;
-	}
-	var BinaryReader = class {
-		constructor(buf, decodeUtf8 = getTextEncoding().decodeUtf8) {
-			this.decodeUtf8 = decodeUtf8;
-			this.varint64Lo = 0;
-			this.varint64Hi = 0;
-			this.varint64 = varint64read;
-			this.uint32 = varint32read;
-			this.buf = buf;
-			this.len = buf.length;
-			this.pos = 0;
-			this.view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-		}
-		tag() {
-			const start = this.pos;
-			const tag = this.uint32();
-			const bytesRead = this.pos - start;
-			if (bytesRead > 5 || bytesRead == 5 && this.buf[this.pos - 1] > 15) throw new Error("illegal tag: varint overflows uint32");
-			const fieldNo = tag >>> 3;
-			const wireType = tag & 7;
-			if (fieldNo <= 0 || wireType > 5) throw new Error("illegal tag: field no " + fieldNo + " wire type " + wireType);
-			return [fieldNo, wireType];
-		}
-		skip(wireType, fieldNo, recursionLimit = 100) {
-			let start = this.pos;
-			switch (wireType) {
-				case WireType.Varint:
-					while (this.buf[this.pos++] & 128);
-					break;
-				case WireType.Bit64: this.pos += 4;
-				case WireType.Bit32:
-					this.pos += 4;
-					break;
-				case WireType.LengthDelimited:
-					let len = this.uint32();
-					this.pos += len;
-					break;
-				case WireType.StartGroup:
-					if (recursionLimit <= 0) throw new Error("maximum recursion depth reached");
-					for (;;) {
-						const [fn, wt] = this.tag();
-						if (wt === WireType.EndGroup) {
-							if (fieldNo !== void 0 && fn !== fieldNo) throw new Error("invalid end group tag");
-							break;
-						}
-						this.skip(wt, fn, recursionLimit - 1);
-					}
-					break;
-				default: throw new Error("cant skip wire type " + wireType);
-			}
-			this.assertBounds();
-			return this.buf.subarray(start, this.pos);
-		}
-		assertBounds() {
-			if (this.pos > this.len) throw new RangeError("premature EOF");
-		}
-		int32() {
-			return this.uint32() | 0;
-		}
-		sint32() {
-			let zze = this.uint32();
-			return zze >>> 1 ^ -(zze & 1);
-		}
-		int64() {
-			this.varint64();
-			return protoInt64.dec(this.varint64Lo, this.varint64Hi);
-		}
-		uint64() {
-			this.varint64();
-			return protoInt64.uDec(this.varint64Lo, this.varint64Hi);
-		}
-		sint64() {
-			this.varint64();
-			let lo = this.varint64Lo;
-			let hi = this.varint64Hi;
-			let s = -(lo & 1);
-			lo = (lo >>> 1 | (hi & 1) << 31) ^ s;
-			hi = hi >>> 1 ^ s;
-			return protoInt64.dec(lo, hi);
-		}
-		bool() {
-			const b = this.buf[this.pos];
-			if (b < 128) {
-				this.pos++;
-				return b !== 0;
-			}
-			this.varint64();
-			return this.varint64Lo !== 0 || this.varint64Hi !== 0;
-		}
-		fixed32() {
-			return this.view.getUint32((this.pos += 4) - 4, true);
-		}
-		sfixed32() {
-			return this.view.getInt32((this.pos += 4) - 4, true);
-		}
-		fixed64() {
-			return protoInt64.uDec(this.sfixed32(), this.sfixed32());
-		}
-		sfixed64() {
-			return protoInt64.dec(this.sfixed32(), this.sfixed32());
-		}
-		float() {
-			return this.view.getFloat32((this.pos += 4) - 4, true);
-		}
-		double() {
-			return this.view.getFloat64((this.pos += 8) - 8, true);
-		}
-		bytes() {
-			let len = this.uint32(), start = this.pos;
-			this.pos += len;
-			this.assertBounds();
-			return this.buf.subarray(start, start + len);
-		}
-		string(strict) {
-			const bytes = this.bytes();
-			const len = bytes.length;
-			if (len <= ASCII_MAX_LENGTH) {
-				const codes = new Array(len);
-				for (let i = 0; i < len; i++) {
-					const byte = bytes[i];
-					if (byte > 127) return this.decodeUtf8(bytes, strict);
-					codes[i] = byte;
-				}
-				return String.fromCharCode.apply(String, codes);
-			}
-			return this.decodeUtf8(bytes, strict);
-		}
-	};
-	function assertInt32(arg) {
-		if (typeof arg == "string") arg = Number(arg);
-		else if (typeof arg != "number") throw new Error("invalid int32: " + typeof arg);
-		if (!Number.isInteger(arg) || arg > 2147483647 || arg < -2147483648) throw new Error("invalid int32: " + arg);
-	}
-	function assertUInt32(arg) {
-		if (typeof arg == "string") arg = Number(arg);
-		else if (typeof arg != "number") throw new Error("invalid uint32: " + typeof arg);
-		if (!Number.isInteger(arg) || arg > 4294967295 || arg < 0) throw new Error("invalid uint32: " + arg);
-	}
-	function assertFloat32(arg) {
-		if (typeof arg == "string") {
-			const o = arg;
-			arg = Number(arg);
-			if (Number.isNaN(arg) && o !== "NaN") throw new Error("invalid float32: " + o);
-		} else if (typeof arg != "number") throw new Error("invalid float32: " + typeof arg);
-		if (!Number.isFinite(Math.fround(arg)) && Number.isFinite(arg)) throw new Error("invalid float32: " + arg);
 	}
 	// node_modules/googlevideo/dist/protos/generated/misc/common.js
 	var SeekSource = {
@@ -35269,7 +37784,7 @@ var vot = (function(exports) {
 	var STALE_ETA_BACKOFF_FACTOR = 1.5;
 	var STALE_ETA_MAX_DELAY_MS = 6e4;
 	var ETA_PROGRESS_RATIO = .25;
-	function clamp$1(value, min, max) {
+	function clamp(value, min, max) {
 		return Math.min(max, Math.max(min, value));
 	}
 	function toEtaSeconds(value) {
@@ -35280,14 +37795,14 @@ var vot = (function(exports) {
 		const jitter = 1 + (random() * 2 - 1) * JITTER_RATIO;
 		if (eta <= 0) {
 			const baseDelayMs = UNKNOWN_ETA_BASE_DELAY_MS * UNKNOWN_ETA_BACKOFF_FACTOR ** Math.max(0, retryAttempt);
-			return Math.round(clamp$1(baseDelayMs * jitter, MIN_POLL_DELAY_MS, UNKNOWN_ETA_MAX_DELAY_MS));
+			return Math.round(clamp(baseDelayMs * jitter, MIN_POLL_DELAY_MS, UNKNOWN_ETA_MAX_DELAY_MS));
 		}
 		const stale = Math.max(0, staleCount ?? (toEtaSeconds(previousRemainingTimeSeconds) === eta ? 1 : 0));
 		const etaDelayMs = eta * 1e3 * ETA_POLL_FRACTION;
 		const staleCapMs = Math.max(MIN_POLL_DELAY_MS, staleMaxDelayMs);
 		const backoffMs = stale > 0 ? Math.min(staleCapMs, MIN_POLL_DELAY_MS * STALE_ETA_BACKOFF_FACTOR ** stale) : 0;
-		if (etaDelayMs >= backoffMs) return Math.round(clamp$1(etaDelayMs * jitter, MIN_POLL_DELAY_MS, MAX_ETA_POLL_DELAY_MS));
-		return Math.round(clamp$1(backoffMs * jitter, MIN_POLL_DELAY_MS, staleCapMs));
+		if (etaDelayMs >= backoffMs) return Math.round(clamp(etaDelayMs * jitter, MIN_POLL_DELAY_MS, MAX_ETA_POLL_DELAY_MS));
+		return Math.round(clamp(backoffMs * jitter, MIN_POLL_DELAY_MS, staleCapMs));
 	}
 	function isTranslationEtaStale(previousEtaSeconds, etaSeconds, elapsedMs) {
 		if (etaSeconds > previousEtaSeconds) return false;
@@ -35328,14 +37843,6 @@ var vot = (function(exports) {
 		};
 	}
 	// src/core/translationHandler.ts
-	function summarizeTranslationResponse(response) {
-		return {
-			status: response.status,
-			translated: response.translated,
-			remainingTime: response.remainingTime,
-			translationId: response.translationId
-		};
-	}
 	var VOTTranslationHandler = class VOTTranslationHandler {
 		videoHandler;
 		audioDownloader;
@@ -35449,15 +37956,7 @@ var vot = (function(exports) {
 			const { audioData, fileId, videoId, amount, version, index } = data;
 			const videoUrl = this.getCanonicalUrl(videoId);
 			const resume = this.uploadResumeState;
-			if (resume?.failed && resume.videoId === videoId && resume.fileId === fileId && index <= resume.lastSuccessfulChunkId) {
-				debug.log("[AudioUpload] skipping already uploaded chunk", {
-					videoId,
-					fileId,
-					chunkId: index,
-					lastSuccessfulChunkId: resume.lastSuccessfulChunkId
-				});
-				return;
-			}
+			if (resume?.failed && resume.videoId === videoId && resume.fileId === fileId && index <= resume.lastSuccessfulChunkId) return;
 			try {
 				await this.retryAudioUpload((timeoutMs) => this.videoHandler.votClient.provider.requestVtransAudio(videoUrl, translationId, {
 					audioFile: audioData,
@@ -35475,14 +37974,6 @@ var vot = (function(exports) {
 				};
 			} catch (error) {
 				if (isAbortError(error) && signal.aborted) return;
-				debug.error("[AudioUpload] chunk PUT failed after all retries", {
-					videoId,
-					fileId,
-					chunkId: index,
-					amount,
-					bytes: audioData.byteLength,
-					error
-				});
 				this.reportAudioFailure(error, "uploadAudio", "upload", videoId);
 				this.uploadResumeState = {
 					videoId,
@@ -35500,16 +37991,9 @@ var vot = (function(exports) {
 			}
 		};
 		onDownloadAudioError = async (translationId, videoId, signInSuggested = false) => {
-			if (!this.downloading) {
-				debug.log("skip downloadAudioError");
-				return;
-			}
-			if (translationId !== this.audioRunTranslationId) {
-				debug.log("skip stale downloadAudioError", { translationId });
-				return;
-			}
+			if (!this.downloading) return;
+			if (translationId !== this.audioRunTranslationId) return;
 			const runId = this.audioRunSeq;
-			debug.error("[AudioDownload] failed to download audio from source", { videoId });
 			const videoUrl = this.getCanonicalUrl(videoId);
 			const shouldUseFallback = this.videoHandler.site.host === "youtube" && Boolean(this.videoHandler.data?.useAudioDownload);
 			if (signInSuggested || !shouldUseFallback) {
@@ -35517,9 +38001,7 @@ var vot = (function(exports) {
 				return;
 			}
 			try {
-				if (this.requestedFailAudio.has(videoUrl)) debug.log("fail-audio-js request already sent for this video");
-				else {
-					debug.log("Sending fail-audio-js request");
+				if (!this.requestedFailAudio.has(videoUrl)) {
 					await this.videoHandler.votClient.provider.requestVtransFailAudio(videoUrl);
 					await this.videoHandler.votClient.provider.requestVtransAudio(videoUrl, translationId, {
 						audioFile: new Uint8Array(0),
@@ -35529,7 +38011,6 @@ var vot = (function(exports) {
 				}
 				this.finishDownloadSuccess(runId);
 			} catch (error) {
-				debug.error("fail-audio-js request failed", error);
 				this.reportAudioFailure(error, "uploadFallbackAudio", "fallback", videoId);
 				this.finishDownloadFailure(new VOTLocalizedError("VOTFailedDownloadAudio"), runId);
 			}
@@ -35579,16 +38060,7 @@ var vot = (function(exports) {
 				} catch (error) {
 					if (signal.aborted) throw isAbortError(error) ? error : makeAbortError();
 					lastError = error;
-					const details = error;
-					debug.error("[AudioUpload] PUT attempt failed", {
-						attempt: attempt + 1,
-						totalAttempts: maxRetries + 1,
-						status: details?.status,
-						code: details?.code,
-						message: details?.message ?? getErrorMessage(error)
-					});
 					if (attempt === maxRetries) throw error;
-					debug.log(`[AudioUpload] retry ${attempt + 1}/${maxRetries} after ${delayMs}ms`);
 					await createAbortableDelay(delayMs, signal);
 				}
 			}
@@ -35612,6 +38084,29 @@ var vot = (function(exports) {
 				status
 			});
 		}
+		async tryFreeWebSpeechPipeline(videoData, requestLang, safeResponseLang, useLivelyVoice, signal) {
+			throwIfAborted(signal);
+			const resolvedSubs = await resolveFreeTranslatedSubtitlesForVideo(this.videoHandler, requestLang, safeResponseLang);
+			throwIfAborted(signal);
+			if (!resolvedSubs || resolvedSubs.subtitles.length === 0) return null;
+			this.videoHandler.yandexSubtitles = resolvedSubs;
+			const freeUrl = buildFreeTtsUrl({
+				videoId: videoData.videoId,
+				requestLang,
+				responseLang: safeResponseLang,
+				useLivelyVoice
+			});
+			if (!await getFreeLipSyncController(this.videoHandler).activate(freeUrl, resolvedSubs)) return null;
+			this.etaCountdown.stop();
+			return {
+				translated: true,
+				url: freeUrl,
+				status: VideoTranslationStatus.FINISHED,
+				remainingTime: 0,
+				translationId: `free-${videoData.videoId}-${safeResponseLang}`,
+				usedLivelyVoice: useLivelyVoice
+			};
+		}
 		async handleTranslationUiError(uiError) {
 			if (!(uiError instanceof VOTLocalizedError)) return;
 			if (uiError.unlocalizedMessage === "VOTYandexTokenExpired") {
@@ -35619,55 +38114,36 @@ var vot = (function(exports) {
 				await openAuthWindow();
 			} else if (uiError.unlocalizedMessage === "VOTAccountRequired") await openAuthWindow();
 		}
-		async tryFreeWebSpeechPipeline(videoData, requestLang, safeResponseLang, useLivelyVoice, signal) {
-			unlockFreeTtsAudioContext(this.videoHandler.getAudioContext());
-			throwIfAborted(signal);
-			const resolvedSubs = await resolveFreeTranslatedSubtitlesForVideo(this.videoHandler, requestLang, safeResponseLang);
-			throwIfAborted(signal);
-			if (!resolvedSubs || !resolvedSubs.subtitles.length) return null;
-			this.videoHandler.yandexSubtitles = resolvedSubs;
-			const freeUrl = buildFreeTtsUrl({ videoId: videoData.videoId, requestLang, responseLang: safeResponseLang, useLivelyVoice });
-			const controller = getFreeLipSyncController(this.videoHandler);
-			if (!await controller.activate(freeUrl, resolvedSubs)) return null;
-			this.etaCountdown.stop();
-			return { translated: true, url: freeUrl, status: VideoTranslationStatus.FINISHED, remainingTime: 0, translationId: `free-${videoData.videoId}-${safeResponseLang}`, usedLivelyVoice: useLivelyVoice };
-		}
 		async translateVideoImpl(videoData, requestLang, responseLang, translationHelp = null, shouldSendFailedAudio = false, signal = NEVER_ABORTED_SIGNAL, options = {}) {
 			unlockFreeTtsAudioContext(this.videoHandler.getAudioContext());
-			responseLang = sanitizeTargetLang(responseLang, "uk");
+			const safeResponseLang = sanitizeTargetLang(responseLang, "uk");
 			const { disableLivelyVoice = false, retryAttempt = 0 } = options;
-			const useLivelyVoicePreferred = !disableLivelyVoice && this.videoHandler.isLivelyVoiceAllowed(responseLang) && this.videoHandler.data?.useLivelyVoice !== false;
-			if ((videoData.duration ?? 0) > 14400 || (responseLang !== "en" && responseLang !== "kk")) {
-				try {
-					const freeRes = await this.tryFreeWebSpeechPipeline(videoData, requestLang, responseLang, useLivelyVoicePreferred, signal);
-					if (freeRes) return freeRes;
-				} catch (e) { if (isAbortError(e)) return null; }
-			}
 			if (retryAttempt === 0) this.pollState.reset();
 			clearTimeout(this.videoHandler.autoRetry);
 			this.finishDownloadSuccess();
-			debug.log("[Translation] translateVideoImpl start", {
-				videoId: videoData.videoId,
-				duration: videoData.duration,
-				requestLang,
-				responseLang,
-				retryAttempt,
-				disableLivelyVoice,
-				shouldSendFailedAudio,
-				translationHelpCount: translationHelp?.length ?? 0
-			});
-			logger_default.log(`Translate video (requestLang: ${requestLang}, responseLang: ${responseLang})`, videoData);
+			const useLivelyVoicePreferred = !disableLivelyVoice && this.videoHandler.isLivelyVoiceAllowed(safeResponseLang) && this.videoHandler.data?.useLivelyVoice !== false;
+			logger_default.log(`Translate video (requestLang: ${requestLang}, responseLang: ${safeResponseLang})`, videoData);
+			if ((videoData.duration ?? 0) > 14400 || safeResponseLang !== "en" && safeResponseLang !== "kk") try {
+				const freeResult = await this.tryFreeWebSpeechPipeline(videoData, requestLang, safeResponseLang, useLivelyVoicePreferred, signal);
+				if (freeResult) return freeResult;
+			} catch (freeErr) {
+				if (isAbortError(freeErr)) {
+					this.etaCountdown.stop();
+					return null;
+				}
+				debug.warn("[Translation] Direct free pipeline error:", freeErr);
+			}
 			let livelyDisabled = disableLivelyVoice;
 			let translationResponse;
 			try {
 				throwIfAborted(signal);
 				await this.videoHandler.ensureProxySettingsResolved();
 				throwIfAborted(signal);
-				const livelyVoiceAllowed = this.videoHandler.isLivelyVoiceAllowed(responseLang);
+				const livelyVoiceAllowed = this.videoHandler.isLivelyVoiceAllowed(safeResponseLang);
 				const translationAttempt = await this.requestTranslationWithLivelyFallback({
 					videoData,
 					requestLang,
-					responseLang,
+					responseLang: safeResponseLang,
 					translationHelp,
 					shouldSendFailedAudio,
 					livelyDisabled,
@@ -35678,32 +38154,20 @@ var vot = (function(exports) {
 				const res = translationAttempt.response;
 				translationResponse = res;
 				if (!res) throw new Error("Failed to get translation response");
-				if (isTranslationAuthError(res, { hasAccountToken: hasAccountToken(this.videoHandler.data?.account) })) throw mapVotClientErrorForUi(res, hasAccountToken(this.videoHandler.data?.account));
-				debug.log("[Translation] translateVideoImpl response", {
-					videoId: videoData.videoId,
-					useLivelyVoice,
-					...summarizeTranslationResponse(res)
-				});
+				if (isTranslationAuthError(res, { hasAccountToken: hasAccountToken(this.videoHandler.data?.account) })) {
+					const freeFallback = await this.tryFreeWebSpeechPipeline(videoData, requestLang, safeResponseLang, useLivelyVoicePreferred, signal);
+					if (freeFallback) return freeFallback;
+					throw mapVotClientErrorForUi(res, hasAccountToken(this.videoHandler.data?.account));
+				}
 				throwIfAborted(signal);
 				if (res.translated && (res.status === VideoTranslationStatus.FINISHED || res.remainingTime < 1)) {
 					this.etaCountdown.stop();
-					logger_default.log("[Translation] translation finished", {
-						videoId: videoData.videoId,
-						useLivelyVoice,
-						...summarizeTranslationResponse(res)
-					});
 					return {
 						...res,
 						usedLivelyVoice: useLivelyVoice
 					};
 				}
 				const message = res.message ?? t$1("translationTakeFewMinutes");
-				logger_default.log("[Translation] translation still processing", {
-					videoId: videoData.videoId,
-					useLivelyVoice,
-					...summarizeTranslationResponse(res),
-					message
-				});
 				if (res.remainingTime > 0) {
 					options.onTranslationWaiting?.();
 					await this.etaCountdown.sync(res.remainingTime, signal, { countLongWaitOnFirstRender: true });
@@ -35713,17 +38177,8 @@ var vot = (function(exports) {
 				}
 				if (res.status === VideoTranslationStatus.AUDIO_REQUESTED && this.videoHandler.isYouTubeHosts()) {
 					this.videoHandler.hadAsyncWait = true;
-					debug.log("[Translation] audio download started", {
-						videoId: videoData.videoId,
-						translationId: res.translationId
-					});
 					this.downloading = true;
 					const { signal: audioSignal, runId } = this.startAudioRun(signal, res.translationId, videoData.videoId);
-					logger_default.log("[Translation] waiting for audio download completion", {
-						videoId: videoData.videoId,
-						translationId: res.translationId,
-						timeoutMs: STREAM_TIMEOUT_MS
-					});
 					const audioProducer = this.audioDownloader.runAudioDownload(videoData.videoId, res.translationId, audioSignal, requestLang);
 					try {
 						await Promise.all([this.waitForAudioDownloadCompletion(audioSignal, STREAM_TIMEOUT_MS), audioProducer]);
@@ -35731,7 +38186,7 @@ var vot = (function(exports) {
 						if (runId === this.audioRunSeq) this.downloading = false;
 						audioProducer.then(() => this.finishAudioRun(runId), () => this.finishAudioRun(runId));
 					}
-					return await this.translateVideoImpl(videoData, requestLang, responseLang, translationHelp, true, signal, {
+					return await this.translateVideoImpl(videoData, requestLang, safeResponseLang, translationHelp, true, signal, {
 						disableLivelyVoice: livelyDisabled,
 						retryAttempt,
 						onTranslationWaiting: options.onTranslationWaiting
@@ -35740,14 +38195,10 @@ var vot = (function(exports) {
 			} catch (err) {
 				if (isAbortError(err)) {
 					this.etaCountdown.stop();
-					debug.log("[Translation] translation aborted", {
-						videoId: videoData.videoId,
-						retryAttempt
-					});
 					return null;
 				}
 				try {
-					const fallbackFree = await this.tryFreeWebSpeechPipeline(videoData, requestLang, responseLang, useLivelyVoicePreferred, signal);
+					const fallbackFree = await this.tryFreeWebSpeechPipeline(videoData, requestLang, safeResponseLang, useLivelyVoicePreferred, signal);
 					if (fallbackFree) return fallbackFree;
 				} catch {}
 				this.etaCountdown.stop();
@@ -35764,7 +38215,7 @@ var vot = (function(exports) {
 					dedupeKey: videoData.videoId,
 					tags: getTranslationTags(this.videoHandler, {
 						from: requestLang,
-						to: responseLang
+						to: safeResponseLang
 					})
 				});
 				await this.handleTranslationUiError(uiError);
@@ -35781,13 +38232,7 @@ var vot = (function(exports) {
 			}
 			this.videoHandler.hadAsyncWait = true;
 			const retryDelayMs = this.getRetryDelayMs(retryAttempt, translationResponse?.remainingTime ?? null, translationResponse?.status);
-			debug.log("[Translation] scheduling translation retry", {
-				videoId: videoData.videoId,
-				retryAttempt,
-				retryDelayMs,
-				remainingTime: translationResponse?.remainingTime
-			});
-			return this.scheduleRetry(() => this.translateVideoImpl(videoData, requestLang, responseLang, translationHelp, shouldSendFailedAudio, signal, {
+			return this.scheduleRetry(() => this.translateVideoImpl(videoData, requestLang, safeResponseLang, translationHelp, shouldSendFailedAudio, signal, {
 				disableLivelyVoice: livelyDisabled,
 				retryAttempt: retryAttempt + 1,
 				onTranslationWaiting: options.onTranslationWaiting
@@ -35798,26 +38243,8 @@ var vot = (function(exports) {
 		}
 		async requestTranslationWithLivelyFallback({ videoData, requestLang, responseLang, translationHelp, shouldSendFailedAudio, livelyDisabled, livelyVoiceAllowed }) {
 			let useLivelyVoice = !livelyDisabled && livelyVoiceAllowed && this.videoHandler.data?.useLivelyVoice !== false;
-			debug.log("[Translation] requesting translation from VOT client", {
-				videoId: videoData.videoId,
-				requestLang,
-				responseLang,
-				shouldSendFailedAudio,
-				livelyDisabled,
-				livelyVoiceAllowed,
-				useLivelyVoice,
-				translationHelpCount: translationHelp?.length ?? 0
-			});
 			while (true) {
 				try {
-					debug.log("[Translation] votClient.translateVideo call", {
-						videoId: videoData.videoId,
-						requestLang,
-						responseLang,
-						useLivelyVoice,
-						shouldSendFailedAudio,
-						translationHelpCount: translationHelp?.length ?? 0
-					});
 					const response = await this.videoHandler.votClient.translateVideo({
 						videoData,
 						requestLang,
@@ -35829,38 +38256,16 @@ var vot = (function(exports) {
 						},
 						shouldSendFailedAudio
 					});
-					if (!useLivelyVoice || response.translated || !this.isLivelyVoiceUnavailableError(response)) {
-						debug.log("[Translation] votClient.translateVideo resolved", {
-							videoId: videoData.videoId,
-							useLivelyVoice,
-							...summarizeTranslationResponse(response)
-						});
-						return {
-							response,
-							useLivelyVoice,
-							livelyDisabled
-						};
-					}
-					debug.warn("[Translation] lively voice unavailable in response", {
-						videoId: videoData.videoId,
+					if (!useLivelyVoice || response.translated || !this.isLivelyVoiceUnavailableError(response)) return {
+						response,
 						useLivelyVoice,
-						...summarizeTranslationResponse(response)
-					});
+						livelyDisabled
+					};
 				} catch (err) {
 					if (!useLivelyVoice || !this.isLivelyVoiceUnavailableError(err)) throw err;
-					debug.warn("[Translation] lively voice unavailable in error", {
-						videoId: videoData.videoId,
-						useLivelyVoice,
-						error: err
-					});
 				}
 				livelyDisabled = true;
 				useLivelyVoice = false;
-				debug.log("[Translation] retrying translation without lively voice", {
-					videoId: videoData.videoId,
-					requestLang,
-					responseLang
-				});
 			}
 		}
 		waitForAudioDownloadCompletion(signal, timeoutMs) {
@@ -36267,25 +38672,20 @@ var vot = (function(exports) {
 		if (!LETTER_FILTER.test(cleaned)) return "";
 		return trimToMaxLength(cleaned, MAX_TEXT_LENGTH);
 	}
-	// src/utils/number.ts
-	function clamp(value, min = 0, max = 100) {
-		if (Number.isNaN(value) || max < min) return min;
-		return Math.min(Math.max(value, min), max);
-	}
 	// src/utils/volume.ts
 	var VIDEO_VOLUME_MIN_PERCENT = 0;
 	var VIDEO_VOLUME_MAX_PERCENT = 100;
 	var VIDEO_VOLUME_STEP_01 = .01;
 	var EPS = 1e-6;
 	function clampInt(value, min, max) {
-		return Math.trunc(clamp(value, min, max));
+		return Math.trunc(clamp$1(value, min, max));
 	}
 	function clampPercentInt(value, min = VIDEO_VOLUME_MIN_PERCENT, max = VIDEO_VOLUME_MAX_PERCENT) {
 		if (!Number.isFinite(value)) return min;
 		return clampInt(Math.round(value), min, max);
 	}
 	function volume01ToPercent(volume01) {
-		return Math.round(clamp(volume01, 0, 1) * 100);
+		return Math.round(clamp$1(volume01, 0, 1) * 100);
 	}
 	function quantizeToStep(value, step, direction) {
 		if (!Number.isFinite(value)) return value;
@@ -36299,11 +38699,11 @@ var vot = (function(exports) {
 		}
 	}
 	function snapVolume01(volume01, direction = "nearest", step = VIDEO_VOLUME_STEP_01) {
-		return clamp(quantizeToStep(clamp(volume01, 0, 1), step, direction), 0, 1);
+		return clamp$1(quantizeToStep(clamp$1(volume01, 0, 1), step, direction), 0, 1);
 	}
 	function snapVolume01Towards(next, current, desired, step = VIDEO_VOLUME_STEP_01) {
-		const cur = clamp(current, 0, 1);
-		const des = clamp(desired, 0, 1);
+		const cur = clamp$1(current, 0, 1);
+		const des = clamp$1(desired, 0, 1);
 		if (des < cur) {
 			const q = snapVolume01(next, "down", step);
 			return Math.max(des, q);
@@ -36417,8 +38817,8 @@ var vot = (function(exports) {
 	var YT_PLAYER_VOLUME_STORAGE_KEY = "yt-player-volume";
 	var MIN_DETECT_TEXT_LENGTH = 35;
 	var MAX_SHARED_LANGUAGE_STATES = 500;
-	var REQUEST_LANG_SET = new Set(availableLangs);
-	var SUPPORTED_TRANSLATION_SOURCE_LANGS = new Set(availableLangs.filter((l) => l !== "auto"));
+	var REQUEST_LANG_SET = new Set(FREE_AVAILABLE_SOURCE_LANGS);
+	var SUPPORTED_TRANSLATION_SOURCE_LANGS = new Set(FREE_AVAILABLE_SOURCE_LANGS.filter((l) => l !== "auto"));
 	function preserveYoutubeVolumeStorage(action) {
 		let snapshot;
 		try {
@@ -36596,14 +38996,7 @@ var vot = (function(exports) {
 			if (detected && detected !== "auto" && SUPPORTED_TRANSLATION_SOURCE_LANGS.has(detected)) return;
 			if (this.videoHandler.site.host !== "youtube") return;
 			const supportedVideoLanguage = resolveSupportedYoutubeAudioLanguage();
-			if (!supportedVideoLanguage) {
-				debug.log("[language] no supported YouTube audio track found", {
-					videoId: videoData.videoId,
-					detectedLanguage: videoData.detectedLanguage
-				});
-				return;
-			}
-			const previousLanguage = videoData.detectedLanguage;
+			if (!supportedVideoLanguage) return;
 			videoData.detectedLanguage = supportedVideoLanguage;
 			this.setDetectedLanguageCache(videoData.videoId, supportedVideoLanguage);
 			if (this.videoHandler.translateFromLang === "auto") {
@@ -36611,12 +39004,6 @@ var vot = (function(exports) {
 				this.videoHandler.autoSourceLanguageOverrideVideoId = videoData.videoId;
 				this.videoHandler.setSelectMenuValues(supportedVideoLanguage, videoData.responseLanguage);
 			}
-			debug.log("[language] unsupported language switched immediately", {
-				videoId: videoData.videoId,
-				previousLanguage,
-				supportedVideoLanguage,
-				translateFromLang: this.videoHandler.translateFromLang
-			});
 		}
 		async detectMusic(videoId) {
 			if (this.videoHandler.site.host !== "youtube") return false;
@@ -36659,6 +39046,7 @@ var vot = (function(exports) {
 				description,
 				allowTextLanguageDetection: false
 			});
+			const safeResponseLang = sanitizeTargetLang(this.videoHandler.translateToLang, "uk");
 			const videoData = {
 				translationHelp,
 				isStream,
@@ -36667,7 +39055,7 @@ var vot = (function(exports) {
 				url,
 				host,
 				detectedLanguage,
-				responseLanguage: this.videoHandler.translateToLang,
+				responseLanguage: safeResponseLang,
 				subtitles,
 				title,
 				localizedTitle,
@@ -36684,10 +39072,8 @@ var vot = (function(exports) {
 			const videoData = this.videoHandler.videoData;
 			const data = this.videoHandler.data;
 			if (!videoData || !data) throw new VOTLocalizedError("VOTNoVideoIDFound");
-			debug.log("VideoValidator videoData: ", this.videoHandler.videoData);
 			if (this.videoHandler.data.dontTranslateLanguages?.includes(this.videoHandler.videoData.detectedLanguage)) throw new VOTLocalizedError("VOTDisableFromYourLang");
 			if (this.videoHandler.videoData.isStream) throw new VOTLocalizedError("VOTStreamNotAvailable");
-			/* Підтримка відео будь-якої довжини (24+ годин CS50) через погодинний сегментний конвеєр */
 			return true;
 		}
 		getVideoVolume() {
@@ -36733,20 +39119,21 @@ var vot = (function(exports) {
 			const videoData = this.videoHandler.videoData;
 			if (!videoData) return this;
 			const normalizedFrom = normalizeToRequestLang(from) ?? "auto";
-			const langPairLogKey = `${normalizedFrom}->${to}`;
+			const safeTo = sanitizeTargetLang(to, "uk");
+			const langPairLogKey = `${normalizedFrom}->${safeTo}`;
 			const sharedLanguageState = getSharedLanguageState(videoData.videoId);
 			if (sharedLanguageState.lastLoggedLangPair !== langPairLogKey) {
-				debug.log(`Set translation from ${normalizedFrom} to ${to}`);
+				debug.log(`Set translation from ${normalizedFrom} to ${safeTo}`);
 				sharedLanguageState.lastLoggedLangPair = langPairLogKey;
 			}
 			videoData.detectedLanguage = normalizedFrom;
-			videoData.responseLanguage = to;
+			videoData.responseLanguage = safeTo;
 			this.videoHandler.translateFromLang = normalizedFrom;
-			this.videoHandler.translateToLang = to;
+			this.videoHandler.translateToLang = safeTo;
 			const overlayViewControls = this.videoHandler.uiManager.votOverlayView?.overlayViewControls;
 			if (!overlayViewControls) return this;
 			overlayViewControls.setDetectedLanguage(normalizedFrom);
-			overlayViewControls.setResponseLanguage(to);
+			overlayViewControls.setResponseLanguage(safeTo);
 			return this;
 		}
 	};
@@ -37428,83 +39815,6 @@ var vot = (function(exports) {
 			return node.nextSibling ?? void 0;
 		}
 	});
-	// src/subtitles/inlineStyle.ts
-	var SAFE_CSS_COLOR_NAME_RE = /^[a-z]+$/iu;
-	var SAFE_HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/iu;
-	var SAFE_CSS_FUNCTION_COLOR_RE = /^(?:rgba?|hsla?)\([\d.,%\s/+_-]+\)$/iu;
-	var SAFE_CLASS_NAME_RE = /^[a-z0-9_-]+$/iu;
-	var COLOR_CACHE_LIMIT = 256;
-	var colorCache = new Map();
-	var normalizedCache = new WeakMap();
-	var cssTextCache = new WeakMap();
-	var normalizeClassNames = (classes) => {
-		if (!classes?.length) return void 0;
-		const normalized = Array.from(new Set(classes.map((value) => value.trim()).filter((value) => value && SAFE_CLASS_NAME_RE.test(value)))).sort((left, right) => left.localeCompare(right));
-		return normalized.length ? normalized : void 0;
-	};
-	var normalizeCssColorValue = (value) => {
-		const cached = colorCache.get(value);
-		if (cached !== void 0 || colorCache.has(value)) return cached;
-		const result = computeNormalizedCssColorValue(value);
-		if (colorCache.size >= COLOR_CACHE_LIMIT) colorCache.clear();
-		colorCache.set(value, result);
-		return result;
-	};
-	var computeNormalizedCssColorValue = (value) => {
-		const normalized = value.trim();
-		if (!normalized) return void 0;
-		if (SAFE_HEX_COLOR_RE.test(normalized)) return normalized.toLowerCase();
-		if (SAFE_CSS_COLOR_NAME_RE.test(normalized)) return normalized.toLowerCase();
-		if (SAFE_CSS_FUNCTION_COLOR_RE.test(normalized)) return normalized;
-	};
-	var computeNormalizedSubtitleInlineStyle = (style) => {
-		const normalized = {};
-		if (style.italic) normalized.italic = true;
-		if (style.bold) normalized.bold = true;
-		if (style.underline) normalized.underline = true;
-		const normalizedColor = typeof style.color === "string" ? normalizeCssColorValue(style.color) : void 0;
-		if (normalizedColor) normalized.color = normalizedColor;
-		const normalizedClasses = normalizeClassNames(style.classes);
-		if (normalizedClasses) normalized.classes = normalizedClasses;
-		return Object.keys(normalized).length ? normalized : void 0;
-	};
-	var normalizeSubtitleInlineStyle = (style) => {
-		if (!style) return void 0;
-		const cached = normalizedCache.get(style);
-		if (cached !== void 0 || normalizedCache.has(style)) return cached;
-		const normalized = computeNormalizedSubtitleInlineStyle(style);
-		normalizedCache.set(style, normalized);
-		return normalized;
-	};
-	var sanitizeSubtitleInlineStyle = (value) => {
-		if (!value || typeof value !== "object") return void 0;
-		const raw = value;
-		return normalizeSubtitleInlineStyle({
-			italic: raw.italic === true,
-			bold: raw.bold === true,
-			underline: raw.underline === true,
-			color: typeof raw.color === "string" ? raw.color : void 0,
-			classes: Array.isArray(raw.classes) ? raw.classes.filter((entry) => typeof entry === "string") : void 0
-		});
-	};
-	var subtitleInlineStylesEqual = (left, right) => {
-		if (left === right) return true;
-		const leftNormalized = normalizeSubtitleInlineStyle(left);
-		const rightNormalized = normalizeSubtitleInlineStyle(right);
-		if (leftNormalized === rightNormalized) return true;
-		const leftClasses = leftNormalized?.classes ?? [];
-		const rightClasses = rightNormalized?.classes ?? [];
-		return Boolean(leftNormalized?.italic) === Boolean(rightNormalized?.italic) && Boolean(leftNormalized?.bold) === Boolean(rightNormalized?.bold) && Boolean(leftNormalized?.underline) === Boolean(rightNormalized?.underline) && (leftNormalized?.color ?? "") === (rightNormalized?.color ?? "") && leftClasses.length === rightClasses.length && leftClasses.every((value, index) => value === rightClasses[index]);
-	};
-	var buildSubtitleInlineStyleCssText = (style) => {
-		if (!style) return "";
-		const cached = cssTextCache.get(style);
-		if (cached !== void 0) return cached;
-		const normalized = normalizeSubtitleInlineStyle(style);
-		const cssText = normalized?.color ? `--vot-subtitles-inline-color:${normalized.color};` : "";
-		cssTextCache.set(style, cssText);
-		return cssText;
-	};
 	// src/components/Utils/Overlay.tsx
 	function Overlay(props) {
 		return (() => {
@@ -37927,7 +40237,7 @@ var vot = (function(exports) {
 			bottomInset
 		});
 		return {
-			offsetFromBaselinePx: clamp(anchorY, minAnchorY, baselineAnchorY) - baselineAnchorY,
+			offsetFromBaselinePx: clamp$1(anchorY, minAnchorY, baselineAnchorY) - baselineAnchorY,
 			travelPx
 		};
 	}
@@ -37942,7 +40252,7 @@ var vot = (function(exports) {
 		const storedLiftPx = Math.max(0, -(state.offsetFromBaselinePx || 0));
 		if (storedTravelPx <= 0 || storedLiftPx <= 0) return baselineAnchorY;
 		const ratioLiftPx = storedLiftPx / storedTravelPx * travelPx;
-		return clamp(baselineAnchorY - (travelPx >= storedTravelPx ? Math.min(storedLiftPx, ratioLiftPx) : Math.min(travelPx, ratioLiftPx)), minAnchorY, baselineAnchorY);
+		return clamp$1(baselineAnchorY - (travelPx >= storedTravelPx ? Math.min(storedLiftPx, ratioLiftPx) : Math.min(travelPx, ratioLiftPx)), minAnchorY, baselineAnchorY);
 	}
 	function clampAnchorWithinBox({ anchorX, anchorY, elementWidth, elementHeight, boxWidth, boxHeight, bottomInset }) {
 		let nextAnchorX = anchorX;
@@ -37952,11 +40262,11 @@ var vot = (function(exports) {
 		if (elementWidth) {
 			let leftPx = nextAnchorX - elementWidth / 2;
 			const maxLeftPx = boxWidth - elementWidth;
-			if (maxLeftPx >= 0) leftPx = clamp(leftPx, 0, maxLeftPx);
+			if (maxLeftPx >= 0) leftPx = clamp$1(leftPx, 0, maxLeftPx);
 			else leftPx = maxLeftPx / 2;
 			nextAnchorX = leftPx + elementWidth / 2;
 		}
-		nextAnchorY = clamp(nextAnchorY, minAnchorY, maxAnchorY);
+		nextAnchorY = clamp$1(nextAnchorY, minAnchorY, maxAnchorY);
 		return {
 			anchorX: nextAnchorX,
 			anchorY: nextAnchorY
@@ -38173,12 +40483,12 @@ var vot = (function(exports) {
 		};
 		const { widthRatio, charsPerLine, fontHeightRatio } = resolveAspectBand(width / height);
 		const { extraChars, widthScale } = resolveWidthBoost(width);
-		const derivedFontSizePx = clamp(height * fontHeightRatio, 16, 42);
+		const derivedFontSizePx = clamp$1(height * fontHeightRatio, 16, 42);
 		const fontSizePx = cssMetrics?.fontSizePx ?? derivedFontSizePx;
 		const averageGlyphWidth = estimateAverageGlyphWidth(fontSizePx);
 		const minWidthPx = width * Math.min(.92, widthRatio);
-		const maxWidthPx = width * clamp(widthRatio * widthScale, .66, .92);
-		const resolvedMaxWidthPx = clamp(clamp(charsPerLine + extraChars, 25, 48) * averageGlyphWidth, minWidthPx, maxWidthPx);
+		const maxWidthPx = width * clamp$1(widthRatio * widthScale, .66, .92);
+		const resolvedMaxWidthPx = clamp$1(clamp$1(charsPerLine + extraChars, 25, 48) * averageGlyphWidth, minWidthPx, maxWidthPx);
 		return {
 			fontSizePx,
 			maxWidthPx: Math.round(resolvedMaxWidthPx)
@@ -38615,61 +40925,6 @@ var vot = (function(exports) {
 		if (bestBreakAfterTokenIndex !== null) return singleBreakTokenWrapPlan(bestBreakAfterTokenIndex);
 		return emptyTokenWrapPlan();
 	}
-	// src/types/subtitles.ts
-	var subtitleFormats = [...subtitlesFormats, "ass"];
-	var subtitleFontFamilies = [
-		"default-sans",
-		"arial",
-		"helvetica",
-		"roboto",
-		"verdana",
-		"open-sans",
-		"poppins",
-		"lato",
-		"montserrat",
-		"barlow"
-	];
-	var subtitleBaseFontFamilyCSS = `"Segoe UI", system-ui, sans-serif`;
-	var subtitleFontFamilyCss = {
-		"default-sans": `"Roboto", ${subtitleBaseFontFamilyCSS}`,
-		arial: `Arial, "Helvetica Neue", Helvetica, sans-serif`,
-		helvetica: `"Helvetica Neue", Helvetica, Arial, sans-serif`,
-		roboto: `"Roboto", ${subtitleBaseFontFamilyCSS}`,
-		verdana: `Verdana, Geneva, sans-serif`,
-		"open-sans": `"Open Sans", ${subtitleBaseFontFamilyCSS}`,
-		poppins: `"Poppins", ${subtitleBaseFontFamilyCSS}`,
-		lato: `"Lato", ${subtitleBaseFontFamilyCSS}`,
-		montserrat: `"Montserrat", ${subtitleBaseFontFamilyCSS}`,
-		barlow: `"Barlow", ${subtitleBaseFontFamilyCSS}`
-	};
-	// src/utils/guards.ts
-	function isObjectLike(value) {
-		return value !== null && typeof value === "object";
-	}
-	function isRecord(value) {
-		return isObjectLike(value) && !Array.isArray(value);
-	}
-	// src/subtitles/types.ts
-	var subtitleFormatsSet = new Set(subtitleFormats);
-	function isSubtitleFormat(value) {
-		return typeof value === "string" && subtitleFormatsSet.has(value);
-	}
-	function parseSubtitleDescriptor(value) {
-		if (!isRecord(value)) return null;
-		const format = value.format;
-		if (typeof value.source !== "string" || typeof value.language !== "string" || typeof value.url !== "string" || !isSubtitleFormat(format)) return null;
-		return {
-			source: value.source,
-			format,
-			language: value.language,
-			url: value.url,
-			translatedFromLanguage: typeof value.translatedFromLanguage === "string" ? value.translatedFromLanguage : void 0,
-			isAutoGenerated: typeof value.isAutoGenerated === "boolean" ? value.isAutoGenerated : void 0
-		};
-	}
-	function isBuiltInSubtitleFontFamily(fontFamily) {
-		return subtitleFontFamilies.includes(fontFamily);
-	}
 	// src/subtitles/fonts.ts
 	var GOOGLE_SUBTITLE_FONT_PREFIX = "google:";
 	var GOOGLE_FONTS_CSS_API_URL = "https://fonts.googleapis.com/css2";
@@ -38859,7 +41114,7 @@ var vot = (function(exports) {
 		}
 		setOpacity(rate) {
 			const numericRate = Number(rate);
-			const clampedRate = Number.isFinite(numericRate) ? clamp(numericRate, 0, 100) : 0;
+			const clampedRate = Number.isFinite(numericRate) ? clamp$1(numericRate, 0, 100) : 0;
 			this.opacity = ((100 - clampedRate) / 100).toFixed(2);
 			this.setVariable("--vot-subtitles-opacity", this.opacity);
 		}
@@ -39111,7 +41366,7 @@ var vot = (function(exports) {
 			const popupRect = popup.getBoundingClientRect();
 			const minLeft = viewportMargin;
 			const maxLeft = Math.max(minLeft, window.innerWidth - viewportMargin - popupRect.width);
-			const fixedCoords = mapViewportToFixedContainingBlock(popup, clamp(anchorRect.right - popupRect.width, minLeft, maxLeft), opensBelow ? anchorRect.bottom + gap : anchorRect.top - gap - popupRect.height);
+			const fixedCoords = mapViewportToFixedContainingBlock(popup, clamp$1(anchorRect.right - popupRect.width, minLeft, maxLeft), opensBelow ? anchorRect.bottom + gap : anchorRect.top - gap - popupRect.height);
 			popup.style.left = `${fixedCoords.left}px`;
 			popup.style.top = `${fixedCoords.top}px`;
 		};
@@ -39320,7 +41575,7 @@ var vot = (function(exports) {
 			const preferred = normalizePosition(finalProps.position);
 			const availableOnSide = (position) => Math.max(0, position === "left" ? anchorBox.left - widthBoundary.left - x : widthBoundary.right - anchorBox.right - x);
 			const maxAvailableWidth = !finalProps.autoLayout && (preferred === "left" || preferred === "right") ? availableOnSide(preferred) : availableWidth;
-			const maxWidth = clamp(finalProps.maxWidth ?? maxAvailableWidth, 0, maxAvailableWidth);
+			const maxWidth = clamp$1(finalProps.maxWidth ?? maxAvailableWidth, 0, maxAvailableWidth);
 			element.style.maxWidth = `${maxWidth}px`;
 			const tooltipRect = element.getBoundingClientRect();
 			const tooltipSize = {
@@ -39339,8 +41594,8 @@ var vot = (function(exports) {
 			const viewportOffset = getPortalViewportOffset();
 			const maxTop = boundary.bottom - tooltipSize.height;
 			const maxLeft = boundary.right - tooltipSize.width;
-			const top = clamp(coordinates.top, Math.min(boundary.top, maxTop), Math.max(boundary.top, maxTop));
-			const left = clamp(coordinates.left, Math.min(boundary.left, maxLeft), Math.max(boundary.left, maxLeft));
+			const top = clamp$1(coordinates.top, Math.min(boundary.top, maxTop), Math.max(boundary.top, maxTop));
+			const left = clamp$1(coordinates.left, Math.min(boundary.left, maxLeft), Math.max(boundary.left, maxLeft));
 			element.style.transform = `translate(${left - viewportOffset.left}px, ${top - viewportOffset.top}px)`;
 			setResolvedPosition(position);
 			setIsPositioned(true);
@@ -39761,7 +42016,7 @@ var vot = (function(exports) {
 		translationLanguage = "";
 		constructor(options) {
 			this.getContext = options.getContext;
-			this.getTranslationService = options.getTranslationService ?? (() => votStorage.get("translationService", "yandexbrowser"));
+			this.getTranslationService = options.getTranslationService ?? (() => votStorage.get("translationService", "msedge"));
 			this.translateText = options.translateText ?? translate;
 		}
 		resetTranslationContext(releaseTooltip = false) {
@@ -39839,7 +42094,7 @@ var vot = (function(exports) {
 		};
 		getTranslationLanguage() {
 			const language = settings.subtitlesTranslationLanguage;
-			return language !== "auto" && localizationProvider.getAvailableLangs().includes(language) ? language : localizationProvider.lang;
+			return sanitizeTargetLang(language !== "auto" && localizationProvider.getAvailableLangs().includes(language) ? language : localizationProvider.lang, "uk");
 		}
 		async translateTokens(text, context, toLang) {
 			const fromLang = context.subtitleLang ?? "";
@@ -40581,7 +42836,7 @@ var vot = (function(exports) {
 			return this.bottomInsetByMode.normal;
 		}
 		computeReservedBottomInsetPx(anchorBoxH, preset = this.getBottomInsetPreset()) {
-			return clamp(anchorBoxH * preset.ratio, preset.minPx, preset.maxPx);
+			return clamp$1(anchorBoxH * preset.ratio, preset.minPx, preset.maxPx);
 		}
 		refreshBottomInsetNow(layout = this.getLayoutSize()) {
 			this.refreshInsetCache();
@@ -40834,8 +43089,8 @@ var vot = (function(exports) {
 			let topPx = anchorY - elementHeight;
 			const maxLeftPx = layout.w - elementWidth;
 			const maxTopPx = layout.h - bottomInset - elementHeight;
-			leftPx = maxLeftPx >= 0 ? clamp(leftPx, 0, maxLeftPx) : maxLeftPx / 2;
-			topPx = maxTopPx >= 0 ? clamp(topPx, 0, maxTopPx) : 0;
+			leftPx = maxLeftPx >= 0 ? clamp$1(leftPx, 0, maxLeftPx) : maxLeftPx / 2;
+			topPx = maxTopPx >= 0 ? clamp$1(topPx, 0, maxTopPx) : 0;
 			return {
 				anchorX: leftPx + elementWidth / 2,
 				anchorY: topPx + elementHeight
@@ -40911,7 +43166,7 @@ var vot = (function(exports) {
 			}
 			const remPx = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 			const baseMaxWidth = Math.min(remPx * 52, this.subtitleMaxWidthPx || globalThis.innerWidth * .8);
-			const fontSizePx = this.subtitleStyleController.fontSizeOverridden ? this.subtitleStyleController.fontSize : clamp(globalThis.innerWidth * .016, 14, 24);
+			const fontSizePx = this.subtitleStyleController.fontSizeOverridden ? this.subtitleStyleController.fontSize : clamp$1(globalThis.innerWidth * .016, 14, 24);
 			const fontKey = `normal normal 500 ${fontSizePx}px ${this.subtitleStyleController.fontFamilyCssValue}`;
 			ctx.font = fontKey;
 			return {
@@ -41259,1032 +43514,6 @@ var vot = (function(exports) {
 			this.insetCacheReady = false;
 		}
 	};
-	// src/subtitles/displayModel.ts
-	var LEADING_SPEAKER_MARKER_RE = /^(\s*)>>\s*/u;
-	var ATTACHED_TIME_WORD_RE = /(\d{1,2}:\d{2}(?::\d{2})?)(?=[\p{L}\p{M}])/gu;
-	var LETTER_OR_MARK_RUN_RE = /[\p{L}\p{M}]+/uy;
-	var DIGIT_RUN_RE = /\d+/y;
-	var ASS_DIRECTIVE_RE = /\\[^\\]+/gu;
-	var ASS_STYLE_TOGGLE_RE = /^\\([ibu])([01])$/u;
-	var ASS_PRIMARY_COLOR_RE = /^\\(?:1?c|c)&H([0-9a-f]{6,8})&$/iu;
-	var ASS_STYLE_RESET_RE = /^\\r[^\\}]*$/u;
-	var COMPLEX_DISPLAY_CONTROL_RE = /[<{\\]/u;
-	var cloneMutableInlineStyle = (style) => ({
-		italic: style.italic,
-		bold: style.bold,
-		underline: style.underline,
-		color: style.color,
-		classes: [...style.classes]
-	});
-	var assignMutableInlineStyle = (target, source) => {
-		target.italic = source.italic;
-		target.bold = source.bold;
-		target.underline = source.underline;
-		target.color = source.color;
-		target.classes = [...source.classes];
-	};
-	var resetMutableInlineStyle = (style) => {
-		style.italic = false;
-		style.bold = false;
-		style.underline = false;
-		style.color = void 0;
-		style.classes = [];
-	};
-	var toTokenStyle = (style) => normalizeSubtitleInlineStyle({
-		italic: style.italic,
-		bold: style.bold,
-		underline: style.underline,
-		color: style.color,
-		classes: style.classes
-	});
-	var pushSegment = (segments, text, style) => {
-		if (!text) return;
-		const tokenStyle = toTokenStyle(style);
-		const previous = segments.at(-1);
-		if (previous && subtitleInlineStylesEqual(previous.style, tokenStyle)) {
-			previous.text += text;
-			return;
-		}
-		segments.push({
-			text,
-			style: tokenStyle
-		});
-	};
-	var isHtmlTagSpace = (char) => char === " " || char === "	";
-	var isAsciiAlphaNumeric = (char) => {
-		const code = char.codePointAt(0) ?? -1;
-		return code >= 48 && code <= 57 || code >= 65 && code <= 90 || code >= 97 && code <= 122;
-	};
-	var parseHtmlTagToken = (text) => {
-		if (!text.startsWith("<")) return null;
-		let index = 1;
-		while (isHtmlTagSpace(text[index] ?? "")) index += 1;
-		const isClosing = text[index] === "/";
-		if (isClosing) {
-			index += 1;
-			while (isHtmlTagSpace(text[index] ?? "")) index += 1;
-		}
-		const tagNameStart = index;
-		while (isAsciiAlphaNumeric(text[index] ?? "")) index += 1;
-		if (index === tagNameStart) return null;
-		const tagEndIndex = text.indexOf(">", index);
-		if (tagEndIndex < 0) return null;
-		return {
-			tagName: text.slice(tagNameStart, index).toLowerCase(),
-			attrsRaw: text.slice(index, tagEndIndex),
-			isClosing,
-			length: tagEndIndex + 1
-		};
-	};
-	var parseAssColorToCssHex = (value) => {
-		const normalized = value.trim();
-		if (!/^[0-9a-f]{6,8}$/iu.test(normalized)) return;
-		const bgr = normalized.slice(-6);
-		const blue = bgr.slice(0, 2);
-		const green = bgr.slice(2, 4);
-		return normalizeCssColorValue(`#${bgr.slice(4, 6)}${green}${blue}`);
-	};
-	var applyAssStyleDirective = (directive, style) => {
-		const toggleMatch = ASS_STYLE_TOGGLE_RE.exec(directive.trim());
-		if (toggleMatch) {
-			const enabled = toggleMatch[2] === "1";
-			if (toggleMatch[1] === "i") {
-				style.italic = enabled;
-				return;
-			}
-			if (toggleMatch[1] === "b") {
-				style.bold = enabled;
-				return;
-			}
-			if (toggleMatch[1] === "u") {
-				style.underline = enabled;
-				return;
-			}
-		}
-		if (ASS_STYLE_RESET_RE.test(directive.trim())) {
-			resetMutableInlineStyle(style);
-			return;
-		}
-		const colorMatch = ASS_PRIMARY_COLOR_RE.exec(directive.trim());
-		if (colorMatch) style.color = parseAssColorToCssHex(colorMatch[1]);
-	};
-	var applyAssOverrideBlock = (rawDirectives, style) => {
-		const directives = rawDirectives.match(ASS_DIRECTIVE_RE) ?? [];
-		for (const directive of directives) applyAssStyleDirective(directive, style);
-	};
-	var normalizeLeadingSpeakerMarker = (segments) => {
-		for (const segment of segments) {
-			if (!segment.text) continue;
-			const normalized = segment.text.replace(LEADING_SPEAKER_MARKER_RE, "$1");
-			segment.text = normalized;
-			if (normalized.length > 0) break;
-		}
-		while (segments[0]?.text === "") segments.shift();
-	};
-	var normalizeAttachedTimeExpressions = (segments) => {
-		for (const segment of segments) {
-			if (!segment.text) continue;
-			segment.text = segment.text.replaceAll(ATTACHED_TIME_WORD_RE, "$1 ");
-		}
-	};
-	var normalizeAttachedWordNumberExpressions = (segments) => {
-		for (const segment of segments) {
-			if (!segment.text) continue;
-			segment.text = normalizeAttachedWordNumberExpression(segment.text);
-		}
-	};
-	var isAsciiCodeLike = (letters) => /^[A-Za-z]{1,3}$/u.test(letters) || letters.length === 1 && letters === letters.toLocaleUpperCase() && letters !== letters.toLocaleLowerCase();
-	var readRunEndIndex = (text, startIndex, regex) => {
-		regex.lastIndex = startIndex;
-		return regex.exec(text) ? regex.lastIndex : startIndex;
-	};
-	var getNextCodePointIndex = (text, startIndex) => {
-		return startIndex + ((text.codePointAt(startIndex) ?? 0) > 65535 ? 2 : 1);
-	};
-	var formatAttachedWordNumberMatch = (match, letters, digits, lettersFirst) => {
-		if (isAsciiCodeLike(letters)) return match;
-		return lettersFirst ? `${letters} ${digits}` : `${digits} ${letters}`;
-	};
-	var normalizeAttachedWordNumberExpression = (text) => {
-		const parts = [];
-		for (let index = 0; index < text.length;) {
-			const lettersEnd = readRunEndIndex(text, index, LETTER_OR_MARK_RUN_RE);
-			if (lettersEnd > index) {
-				const digitsEnd = readRunEndIndex(text, lettersEnd, DIGIT_RUN_RE);
-				if (digitsEnd > lettersEnd) {
-					const letters = text.slice(index, lettersEnd);
-					const digits = text.slice(lettersEnd, digitsEnd);
-					const match = text.slice(index, digitsEnd);
-					parts.push(formatAttachedWordNumberMatch(match, letters, digits, true));
-					index = digitsEnd;
-					continue;
-				}
-				parts.push(text.slice(index, lettersEnd));
-				index = lettersEnd;
-				continue;
-			} else {
-				const digitsEnd = readRunEndIndex(text, index, DIGIT_RUN_RE);
-				if (digitsEnd > index) {
-					const lettersEndAfterDigits = readRunEndIndex(text, digitsEnd, LETTER_OR_MARK_RUN_RE);
-					if (lettersEndAfterDigits > digitsEnd) {
-						const digits = text.slice(index, digitsEnd);
-						const letters = text.slice(digitsEnd, lettersEndAfterDigits);
-						const match = text.slice(index, lettersEndAfterDigits);
-						parts.push(formatAttachedWordNumberMatch(match, letters, digits, false));
-						index = lettersEndAfterDigits;
-						continue;
-					}
-					parts.push(text.slice(index, digitsEnd));
-					index = digitsEnd;
-					continue;
-				}
-			}
-			const nextIndex = getNextCodePointIndex(text, index);
-			parts.push(text.slice(index, nextIndex));
-			index = nextIndex;
-		}
-		return parts.join("");
-	};
-	var extractHtmlTagClasses = (attrsRaw) => {
-		const normalized = attrsRaw.trim();
-		if (!normalized.startsWith(".")) return;
-		const classNames = normalized.split(/\s+/u, 1)[0].split(".").filter(Boolean);
-		return classNames.length ? classNames : void 0;
-	};
-	var extractHtmlFontColor = (attrsRaw) => {
-		const match = /\bcolor\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/iu.exec(attrsRaw);
-		const rawColor = match?.[1] ?? match?.[2] ?? match?.[3];
-		return rawColor ? normalizeCssColorValue(rawColor) : void 0;
-	};
-	var popHtmlStyleFrame = (tagName, stack, activeStyle) => {
-		for (let i = stack.length - 1; i >= 0; i -= 1) {
-			if (stack[i].tagName !== tagName) continue;
-			const [frame] = stack.splice(i, 1);
-			if (!frame) return;
-			assignMutableInlineStyle(activeStyle, frame.previousStyle);
-			return;
-		}
-		if (tagName === "b") {
-			activeStyle.bold = false;
-			return;
-		}
-		if (tagName === "i") {
-			activeStyle.italic = false;
-			return;
-		}
-		if (tagName === "u") {
-			activeStyle.underline = false;
-			return;
-		}
-		if (tagName === "font") {
-			activeStyle.color = void 0;
-			return;
-		}
-		if (tagName === "c") activeStyle.classes = [];
-	};
-	var applyHtmlTagStyle = (htmlTag, segments, activeStyle, styleStack) => {
-		const { attrsRaw, isClosing, tagName } = htmlTag;
-		if (tagName === "br") {
-			pushSegment(segments, "\n", activeStyle);
-			return;
-		}
-		if (isClosing) {
-			popHtmlStyleFrame(tagName, styleStack, activeStyle);
-			return;
-		}
-		if (![
-			"b",
-			"i",
-			"u",
-			"font",
-			"c"
-		].includes(tagName)) return;
-		styleStack.push({
-			tagName,
-			previousStyle: cloneMutableInlineStyle(activeStyle)
-		});
-		if (tagName === "b") {
-			activeStyle.bold = true;
-			return;
-		}
-		if (tagName === "i") {
-			activeStyle.italic = true;
-			return;
-		}
-		if (tagName === "u") {
-			activeStyle.underline = true;
-			return;
-		}
-		if (tagName === "font") {
-			const color = extractHtmlFontColor(attrsRaw);
-			if (color) activeStyle.color = color;
-			return;
-		}
-		activeStyle.classes = extractHtmlTagClasses(attrsRaw) ?? [];
-	};
-	var consumeDisplayControlToken = (rawText, cursor, segments, activeStyle, styleStack) => {
-		const remainder = rawText.slice(cursor);
-		if (remainder.startsWith(String.raw`\N`) || remainder.startsWith(String.raw`\n`)) {
-			pushSegment(segments, "\n", activeStyle);
-			return cursor + 2;
-		}
-		if (remainder.startsWith(String.raw`\h`)) {
-			pushSegment(segments, " ", activeStyle);
-			return cursor + 2;
-		}
-		if (remainder.startsWith("\n")) {
-			pushSegment(segments, "\n", activeStyle);
-			return cursor + 1;
-		}
-		if (remainder.startsWith("{")) {
-			const assOverrideEndIndex = remainder.indexOf("}", 1);
-			if (assOverrideEndIndex > 0) {
-				applyAssOverrideBlock(remainder.slice(1, assOverrideEndIndex), activeStyle);
-				return cursor + assOverrideEndIndex + 1;
-			}
-		}
-		const htmlTag = parseHtmlTagToken(remainder);
-		if (!htmlTag) return null;
-		applyHtmlTagStyle(htmlTag, segments, activeStyle, styleStack);
-		return cursor + htmlTag.length;
-	};
-	var buildStyledSpans = (segments) => {
-		const styledSpans = [];
-		let text = "";
-		for (const segment of segments) {
-			if (!segment.text) continue;
-			const start = text.length;
-			text += segment.text;
-			styledSpans.push({
-				start,
-				end: text.length,
-				style: segment.style
-			});
-		}
-		return {
-			text,
-			styledSpans
-		};
-	};
-	var prepareDisplayText = (text) => {
-		const normalized = text.replaceAll("\xA0", " ");
-		const leadingTrim = normalized.length - normalized.trimStart().length;
-		const trimmedEnd = Math.max(leadingTrim, normalized.trimEnd().length);
-		return {
-			text: normalized.slice(leadingTrim, trimmedEnd),
-			leadingTrim
-		};
-	};
-	var trimStyledDisplayResult = (text, styledSpans) => {
-		const { text: finalText, leadingTrim } = prepareDisplayText(text);
-		return {
-			text: finalText,
-			styledSpans: styledSpans.map((span) => ({
-				start: Math.max(0, span.start - leadingTrim),
-				end: Math.max(0, span.end - leadingTrim),
-				style: span.style
-			})).filter((span) => span.end > span.start && span.start < finalText.length).map((span) => ({
-				...span,
-				end: Math.min(span.end, finalText.length)
-			}))
-		};
-	};
-	var trimPlainDisplayText = (text) => {
-		const { text: trimmed } = prepareDisplayText(text);
-		return trimmed;
-	};
-	var buildPlainDisplayModel = (rawText) => ({
-		text: trimPlainDisplayText(normalizeAttachedWordNumberExpression(rawText.replace(LEADING_SPEAKER_MARKER_RE, "$1").replaceAll(ATTACHED_TIME_WORD_RE, "$1 "))),
-		styledSpans: []
-	});
-	var buildStyledDisplayModel = (rawText) => {
-		if (!rawText) return {
-			text: "",
-			styledSpans: []
-		};
-		if (!COMPLEX_DISPLAY_CONTROL_RE.test(rawText)) return buildPlainDisplayModel(rawText);
-		const segments = [];
-		const activeStyle = {
-			italic: false,
-			bold: false,
-			underline: false,
-			color: void 0,
-			classes: []
-		};
-		const styleStack = [];
-		let cursor = 0;
-		while (cursor < rawText.length) {
-			const nextCursor = consumeDisplayControlToken(rawText, cursor, segments, activeStyle, styleStack);
-			if (nextCursor !== null) {
-				cursor = nextCursor;
-				continue;
-			}
-			pushSegment(segments, rawText[cursor], activeStyle);
-			cursor += 1;
-		}
-		normalizeLeadingSpeakerMarker(segments);
-		normalizeAttachedTimeExpressions(segments);
-		normalizeAttachedWordNumberExpressions(segments);
-		const built = buildStyledSpans(segments);
-		return trimStyledDisplayResult(built.text, built.styledSpans);
-	};
-	var spanOrderCache = new WeakMap();
-	var areSpansSortedAndDisjoint = (spans) => {
-		const cached = spanOrderCache.get(spans);
-		if (cached?.length === spans.length) return cached.sorted;
-		let sorted = true;
-		let previousEnd = Number.NEGATIVE_INFINITY;
-		for (const span of spans) {
-			if (!(span.start < span.end) || !(previousEnd <= span.start)) {
-				sorted = false;
-				break;
-			}
-			previousEnd = span.end;
-		}
-		spanOrderCache.set(spans, {
-			length: spans.length,
-			sorted
-		});
-		return sorted;
-	};
-	var getStyleForRange = (styledSpans, start, end) => {
-		if (!styledSpans?.length || end <= start) return;
-		if (styledSpans.length <= 16 || !areSpansSortedAndDisjoint(styledSpans)) return styledSpans.find((span) => start < span.end && end > span.start && span.style)?.style;
-		let low = 0;
-		let high = styledSpans.length;
-		while (low < high) {
-			const mid = low + high >>> 1;
-			if (styledSpans[mid].end > start) high = mid;
-			else low = mid + 1;
-		}
-		for (let index = low; index < styledSpans.length; index += 1) {
-			const span = styledSpans[index];
-			if (!(end > span.start)) break;
-			if (span.style) return span.style;
-		}
-	};
-	// src/subtitles/standards.ts
-	var BOM = "﻿";
-	var SRT_TIMING_RE = /^[ \t]*(?<start>\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})[ \t]*-->[ \t]*(?<end>\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})[ \t]*$/u;
-	var VTT_TIMESTAMP_RE = /^(?:\d{2}:)?\d{2}:\d{2}\.\d{3}$/u;
-	var isSpaceOrTab = (char) => char === " " || char === "	";
-	var indexOfSpaceOrTab = (value) => {
-		const spaceIndex = value.indexOf(" ");
-		const tabIndex = value.indexOf("	");
-		if (spaceIndex === -1) return tabIndex;
-		if (tabIndex === -1) return spaceIndex;
-		return Math.min(spaceIndex, tabIndex);
-	};
-	var trimStartSpaceOrTab = (value) => {
-		let startIndex = 0;
-		while (startIndex < value.length && isSpaceOrTab(value[startIndex])) startIndex += 1;
-		return value.slice(startIndex);
-	};
-	var parseVttTimingParts = (line) => {
-		const arrowIndex = line.indexOf("-->");
-		if (arrowIndex <= 0) return null;
-		const beforeArrow = line.slice(0, arrowIndex);
-		if (!isSpaceOrTab(beforeArrow.at(-1) ?? "")) return null;
-		const start = beforeArrow.trimEnd();
-		const afterArrow = line.slice(arrowIndex + 3);
-		if (!isSpaceOrTab(afterArrow[0] ?? "")) return null;
-		const endAndSettings = trimStartSpaceOrTab(afterArrow);
-		const settingsSeparatorIndex = indexOfSpaceOrTab(endAndSettings);
-		const end = settingsSeparatorIndex === -1 ? endAndSettings : endAndSettings.slice(0, settingsSeparatorIndex);
-		const settings = settingsSeparatorIndex === -1 ? "" : trimStartSpaceOrTab(endAndSettings.slice(settingsSeparatorIndex));
-		if (!VTT_TIMESTAMP_RE.test(start) || !VTT_TIMESTAMP_RE.test(end) || settingsSeparatorIndex !== -1 && (!settings || /^\s/u.test(settings))) return null;
-		return {
-			start,
-			end,
-			settings
-		};
-	};
-	var isVttTimingLine = (line) => parseVttTimingParts(line) != null;
-	var extractAssOverrideTags = (rawText) => {
-		const overrideTags = [];
-		let cursor = 0;
-		while (cursor < rawText.length) {
-			const startIndex = rawText.indexOf("{", cursor);
-			if (startIndex === -1) break;
-			const endIndex = rawText.indexOf("}", startIndex + 1);
-			if (endIndex === -1) break;
-			overrideTags.push(rawText.slice(startIndex, endIndex + 1));
-			cursor = endIndex + 1;
-		}
-		return overrideTags;
-	};
-	var normalizeNewlines = (value) => value.replace(BOM, "").replaceAll(/\r\n?/gu, "\n");
-	var padMilliseconds = (value) => value.length >= 3 ? value.slice(0, 3) : value.padEnd(3, "0");
-	var parseClockTime = (value, millisecondsLength) => {
-		const parts = value.trim().split(":");
-		if (parts.length < 2 || parts.length > 3) return null;
-		const [hoursRaw, minutesRaw, secondsRaw] = parts.length === 2 ? ["00", ...parts] : parts;
-		const [secondsPart, millisecondsPart = "0"] = secondsRaw.split(/[.,]/u);
-		if (!/^\d+$/u.test(hoursRaw) || !/^\d{2}$/u.test(minutesRaw) || !/^\d{2}$/u.test(secondsPart) || !/^\d+$/u.test(millisecondsPart)) return null;
-		const hours = Number(hoursRaw);
-		const minutes = Number(minutesRaw);
-		const seconds = Number(secondsPart);
-		const milliseconds = Number(padMilliseconds(millisecondsPart).slice(0, millisecondsLength));
-		if (!Number.isFinite(hours) || !Number.isFinite(minutes) || !Number.isFinite(seconds) || minutes > 59 || seconds > 59) return null;
-		return ((hours * 60 + minutes) * 60 + seconds) * 1e3 + milliseconds;
-	};
-	var formatClockTime = (totalMs, { delimiter, allowOptionalHours, fractionDigits }) => {
-		const { hours, minutes, seconds, milliseconds } = splitTimestampParts(totalMs, Math.round);
-		const fraction = milliseconds.toString().padStart(3, "0").slice(0, fractionDigits);
-		return `${allowOptionalHours && hours === 0 ? "" : `${hours.toString().padStart(2, "0")}:`}${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}${delimiter}${fraction}`;
-	};
-	var splitTimestampParts = (totalMs, normalizeMs) => {
-		const safeMs = Math.max(0, normalizeMs(totalMs));
-		return {
-			hours: Math.floor(safeMs / 36e5),
-			minutes: Math.floor(safeMs % 36e5 / 6e4),
-			seconds: Math.floor(safeMs % 6e4 / 1e3),
-			milliseconds: safeMs % 1e3
-		};
-	};
-	var formatAssTime = (totalMs) => {
-		const { hours, minutes, seconds, milliseconds } = splitTimestampParts(totalMs, Math.round);
-		const centiseconds = Math.floor(milliseconds / 10);
-		return `${hours}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}.${centiseconds.toString().padStart(2, "0")}`;
-	};
-	var parseAssTime = (value) => {
-		const match = /^(?<hours>\d+):(?<minutes>\d{2}):(?<seconds>\d{2})\.(?<centiseconds>\d{2})$/u.exec(value.trim());
-		if (!match?.groups) return null;
-		const hours = Number(match.groups.hours);
-		const minutes = Number(match.groups.minutes);
-		const seconds = Number(match.groups.seconds);
-		const centiseconds = Number(match.groups.centiseconds);
-		if (minutes > 59 || seconds > 59 || !Number.isFinite(hours) || !Number.isFinite(centiseconds)) return null;
-		return ((hours * 60 + minutes) * 60 + seconds) * 1e3 + centiseconds * 10;
-	};
-	var normalizeSubtitleTextForDisplay = (value) => buildStyledDisplayModel(value).text;
-	var getSubtitleLineEndMs = (line) => line.startMs + Math.max(0, line.durationMs);
-	var getCueDurationMs = (startMs, endMs) => Math.max(0, endMs - startMs);
-	var toComparableSubtitleOrder = (subtitles) => Array.from(subtitles).sort((left, right) => {
-		const startDiff = left.line.startMs - right.line.startMs;
-		if (startDiff !== 0) return startDiff;
-		const endDiff = getSubtitleLineEndMs(left.line) - getSubtitleLineEndMs(right.line);
-		if (endDiff !== 0) return endDiff;
-		return left.index - right.index;
-	}).map(({ line }) => line);
-	var trimEmptyBoundaryLines = (lines) => {
-		let start = 0;
-		let end = lines.length;
-		while (start < end && lines[start] === "") start += 1;
-		while (end > start && lines[end - 1] === "") end -= 1;
-		return lines.slice(start, end);
-	};
-	var parseCueSettings = (rawSettings) => {
-		const raw = rawSettings.trim();
-		if (!raw) return void 0;
-		const values = {};
-		for (const token of raw.split(/\s+/u)) {
-			const separatorIndex = token.indexOf(":");
-			if (separatorIndex <= 0) continue;
-			values[token.slice(0, separatorIndex)] = token.slice(separatorIndex + 1);
-		}
-		return {
-			raw,
-			values
-		};
-	};
-	var extractVttVoice = (payload) => {
-		return /^[ \t]*<v(?:\.\S+)?(?:[ \t]+(\S[^>]*))?>/iu.exec(payload)?.[1]?.trim() || void 0;
-	};
-	var isSrtCueStart = (lines, index) => {
-		const current = lines[index]?.trim() ?? "";
-		const next = lines[index + 1]?.trim() ?? "";
-		return SRT_TIMING_RE.test(current) || /^\d+$/u.test(current) && SRT_TIMING_RE.test(next);
-	};
-	var getSrtTimingLineIndex = (lines, cursor) => /^\d+$/u.test(lines[cursor]?.trim() ?? "") && SRT_TIMING_RE.test(lines[cursor + 1]?.trim() ?? "") ? cursor + 1 : cursor;
-	var parseSrtTiming = (lines, timingLineIndex) => {
-		const timingMatch = SRT_TIMING_RE.exec(lines[timingLineIndex]?.trim() ?? "");
-		if (!timingMatch?.groups) return null;
-		const startMs = parseClockTime(timingMatch.groups.start, 3);
-		const endMs = parseClockTime(timingMatch.groups.end, 3);
-		return startMs == null || endMs == null || endMs < startMs ? null : {
-			startMs,
-			endMs
-		};
-	};
-	var readSrtPayload = (lines, startCursor) => {
-		let cursor = startCursor;
-		const payloadLines = [];
-		while (cursor < lines.length) {
-			if (lines[cursor].trim() === "") {
-				if (isSrtCueStart(lines, cursor + 1)) break;
-				cursor += 1;
-				continue;
-			}
-			if (payloadLines.length > 0 && isSrtCueStart(lines, cursor)) break;
-			payloadLines.push(lines[cursor]);
-			cursor += 1;
-		}
-		return {
-			rawText: trimEmptyBoundaryLines(payloadLines).join("\n"),
-			nextCursor: cursor
-		};
-	};
-	var createStyledCueDraft = (index, { rawText, startMs, endMs, speakerId, displayModel, metadata }) => ({
-		index,
-		line: {
-			text: displayModel.text,
-			startMs,
-			durationMs: getCueDurationMs(startMs, endMs),
-			speakerId,
-			tokens: [],
-			metadata: {
-				rawText,
-				styledSpans: displayModel.styledSpans,
-				...metadata
-			}
-		}
-	});
-	var createEmptyVttResult = () => ({
-		format: "vtt",
-		subtitles: [],
-		metadata: { vtt: {
-			headerText: "",
-			blocks: []
-		} }
-	});
-	var isWebVttDocumentBlock = (line) => line.startsWith("NOTE") || line === "STYLE" || line === "REGION";
-	var resolveVttCueIdentity = (lines, cursor) => {
-		if (!isVttTimingLine(lines[cursor] ?? "") && isVttTimingLine(lines[cursor + 1] ?? "")) return {
-			cueId: lines[cursor],
-			timingCursor: cursor + 1
-		};
-		return {
-			cueId: void 0,
-			timingCursor: cursor
-		};
-	};
-	var parseVttTiming = (line) => {
-		const timingParts = parseVttTimingParts(line);
-		if (!timingParts) return null;
-		const startMs = parseClockTime(timingParts.start, 3);
-		const endMs = parseClockTime(timingParts.end, 3);
-		if (startMs == null || endMs == null || endMs < startMs) return null;
-		return {
-			startMs,
-			endMs,
-			settingsRaw: timingParts.settings
-		};
-	};
-	var readUntilBlankLine = (lines, startCursor) => {
-		const blockLines = [];
-		let cursor = startCursor;
-		while (cursor < lines.length && lines[cursor].trim() !== "") {
-			blockLines.push(lines[cursor]);
-			cursor += 1;
-		}
-		return {
-			lines: blockLines,
-			nextCursor: cursor
-		};
-	};
-	var parseAssEventFormatFields = (formatLine) => formatLine.slice(7).split(",").map((field) => field.trim());
-	var ensureAssEventFields = (eventFields, metadata) => eventFields.length || !metadata.eventFormat ? eventFields : parseAssEventFormatFields(metadata.eventFormat);
-	var buildAssEventRecord = (eventFields, value) => {
-		const values = splitAssFields(value, eventFields.length);
-		return Object.fromEntries(eventFields.map((field, fieldIndex) => [field, values[fieldIndex] ?? ""]));
-	};
-	var applyAssStyleSectionLine = (metadata, line) => {
-		if (line.startsWith("Format:")) {
-			metadata.styleFormat = line;
-			return;
-		}
-		if (line.startsWith("Style:")) {
-			metadata.styleLines.push(line);
-			return;
-		}
-		metadata.preEventLines.push(line);
-	};
-	var createAssCueDraft = (index, event) => {
-		const startMs = parseAssTime(event.Start ?? "");
-		const endMs = parseAssTime(event.End ?? "");
-		if (startMs == null || endMs == null || endMs < startMs) return null;
-		const rawText = event.Text ?? "";
-		const displayModel = buildStyledDisplayModel(rawText);
-		const assMetadata = {
-			kind: "dialogue",
-			layer: event.Layer ?? "0",
-			style: event.Style ?? "Default",
-			name: event.Name ?? "",
-			marginL: event.MarginL ?? "0",
-			marginR: event.MarginR ?? "0",
-			marginV: event.MarginV ?? "0",
-			effect: event.Effect ?? "",
-			rawText,
-			overrideTags: extractAssOverrideTags(rawText)
-		};
-		return {
-			index,
-			line: createStyledCueDraft(index, {
-				rawText,
-				startMs,
-				endMs,
-				speakerId: assMetadata.name || "0",
-				displayModel,
-				metadata: { ass: assMetadata }
-			}).line
-		};
-	};
-	var processAssEventLine = (metadata, line, index, eventFields) => {
-		if (line.startsWith("Format:")) return {
-			eventFields: parseAssEventFormatFields(line),
-			cue: null
-		};
-		if (!line.includes(":")) {
-			metadata.preEventLines.push(line);
-			return {
-				eventFields,
-				cue: null
-			};
-		}
-		const separatorIndex = line.indexOf(":");
-		const kind = line.slice(0, separatorIndex).trim();
-		const value = line.slice(separatorIndex + 1).trim();
-		const resolvedEventFields = ensureAssEventFields(eventFields, metadata);
-		const event = buildAssEventRecord(resolvedEventFields, value);
-		if (kind === "Comment") {
-			metadata.commentLines.push(line);
-			return {
-				eventFields: resolvedEventFields,
-				cue: null
-			};
-		}
-		if (kind !== "Dialogue") {
-			metadata.preEventLines.push(line);
-			return {
-				eventFields: resolvedEventFields,
-				cue: null
-			};
-		}
-		return {
-			eventFields: resolvedEventFields,
-			cue: createAssCueDraft(index, event)
-		};
-	};
-	var parseSrt = (text) => {
-		const lines = normalizeNewlines(text).split("\n");
-		const cues = [];
-		let cursor = 0;
-		let cueIndex = 0;
-		while (cursor < lines.length) {
-			while (cursor < lines.length && lines[cursor].trim() === "") cursor += 1;
-			if (cursor >= lines.length) break;
-			const timingLineIndex = getSrtTimingLineIndex(lines, cursor);
-			const timing = parseSrtTiming(lines, timingLineIndex);
-			if (!timing) {
-				cursor += 1;
-				continue;
-			}
-			const payload = readSrtPayload(lines, timingLineIndex + 1);
-			cursor = payload.nextCursor;
-			const rawText = payload.rawText;
-			const displayModel = buildStyledDisplayModel(rawText);
-			cues.push(createStyledCueDraft(cueIndex, {
-				rawText,
-				startMs: timing.startMs,
-				endMs: timing.endMs,
-				speakerId: "0",
-				displayModel
-			}));
-			cueIndex += 1;
-		}
-		return {
-			format: "srt",
-			subtitles: toComparableSubtitleOrder(cues)
-		};
-	};
-	var resolveSerializedText = (processed, line, format) => {
-		if (processed.format === format) return line.metadata?.rawText ?? line.text;
-		if (format === "ass") return line.text.replaceAll("\n", String.raw`\N`);
-		return line.text;
-	};
-	var serializeSrt = (processed) => processed.subtitles.map((line, index) => {
-		const rawText = resolveSerializedText(processed, line, "srt");
-		const endMs = getSubtitleLineEndMs(line);
-		return [
-			String(index + 1),
-			`${formatClockTime(line.startMs, {
-				delimiter: ",",
-				allowOptionalHours: false,
-				fractionDigits: 3
-			})} --> ${formatClockTime(endMs, {
-				delimiter: ",",
-				allowOptionalHours: false,
-				fractionDigits: 3
-			})}`,
-			rawText
-		].join("\n");
-	}).join("\n\n");
-	var pushWebVttBlock = (blocks, cueIndex, lines) => {
-		blocks.push({
-			cueIndex,
-			lines
-		});
-	};
-	var parseVtt = (text) => {
-		const lines = normalizeNewlines(text).split("\n");
-		const headerLine = lines[0] ?? "";
-		if (!headerLine.startsWith("WEBVTT")) return createEmptyVttResult();
-		const metadata = {
-			headerText: headerLine.slice(6).trim(),
-			blocks: []
-		};
-		const cues = [];
-		let cursor = 1;
-		while (cursor < lines.length) {
-			while (cursor < lines.length && lines[cursor].trim() === "") cursor += 1;
-			if (cursor >= lines.length) break;
-			if (isWebVttDocumentBlock(lines[cursor])) {
-				const block = readUntilBlankLine(lines, cursor);
-				cursor = block.nextCursor;
-				pushWebVttBlock(metadata.blocks, cues.length, block.lines);
-				continue;
-			}
-			const identity = resolveVttCueIdentity(lines, cursor);
-			const timing = parseVttTiming(lines[identity.timingCursor] ?? "");
-			if (!timing) {
-				cursor += 1;
-				continue;
-			}
-			const payload = readUntilBlankLine(lines, identity.timingCursor + 1);
-			cursor = payload.nextCursor;
-			const payloadLines = payload.lines;
-			const rawText = payloadLines.join("\n");
-			const displayModel = buildStyledDisplayModel(rawText);
-			const voice = extractVttVoice(rawText);
-			cues.push({
-				index: cues.length,
-				line: createStyledCueDraft(cues.length, {
-					rawText,
-					startMs: timing.startMs,
-					endMs: timing.endMs,
-					speakerId: voice ?? "0",
-					displayModel,
-					metadata: { vtt: {
-						cueId: identity.cueId,
-						settings: parseCueSettings(timing.settingsRaw),
-						voice,
-						rawPayload: payloadLines
-					} }
-				}).line
-			});
-		}
-		return {
-			format: "vtt",
-			subtitles: toComparableSubtitleOrder(cues),
-			metadata: { vtt: metadata }
-		};
-	};
-	var serializeVttTiming = (line) => {
-		const endMs = getSubtitleLineEndMs(line);
-		const settings = line.metadata?.vtt?.settings?.raw;
-		const settingsSuffix = settings ? ` ${settings}` : "";
-		return `${formatClockTime(line.startMs, {
-			delimiter: ".",
-			allowOptionalHours: true,
-			fractionDigits: 3
-		})} --> ${formatClockTime(endMs, {
-			delimiter: ".",
-			allowOptionalHours: true,
-			fractionDigits: 3
-		})}${settingsSuffix}`;
-	};
-	var serializeVtt = (processed) => {
-		const metadata = processed.metadata?.vtt;
-		const sections = [`WEBVTT${metadata?.headerText ? ` ${metadata.headerText}` : ""}`];
-		const blocksByIndex = new Map();
-		for (const block of metadata?.blocks ?? []) {
-			const existing = blocksByIndex.get(block.cueIndex) ?? [];
-			existing.push(block.lines);
-			blocksByIndex.set(block.cueIndex, existing);
-		}
-		const emitBlocks = (cueIndex) => {
-			for (const lines of blocksByIndex.get(cueIndex) ?? []) sections.push(lines.join("\n"));
-		};
-		emitBlocks(0);
-		processed.subtitles.forEach((line, index) => {
-			const cueId = line.metadata?.vtt?.cueId;
-			const cueSections = [
-				...cueId ? [cueId] : [],
-				serializeVttTiming(line),
-				(processed.format === "vtt" ? line.metadata?.vtt?.rawPayload : line.text.split("\n"))?.join("\n") ?? line.text
-			];
-			sections.push(cueSections.join("\n"));
-			emitBlocks(index + 1);
-		});
-		return sections.filter(Boolean).join("\n\n");
-	};
-	var splitAssFields = (value, fieldCount) => {
-		if (fieldCount <= 1) return [value];
-		const fields = [];
-		let cursor = 0;
-		for (let i = 0; i < fieldCount - 1; i += 1) {
-			const separatorIndex = value.indexOf(",", cursor);
-			if (separatorIndex < 0) {
-				fields.push(value.slice(cursor).trim());
-				cursor = value.length;
-				break;
-			}
-			fields.push(value.slice(cursor, separatorIndex).trim());
-			cursor = separatorIndex + 1;
-		}
-		fields.push(value.slice(cursor).trim());
-		return fields;
-	};
-	var createEmptyAssMetadata = () => ({
-		scriptInfoLines: [],
-		styleFormat: "",
-		styleLines: [],
-		eventFormat: "",
-		preEventLines: [],
-		commentLines: []
-	});
-	var createDefaultAssMetadata = (title = "Exported subtitles") => ({
-		scriptInfoLines: [
-			`Title: ${title}`,
-			"ScriptType: v4.00+",
-			"WrapStyle: 0",
-			"ScaledBorderAndShadow: yes"
-		],
-		styleFormat: "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-		styleLines: ["Style: Default,Arial,42,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,0,2,20,20,20,1"],
-		eventFormat: "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-		preEventLines: [],
-		commentLines: []
-	});
-	var parseAss = (text) => {
-		const lines = normalizeNewlines(text).split("\n");
-		const metadata = createEmptyAssMetadata();
-		const cues = [];
-		let currentSection = "";
-		let eventFields = [];
-		lines.forEach((line, index) => {
-			const trimmed = line.trim();
-			if (!trimmed) return;
-			const sectionMatch = /^\[(.+)\]$/u.exec(trimmed);
-			if (sectionMatch) {
-				currentSection = sectionMatch[1];
-				return;
-			}
-			if (currentSection === "Script Info") {
-				metadata.scriptInfoLines.push(line);
-				return;
-			}
-			if (currentSection === "V4+ Styles" || currentSection === "V4 Styles") {
-				applyAssStyleSectionLine(metadata, line);
-				return;
-			}
-			if (currentSection === "Events") {
-				if (line.startsWith("Format:")) metadata.eventFormat = line;
-				const result = processAssEventLine(metadata, line, index, eventFields);
-				eventFields = result.eventFields;
-				if (result.cue) cues.push(result.cue);
-			}
-		});
-		return {
-			format: "ass",
-			subtitles: toComparableSubtitleOrder(cues),
-			metadata: { ass: metadata }
-		};
-	};
-	var serializeAssDialogue = (line) => {
-		const ass = line.metadata?.ass;
-		const endMs = getSubtitleLineEndMs(line);
-		const rawText = ass?.rawText ?? line.metadata?.rawText ?? line.text.replaceAll("\n", String.raw`\N`);
-		return [
-			ass?.kind === "comment" ? "Comment" : "Dialogue",
-			": ",
-			[
-				ass?.layer ?? "0",
-				formatAssTime(line.startMs),
-				formatAssTime(endMs),
-				ass?.style ?? "Default",
-				ass?.name ?? "",
-				ass?.marginL ?? "0",
-				ass?.marginR ?? "0",
-				ass?.marginV ?? "0",
-				ass?.effect ?? "",
-				rawText
-			].join(",")
-		].join("");
-	};
-	var withAssTitle = (metadata, assTitle) => {
-		if (!assTitle) return metadata;
-		const titleLine = `Title: ${assTitle}`;
-		const scriptInfoLines = [...metadata.scriptInfoLines];
-		const existingIndex = scriptInfoLines.findIndex((line) => line.startsWith("Title:"));
-		if (existingIndex >= 0) {
-			if (scriptInfoLines[existingIndex] === "Title: Exported subtitles") scriptInfoLines[existingIndex] = titleLine;
-		} else scriptInfoLines.unshift(titleLine);
-		return {
-			...metadata,
-			scriptInfoLines
-		};
-	};
-	var serializeAss = (processed, options) => {
-		const sourceMetadata = processed.metadata?.ass;
-		const metadata = withAssTitle(sourceMetadata && sourceMetadata.scriptInfoLines.length > 0 && sourceMetadata.styleFormat && sourceMetadata.styleLines.length > 0 && sourceMetadata.eventFormat ? sourceMetadata : createDefaultAssMetadata(options?.assTitle), options?.assTitle);
-		return [
-			"[Script Info]",
-			...metadata.scriptInfoLines,
-			"",
-			"[V4+ Styles]",
-			metadata.styleFormat,
-			...metadata.styleLines,
-			...metadata.preEventLines,
-			"",
-			"[Events]",
-			metadata.eventFormat,
-			...metadata.commentLines,
-			...processed.subtitles.map((line) => serializeAssDialogue({
-				...line,
-				metadata: processed.format === "ass" ? line.metadata : {
-					...line.metadata,
-					rawText: resolveSerializedText(processed, line, "ass")
-				}
-			}))
-		].join("\n").trim();
-	};
-	var parseSubtitleText = (text, format) => {
-		if (format === "srt") return parseSrt(text);
-		if (format === "vtt") return parseVtt(text);
-		return parseAss(text);
-	};
-	var sortProcessedSubtitles = (processed) => ({
-		...processed,
-		subtitles: toComparableSubtitleOrder(processed.subtitles.map((line, index) => ({
-			index,
-			line
-		})))
-	});
-	var toSubtitlesData = (processed) => {
-		const subtitles = processed.subtitles.map((line) => ({
-			text: line.text,
-			startMs: line.startMs,
-			durationMs: line.durationMs,
-			speakerId: line.speakerId,
-			tokens: line.tokens.map((token) => ({
-				text: token.text,
-				startMs: token.startMs,
-				durationMs: token.durationMs
-			}))
-		}));
-		return {
-			containsTokens: subtitles.some((line) => line.tokens.length > 0),
-			subtitles
-		};
-	};
-	var serializeProcessedSubtitles = (processed, format, options) => {
-		if (format === "json") return toSubtitlesData(processed);
-		if (format === "srt") return serializeSrt(processed);
-		if (format === "vtt") return serializeVtt(processed);
-		return serializeAss(processed, options);
-	};
 	// src/utils/download.ts
 	function toUint32BE(value) {
 		return new Uint8Array([
@@ -42341,7 +43570,7 @@ var vot = (function(exports) {
 			if (!value?.byteLength) continue;
 			chunks.push(value);
 			loaded += value.byteLength;
-			if (total > 0) onProgress(clamp(Math.round(loaded / total * 100)));
+			if (total > 0) onProgress(clamp$1(Math.round(loaded / total * 100)));
 		}
 		return chunks;
 	}
@@ -42352,10 +43581,10 @@ var vot = (function(exports) {
 	}
 	// src/videoHandler/translationVolume.ts
 	function normalizeMediaElementVolume(volume) {
-		return clamp(Number.isFinite(volume) ? volume : 0, 0, 1);
+		return clamp$1(Number.isFinite(volume) ? volume : 0, 0, 1);
 	}
 	function normalizeGainVolume(volume) {
-		return clamp(Number.isFinite(volume) ? volume : 0, 0, Infinity);
+		return clamp$1(Number.isFinite(volume) ? volume : 0, 0, Infinity);
 	}
 	function setAudioParamInstant(param, value, context) {
 		const now = context?.currentTime;
@@ -42416,7 +43645,7 @@ var vot = (function(exports) {
 		return isSideButtonPosition(position) ? "column" : "row";
 	}
 	function getEdgeSize(size, fraction, minPx, maxPx) {
-		return clamp(size * fraction, minPx, maxPx);
+		return clamp$1(size * fraction, minPx, maxPx);
 	}
 	function resolveSideVerticalPosition(side, y, height) {
 		if (y <= getEdgeSize(height, SIDE_TOP_FRACTION, MIN_SIDE_TOP_PX, MAX_SIDE_TOP_PX)) return side;
@@ -42426,8 +43655,8 @@ var vot = (function(exports) {
 		const width = containerRect.width;
 		const height = containerRect.height;
 		if (!(width > 0 && height > 0)) return "default";
-		const x = clamp(clientX - containerRect.left, 0, width);
-		const y = clamp(clientY - containerRect.top, 0, height);
+		const x = clamp$1(clientX - containerRect.left, 0, width);
+		const y = clamp$1(clientY - containerRect.top, 0, height);
 		const sideEdge = getEdgeSize(width, SIDE_EDGE_FRACTION, MIN_SIDE_EDGE_PX, MAX_SIDE_EDGE_PX);
 		if (x <= sideEdge) return resolveSideVerticalPosition("left", y, height);
 		if (x >= width - sideEdge) return resolveSideVerticalPosition("right", y, height);
@@ -42831,8 +44060,8 @@ var vot = (function(exports) {
 			const maxLeft = Math.max(minLeft, rootRect.right - popoverRect.width - POPOVER_GAP);
 			const minTop = rootRect.top + POPOVER_GAP;
 			const maxTop = Math.max(minTop, rootRect.bottom - popoverRect.height - POPOVER_GAP);
-			left = clamp(left, minLeft, maxLeft) - rootRect.left;
-			top = clamp(top, minTop, maxTop) - rootRect.top;
+			left = clamp$1(left, minLeft, maxLeft) - rootRect.left;
+			top = clamp$1(top, minTop, maxTop) - rootRect.top;
 			element.dataset.placement = placement;
 			element.style.left = `${left}px`;
 			element.style.top = `${top}px`;
@@ -43590,7 +44819,7 @@ var vot = (function(exports) {
 	// src/components/Icons/ProgressIcon.tsx
 	function ProgressIcon(props) {
 		const finalProps = mergeProps$1({ progress: 0 }, props);
-		const progress = () => clamp(finalProps.progress, 0, 100);
+		const progress = () => clamp$1(finalProps.progress, 0, 100);
 		return (() => {
 			var _el$ = createElement("svg"), _el$2 = createElement("circle"), _el$3 = createElement("circle");
 			insertNode(_el$, _el$2);
@@ -44092,12 +45321,12 @@ var vot = (function(exports) {
 		let pointerStart;
 		let handleHitbox;
 		let input;
-		const clampVal = (val) => clamp(val, finalProps.min, finalProps.max);
+		const clampVal = (val) => clamp$1(val, finalProps.min, finalProps.max);
 		const [value, setValue] = createSignal(clampVal(finalProps.value));
 		const [dragging, setDragging] = createSignal(false);
 		const progress = () => {
 			const range = finalProps.max - finalProps.min;
-			return clamp(range <= 0 ? 0 : (value() - finalProps.min) / range, 0, 1);
+			return clamp$1(range <= 0 ? 0 : (value() - finalProps.min) / range, 0, 1);
 		};
 		const updateValue = (next) => {
 			if (next === value()) return;
@@ -44107,7 +45336,7 @@ var vot = (function(exports) {
 		const updateValueFromPointer = (clientX) => {
 			if (!pointerStart) return;
 			const { origin, trackWidth } = pointerStart;
-			const ratio = trackWidth <= 0 ? 0 : clamp((clientX - origin) / trackWidth, 0, 1);
+			const ratio = trackWidth <= 0 ? 0 : clamp$1((clientX - origin) / trackWidth, 0, 1);
 			const { min, max, step } = finalProps;
 			const raw = min + ratio * (max - min);
 			const snapped = step > 0 ? min + Math.round((raw - min) / step) * step : raw;
@@ -44390,8 +45619,8 @@ var vot = (function(exports) {
 	}
 	function DebugYTAudioComponent() {}
 	function LanguagePairSelect(props) {
-		const fromLangsOptions = genSelectOptionsByLangs(availableLangs);
-		const toLangsOptions = genSelectOptionsByLangs(availableTTS);
+		const fromLangsOptions = genSelectOptionsByLangs(FREE_AVAILABLE_SOURCE_LANGS);
+		const toLangsOptions = genSelectOptionsByLangs(FREE_AVAILABLE_TTS);
 		let videoControlsRef;
 		let translationControlsRef;
 		props.controlsRef?.({ closeFloatingUI: () => {
@@ -44410,6 +45639,7 @@ var vot = (function(exports) {
 				get selectedValue() {
 					return props.detectedLanguage;
 				},
+				search: true,
 				get mount() {
 					return props.selectMount;
 				},
@@ -44424,13 +45654,14 @@ var vot = (function(exports) {
 				},
 				options: toLangsOptions,
 				get selectedValue() {
-					return props.responseLanguage;
+					return sanitizeTargetLang(props.responseLanguage, "uk");
 				},
+				search: true,
 				get mount() {
 					return props.selectMount;
 				},
 				controlsRef: (controls) => translationControlsRef = controls,
-				onSelect: async (option) => await props.onResponseLanguageSelect?.(option.value)
+				onSelect: async (option) => await props.onResponseLanguageSelect?.(sanitizeTargetLang(String(option.value), "uk"))
 			}), null);
 			return _el$2;
 		})();
@@ -44456,7 +45687,7 @@ var vot = (function(exports) {
 		const [videoVolume, setVideoVolume] = createSignal(finalProps.videoVolume);
 		const [translationVolumeState, setTranslationVolume] = createSignal(finalProps.translationVolume);
 		const maxTranslationVolume = () => settings.audioBooster && !settings.syncVolume ? MAX_AUDIO_BOOSTER_VOLUME : 100;
-		const translationVolume = () => clamp(translationVolumeState(), 0, maxTranslationVolume());
+		const translationVolume = () => clamp$1(translationVolumeState(), 0, maxTranslationVolume());
 		const videoVolumeText = () => `${videoVolume()}%`;
 		const translationVolumeText = () => `${translationVolume()}%`;
 		createRenderEffect(() => {
@@ -44515,16 +45746,17 @@ var vot = (function(exports) {
 							return finalProps.onDetectedLanguageSelect;
 						},
 						get responseLanguage() {
-							return settings.responseLanguage;
+							return sanitizeTargetLang(settings.responseLanguage, "uk");
 						},
 						get selectMount() {
 							return finalProps.selectMount;
 						},
 						onResponseLanguageSelect: (lang) => {
+							const safeLang = sanitizeTargetLang(lang, "uk");
 							const prevResponseLanguage = settings.responseLanguage;
-							setSettings("responseLanguage", lang);
-							if (Array.isArray(settings.dontTranslateLanguages) && settings.dontTranslateLanguages.length === 1 && prevResponseLanguage !== lang && settings.dontTranslateLanguages[0] === prevResponseLanguage) setSettings("dontTranslateLanguages", [lang]);
-							finalProps.onResponseLanguageSelect?.(lang);
+							setSettings("responseLanguage", safeLang);
+							if (Array.isArray(settings.dontTranslateLanguages) && settings.dontTranslateLanguages.length === 1 && prevResponseLanguage !== safeLang && settings.dontTranslateLanguages[0] === prevResponseLanguage) setSettings("dontTranslateLanguages", [safeLang]);
+							finalProps.onResponseLanguageSelect?.(safeLang);
 						}
 					}),
 					createComponent(Select, {
@@ -44821,8 +46053,8 @@ var vot = (function(exports) {
 			const rootRect = getLayoutRoot().getBoundingClientRect();
 			const maxLeft = Math.max(0, rootRect.width - state.buttonWidth);
 			const maxTop = Math.max(0, rootRect.height - state.buttonHeight);
-			const nextLeft = clamp(state.clientX - rootRect.left - state.grabOffsetX, 0, maxLeft);
-			const nextTop = clamp(state.clientY - rootRect.top - state.grabOffsetY, 0, maxTop);
+			const nextLeft = clamp$1(state.clientX - rootRect.left - state.grabOffsetX, 0, maxLeft);
+			const nextTop = clamp$1(state.clientY - rootRect.top - state.grabOffsetY, 0, maxTop);
 			buttonOverlay.style.setProperty("--vot-button-drag-left", `${nextLeft}px`);
 			buttonOverlay.style.setProperty("--vot-button-drag-top", `${nextTop}px`);
 			return rootRect;
@@ -46657,7 +47889,7 @@ var vot = (function(exports) {
 		barlow: "Barlow"
 	};
 	function getAvailableSubtitleLanguages() {
-		return Object.keys(localizationProvider.defaultLocale).filter((key) => key.startsWith(LANG_PREFIX) && key !== `${LANG_PREFIX}auto`).map((key) => key.slice(6)).sort((left, right) => localizationProvider.getLangLabel(left).localeCompare(localizationProvider.getLangLabel(right)));
+		return Object.keys(localizationProvider.defaultLocale).filter((key) => key.startsWith(LANG_PREFIX) && key !== `${LANG_PREFIX}auto` && key !== `${LANG_PREFIX}ru`).map((key) => key.slice(6)).sort((left, right) => localizationProvider.getLangLabel(left).localeCompare(localizationProvider.getLangLabel(right)));
 	}
 	function buildSubtitleLanguageSettingOptions() {
 		return [
@@ -46706,7 +47938,7 @@ var vot = (function(exports) {
 		const translationLanguageOptions = [{
 			label: t$1("VOTSameAsMenuLanguage"),
 			value: "auto"
-		}, ...genSelectOptionsByLangs(localizationProvider.getAvailableLangs().filter((lang) => lang !== "auto"))];
+		}, ...genSelectOptionsByLangs(localizationProvider.getAvailableLangs().filter((lang) => lang !== "auto" && lang !== "ru"))];
 		const subtitlesDownloadFormatOptions = subtitleFormats.map((format) => ({
 			label: format.toUpperCase(),
 			value: format
@@ -46892,7 +48124,7 @@ var vot = (function(exports) {
 			isAudioContextSupported: false,
 			isCanDetectMusic: false
 		}, props);
-		const dontTranslateLanguagesOptions = genSelectOptionsByLangs(availableLangs);
+		const dontTranslateLanguagesOptions = genSelectOptionsByLangs(FREE_AVAILABLE_SOURCE_LANGS.filter((l) => l !== "auto"));
 		const translationTextServiceOptions = TRANSLATE_TEXT_SERVICES.map((service) => ({
 			label: t$1(`services.${service}`),
 			value: service
@@ -46902,6 +48134,19 @@ var vot = (function(exports) {
 			value: service
 		}));
 		const autoVolumeText = () => `${settings.enabledSmartDucking ? settings.smartDuckingStrength : settings.autoVolume}%`;
+		const ttsMaxSpeedText = () => `${settings.ttsMaxSpeed}% (${(settings.ttsMaxSpeed / 100).toFixed(2)}x)`;
+		const ttsMinVideoSpeedText = () => `${settings.ttsMinVideoSpeed}% (${(settings.ttsMinVideoSpeed / 100).toFixed(2)}x)`;
+		const ttsLipSyncToleranceText = () => {
+			const val = settings.ttsLipSyncTolerance;
+			if (val === 0) return "0% (0 мс)";
+			const sign = val > 0 ? "+" : "";
+			return `${sign}${val}% (${sign}${Math.round(val * 22)} мс)`;
+		};
+		const translationSegmentMinutesText = () => {
+			const mins = settings.translationSegmentMinutes || 15;
+			if (mins >= 60 && mins % 60 === 0) return `${mins} хв (${mins / 60} год)`;
+			return `${mins} хв`;
+		};
 		const useAudioDownloadDescription = () => isSupportGMXhr ? t$1("VOTUseAudioDownloadWarning") : `${t$1("VOTUseAudioDownloadWarning")}. ${t$1("VOTNotSupportedByLoader")}`;
 		return createComponent(SettingsSection, {
 			isOpen: true,
@@ -47075,10 +48320,10 @@ var vot = (function(exports) {
 					createComponent(SliderWrapper, { get children() {
 						return [createComponent(SliderLabel, {
 							get value() {
-								return `${settings.ttsMaxSpeed}% (${(settings.ttsMaxSpeed / 100).toFixed(2)}x)`;
+								return ttsMaxSpeedText();
 							},
 							get disabled() {
-								return !settings.ttsSpeedUp && !settings.ttsAdaptiveSpeed;
+								return memo(() => !!!settings.ttsSpeedUp)() && !settings.ttsAdaptiveSpeed;
 							},
 							get children() {
 								return t$1("VOTTtsMaxSpeed");
@@ -47091,7 +48336,7 @@ var vot = (function(exports) {
 								return settings.ttsMaxSpeed;
 							},
 							get disabled() {
-								return !settings.ttsSpeedUp && !settings.ttsAdaptiveSpeed;
+								return memo(() => !!!settings.ttsSpeedUp)() && !settings.ttsAdaptiveSpeed;
 							},
 							onInput: (val) => {
 								setSettings("ttsMaxSpeed", val);
@@ -47117,7 +48362,7 @@ var vot = (function(exports) {
 					createComponent(SliderWrapper, { get children() {
 						return [createComponent(SliderLabel, {
 							get value() {
-								return `${settings.ttsMinVideoSpeed}% (${(settings.ttsMinVideoSpeed / 100).toFixed(2)}x)`;
+								return ttsMinVideoSpeedText();
 							},
 							get disabled() {
 								return !settings.ttsSlowDownVideo;
@@ -47144,10 +48389,7 @@ var vot = (function(exports) {
 					createComponent(SliderWrapper, { get children() {
 						return [createComponent(SliderLabel, {
 							get value() {
-								const val = settings.ttsLipSyncTolerance;
-								if (val === 0) return "0% (0 мс)";
-								const sign = val > 0 ? "+" : "";
-								return `${sign}${val}% (${sign}${Math.round(val * 22)} мс)`;
+								return ttsLipSyncToleranceText();
 							},
 							get children() {
 								return t$1("VOTTtsLipSyncTolerance");
@@ -47168,9 +48410,7 @@ var vot = (function(exports) {
 					createComponent(SliderWrapper, { get children() {
 						return [createComponent(SliderLabel, {
 							get value() {
-								const mins = settings.translationSegmentMinutes || 15;
-								if (mins >= 60 && mins % 60 === 0) return `${mins} хв (${mins / 60} год)`;
-								return `${mins} хв`;
+								return translationSegmentMinutesText();
 							},
 							get children() {
 								return t$1("VOTTranslationSegmentMinutes");
@@ -47591,10 +48831,10 @@ var vot = (function(exports) {
 						onTtsAdaptiveSpeedChange: this.createPersistedSettingHandler({ storageKey: "ttsAdaptiveSpeed" }),
 						onTtsSpeedUpChange: this.createPersistedSettingHandler({ storageKey: "ttsSpeedUp" }),
 						onTtsMaxSpeedInput: this.createBufferedNumericInputHandler({ storageKey: "ttsMaxSpeed" }),
-						onTtsSlowDownVideoChange: this.createPersistedSettingHandler({ storageKey: "ttsSlowDownVideo" }),
-						onTtsMinVideoSpeedInput: this.createBufferedNumericInputHandler({ storageKey: "ttsMinVideoSpeed" }),
 						onTtsLipSyncToleranceInput: this.createBufferedNumericInputHandler({ storageKey: "ttsLipSyncTolerance" }),
 						onTranslationSegmentMinutesInput: this.createBufferedNumericInputHandler({ storageKey: "translationSegmentMinutes" }),
+						onTtsSlowDownVideoChange: this.createPersistedSettingHandler({ storageKey: "ttsSlowDownVideo" }),
+						onTtsMinVideoSpeedInput: this.createBufferedNumericInputHandler({ storageKey: "ttsMinVideoSpeed" }),
 						onShowVideoSliderChange: this.createPersistedSettingHandler({
 							storageKey: "showVideoSlider",
 							dispatch: (checked) => this.events["change:showVideoVolume"].dispatch(checked)
@@ -47983,6 +49223,7 @@ var vot = (function(exports) {
 				if (!this.videoHandler) return;
 				const nextVolume = volume ?? this.data.defaultVolume ?? 100;
 				safeSetPlayerVolume(this.videoHandler.audioPlayer.player, nextVolume / 100);
+				getFreeLipSyncController(this.videoHandler).volume = nextVolume / 100;
 				if (!this.data.syncVolume) {
 					this.videoHandler.onTranslationVolumeSliderSynced(nextVolume);
 					return;
@@ -48125,7 +49366,7 @@ var vot = (function(exports) {
 						...getAudioFailureTags(err, "save")
 					}
 				});
-				if (!clickDownloadAnchor(downloadUrl, `${filename}.mp3`, { stopPropagation: false })) globalThis.open(downloadUrl, "_blank")?.focus();
+				if (!isFreeTtsUrl(downloadUrl) && !clickDownloadAnchor(downloadUrl, `${filename}.mp3`, { stopPropagation: false })) globalThis.open(downloadUrl, "_blank")?.focus();
 			} finally {
 				overlayViewControls?.setShowTranslationProgress(false);
 				setProgress(0);
@@ -48522,8 +49763,8 @@ var vot = (function(exports) {
 		const smoothingAlpha = smoothingTauMs > 0 ? -Math.expm1(-dtMs / smoothingTauMs) : 1;
 		let nextVolume = currentVideoVolume + (desired - currentVideoVolume) * smoothingAlpha;
 		const maxDelta = (desired < currentVideoVolume ? config.maxDownPerSec : config.maxUpPerSec) * dtSec;
-		if (maxDelta > 0) nextVolume = clamp(nextVolume, currentVideoVolume - maxDelta, currentVideoVolume + maxDelta);
-		return clamp(nextVolume, VOLUME_MIN_01, VOLUME_MAX_01);
+		if (maxDelta > 0) nextVolume = clamp$1(nextVolume, currentVideoVolume - maxDelta, currentVideoVolume + maxDelta);
+		return clamp$1(nextVolume, VOLUME_MIN_01, VOLUME_MAX_01);
 	}
 	function buildVolumeDecision(runtime, currentVideoVolume, quantized, applyDeltaThreshold01) {
 		if (Math.abs(quantized - currentVideoVolume) < applyDeltaThreshold01) {
@@ -48555,15 +49796,15 @@ var vot = (function(exports) {
 			restoreVolume: nextRuntime.baseline ?? volumeOnStart
 		};
 		const now = Number.isFinite(input.nowMs) ? input.nowMs : Date.now();
-		const dtMs = clamp(now - (nextRuntime.lastTickAt || now), 0, config.maxDtMs);
+		const dtMs = clamp$1(now - (nextRuntime.lastTickAt || now), 0, config.maxDtMs);
 		const dtSec = dtMs / 1e3;
 		nextRuntime.lastTickAt = now;
 		const hasRms = isFiniteNumber(input.rms);
-		const rmsValue = hasRms ? clamp(input.rms, VOLUME_MIN_01, VOLUME_MAX_01) : 0;
+		const rmsValue = hasRms ? clamp$1(input.rms, VOLUME_MIN_01, VOLUME_MAX_01) : 0;
 		const prevEnv = nextRuntime.rmsEnvelope;
 		const envTauMs = rmsValue > prevEnv ? config.rmsAttackTauMs : config.rmsReleaseTauMs;
 		const envAlpha = envTauMs > 0 ? -Math.expm1(-dtMs / envTauMs) : 1;
-		nextRuntime.rmsEnvelope = clamp(prevEnv + (rmsValue - prevEnv) * envAlpha, VOLUME_MIN_01, VOLUME_MAX_01);
+		nextRuntime.rmsEnvelope = clamp$1(prevEnv + (rmsValue - prevEnv) * envAlpha, VOLUME_MIN_01, VOLUME_MAX_01);
 		const gateOpen = updateSpeechGate(input, nextRuntime, config, now, hasRms);
 		nextRuntime.speechGateOpen = gateOpen;
 		const currentVideoVolume = normalizeVolume01(input.currentVideoVolume);
@@ -48598,7 +49839,7 @@ var vot = (function(exports) {
 	}
 	function normalizeVolume01(value) {
 		if (!isFiniteNumber(value)) return void 0;
-		return clamp(value, VOLUME_MIN_01, VOLUME_MAX_01);
+		return clamp$1(value, VOLUME_MIN_01, VOLUME_MAX_01);
 	}
 	function isFiniteNumber(value) {
 		return typeof value === "number" && Number.isFinite(value);
@@ -48813,7 +50054,7 @@ var vot = (function(exports) {
 					sum += value * value;
 				}
 				const rms = Math.sqrt(sum / floatLength);
-				return Number.isNaN(rms) ? void 0 : clamp(rms, 0, 1);
+				return Number.isNaN(rms) ? void 0 : clamp$1(rms, 0, 1);
 			}
 			let data = state.analyserData;
 			if (data?.length !== analyser.fftSize) {
@@ -48827,14 +50068,14 @@ var vot = (function(exports) {
 				const centered = data[i] - 128;
 				sum += centered * centered;
 			}
-			return clamp(Math.sqrt(sum * BYTE_RMS_SCALE / byteLength), 0, 1);
+			return clamp$1(Math.sqrt(sum * BYTE_RMS_SCALE / byteLength), 0, 1);
 		} catch {
 			return;
 		}
 	}
 	function smartDuckingTick(handler) {
 		if (browserInfo.browser?.name === "Safari") {
-			const targetVolume = clamp(handler.data?.autoVolume ?? 15, 0, 100) / 100;
+			const targetVolume = clamp$1(handler.data?.autoVolume ?? 15, 0, 100) / 100;
 			handler.setVideoVolume(targetVolume, { preserveYoutubeVolumeStorage: true });
 			return;
 		}
@@ -48845,13 +50086,20 @@ var vot = (function(exports) {
 		const freeCtrl = getFreeLipSyncController(handler);
 		const player = handler.audioPlayer?.player;
 		const media = getPlayerMediaElement(player);
-		const audioIsPlaying = freeCtrl.isActive ? (freeCtrl.isSpeakingCue && freeCtrl.volume > .001) : (!!media && !media.paused && !media.muted && (media.volume ?? 1) > .001);
+		let audioIsPlaying;
+		let rms;
+		if (freeCtrl.isActive) {
+			audioIsPlaying = freeCtrl.isSpeakingCue && freeCtrl.volume > .001;
+			rms = audioIsPlaying ? .35 : 0;
+		} else {
+			audioIsPlaying = !!media && !media.paused && !media.muted && (media.volume ?? 1) > .001;
+			rms = audioIsPlaying && media ? getTranslatedAudioRms(handler, media) : 0;
+		}
 		const now = getNowMs();
 		const currentVideoVolume = handler.getVideoVolume();
 		const hostVideo = handler.video;
 		const hostVideoActive = !(hostVideo && (hostVideo.paused || hostVideo.ended));
-		const duckingStrength = clamp(handler.data?.smartDuckingStrength ?? 80, 0, 100) / 100;
-		const rms = freeCtrl.isActive ? (audioIsPlaying ? 0.35 : 0) : (audioIsPlaying && media ? getTranslatedAudioRms(handler, media) : 0);
+		const duckingStrength = clamp$1(handler.data?.smartDuckingStrength ?? 80, 0, 100) / 100;
 		const decision = computeSmartDuckingStep({
 			nowMs: now,
 			translationActive: handler.hasActiveSource(),
@@ -48879,7 +50127,10 @@ var vot = (function(exports) {
 		}
 	}
 	function setupAudioSettings() {
-		if (typeof this.data?.defaultVolume === "number") safeSetPlayerVolume(this.audioPlayer.player, this.data.defaultVolume / 100);
+		if (typeof this.data?.defaultVolume === "number") {
+			safeSetPlayerVolume(this.audioPlayer.player, this.data.defaultVolume / 100);
+			getFreeLipSyncController(this).volume = this.data.defaultVolume / 100;
+		}
 		const autoVolumeMode = getAutoVolumeMode(this);
 		if (autoVolumeMode === "off") {
 			stopSmartVolumeDucking(this, { restoreVolume: this.smartVolumeDuckingBaseline ?? this.volumeOnStart });
@@ -48892,7 +50143,7 @@ var vot = (function(exports) {
 			return;
 		}
 		const autoVolume = this.data.autoVolume ?? 15;
-		const targetVolume = Number.isNaN(autoVolume) ? NaN : clamp(autoVolume, 0, 100) / 100;
+		const targetVolume = Number.isNaN(autoVolume) ? NaN : clamp$1(autoVolume, 0, 100) / 100;
 		if (targetVolume === 0) {
 			if (this.smartVolumeDuckingInterval !== void 0) {
 				clearTimeout(this.smartVolumeDuckingInterval);
@@ -49076,13 +50327,16 @@ var vot = (function(exports) {
 		});
 		const result = await Promise.race([resumePromise, timeoutPromise]);
 		if (timeoutId !== void 0) clearTimeout(timeoutId);
-		if (result === "resumed") debug.log("[updateTranslation] AudioContext resumed");
-		else if (result === "timeout") debug.log("[updateTranslation] AudioContext resume timeout");
 		return result;
 	}
 	var translationSourceOwners = new WeakMap();
 	async function rollbackStaleAppliedSourceIfStillCurrent(handler, appliedSourceUrl, actionContext) {
 		if (!appliedSourceUrl || !handler.audioPlayer) return;
+		if (isFreeTtsUrl(appliedSourceUrl)) {
+			const freeCtrl = getFreeLipSyncController(handler);
+			if (freeCtrl.src === appliedSourceUrl) freeCtrl.stop();
+			return;
+		}
 		const player = handler.audioPlayer.player;
 		if (translationSourceOwners.get(player) !== actionContext) return;
 		const currentSource = String(player.currentSrc || player.src || "");
@@ -49090,7 +50344,6 @@ var vot = (function(exports) {
 		try {
 			await player.clear();
 			player.src = "";
-			debug.log("[updateTranslation] cleared stale partially-applied source");
 		} catch (err) {
 			debug.log("[updateTranslation] failed to clear stale source", err);
 		}
@@ -49102,16 +50355,12 @@ var vot = (function(exports) {
 		if (!videoId) return;
 		const normalizedTranslationHelp = normalizeTranslationHelp(this.videoData.translationHelp);
 		const cacheKey = this.getTranslationCacheKey(videoId, this.translateFromLang, this.translateToLang, normalizedTranslationHelp);
-		if (!this.cacheManager.getTranslation(cacheKey)?.url) {
-			debug.log("[handlePlaybackResumedTranslationRefresh] translation cache expired after resume, refreshing now");
-			await this.refreshTranslationAudio();
-		}
+		if (!this.cacheManager.getTranslation(cacheKey)?.url) await this.refreshTranslationAudio();
 	}
 	function pauseVideoForTranslation(handler) {
 		if (!handler.data?.autoPauseOnTranslate) return;
 		if (handler.pausedByTranslation) return;
 		if (handler.video.paused || handler.video.ended) return;
-		debug.log("[translateFunc] Pausing video until translation is ready");
 		handler.pausedByTranslation = true;
 		const onPlay = () => {
 			handler.pausedByTranslation = false;
@@ -49129,7 +50378,6 @@ var vot = (function(exports) {
 	function playVideoAfterTranslation(handler) {
 		handler.pausedByTranslation = false;
 		if (!handler.hasActiveSource()) return;
-		debug.log("[translateFunc] Resuming video after translation is ready");
 		handler.video.play().catch((playErr) => {
 			debug.log("[translateFunc] Failed to resume video", playErr);
 		});
@@ -49142,7 +50390,6 @@ var vot = (function(exports) {
 			if (handler.cancelDeferredTranslationResume === cancel) handler.cancelDeferredTranslationResume = null;
 		};
 		handler.cancelDeferredTranslationResume = cancel;
-		debug.log("[translateFunc] Page is hidden, deferring video resume");
 		handler.video.addEventListener("play", () => {
 			handler.pausedByTranslation = false;
 			cancel();
@@ -49168,10 +50415,11 @@ var vot = (function(exports) {
 		playVideoAfterTranslation(handler);
 	}
 	async function requestApplyAndCacheTranslation(self, options) {
+		const safeResponseLang = sanitizeTargetLang(options.responseLang, "uk");
 		const translateRes = await requestTranslationAudio(self.translationHandler, {
 			videoData: options.videoData,
 			requestLang: options.requestLang,
-			responseLang: options.responseLang,
+			responseLang: safeResponseLang,
 			translationHelp: options.translationHelp,
 			useAudioDownload: Boolean(self.data?.useAudioDownload),
 			signal: self.actionsAbortController.signal,
@@ -49191,7 +50439,7 @@ var vot = (function(exports) {
 			setTranslation: (key, value) => self.cacheManager.setTranslation(key, value),
 			videoId: options.cacheVideoId,
 			requestLang: options.cacheRequestLang,
-			responseLang: options.cacheResponseLang,
+			responseLang: safeResponseLang,
 			fallbackUrl: translateRes.url,
 			downloadTranslationUrl: self.downloadTranslation?.url,
 			usedLivelyVoice: translateRes.usedLivelyVoice
@@ -49211,31 +50459,32 @@ var vot = (function(exports) {
 			videoId
 		};
 		const normalizedTranslationHelp = normalizeTranslationHelp(this.videoData.translationHelp);
+		const safeToLang = sanitizeTargetLang(this.translateToLang, "uk");
 		try {
 			await requestApplyAndCacheTranslation(this, {
 				videoData: this.videoData,
 				requestLang: this.translateFromLang,
-				responseLang: this.translateToLang,
+				responseLang: safeToLang,
 				translationHelp: normalizedTranslationHelp,
 				actionContext,
-				cacheKey: this.getTranslationCacheKey(videoId, this.translateFromLang, this.translateToLang, normalizedTranslationHelp),
+				cacheKey: this.getTranslationCacheKey(videoId, this.translateFromLang, safeToLang, normalizedTranslationHelp),
 				cacheVideoId: videoId,
 				cacheRequestLang: this.translateFromLang,
-				cacheResponseLang: this.translateToLang
+				cacheResponseLang: safeToLang
 			});
 		} finally {
 			this.isRefreshingTranslation = false;
 		}
 	}
 	function proxifyAudio(audioUrl) {
-		const proxiedAudioUrl = proxifyYandexAudioUrl(audioUrl, {
+		if (isFreeTtsUrl(audioUrl)) return audioUrl;
+		return proxifyYandexAudioUrl(audioUrl, {
 			translateProxyEnabled: this.data?.translateProxyEnabled,
 			proxyWorkerHost: this.data?.proxyWorkerHost
 		});
-		if (proxiedAudioUrl !== audioUrl) debug.log(`Audio proxied via ${proxiedAudioUrl}`);
-		return proxiedAudioUrl;
 	}
 	function unproxifyAudio(audioUrl) {
+		if (isFreeTtsUrl(audioUrl)) return audioUrl;
 		return unproxifyYandexAudioUrl(audioUrl);
 	}
 	async function handleProxySettingsChanged(reason = "proxySettingsChanged") {
@@ -49250,9 +50499,11 @@ var vot = (function(exports) {
 		await this.initVOTClient();
 	}
 	function isMultiMethodS3(url) {
+		if (isFreeTtsUrl(url)) return false;
 		return isYandexAudioUrlOrProxy(url, { proxyWorkerHost: this.data?.proxyWorkerHost });
 	}
 	function normalizeManagedAudioUrl(handler, url) {
+		if (isFreeTtsUrl(url)) return url;
 		return handler.proxifyAudio(handler.unproxifyAudio(url));
 	}
 	async function applyTranslationSource(handler, sourceUrl, actionContext) {
@@ -49261,14 +50512,34 @@ var vot = (function(exports) {
 			const didSetSource = freeCtrl.src !== sourceUrl;
 			try {
 				if (!freeCtrl.isActive || didSetSource) {
-					if (!await freeCtrl.activate(sourceUrl, handler.yandexSubtitles)) {
-						return { status: "error", didSetSource: true, appliedSourceUrl: sourceUrl, error: new Error("Failed to initialize Free WebSpeech TTS") };
-					}
+					if (!await freeCtrl.activate(sourceUrl, handler.yandexSubtitles)) return {
+						status: "error",
+						didSetSource: true,
+						appliedSourceUrl: sourceUrl,
+						error: new Error("Failed to initialize Free WebSpeech TTS")
+					};
+				}
+				if (handler.isActionStale(actionContext)) {
+					freeCtrl.stop();
+					return {
+						status: "stale",
+						didSetSource: true,
+						appliedSourceUrl: sourceUrl
+					};
 				}
 				if (!handler.video.paused) freeCtrl.syncToVideoTime("playing");
-				return { status: "success", didSetSource: true, appliedSourceUrl: sourceUrl };
+				return {
+					status: "success",
+					didSetSource: true,
+					appliedSourceUrl: sourceUrl
+				};
 			} catch (error) {
-				return { status: "error", didSetSource: true, appliedSourceUrl: sourceUrl, error };
+				return {
+					status: "error",
+					didSetSource: true,
+					appliedSourceUrl: sourceUrl,
+					error
+				};
 			}
 		}
 		getFreeLipSyncController(handler).stop();
@@ -49289,9 +50560,7 @@ var vot = (function(exports) {
 					appliedSourceUrl
 				};
 			}
-			const resumeResult = await resumePlayerAudioContextIfNeeded(handler);
-			if (resumeResult === "timeout") debug.log("[updateTranslation] continuing after AudioContext resume timeout");
-			else if (resumeResult === "failed") debug.log("[updateTranslation] AudioContext resume failed, continue without deferred resume");
+			await resumePlayerAudioContextIfNeeded(handler);
 			if (handler.isActionStale(actionContext)) {
 				await rollbackStaleAppliedSourceIfStillCurrent(handler, appliedSourceUrl, actionContext);
 				return {
@@ -49322,10 +50591,7 @@ var vot = (function(exports) {
 		await this.waitForPendingStopTranslate();
 		if (this.isActionStale(actionContext)) return;
 		if (!this.audioPlayer) this.createPlayer();
-		if (this.audioPlayer.audioContext?.state === "closed") {
-			debug.log("[updateTranslation] AudioContext is closed, recreating player");
-			this.createPlayer();
-		}
+		if (this.audioPlayer.audioContext?.state === "closed") this.createPlayer();
 		const normalizedTargetUrl = normalizeManagedAudioUrl(this, audioUrl);
 		if (this.isActionStale(actionContext)) return;
 		const resolvedSource = await applyTranslationWithDirectFallback(this, normalizedTargetUrl, actionContext);
@@ -49334,7 +50600,6 @@ var vot = (function(exports) {
 		const appliedSourceUrl = applyResult.appliedSourceUrl;
 		if (applyResult.status === "stale") return;
 		if (applyResult.status === "error") {
-			debug.log("this.audioPlayer.init() error", applyResult.error);
 			await rollbackStaleAppliedSourceIfStillCurrent(this, appliedSourceUrl, actionContext);
 			captureException(applyResult.error, {
 				source: "audio",
@@ -49359,7 +50624,8 @@ var vot = (function(exports) {
 		const player = this.audioPlayer?.player;
 		const nextVolume = (this.uiManager.votOverlayView?.overlayViewControls)?.getTranslationVolume();
 		applyTranslationPlaybackVolume(player, nextVolume, this.data?.defaultVolume);
-		getFreeLipSyncController(this).volume = (typeof nextVolume === "number" ? nextVolume : (this.data?.defaultVolume ?? 100)) / 100;
+		const resolvedVol = typeof nextVolume === "number" ? nextVolume : this.data?.defaultVolume ?? 100;
+		getFreeLipSyncController(this).volume = resolvedVol / 100;
 	}
 	async function applyTranslationWithDirectFallback(handler, audioUrl, actionContext) {
 		const nextAudioUrl = audioUrl;
@@ -49380,7 +50646,6 @@ var vot = (function(exports) {
 	}
 	async function retryTranslationWithDirectSource(handler, audioUrl, appliedSourceUrl, actionContext) {
 		const directUrl = handler.unproxifyAudio(audioUrl);
-		debug.log("[updateTranslation] proxied audio init failed, retrying direct URL");
 		try {
 			if (handler.isActionStale(actionContext)) {
 				await rollbackStaleAppliedSourceIfStillCurrent(handler, appliedSourceUrl, actionContext);
@@ -49411,18 +50676,13 @@ var vot = (function(exports) {
 	}
 	async function translateFunc(VIDEO_ID, _isStream, requestLang, responseLang, translationHelp) {
 		await this.waitForPendingStopTranslate();
-		debug.log("Run videoValidator");
 		await this.videoValidator();
 		if (this.actionsAbortController?.signal?.aborted) this.resetActionsAbortController("translateFunc");
 		const overlayView = this.uiManager.votOverlayView;
-		if (!overlayView?.overlayViewControls) {
-			debug.log("[translateFunc] Overlay view missing, skipping translation");
-			return;
-		}
+		if (!overlayView?.overlayViewControls) return;
 		overlayView.overlayViewControls.setIsLoading(true);
 		this.volumeOnStart = this.getVideoVolume();
 		if (!VIDEO_ID) {
-			debug.log("Skip translation - no VIDEO_ID resolved yet");
 			await this.updateTranslationErrorMsg(new VOTLocalizedError("VOTNoVideoIDFound"), this.actionsAbortController.signal);
 			return;
 		}
@@ -49431,11 +50691,11 @@ var vot = (function(exports) {
 			await this.updateTranslationErrorMsg(new VOTLocalizedError("VOTNoVideoIDFound"), this.actionsAbortController.signal);
 			return;
 		}
+		const safeResponseLang = sanitizeTargetLang(responseLang, "uk");
 		const normalizedTranslationHelp = normalizeTranslationHelp(translationHelp);
-		const cacheKey = this.getTranslationCacheKey(VIDEO_ID, requestLang, responseLang, normalizedTranslationHelp);
+		const cacheKey = this.getTranslationCacheKey(VIDEO_ID, requestLang, safeResponseLang, normalizedTranslationHelp);
 		const activeKey = `video_${cacheKey}`;
 		if (this.activeTranslation?.key === activeKey) {
-			debug.log("[translateFunc] Reusing in-flight translation");
 			await this.activeTranslation.promise;
 			return;
 		}
@@ -49446,20 +50706,16 @@ var vot = (function(exports) {
 		};
 		let cleanupPauseListener;
 		const translationPromise = (async () => {
-			if (this.isActionStale(actionContext)) {
-				debug.log("[translateFunc] Stale translation task - skipping");
-				return;
-			}
+			if (this.isActionStale(actionContext)) return;
 			const reqLang = requestLang;
-			const resLang = responseLang;
+			const resLang = safeResponseLang;
 			const applyTranslationUrl = async (url, usedLivelyVoice) => await this.updateTranslation(url, actionContext, usedLivelyVoice);
 			const cachedEntry = this.cacheManager.getTranslation(cacheKey);
 			if (cachedEntry?.url) {
 				if (!await withStaleGuard(actionContext, (ctx) => this.isActionStale(ctx), () => applyTranslationUrl(cachedEntry.url, cachedEntry.useLivelyVoice))) return;
-				debug.log("[translateFunc] Cached translation was received");
 				return;
 			}
-			const translateRes = await requestApplyAndCacheTranslation(this, {
+			await requestApplyAndCacheTranslation(this, {
 				videoData,
 				requestLang: reqLang,
 				responseLang: resLang,
@@ -49468,12 +50724,12 @@ var vot = (function(exports) {
 				cacheKey,
 				cacheVideoId: VIDEO_ID,
 				cacheRequestLang: requestLang,
-				cacheResponseLang: responseLang,
+				cacheResponseLang: safeResponseLang,
 				onTranslationWaiting: () => {
 					cleanupPauseListener = pauseVideoForTranslation(this);
 				},
 				onBeforeCache: () => {
-					const preferredSubtitleLanguage = this.getPreferredSubtitlesLanguage(videoData.detectedLanguage, videoData.responseLanguage);
+					const preferredSubtitleLanguage = this.getPreferredSubtitlesLanguage(videoData.detectedLanguage, safeResponseLang);
 					if (!preferredSubtitleLanguage) return;
 					const subsCacheKey = this.videoData ? this.getSubtitlesCacheKey(VIDEO_ID, this.videoData.detectedLanguage, preferredSubtitleLanguage) : null;
 					const cachedSubs = subsCacheKey ? this.cacheManager.getSubtitles(subsCacheKey) : null;
@@ -49484,8 +50740,6 @@ var vot = (function(exports) {
 					}
 				}
 			});
-			debug.log("[translateRes]", translateRes);
-			if (!translateRes) debug.log("Skip translation");
 		})();
 		this.activeTranslation = {
 			key: activeKey,
@@ -49500,7 +50754,7 @@ var vot = (function(exports) {
 				dedupeKey: VIDEO_ID,
 				tags: getTranslationTags(this, {
 					from: requestLang,
-					to: responseLang
+					to: safeResponseLang
 				})
 			});
 			this.hadAsyncWait = notifyTranslationFailureIfNeeded({
@@ -49519,10 +50773,7 @@ var vot = (function(exports) {
 				resumeVideoAfterTranslation(this);
 			}
 			const isLoading = this.uiManager.votOverlayView.overlayViewControls?.getIsLoading();
-			if (!this.activeTranslation && isLoading && !this.hasActiveSource()) {
-				debug.log("[translateFunc] clearing stale loading state");
-				this.transformBtn("none", t$1("translateVideo"));
-			}
+			if (!this.activeTranslation && isLoading && !this.hasActiveSource()) this.transformBtn("none", t$1("translateVideo"));
 		}
 	}
 	function isYouTubeHosts() {
@@ -49627,7 +50878,7 @@ var vot = (function(exports) {
 				const currentTrackId = (player?.getAudioTrack?.()?.getLanguageInfo?.())?.id;
 				const currentLanguageCode = currentTrackId && currentTrackId !== "und" ? currentTrackId.toLowerCase().split(/[-_.]/)[0] : void 0;
 				if (!currentLanguageCode) return;
-				if (!availableLangs.includes(currentLanguageCode)) return;
+				if (!FREE_AVAILABLE_SOURCE_LANGS.includes(currentLanguageCode)) return;
 				const currentLanguage = currentLanguageCode;
 				if (currentLanguage === lastSyncedAudioTrackLanguage) return;
 				lastSyncedAudioTrackLanguage = currentLanguage;
@@ -49875,6 +51126,19 @@ var vot = (function(exports) {
 			this.data = await updateConfig(this.data);
 			await votStorage.set("compatVersion", ACTUAL_COMPAT_VERSION);
 		}
+		const sanitizedResponseLang = sanitizeTargetLang(this.data.responseLanguage, calculatedResLang);
+		if (this.data.responseLanguage !== sanitizedResponseLang) {
+			this.data.responseLanguage = sanitizedResponseLang;
+			await votStorage.set("responseLanguage", sanitizedResponseLang);
+		}
+		if (this.data.responseLanguageSubtitles === "ru") {
+			this.data.responseLanguageSubtitles = "auto";
+			await votStorage.set("responseLanguageSubtitles", "auto");
+		}
+		if (this.data.subtitlesTranslationLanguage === "ru") {
+			this.data.subtitlesTranslationLanguage = "auto";
+			await votStorage.set("subtitlesTranslationLanguage", "auto");
+		}
 		updateAccount(this.data.account);
 		setLocale({
 			updatedAt: this.data.localeUpdatedAt,
@@ -49882,6 +51146,7 @@ var vot = (function(exports) {
 		});
 		setSettings({
 			...pickSettings(this.data),
+			responseLanguage: sanitizedResponseLang,
 			buttonPos: normalizeButtonPosition(this.data.buttonPos)
 		});
 		setUpdaterInfo(this.data.updaterInfo);
@@ -49895,7 +51160,6 @@ var vot = (function(exports) {
 		this.uiManager.data = this.data;
 		logger_default.log("data from db:", this.data);
 		if (!this.data.translateProxyEnabled && IS_PROXY_ONLY_EXTENSION) this.data.translateProxyEnabled = 1;
-		logger_default.log("Extension compatibility passed...");
 		this.uiManager.initUI();
 		this.uiManager.initUIEvents();
 		this.uiManager.votOverlayView.overlayViewControls?.setButtonHidden(true);
@@ -49903,725 +51167,17 @@ var vot = (function(exports) {
 			logger_default.error("Failed to initialize translation client:", err);
 		});
 		this.createPlayer();
-		this.data.responseLanguage = sanitizeTargetLang(this.data.responseLanguage, calculatedResLang);
-		setSettings("responseLanguage", this.data.responseLanguage);
-		this.translateToLang = this.data.responseLanguage;
+		this.translateToLang = sanitizedResponseLang;
 		this.initExtraEvents();
 		this.initialized = true;
 	}
-	// src/subtitles/segmenter.ts
-	var HAS_SEGMENTER = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function";
-	var DEFAULT_CACHE_LOCALE = "und";
-	var segmenterCache = new Map();
-	var resolvedLocaleCache = new Map();
-	var canonicalizeLocale = (locale) => {
-		if (!locale) return void 0;
-		try {
-			return Intl.getCanonicalLocales(locale)[0];
-		} catch {
-			return;
-		}
-	};
-	var resolveSegmenterLocale = (locale) => {
-		const cacheKey = locale ?? DEFAULT_CACHE_LOCALE;
-		if (resolvedLocaleCache.has(cacheKey)) return resolvedLocaleCache.get(cacheKey);
-		const canonicalLocale = canonicalizeLocale(locale);
-		if (!canonicalLocale) {
-			resolvedLocaleCache.set(cacheKey, void 0);
-			return;
-		}
-		const resolvedLocale = Intl.Segmenter.supportedLocalesOf([canonicalLocale])[0];
-		resolvedLocaleCache.set(cacheKey, resolvedLocale);
-		return resolvedLocale;
-	};
-	var getSegmenter = (locale, granularity) => {
-		const resolvedLocale = resolveSegmenterLocale(locale);
-		const cacheKey = `${granularity}:${resolvedLocale ?? DEFAULT_CACHE_LOCALE}`;
-		const cached = segmenterCache.get(cacheKey);
-		if (cached) return cached;
-		const segmenter = new Intl.Segmenter(resolvedLocale, { granularity });
-		segmenterCache.set(cacheKey, segmenter);
-		return segmenter;
-	};
-	var fallbackSegmentText = (text) => {
-		const result = [];
-		const regex = /([\p{L}\p{N}]+)|([^\p{L}\p{N}]+)/gu;
-		let match = regex.exec(text);
-		while (match !== null) {
-			result.push({
-				text: match[0],
-				index: match.index,
-				isWordLike: match[1] !== void 0
-			});
-			match = regex.exec(text);
-		}
-		return result;
-	};
-	var fallbackSegmentSentences = (text) => {
-		const result = [];
-		const regex = /[^.!?\n]+(?:[.!?\n]+\s*)*|.+/gu;
-		let match = regex.exec(text);
-		while (match !== null) {
-			if (!match[0]) break;
-			result.push({
-				text: match[0],
-				index: match.index
-			});
-			match = regex.exec(text);
-		}
-		return result;
-	};
-	var segmentText = (text, locale) => {
-		if (!text) return [];
-		if (HAS_SEGMENTER) return Array.from(getSegmenter(locale, "word").segment(text), (part) => ({
-			text: part.segment,
-			index: part.index,
-			isWordLike: Boolean(part.isWordLike)
-		}));
-		return fallbackSegmentText(text);
-	};
-	var segmentSentences = (text, locale) => {
-		if (!text) return [];
-		if (HAS_SEGMENTER) return Array.from(getSegmenter(locale, "sentence").segment(text), (part) => ({
-			text: part.segment,
-			index: part.index
-		}));
-		return fallbackSegmentSentences(text);
-	};
-	// src/subtitles/textSpacing.ts
-	var WHITESPACE_RE$1 = /\s/u;
-	var NO_SPACE_BEFORE_RE = /^[,.:;!?%)\]}>»]/u;
-	var NO_SPACE_AFTER_RE = /[([{<«'"-]$/u;
-	var CJK_CHAR_RE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
-	var shouldInsertSpaceBetweenTextFragments = (leftText, rightText) => {
-		const leftLastChar = leftText.at(-1) ?? "";
-		const rightFirstChar = rightText[0] ?? "";
-		if (!leftLastChar || !rightFirstChar) return false;
-		if (WHITESPACE_RE$1.test(leftLastChar) || WHITESPACE_RE$1.test(rightFirstChar)) return false;
-		if (NO_SPACE_AFTER_RE.test(leftLastChar) || NO_SPACE_BEFORE_RE.test(rightFirstChar)) return false;
-		if (CJK_CHAR_RE.test(leftLastChar) && CJK_CHAR_RE.test(rightFirstChar)) return false;
-		return true;
-	};
-	// src/subtitles/autoMerge.ts
-	var WHITESPACE_RE = /\s/u;
-	var hasVisibleText = (value) => Boolean(value.trim());
-	var buildNormalizedLineSpans = (lines) => {
-		let streamText = "";
-		let previousText = "";
-		const spans = [];
-		for (const line of lines) {
-			const normalizedText = line.text.trim();
-			if (!normalizedText) continue;
-			if (streamText && shouldInsertSpaceBetweenTextFragments(previousText, normalizedText)) streamText += " ";
-			const start = streamText.length;
-			streamText += normalizedText;
-			const end = streamText.length;
-			spans.push({
-				line: {
-					...line,
-					text: normalizedText
-				},
-				text: normalizedText,
-				start,
-				end
-			});
-			previousText = normalizedText;
-		}
-		return {
-			streamText,
-			spans
-		};
-	};
-	var trimSentenceRange = (streamText, start, end) => {
-		let trimmedStart = start;
-		let trimmedEnd = end;
-		while (trimmedStart < trimmedEnd && WHITESPACE_RE.test(streamText[trimmedStart] ?? "")) trimmedStart += 1;
-		while (trimmedEnd > trimmedStart && WHITESPACE_RE.test(streamText[trimmedEnd - 1] ?? "")) trimmedEnd -= 1;
-		if (trimmedStart >= trimmedEnd) return null;
-		return {
-			start: trimmedStart,
-			end: trimmedEnd
-		};
-	};
-	var sliceLineToken = (span, rangeStart, rangeEnd) => {
-		const overlapStart = Math.max(rangeStart, span.start);
-		const overlapEnd = Math.min(rangeEnd, span.end);
-		if (overlapStart >= overlapEnd) return null;
-		const localStart = overlapStart - span.start;
-		const localEnd = overlapEnd - span.start;
-		const text = span.text.slice(localStart, localEnd);
-		if (!text) return null;
-		const textLength = Math.max(span.text.length, 1);
-		const startMs = span.line.startMs + Math.round(span.line.durationMs * localStart / textLength);
-		const endMs = span.line.startMs + Math.round(span.line.durationMs * localEnd / textLength);
-		return {
-			text,
-			startMs,
-			durationMs: Math.max(0, endMs - startMs),
-			isWordLike: hasVisibleText(text)
-		};
-	};
-	var buildSentenceLine = (streamText, spans, segment) => {
-		const rawStart = segment.index;
-		const trimmedRange = trimSentenceRange(streamText, rawStart, rawStart + segment.text.length);
-		if (!trimmedRange) return null;
-		const text = streamText.slice(trimmedRange.start, trimmedRange.end);
-		if (!hasVisibleText(text)) return null;
-		const tokens = [];
-		let speakerId = "0";
-		for (const span of spans) {
-			const token = sliceLineToken(span, trimmedRange.start, trimmedRange.end);
-			if (!token) continue;
-			if (tokens.length === 0) speakerId = span.line.speakerId;
-			tokens.push(token);
-		}
-		if (!tokens.length) return null;
-		const startMs = Math.min(...tokens.map((token) => token.startMs));
-		const endMs = Math.max(...tokens.map((token) => token.startMs + Math.max(0, token.durationMs)));
-		return {
-			text,
-			startMs,
-			durationMs: Math.max(0, endMs - startMs),
-			speakerId,
-			tokens
-		};
-	};
-	var mergeAutoGeneratedSubtitleLines = (lines, locale) => {
-		const { streamText, spans } = buildNormalizedLineSpans(lines);
-		if (!streamText || !spans.length) return [];
-		const sentenceLines = segmentSentences(streamText, locale).map((segment) => buildSentenceLine(streamText, spans, segment)).filter((line) => line !== null);
-		return sentenceLines.length ? sentenceLines : spans.map(({ line }) => line);
-	};
-	// src/subtitles/processor.ts
-	var toFiniteNumber = (value) => typeof value === "number" && Number.isFinite(value) ? value : 0;
-	var toNonNegativeNumber = (value) => Math.max(0, toFiniteNumber(value));
-	var appendYoutubePoTokenParams = (inputUrl) => {
-		const poToken = YoutubeHelper.getPoToken();
-		if (!poToken) return inputUrl;
-		let normalizedPoToken = poToken;
-		for (let i = 0; i < 10; i += 1) {
-			let nextValue;
-			try {
-				nextValue = decodeURIComponent(normalizedPoToken);
-			} catch {
-				break;
-			}
-			if (nextValue === normalizedPoToken) break;
-			normalizedPoToken = nextValue;
-		}
-		const deviceParamsRaw = YoutubeHelper.getDeviceParams();
-		const normalizedDeviceParams = typeof deviceParamsRaw === "string" ? deviceParamsRaw.replace(/^[?&]+/u, "") : "";
-		try {
-			const parsed = new URL(inputUrl);
-			parsed.searchParams.set("potc", "1");
-			parsed.searchParams.set("pot", normalizedPoToken);
-			if (normalizedDeviceParams) {
-				const deviceParams = new URLSearchParams(normalizedDeviceParams);
-				for (const [key, value] of deviceParams.entries()) parsed.searchParams.set(key, value);
-			}
-			return parsed.toString();
-		} catch {
-			const separator = inputUrl.includes("?") ? "&" : "?";
-			const serializedDeviceParams = normalizedDeviceParams ? `&${normalizedDeviceParams}` : "";
-			return `${inputUrl}${separator}potc=1&pot=${encodeURIComponent(normalizedPoToken)}${serializedDeviceParams}`;
-		}
-	};
-	var compareNumbers = (left, right) => left - right;
-	var compareStrings = (left, right) => {
-		if (left < right) return -1;
-		if (left > right) return 1;
-		return 0;
-	};
-	var compareRankArrays = (left, right) => {
-		const length = Math.min(left.length, right.length);
-		for (let i = 0; i < length; i += 1) {
-			const diff = left[i] - right[i];
-			if (diff !== 0) return diff;
-		}
-		if (left.length !== right.length) return left.length - right.length;
-		return 0;
-	};
-	var getYandexTranslationKindRank = (isYandex, requestLanguageRank, isTranslated) => {
-		if (!isYandex) return 0;
-		if (requestLanguageRank === 0) return isTranslated ? 1 : 0;
-		return isTranslated ? 0 : 1;
-	};
-	var getTranslatedFromRequestRank = (isYandex, isTranslated, translatedFromLanguage, requestLang) => {
-		if (!isYandex || !isTranslated) return 0;
-		return translatedFromLanguage === requestLang ? 0 : 1;
-	};
-	var buildSubtitleRank = (descriptor, requestLang) => {
-		const isYandex = descriptor.source === "yandex";
-		const sourceRank = isYandex ? 0 : 1;
-		const uiLanguageRank = descriptor.language === lang ? 0 : 1;
-		const isTranslated = Boolean(descriptor.translatedFromLanguage);
-		const requestLanguageRank = requestLang && descriptor.language === requestLang ? 0 : 1;
-		return [
-			sourceRank,
-			uiLanguageRank,
-			getYandexTranslationKindRank(isYandex, requestLanguageRank, isTranslated),
-			getTranslatedFromRequestRank(isYandex, isTranslated, descriptor.translatedFromLanguage, requestLang),
-			isYandex && !isTranslated ? requestLanguageRank : 0,
-			isYandex ? 0 : Number(Boolean(descriptor.isAutoGenerated))
-		];
-	};
-	var rankSubtitle = (descriptor, index, requestLang) => ({
-		descriptor,
-		index,
-		rank: buildSubtitleRank(descriptor, requestLang),
-		language: descriptor.language,
-		translatedFromLanguage: descriptor.translatedFromLanguage ?? "",
-		source: descriptor.source,
-		url: descriptor.url,
-		isAutoGenerated: Number(Boolean(descriptor.isAutoGenerated))
-	});
-	var sortSubtitles = (subtitles, requestLang) => {
-		const ranked = subtitles.map((descriptor, index) => rankSubtitle(descriptor, index, requestLang));
-		ranked.sort((left, right) => {
-			const rankDiff = compareRankArrays(left.rank, right.rank);
-			if (rankDiff !== 0) return rankDiff;
-			const descriptorOrder = compareStrings(left.language, right.language) || compareStrings(left.translatedFromLanguage, right.translatedFromLanguage) || compareStrings(left.source, right.source) || compareStrings(left.url, right.url) || compareNumbers(left.isAutoGenerated, right.isAutoGenerated);
-			if (descriptorOrder !== 0) return descriptorOrder;
-			return compareNumbers(left.index, right.index);
-		});
-		return ranked.map((entry) => entry.descriptor);
-	};
-	var resolveTokenWordLike = (value, text) => {
-		if (typeof value === "boolean") return value;
-		return Boolean(text.trim());
-	};
-	var sanitizeStyledSpan = (span) => {
-		if (!span || typeof span !== "object") return null;
-		const raw = span;
-		const start = toNonNegativeNumber(raw.start);
-		const end = toNonNegativeNumber(raw.end);
-		if (end <= start) return null;
-		return {
-			start,
-			end,
-			style: sanitizeSubtitleInlineStyle(raw.style)
-		};
-	};
-	var sanitizeLineMetadata = (value) => {
-		if (!value || typeof value !== "object") return;
-		const raw = value;
-		const metadata = {};
-		if (typeof raw.rawText === "string") metadata.rawText = raw.rawText;
-		const styledSpans = Array.isArray(raw.styledSpans) ? raw.styledSpans.map(sanitizeStyledSpan).filter((span) => span !== null) : [];
-		if (styledSpans.length) metadata.styledSpans = styledSpans;
-		if (raw.vtt && typeof raw.vtt === "object") metadata.vtt = raw.vtt;
-		if (raw.ass && typeof raw.ass === "object") metadata.ass = raw.ass;
-		return Object.keys(metadata).length ? metadata : void 0;
-	};
-	var sanitizeToken = (token) => {
-		if (!token || typeof token !== "object") return {
-			text: "",
-			startMs: 0,
-			durationMs: 0,
-			isWordLike: false
-		};
-		const raw = token;
-		const text = typeof raw.text === "string" ? raw.text : "";
-		return {
-			text,
-			startMs: toNonNegativeNumber(raw.startMs),
-			durationMs: toNonNegativeNumber(raw.durationMs),
-			isWordLike: resolveTokenWordLike(raw.isWordLike, text),
-			style: sanitizeSubtitleInlineStyle(raw.style)
-		};
-	};
-	var sanitizeLine = (line) => {
-		if (!line || typeof line !== "object") return {
-			text: "",
-			startMs: 0,
-			durationMs: 0,
-			speakerId: "0",
-			tokens: []
-		};
-		const raw = line;
-		const tokens = Array.isArray(raw.tokens) ? raw.tokens.map(sanitizeToken) : [];
-		return {
-			text: typeof raw.text === "string" ? raw.text : "",
-			startMs: toNonNegativeNumber(raw.startMs),
-			durationMs: toNonNegativeNumber(raw.durationMs),
-			speakerId: typeof raw.speakerId === "string" ? raw.speakerId : "0",
-			tokens,
-			metadata: sanitizeLineMetadata(raw.metadata)
-		};
-	};
-	var ensureProcessedSubtitles = (input) => {
-		if (!input || typeof input !== "object") return {
-			format: "json",
-			subtitles: []
-		};
-		const payload = input;
-		const subtitles = Array.isArray(payload.subtitles) ? payload.subtitles.map(sanitizeLine) : [];
-		return {
-			format: payload.format ?? "json",
-			subtitles
-		};
-	};
-	var getYoutubeEventDurationMs = (event, nextEvent) => {
-		if (!nextEvent) return Math.max(0, event.dDurationMs);
-		if (event.tStartMs + event.dDurationMs <= nextEvent.tStartMs) return Math.max(0, event.dDurationMs);
-		return Math.max(0, nextEvent.tStartMs - event.tStartMs);
-	};
-	var buildYoutubeSourceTokens = (event, segs, durationMs) => {
-		const sourceTokens = [];
-		let text = "";
-		let previousRawText = "";
-		for (let j = 0; j < segs.length; j += 1) {
-			const segment = segs[j];
-			const rawText = typeof segment.utf8 === "string" ? segment.utf8 : "";
-			if (!rawText) continue;
-			const offset = clamp(segment.tOffsetMs ?? 0, 0, durationMs);
-			const nextSegment = segs[j + 1];
-			const tokenDuration = (nextSegment ? clamp(nextSegment.tOffsetMs ?? offset, offset, durationMs) : durationMs) - offset;
-			if (text && shouldInsertSpaceBetweenTextFragments(previousRawText, rawText)) {
-				sourceTokens.push({
-					text: " ",
-					startMs: event.tStartMs + offset,
-					durationMs: 0,
-					isWordLike: false
-				});
-				text += " ";
-			}
-			sourceTokens.push({
-				text: rawText,
-				startMs: event.tStartMs + offset,
-				durationMs: tokenDuration,
-				isWordLike: Boolean(rawText.trim())
-			});
-			text += rawText;
-			previousRawText = rawText;
-		}
-		return {
-			text,
-			sourceTokens
-		};
-	};
-	var hasPositiveDuration = (token) => token.durationMs > 0;
-	var normalizeLineText = (line) => {
-		if (line.text) return normalizeSubtitleTextForDisplay(line.text);
-		if (!line.tokens.length) return "";
-		return normalizeSubtitleTextForDisplay(line.tokens.map((token) => token.text).join(""));
-	};
-	var allocateTimingsByLength = (texts, startMs, durationMs) => {
-		if (!texts.length) return [];
-		const safeDuration = Math.max(0, durationMs);
-		const weights = texts.map((text) => Math.max(text.length, 1));
-		const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-		const prefixWeights = new Array(weights.length + 1).fill(0);
-		for (let i = 0; i < weights.length; i += 1) prefixWeights[i + 1] = prefixWeights[i] + weights[i];
-		const timings = [];
-		for (let i = 0; i < texts.length; i += 1) {
-			const from = Math.round(safeDuration * prefixWeights[i] / totalWeight);
-			const to = i === texts.length - 1 ? safeDuration : Math.round(safeDuration * prefixWeights[i + 1] / totalWeight);
-			timings.push({
-				startMs: startMs + from,
-				durationMs: Math.max(0, to - from)
-			});
-		}
-		return timings;
-	};
-	var splitSegmentText = (text) => {
-		const slices = [];
-		let sliceStart = 0;
-		for (let index = 0; index < text.length; index += 1) {
-			if (text[index] !== "\n") continue;
-			if (sliceStart < index) slices.push({
-				text: text.slice(sliceStart, index),
-				startOffset: sliceStart,
-				endOffset: index
-			});
-			slices.push({
-				text: "\n",
-				startOffset: index,
-				endOffset: index + 1
-			});
-			sliceStart = index + 1;
-		}
-		if (sliceStart < text.length) slices.push({
-			text: text.slice(sliceStart),
-			startOffset: sliceStart,
-			endOffset: text.length
-		});
-		return slices.length ? slices : [{
-			text,
-			startOffset: 0,
-			endOffset: text.length
-		}];
-	};
-	var getNormalizedTokenText = (tokens) => normalizeSubtitleTextForDisplay(tokens.map((token) => token.text).join(""));
-	var normalizeExistingTokensForDisplay = (tokens) => {
-		const normalizedTokens = [];
-		for (const token of tokens) {
-			if (!token.text.includes("\n")) {
-				normalizedTokens.push(token);
-				continue;
-			}
-			const slices = splitSegmentText(token.text);
-			const sliceTimings = allocateTimingsByLength(slices.map((slice) => slice.text === "\n" ? "" : slice.text), token.startMs, token.durationMs);
-			for (let index = 0; index < slices.length; index += 1) {
-				const slice = slices[index];
-				const isLineBreak = slice.text === "\n";
-				normalizedTokens.push({
-					...token,
-					text: slice.text,
-					startMs: sliceTimings[index]?.startMs ?? token.startMs,
-					durationMs: isLineBreak ? 0 : sliceTimings[index]?.durationMs ?? 0,
-					isWordLike: isLineBreak ? false : token.isWordLike
-				});
-			}
-		}
-		return normalizedTokens;
-	};
-	var canReuseExistingTokens = (line, descriptor, lineText) => {
-		if (!lineText || !line.tokens.length || descriptor.source === "youtube") return false;
-		if (line.metadata?.styledSpans?.length && !line.tokens.some((token) => token.style)) return false;
-		return getNormalizedTokenText(line.tokens) === lineText;
-	};
-	var collectSourceTimedWords = (sourceTokens, locale) => {
-		const timedWords = [];
-		for (const token of sourceTokens) {
-			const normalizedTokenText = normalizeSubtitleTextForDisplay(token.text);
-			if (!normalizedTokenText || !hasPositiveDuration(token)) continue;
-			const segmentedWords = segmentText(normalizedTokenText, locale).filter((segment) => segment.isWordLike && segment.text.trim());
-			if (!segmentedWords.length) continue;
-			const segmentTimings = allocateTimingsByLength(segmentedWords.map((segment) => segment.text), token.startMs, token.durationMs);
-			timedWords.push(...segmentTimings);
-		}
-		return timedWords;
-	};
-	var buildDirectSegmentToken = (segment, segmentStartMs, segmentDurationMs, styledSpans) => ({
-		text: segment.text,
-		startMs: segmentStartMs,
-		durationMs: segmentDurationMs,
-		isWordLike: segment.isWordLike,
-		style: getStyleForRange(styledSpans, segment.index, segment.index + segment.text.length)
-	});
-	var buildSegmentSliceTokens = (segment, segmentStartMs, segmentDurationMs, styledSpans) => {
-		const slices = splitSegmentText(segment.text);
-		if (slices.length === 1 && slices[0].text === segment.text) return [buildDirectSegmentToken(segment, segmentStartMs, segmentDurationMs, styledSpans)];
-		const sliceTimings = allocateTimingsByLength(slices.map((slice) => slice.text === "\n" ? "" : slice.text), segmentStartMs, segmentDurationMs);
-		return slices.map((slice, sliceIndex) => {
-			const isLineBreak = slice.text === "\n";
-			return {
-				text: slice.text,
-				startMs: sliceTimings[sliceIndex]?.startMs ?? segmentStartMs,
-				durationMs: isLineBreak ? 0 : sliceTimings[sliceIndex]?.durationMs ?? 0,
-				isWordLike: !isLineBreak && segment.isWordLike,
-				style: isLineBreak ? void 0 : getStyleForRange(styledSpans, segment.index + slice.startOffset, segment.index + slice.endOffset)
-			};
-		});
-	};
-	var collectWordIndices = (tokens) => tokens.reduce((indices, token, index) => {
-		if (token.isWordLike && token.text.trim()) indices.push(index);
-		return indices;
-	}, []);
-	var applySourceWordTimings = (tokens, sourceTimedWords) => {
-		if (!sourceTimedWords.length) return tokens;
-		const wordIndices = collectWordIndices(tokens);
-		if (!wordIndices.length) return tokens;
-		const totalTargetWords = wordIndices.length;
-		for (let i = 0; i < totalTargetWords; i += 1) {
-			const targetIndex = wordIndices[i];
-			const sourceIndex = Math.floor(i * sourceTimedWords.length / totalTargetWords);
-			const sourceTiming = sourceTimedWords[Math.min(sourceIndex, sourceTimedWords.length - 1)];
-			tokens[targetIndex] = {
-				...tokens[targetIndex],
-				startMs: sourceTiming.startMs,
-				durationMs: sourceTiming.durationMs
-			};
-		}
-		return tokens;
-	};
-	var buildLineTokens = (line, descriptor, lineText) => {
-		if (!lineText) return [];
-		if (canReuseExistingTokens(line, descriptor, lineText)) return normalizeExistingTokensForDisplay(line.tokens);
-		const locale = descriptor.language;
-		const styledSpans = line.metadata?.styledSpans ?? buildStyledDisplayModel(line.metadata?.rawText ?? line.text ?? lineText).styledSpans;
-		const segments = segmentText(lineText, locale);
-		if (!segments.length) return [];
-		const baseTimings = allocateTimingsByLength(segments.map((segment) => segment.text), line.startMs, line.durationMs);
-		const nextTokens = [];
-		for (let index = 0; index < segments.length; index += 1) {
-			const segment = segments[index];
-			const segmentStartMs = baseTimings[index]?.startMs ?? line.startMs;
-			const segmentDurationMs = baseTimings[index]?.durationMs ?? 0;
-			nextTokens.push(...buildSegmentSliceTokens(segment, segmentStartMs, segmentDurationMs, styledSpans));
-		}
-		return applySourceWordTimings(nextTokens, collectSourceTimedWords(line.tokens, locale));
-	};
-	var isTextSubtitleFormat = (format) => format === "vtt" || format === "srt" || format === "ass";
-	var fetchRawSubtitles = async (url, format) => {
-		const response = await GM_fetch(url, { timeout: 7e3 });
-		return isTextSubtitleFormat(format) ? response.text() : response.json();
-	};
-	var parseRawSubtitles = (rawSubtitles, format) => isTextSubtitleFormat(format) ? parseSubtitleText(rawSubtitles, format) : rawSubtitles;
-	var normalizeFetchedSubtitles = (rawSubtitles, descriptor) => {
-		if (descriptor.source === "youtube") return SubtitlesProcessor.formatYoutubeSubtitles(rawSubtitles, Boolean(descriptor.isAutoGenerated));
-		if (descriptor.format === "srt" || descriptor.format === "vtt" || descriptor.format === "ass") return sortProcessedSubtitles(ensureProcessedSubtitles(rawSubtitles));
-		return sortProcessedSubtitles(ensureProcessedSubtitles(rawSubtitles));
-	};
-	var processFetchedSubtitles = (subtitles, descriptor) => {
-		const maybeMerged = SubtitlesProcessor.autoMerge(subtitles, descriptor);
-		return {
-			...maybeMerged,
-			subtitles: SubtitlesProcessor.processTokens(maybeMerged, descriptor)
-		};
-	};
-	var buildYandexSubtitles = (response) => {
-		const subtitles = [];
-		const seenOriginal = new Set();
-		for (const subtitle of response.subtitles ?? []) {
-			if (subtitle.language && !seenOriginal.has(subtitle.language)) {
-				seenOriginal.add(subtitle.language);
-				subtitles.push({
-					source: "yandex",
-					format: "json",
-					language: subtitle.language,
-					url: subtitle.url
-				});
-			}
-			if (!subtitle.translatedLanguage) continue;
-			subtitles.push({
-				source: "yandex",
-				format: "json",
-				language: subtitle.translatedLanguage,
-				translatedFromLanguage: subtitle.language,
-				url: subtitle.translatedUrl ?? subtitle.url
-			});
-		}
-		return subtitles;
-	};
-	var SubtitlesRequestError = class extends Error {
-		fallbackSubtitles;
-		constructor(message, fallbackSubtitles, cause) {
-			super(message, { cause });
-			this.name = "SubtitlesRequestError";
-			this.fallbackSubtitles = fallbackSubtitles;
-		}
-	};
-	var SubtitlesProcessor = {
-		processTokens(subtitles, descriptor) {
-			const lines = [];
-			for (const line of subtitles.subtitles) {
-				const text = normalizeLineText(line);
-				const tokens = buildLineTokens(line, descriptor, text);
-				lines.push({
-					...line,
-					text,
-					tokens
-				});
-			}
-			return lines;
-		},
-		formatYoutubeSubtitles(subtitles, isAsr = false) {
-			const events = subtitles.events ?? [];
-			if (!events.length) {
-				logger_default.error("Invalid YouTube subtitles format:", subtitles);
-				return {
-					format: "json",
-					subtitles: []
-				};
-			}
-			const processed = [];
-			for (let i = 0; i < events.length; i += 1) {
-				const event = events[i];
-				const segs = event.segs;
-				if (!segs?.length) continue;
-				const nextEvent = events[i + 1];
-				const durationMs = getYoutubeEventDurationMs(event, nextEvent);
-				const { text, sourceTokens } = buildYoutubeSourceTokens(event, segs, durationMs);
-				const normalizedText = text.trim();
-				if (!normalizedText) continue;
-				processed.push({
-					text: normalizedText,
-					startMs: event.tStartMs,
-					durationMs,
-					speakerId: "0",
-					tokens: isAsr ? sourceTokens : []
-				});
-			}
-			return {
-				format: "json",
-				subtitles: processed
-			};
-		},
-		autoMerge(subtitles, descriptor) {
-			if (!descriptor.isAutoGenerated) return subtitles;
-			if (subtitles.subtitles.length < 2 || !subtitles.subtitles.some((line) => line.tokens.length > 0)) return subtitles;
-			return {
-				...subtitles,
-				subtitles: mergeAutoGeneratedSubtitleLines(subtitles.subtitles, descriptor.language)
-			};
-		},
-		async fetchSubtitles(descriptorInput, errorContext = {}) {
-			const descriptor = parseSubtitleDescriptor(descriptorInput);
-			if (!descriptor) return {
-				format: "json",
-				subtitles: []
-			};
-			const { source, format } = descriptor;
-			let { url } = descriptor;
-			if (source === "youtube") url = appendYoutubePoTokenParams(url);
-			let operation = "fetchSubtitles";
-			try {
-				const rawSubtitles = await fetchRawSubtitles(url, format);
-				operation = "parseSubtitles";
-				const subtitlesWithTokens = processFetchedSubtitles(normalizeFetchedSubtitles(parseRawSubtitles(rawSubtitles, format), descriptor), descriptor);
-				debug.log("Processed subtitles:", subtitlesWithTokens);
-				return subtitlesWithTokens;
-			} catch (error) {
-				logger_default.error("Failed to process subtitles:", error);
-				captureException(error, {
-					source: "subtitles",
-					operation,
-					dedupeKey: errorContext.dedupeKey,
-					tags: {
-						...errorContext.tags,
-						subtitles_source: source,
-						subtitles_format: format
-					}
-				});
-				return {
-					format: "json",
-					subtitles: []
-				};
-			}
-		},
-		async getSubtitles(client, videoData) {
-			const { host, url, detectedLanguage: requestLang, videoId, duration, subtitles: extraSubtitles = [] } = videoData;
-			try {
-				const requestPayload = {
-					videoData: {
-						host,
-						url,
-						videoId,
-						duration
-					},
-					requestLang
-				};
-				const res = await Promise.race([client.getSubtitles(requestPayload), new Promise((_, reject) => {
-					setTimeout(() => reject(new Error("Timeout")), 5e3);
-				})]);
-				debug.log("Subtitles response:", res);
-				if (res.waiting) logger_default.error("Failed to get Yandex subtitles");
-				return sortSubtitles([...buildYandexSubtitles(res), ...extraSubtitles], requestLang);
-			} catch (error) {
-				let message = "Error in getSubtitles function";
-				if (error instanceof Error && error.message === "Timeout") message = "Failed to get Yandex subtitles: timeout";
-				logger_default.error(message, error);
-				throw new SubtitlesRequestError(message, sortSubtitles(extraSubtitles, requestLang), error);
-			}
-		}
-	};
 	// src/videoHandler/modules/subtitles.ts
+	var FREE_SUBS_URL_PREFIX = "vot-free-subs://";
 	var subtitlesSelectionRequestVersion = new WeakMap();
 	function getPreferredSubtitlesLanguage(handler) {
 		const videoData = handler.videoData;
-		return handler.getPreferredSubtitlesLanguage(videoData?.detectedLanguage, videoData?.responseLanguage) ?? videoData?.responseLanguage ?? handler.translateToLang;
+		const raw = handler.getPreferredSubtitlesLanguage(videoData?.detectedLanguage, videoData?.responseLanguage) ?? videoData?.responseLanguage ?? handler.translateToLang;
+		return raw ? sanitizeTargetLang(raw, "uk") : "uk";
 	}
 	function getCurrentSubtitlesCacheKey(handler) {
 		const videoData = handler.videoData;
@@ -50639,27 +51195,24 @@ var vot = (function(exports) {
 			descriptor.isAutoGenerated ? "1" : "0"
 		].join("|");
 	}
-	function dedupeSubtitles(subtitles, targetLanguage = "uk", sourceLanguage = "auto", videoId = "") {
+	function filterAndDedupeSubtitles(subtitles, targetLanguage, sourceLanguage, videoId) {
 		const seen = new Set();
 		const result = [];
 		for (const descriptor of subtitles) {
-			const langBase = String(descriptor.language || "").toLowerCase().split(/[-_]/)[0];
-			if (langBase === "ru") continue;
+			if ((descriptor.language || "").toLowerCase().split(/[-_]/)[0] === "ru") continue;
 			const key = buildSubtitleDescriptorKey(descriptor);
 			if (seen.has(key)) continue;
 			seen.add(key);
 			result.push(descriptor);
 		}
 		const safeTarget = sanitizeTargetLang(targetLanguage, "uk");
-		if (!result.some((d) => String(d.language || "").toLowerCase().split(/[-_]/)[0] === safeTarget) && videoId) {
-			result.unshift({
-				source: "yandex",
-				format: "json",
-				language: safeTarget,
-				translatedFromLanguage: sourceLanguage && sourceLanguage !== "auto" ? sourceLanguage : void 0,
-				url: `vot-free-subs://${encodeURIComponent(videoId)}/${encodeURIComponent(sourceLanguage || "auto")}/${encodeURIComponent(safeTarget)}`
-			});
-		}
+		if (!result.some((d) => (d.language || "").toLowerCase().split(/[-_]/)[0] === safeTarget) && videoId) result.unshift({
+			source: "yandex",
+			format: "json",
+			language: safeTarget,
+			translatedFromLanguage: sourceLanguage && sourceLanguage !== "auto" ? sourceLanguage : void 0,
+			url: `${FREE_SUBS_URL_PREFIX}${encodeURIComponent(videoId)}/${encodeURIComponent(sourceLanguage || "auto")}/${encodeURIComponent(safeTarget)}`
+		});
 		return result;
 	}
 	function enrichYoutubeSubtitlesForPreference(handler, subtitleLanguage) {
@@ -50670,7 +51223,7 @@ var vot = (function(exports) {
 		if (!preferredYoutubeSubtitles.length) return videoData;
 		return {
 			...videoData,
-			subtitles: dedupeSubtitles([...preferredYoutubeSubtitles, ...Array.isArray(videoData.subtitles) ? videoData.subtitles : []])
+			subtitles: filterAndDedupeSubtitles([...preferredYoutubeSubtitles, ...Array.isArray(videoData.subtitles) ? videoData.subtitles : []], subtitleLanguage, videoData.detectedLanguage, videoData.videoId)
 		};
 	}
 	function nextSubtitlesSelectionRequestVersion(handler) {
@@ -50703,26 +51256,32 @@ var vot = (function(exports) {
 		await this.ensureProxySettingsResolved();
 		if (!isCurrentSubtitlesSelectionRequest(this, requestVersion)) return this;
 		let subtitlesObj = { ...descriptor };
-		const proxiedSubtitlesUrl = proxifyYandexSubtitlesUrl(subtitlesObj.url, {
-			translateProxyEnabled: this.data?.translateProxyEnabled,
-			proxyWorkerHost: this.data?.proxyWorkerHost
-		});
-		if (proxiedSubtitlesUrl !== subtitlesObj.url) {
-			subtitlesObj = {
-				...subtitlesObj,
-				url: proxiedSubtitlesUrl
-			};
-			logger_default.log(`Subs proxied via ${subtitlesObj.url}`);
-		}
-		const fetchedSubtitles = String(subtitlesObj.url || "").startsWith("vot-free-subs://")
-			? ((await resolveFreeTranslatedSubtitlesForVideo(this, subtitlesObj.translatedFromLanguage ?? this.videoData?.detectedLanguage ?? "auto", subtitlesObj.language)) ?? { format: "json", subtitles: [] })
-			: await SubtitlesProcessor.fetchSubtitles(subtitlesObj, {
+		let fetchedSubtitles;
+		if (subtitlesObj.url.startsWith(FREE_SUBS_URL_PREFIX)) fetchedSubtitles = await resolveFreeTranslatedSubtitlesForVideo(this, subtitlesObj.translatedFromLanguage ?? this.videoData?.detectedLanguage ?? "auto", subtitlesObj.language) ?? {
+			format: "json",
+			subtitles: []
+		};
+		else {
+			const proxiedSubtitlesUrl = proxifyYandexSubtitlesUrl(subtitlesObj.url, {
+				translateProxyEnabled: this.data?.translateProxyEnabled,
+				proxyWorkerHost: this.data?.proxyWorkerHost
+			});
+			if (proxiedSubtitlesUrl !== subtitlesObj.url) {
+				subtitlesObj = {
+					...subtitlesObj,
+					url: proxiedSubtitlesUrl
+				};
+				logger_default.log(`Subs proxied via ${subtitlesObj.url}`);
+			}
+			fetchedSubtitles = await SubtitlesProcessor.fetchSubtitles(subtitlesObj, {
 				dedupeKey: this.videoData?.videoId,
 				tags: getTranslationTags(this)
 			});
+		}
 		if (!isCurrentSubtitlesSelectionRequest(this, requestVersion)) return this;
 		this.yandexSubtitles = fetchedSubtitles;
-		this.getSubtitlesWidget().setContent(this.yandexSubtitles, subtitlesObj.language);
+		this.getSubtitlesWidget().setContent(this.yandexSubtitles, sanitizeTargetLang(subtitlesObj.language, "uk"));
+		translateSubtitlesDuringPlayback(this, fetchedSubtitles);
 		overlayViewControls.setShowDownloadSubtitles(true);
 		return this;
 	}
@@ -50817,7 +51376,7 @@ var vot = (function(exports) {
 				}
 				try {
 					cachedSubs = await inflight;
-					cachedSubs = dedupeSubtitles(Array.isArray(cachedSubs) ? cachedSubs : [], subtitleLanguage, this.videoData.detectedLanguage, this.videoData.videoId);
+					cachedSubs = filterAndDedupeSubtitles(Array.isArray(cachedSubs) ? cachedSubs : [], subtitleLanguage, this.videoData.detectedLanguage, this.videoData.videoId);
 					this.cacheManager.setSubtitles(cacheKey, cachedSubs);
 				} finally {
 					if (this.subtitlesLoadPromises.get(cacheKey) === inflight) this.subtitlesLoadPromises.delete(cacheKey);
@@ -50836,7 +51395,8 @@ var vot = (function(exports) {
 					...error instanceof SubtitlesRequestError && { subtitles_source: "yandex" }
 				}
 			});
-			this.subtitles = dedupeSubtitles(error instanceof SubtitlesRequestError ? error.fallbackSubtitles : [], subtitleLanguage, this.videoData.detectedLanguage, this.videoData.videoId);
+			const fallbackRaw = error instanceof SubtitlesRequestError ? error.fallbackSubtitles : [];
+			this.subtitles = filterAndDedupeSubtitles(fallbackRaw, subtitleLanguage, this.videoData.detectedLanguage, this.videoData.videoId);
 			this.subtitlesCacheKey = null;
 		}
 		await this.updateSubtitlesLangSelect();
@@ -51021,15 +51581,17 @@ var vot = (function(exports) {
 		}
 		getTranslationCacheKey(videoId, from, to, translationHelp) {
 			const requestLangForApi = from;
-			const useLivelyVoice = this.isLivelyVoiceAllowed(to) && this.data?.useLivelyVoice;
+			const safeTo = sanitizeTargetLang(to, "uk");
+			const useLivelyVoice = this.isLivelyVoiceAllowed(safeTo) && this.data?.useLivelyVoice;
 			const helpStr = translationHelp === void 0 || translationHelp === null ? "" : stringifyCircularSafe(translationHelp, { sortKeys: true });
-			return `${videoId}_${requestLangForApi}_${to}_${useLivelyVoice}_${helpStr ? fnv1a32ToKeyPart(helpStr) : "0"}`;
+			return `${videoId}_${requestLangForApi}_${safeTo}_${useLivelyVoice}_${helpStr ? fnv1a32ToKeyPart(helpStr) : "0"}`;
 		}
 		getSubtitlesCacheKey(videoId, detectedLanguage, subtitleLanguage) {
 			return `${videoId}_${detectedLanguage}_${subtitleLanguage}_${this.data?.useLivelyVoice !== false}`;
 		}
 		getPreferredSubtitlesLanguage(detectedLanguage = this.videoData?.detectedLanguage ?? "auto", responseLanguage = this.videoData?.responseLanguage ?? this.translateToLang, preference = this.data?.responseLanguageSubtitles) {
-			return resolveSubtitlesLanguage(preference, detectedLanguage, responseLanguage) ?? responseLanguage ?? detectedLanguage;
+			const safeResLang = sanitizeTargetLang(responseLanguage, "uk");
+			return resolveSubtitlesLanguage(preference, detectedLanguage, safeResLang) ?? safeResLang ?? detectedLanguage;
 		}
 		isActionStale(actionContext) {
 			if (!actionContext) return false;
@@ -51393,7 +51955,7 @@ var vot = (function(exports) {
 		isMuted = () => this.videoManager.isMuted();
 		syncVideoVolumeSlider = () => this.videoManager.syncVideoVolumeSlider();
 		setSelectMenuValues = (from, to) => {
-			this.videoManager.setSelectMenuValues(from, to);
+			this.videoManager.setSelectMenuValues(from, sanitizeTargetLang(to, "uk"));
 		};
 		syncVolumeWrapper(fromType, newVolume) {
 			const overlayViewControls = this.uiManager.votOverlayView?.overlayViewControls;
@@ -51425,15 +51987,12 @@ var vot = (function(exports) {
 			const cleanup = async () => {
 				cancelDeferredTranslationResume(this);
 				getFreeLipSyncController(this).stop();
-				if (this.audioPlayer?.player) {
-					try {
-						this.audioPlayer.player.removeVideoEvents();
-						this.audioPlayer.player.src = "";
-						await this.audioPlayer.player.clear();
-					} catch (err) {
-						debug.log("[stopTranslate] audioPlayer cleanup error", err);
-					}
-					debug.log("audioPlayer after stopTranslate", this.audioPlayer);
+				if (this.audioPlayer?.player) try {
+					this.audioPlayer.player.removeVideoEvents();
+					this.audioPlayer.player.src = "";
+					await this.audioPlayer.player.clear();
+				} catch (err) {
+					debug.log("[stopTranslate] audioPlayer cleanup error", err);
 				}
 				this.activeTranslation = null;
 				this.uiManager.votOverlayView?.overlayViewControls?.setShowDownloadTranslation(false);
@@ -51442,7 +52001,6 @@ var vot = (function(exports) {
 				this.hadAsyncWait = false;
 				this.translationHandler?.stopTranslationEtaCountdown();
 				this.transformBtn("none", t$1("translateVideo"));
-				debug.log(`Volume on start: ${this.volumeOnStart}`);
 				const restoreVolume = typeof this.smartVolumeDuckingBaseline === "number" ? this.smartVolumeDuckingBaseline : this.volumeOnStart;
 				stopSmartVolumeDucking(this, { restoreVolume });
 				this.volumeOnStart = void 0;
@@ -51468,10 +52026,8 @@ var vot = (function(exports) {
 			const lang = localizationProvider.lang;
 			if (options.countLongWait !== false) {
 				this.longWaitingResCount = errorMessage === t$1("translationTakeAboutMinute") ? this.longWaitingResCount + 1 : 0;
-				debug.log("longWaitingResCount", this.longWaitingResCount);
 				if (this.longWaitingResCount > 5) errorMessage = new VOTLocalizedError("TranslationDelayed");
 			}
-			debug.log("updateTranslationErrorMsg message", errorMessage);
 			const resolvedMessage = await this.resolveTranslationErrorDisplayMessage(errorMessage, translationTake, lang, signal);
 			if (signal?.aborted || resolvedMessage === null) return;
 			this.transformBtn("error", resolvedMessage);
@@ -51493,12 +52049,13 @@ var vot = (function(exports) {
 		async getTranslatedErrorMessage(errorMessage, lang, signal) {
 			const overlayView = this.uiManager.votOverlayView;
 			if (!overlayView?.overlayViewControls) return null;
+			const safeUiLang = sanitizeTargetLang(lang, "uk");
 			const messageStr = Array.isArray(errorMessage) ? errorMessage.join(" ") : String(errorMessage);
-			const cacheKey = `${lang}:${messageStr}`;
+			const cacheKey = `${safeUiLang}:${messageStr}`;
 			const cached = this.errorTranslationCache.get(cacheKey);
 			if (cached) return cached;
 			overlayView.overlayViewControls?.setIsLoading(true);
-			const translatedMessage = await translate(messageStr, "ru", lang);
+			const translatedMessage = await translate(messageStr, "ru", safeUiLang);
 			if (signal?.aborted) return null;
 			const translatedText = Array.isArray(translatedMessage) ? translatedMessage.join("\n") : String(translatedMessage);
 			this.errorTranslationCache.set(cacheKey, translatedText);
@@ -51524,7 +52081,6 @@ var vot = (function(exports) {
 					videoId: this.videoData.videoId
 				};
 			}
-			debug.log("afterUpdateTranslation downloadTranslation", this.downloadTranslation);
 			this.syncTranslationPlaybackVolume();
 			if (this.data?.sendNotifyOnComplete && this.hadAsyncWait && isSuccess) {
 				this.notifier.translationCompleted(globalThis.location.hostname);
@@ -51547,7 +52103,7 @@ var vot = (function(exports) {
 			return syncTranslationPlaybackVolume.call(this);
 		}
 		translateFunc(VIDEO_ID, isStream, requestLang, responseLang, translationHelp) {
-			return translateFunc.call(this, VIDEO_ID, isStream, requestLang, responseLang, translationHelp);
+			return translateFunc.call(this, VIDEO_ID, isStream, requestLang, sanitizeTargetLang(responseLang, "uk"), translationHelp);
 		}
 		isYouTubeHosts() {
 			return isYouTubeHosts.call(this);
@@ -51567,8 +52123,8 @@ var vot = (function(exports) {
 		handleSrcChanged = () => this.lifecycleController.handleSrcChanged();
 		async replaceVideo(video) {
 			if (this.video === video) return;
-			debug.log("[VideoHandler] replaceVideo", video);
 			cancelDeferredTranslationResume(this);
+			getFreeLipSyncController(this).stop();
 			await this.audioPlayer.replaceVideo(video);
 			this.abortController.abort();
 			this.releaseExtraEvents();
@@ -51579,7 +52135,6 @@ var vot = (function(exports) {
 			this.initExtraEvents();
 		}
 		async release() {
-			debug.log("[VideoHandler] release");
 			this.initialized = false;
 			try {
 				await this.stopTranslation();
@@ -51619,7 +52174,7 @@ var vot = (function(exports) {
 </details>`;
 			return {
 				assignees: "ilyhalight",
-				template: `1-bug-report-${localizationProvider.lang === "ru" ? "ru" : "en"}.yml`,
+				template: "1-bug-report-en.yml",
 				os: info.os,
 				"script-version": info.scriptVersion,
 				"additional-info": additionalInfo
@@ -51719,4 +52274,4 @@ var vot = (function(exports) {
 	exports.bootstrapContentScript = bootstrapContentScript;
 	return exports;
 })({});
-//# debugId=9ebd89a5-f9a7-47a6-853a-47e2b4a3acfd
+//# debugId=860726e3-ce39-44ef-ac92-acd0353bbba5

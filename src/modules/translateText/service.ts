@@ -1,4 +1,5 @@
 import type { BaseProviderType } from "@toil/translate/types";
+import { createTimeoutSignal } from "#utils/abort.ts";
 import { toErrorMessage } from "#utils/errors.ts";
 import { GM_fetch } from "#utils/gm.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
@@ -10,20 +11,54 @@ import {
   DETECT_RUST_SERVER_URL,
   DETECT_SERVICES,
   FOSWLY_TRANSLATE_URL,
+  GOOGLE_GTX_BATCH_URL,
   GOOGLE_GTX_TRANSLATE_URL,
-  MSEDGE_AUTH_URL,
   MSEDGE_TRANSLATE_URL,
   MYMEMORY_TRANSLATE_URL,
   TRANSLATE_TEXT_SERVICES,
 } from "./consts";
+import type { FetchOpts } from "../../types/utils/gm";
 import type { FOSWLYErrorResponse, TranslateTextService } from "./types";
 
 const SETTINGS_CACHE_TTL_MS = 5_000;
 const IMMUTABLE_LOOKUP_CACHE_TTL_MS = Number.MAX_SAFE_INTEGER;
-const EDGE_TOKEN_TTL_MS = 8 * 60 * 1000;
+const BATCH_TIMEOUT_MS = 10_000;
+const BATCH_MAX_LINES = 100;
+const BATCH_MAX_CHARS = 9000;
 
-let cachedEdgeToken: string | null = null;
-let cachedEdgeTokenAt = 0;
+type LineBatchTranslator = (
+  texts: string[],
+  fromLang: string,
+  toLang: string,
+) => Promise<string[] | undefined>;
+
+/**
+ * GM_xmlhttpRequest у розширенні ігнорує `timeout`, тому завислий запит
+ * обриваємо сигналом — інакше він назавжди зупинив би чергу перекладу.
+ */
+async function requestLineBatch(
+  url: string,
+  init: FetchOpts,
+  expectedLines: number,
+): Promise<unknown[] | undefined> {
+  const { signal, cleanup } = createTimeoutSignal(BATCH_TIMEOUT_MS);
+  try {
+    const res = await GM_fetch(url, {
+      ...init,
+      method: "POST",
+      timeout: BATCH_TIMEOUT_MS,
+      signal,
+    });
+    const data = res.ok ? ((await res.json()) as unknown) : undefined;
+    if (Array.isArray(data) && data.length === expectedLines) return data;
+    logger.warn(`[translateLines] ${url} rejected the batch: ${res.status}`);
+  } catch (err) {
+    logger.warn(`[translateLines] ${url} failed:`, toErrorMessage(err));
+  } finally {
+    cleanup();
+  }
+  return undefined;
+}
 
 function createCachedSetting<T extends string>(
   key: "translationService" | "detectService",
@@ -112,55 +147,25 @@ const GoogleFreeTranslateAPI = {
     fromLang: string,
     toLang: string,
   ): Promise<string[] | undefined> {
-    if (!texts.length) return [];
-    const SEPARATOR = "\n ||| \n";
-    const CHUNK_CHAR_LIMIT = 3600;
-    const results: string[] = [];
-    let batch: string[] = [];
-    let batchLen = 0;
-
-    const flushBatch = async (items: string[]): Promise<boolean> => {
-      if (!items.length) return true;
-      const joined = items.join(SEPARATOR);
-      const translatedJoined = await this.translateSingle(
-        joined,
-        fromLang,
-        toLang,
-      );
-      if (!translatedJoined) return false;
-      const parts = translatedJoined.split(/\n?\s*\|\|\|\s*\n?/u);
-      if (parts.length === items.length) {
-        results.push(...parts.map((p) => p.trim()));
-        return true;
-      }
-      // Fallback: translate item-by-item if separator count changed
-      const singleTranslated = await Promise.all(
-        items.map(
-          async (item) =>
-            (await this.translateSingle(item, fromLang, toLang)) ?? item,
-        ),
-      );
-      results.push(...singleTranslated);
-      return true;
-    };
-
-    for (const item of texts) {
-      if (batch.length > 0 && batchLen + item.length > CHUNK_CHAR_LIMIT) {
-        const ok = await flushBatch(batch);
-        if (!ok) return undefined;
-        batch = [];
-        batchLen = 0;
-      }
-      batch.push(item);
-      batchLen += item.length + SEPARATOR.length;
-    }
-
-    if (batch.length > 0) {
-      const ok = await flushBatch(batch);
-      if (!ok) return undefined;
-    }
-
-    return results;
+    const params = new URLSearchParams({
+      client: "gtx",
+      sl: fromLang || "auto",
+      tl: toLang,
+    });
+    const data = await requestLineBatch(
+      `${GOOGLE_GTX_BATCH_URL}?${params}`,
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        },
+        body: new URLSearchParams(texts.map((text) => ["q", text])).toString(),
+      },
+      texts.length,
+    );
+    // Для sl=auto кожен елемент приходить парою [переклад, мова оригіналу]
+    return data?.map((item) =>
+      String((Array.isArray(item) ? item[0] : item) ?? ""),
+    );
   },
 
   async detect(text: string): Promise<string | undefined> {
@@ -192,78 +197,29 @@ const GoogleFreeTranslateAPI = {
 };
 
 /**
- * Безкоштовний Microsoft Edge Translator API без платного ключа
+ * Безкоштовний Microsoft Edge Translator без ключа. Попередній спосіб із
+ * токеном (`/translate/auth`) Microsoft вимкнув: він відповідає 404.
  */
 const DirectEdgeTranslateAPI = {
-  async getToken(): Promise<string | undefined> {
-    const now = Date.now();
-    if (cachedEdgeToken && now - cachedEdgeTokenAt < EDGE_TOKEN_TTL_MS) {
-      return cachedEdgeToken;
-    }
-    try {
-      const res = await GM_fetch(MSEDGE_AUTH_URL, {
-        method: "GET",
-        timeout: 4000,
-      });
-      if (!res.ok) return undefined;
-      const token = (await res.text()).trim();
-      if (!token) return undefined;
-      cachedEdgeToken = token;
-      cachedEdgeTokenAt = now;
-      return token;
-    } catch {
-      return undefined;
-    }
-  },
-
   async translateBatch(
     texts: string[],
     fromLang: string,
     toLang: string,
   ): Promise<string[] | undefined> {
-    if (!texts.length) return [];
-    const token = await this.getToken();
-    if (!token) return undefined;
-    try {
-      const tl = sanitizeTargetLang(toLang, "uk");
-      const params = new URLSearchParams({
-        "api-version": "3.0",
-        to: tl,
-      });
-      if (fromLang && fromLang !== "auto") {
-        params.set("from", fromLang);
-      }
-
-      const CHUNK_SIZE = 50;
-      const out: string[] = [];
-      for (let i = 0; i < texts.length; i += CHUNK_SIZE) {
-        const slice = texts.slice(i, i + CHUNK_SIZE);
-        const body = JSON.stringify(slice.map((t) => ({ Text: t })));
-        const res = await GM_fetch(
-          `${MSEDGE_TRANSLATE_URL}?${params.toString()}`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-            },
-            body,
-            timeout: 6000,
-          },
-        );
-        if (!res.ok) return undefined;
-        const json = await res.json();
-        if (!Array.isArray(json)) return undefined;
-        for (const item of json) {
-          const translatedText = item?.translations?.[0]?.text;
-          if (typeof translatedText !== "string") return undefined;
-          out.push(translatedText);
-        }
-      }
-      return out;
-    } catch {
-      return undefined;
-    }
+    const params = new URLSearchParams({
+      from: fromLang === "auto" ? "" : fromLang,
+      to: toLang,
+      isEnterpriseClient: "false",
+    });
+    const data = (await requestLineBatch(
+      `${MSEDGE_TRANSLATE_URL}?${params}`,
+      {
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(texts),
+      },
+      texts.length,
+    )) as { translations?: { text?: string }[] }[] | undefined;
+    return data?.map((item) => item?.translations?.[0]?.text ?? "");
   },
 };
 
@@ -403,6 +359,78 @@ const RustServerAPI = {
   },
 };
 
+function chunkLineIndexes(indexes: number[], texts: string[]): number[][] {
+  const chunks: number[][] = [];
+  let chars = 0;
+  for (const index of indexes) {
+    const current = chunks[chunks.length - 1];
+    if (
+      current &&
+      current.length < BATCH_MAX_LINES &&
+      chars + texts[index].length <= BATCH_MAX_CHARS
+    ) {
+      current.push(index);
+      chars += texts[index].length;
+    } else {
+      chunks.push([index]);
+      chars = texts[index].length;
+    }
+  }
+  return chunks;
+}
+
+async function getLineBatchTranslators(): Promise<LineBatchTranslator[]> {
+  const service = await getTranslationService();
+  const primary =
+    service === "msedge"
+      ? [DirectEdgeTranslateAPI, GoogleFreeTranslateAPI]
+      : [GoogleFreeTranslateAPI, DirectEdgeTranslateAPI];
+  return [
+    ...primary.map(
+      (api): LineBatchTranslator =>
+        (texts, from, to) => api.translateBatch(texts, from, to),
+    ),
+    (texts, from, to) =>
+      FOSWLYTranslateAPI.translateMultiple(
+        texts,
+        from && from !== "auto" ? `${from}-${to}` : to,
+        service,
+      ),
+  ];
+}
+
+/**
+ * Перекладає рядки незалежно один від одного. `undefined` означає, що жоден
+ * сервіс не переклав рядок, — на відміну від `translate`, який у такому разі
+ * повертає оригінал і не дає відрізнити збій від перекладу.
+ */
+export async function translateLines(
+  texts: string[],
+  fromLang = "",
+  toLang = "uk",
+): Promise<(string | undefined)[]> {
+  const to = sanitizeTargetLang(toLang, "uk");
+  const from = fromLang.toLowerCase().split(/[-_]/)[0];
+  if (from === to) return [...texts];
+
+  const results = texts.map((text) => (text.trim() ? undefined : text));
+  for (const translateBatch of await getLineBatchTranslators()) {
+    const missing = [...texts.keys()].filter((i) => results[i] === undefined);
+    for (const chunk of chunkLineIndexes(missing, texts)) {
+      const translated = await translateBatch(
+        chunk.map((i) => texts[i]),
+        from,
+        to,
+      );
+      if (translated?.length !== chunk.length) break;
+      chunk.forEach((lineIndex, k) => {
+        results[lineIndex] = translated[k].trim() || undefined;
+      });
+    }
+  }
+  return results;
+}
+
 /**
  * Безкоштовний переклад тексту з двостороннім fallback (Google Chrome GTX <-> Microsoft Edge <-> FOSWLY <-> MyMemory).
  * Жодного перекладу на російську мову ('ru') не виконується — будь-який запит з toLang='ru' автоматично перенаправляється на 'uk'.
@@ -419,63 +447,16 @@ export async function translate(
     return text;
   }
 
+  if (Array.isArray(text)) {
+    const translated = await translateLines(text, normalizedFrom, safeToLang);
+    return translated.map((line, i) => line ?? text[i]);
+  }
+
   const service = await getTranslationService();
   const langPair =
     normalizedFrom && normalizedFrom !== "auto" && safeToLang
       ? `${normalizedFrom}-${safeToLang}`
       : safeToLang;
-
-  if (Array.isArray(text)) {
-    if (service === "msedge") {
-      const edgeDirect = await DirectEdgeTranslateAPI.translateBatch(
-        text,
-        normalizedFrom,
-        safeToLang,
-      );
-      if (edgeDirect && edgeDirect.length === text.length) return edgeDirect;
-
-      const googleFallback = await GoogleFreeTranslateAPI.translateBatch(
-        text,
-        normalizedFrom,
-        safeToLang,
-      );
-      if (googleFallback && googleFallback.length === text.length) {
-        return googleFallback;
-      }
-
-      const foswly = await FOSWLYTranslateAPI.translateMultiple(
-        text,
-        langPair,
-        "msedge",
-      );
-      if (foswly && foswly.length === text.length) return foswly;
-    } else {
-      const googleRes = await GoogleFreeTranslateAPI.translateBatch(
-        text,
-        normalizedFrom,
-        safeToLang,
-      );
-      if (googleRes && googleRes.length === text.length) return googleRes;
-
-      const edgeFallback = await DirectEdgeTranslateAPI.translateBatch(
-        text,
-        normalizedFrom,
-        safeToLang,
-      );
-      if (edgeFallback && edgeFallback.length === text.length) {
-        return edgeFallback;
-      }
-
-      const foswly = await FOSWLYTranslateAPI.translateMultiple(
-        text,
-        langPair,
-        service,
-      );
-      if (foswly && foswly.length === text.length) return foswly;
-    }
-
-    return text;
-  }
 
   // Одиночний рядок
   if (service === "msedge") {

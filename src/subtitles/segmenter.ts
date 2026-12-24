@@ -116,20 +116,58 @@ const fallbackSegmentSentences = (text: string): SentenceSegment[] => {
   return result;
 };
 
+// Intl.Segmenter costs microseconds per word and freezes the page on day-long
+// transcripts. A space is always a word boundary unless a combining or format
+// character follows it, so plain words can skip the segmenter.
+const SPLITTABLE_TEXT_RE = /^[\p{L}\p{N}\p{P}\p{S} ]*$/u;
+const SPACE_OR_CHUNK_RE = / +|[^ ]+/gu;
+const SIMPLE_CHUNK_RE = /^([a-zа-яёіїєґ]+|[0-9]+)([,.?!]?)$/iu;
+
+const segmentWithIntl = (
+  segmenter: Intl.Segmenter,
+  text: string,
+  offset: number,
+): TextSegment[] =>
+  Array.from(segmenter.segment(text), (part) => ({
+    text: part.segment,
+    index: part.index + offset,
+    isWordLike: Boolean(part.isWordLike),
+  }));
+
 export const segmentText = (text: string, locale?: string): TextSegment[] => {
   if (!text) {
     return [];
   }
 
-  if (HAS_SEGMENTER) {
-    return Array.from(getSegmenter(locale, "word").segment(text), (part) => ({
-      text: part.segment,
-      index: part.index,
-      isWordLike: Boolean(part.isWordLike),
-    }));
+  if (!HAS_SEGMENTER) {
+    return fallbackSegmentText(text);
   }
 
-  return fallbackSegmentText(text);
+  const segmenter = getSegmenter(locale, "word");
+  if (!SPLITTABLE_TEXT_RE.test(text)) {
+    return segmentWithIntl(segmenter, text, 0);
+  }
+
+  const result: TextSegment[] = [];
+  for (const { 0: chunk, index } of text.matchAll(SPACE_OR_CHUNK_RE)) {
+    const simple = SIMPLE_CHUNK_RE.exec(chunk);
+    if (chunk.startsWith(" ")) {
+      result.push({ text: chunk, index, isWordLike: false });
+    } else if (simple) {
+      const [, word, punctuation] = simple;
+      result.push({ text: word, index, isWordLike: true });
+      if (punctuation) {
+        result.push({
+          text: punctuation,
+          index: index + word.length,
+          isWordLike: false,
+        });
+      }
+    } else {
+      result.push(...segmentWithIntl(segmenter, chunk, index));
+    }
+  }
+  return result;
 };
 
 export const segmentSentences = (

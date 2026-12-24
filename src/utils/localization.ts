@@ -55,6 +55,13 @@ export const FREE_AVAILABLE_SOURCE_LANGS: readonly RequestLang[] = Array.from(
   ]),
 ) as RequestLang[];
 
+// Хелпери vot.js відкидають визначену мову відео, якої немає в їхньому списку,
+// а змінити його можна лише на місці.
+const votJsLangs = rawAvailableLangs as unknown as string[];
+votJsLangs.push(
+  ...FREE_AVAILABLE_SOURCE_LANGS.filter((code) => !votJsLangs.includes(code)),
+);
+
 const FORBIDDEN_TARGET_LANGS = new Set(["ru", "ru-ru", "rus"]);
 
 const SLAVIC_FALLBACK_TO_UK = new Set([

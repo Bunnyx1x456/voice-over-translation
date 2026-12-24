@@ -227,9 +227,11 @@
     "api.bilibili.com",
     "translate.googleapis.com",
     "translate.google.com",
+    "clients5.google.com",
     "edge.microsoft.com",
     "api-edge.cognitive.microsofttranslator.com",
     "speech.platform.bing.com",
+    "api.msedgeservices.com",
     "api.mymemory.translated.net"
   ]
 }

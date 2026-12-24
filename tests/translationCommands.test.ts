@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { t } from "../src/localization/localizationProvider";
 import { handleTranslationButtonCommand } from "../src/ui/translationCommands";
 
 type OpenCall = {
@@ -88,7 +89,7 @@ describe("translation auth command", () => {
     expect(videoHandler.votClient.provider.apiToken).toBeUndefined();
     expect(localStorage.getItem("useLivelyVoice")).toBeNull();
     expect(openCalls).toHaveLength(1);
-    expect(buttonStates).toEqual([["error", "Session expired. Log in again"]]);
+    expect(buttonStates).toEqual([["error", t("VOTYandexTokenExpired")]]);
     expect(videoHandler.calls.ensureDetectedLanguage).toBe(0);
     expect(videoHandler.calls.translateFunc).toBe(0);
   });

@@ -22,6 +22,18 @@ import { getHeaders } from "./utils";
 
 const YANDEX_API_HOST = "api.browser.yandex.ru";
 const GOOGLEVIDEO_HOST_SUFFIX = "googlevideo.com";
+// These services send no CORS headers for third-party pages, so a page-level
+// fetch always fails before the GM fallback kicks in.
+const FREE_CORS_HOSTS = [
+  "translate.googleapis.com",
+  "translate.google.com",
+  "clients5.google.com",
+  "edge.microsoft.com",
+  "api-edge.cognitive.microsofttranslator.com",
+  "speech.platform.bing.com",
+  "api.msedgeservices.com",
+  "api.mymemory.translated.net",
+] as const;
 const HEADER_LINE_RE = /^(\w[\w-]*):\s*(\S.*)$/;
 // Matches statusText reason-phrase: printable ASCII except control chars
 const URL_SCHEME_RE = /^[a-zA-Z][a-zA-Z\d+.-]*:/;
@@ -149,13 +161,15 @@ function shouldUseGmXhr(
     const lowerUrl = url.toLowerCase();
     return (
       lowerUrl.includes(YANDEX_API_HOST) ||
-      lowerUrl.includes(GOOGLEVIDEO_HOST_SUFFIX)
+      lowerUrl.includes(GOOGLEVIDEO_HOST_SUFFIX) ||
+      FREE_CORS_HOSTS.some((freeHost) => lowerUrl.includes(freeHost))
     );
   }
 
   return (
     isHostOrSubdomain(host, YANDEX_API_HOST) ||
-    isHostOrSubdomain(host, GOOGLEVIDEO_HOST_SUFFIX)
+    isHostOrSubdomain(host, GOOGLEVIDEO_HOST_SUFFIX) ||
+    FREE_CORS_HOSTS.some((freeHost) => isHostOrSubdomain(host, freeHost))
   );
 }
 

@@ -34,11 +34,11 @@ test("opening subtitles keeps an active auto-language selection", async () => {
     videoData: {
       videoId: "video",
       detectedLanguage: "auto",
-      responseLanguage: "ru",
+      responseLanguage: "uk",
     },
     subtitles: [{}],
-    subtitlesCacheKey: "video_auto_ru_true",
-    getPreferredSubtitlesLanguage: () => "ru",
+    subtitlesCacheKey: "video_auto_uk_true",
+    getPreferredSubtitlesLanguage: () => "uk",
     getSubtitlesCacheKey: (
       videoId: string,
       detectedLanguage: string,

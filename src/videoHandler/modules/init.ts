@@ -78,12 +78,12 @@ export async function init(this: VideoHandler) {
 
   try {
     if (
+      calculatedResLang === "en" &&
       Array.isArray(this.data?.dontTranslateLanguages) &&
       this.data.dontTranslateLanguages.length === 1 &&
-      (this.data.dontTranslateLanguages[0] === "en" ||
-        this.data.dontTranslateLanguages[0] === "ru") &&
+      this.data.dontTranslateLanguages[0] === "en" &&
       typeof this.data.responseLanguage === "string" &&
-      this.data.responseLanguage !== this.data.dontTranslateLanguages[0]
+      this.data.responseLanguage !== "en"
     ) {
       const responseLang = this.data.responseLanguage as LanguageSelectKey;
       this.data.dontTranslateLanguages = [responseLang];

@@ -9,20 +9,20 @@ import {
   buildFreeTtsUrl,
   getFreeLipSyncController,
 } from "#modules/freePipeline/freeLipSyncPlayer.ts";
-import {
-  BrowserLiveSttRecognizer,
-  resolveFreeTranslatedSubtitlesForVideo,
-} from "#modules/freePipeline/freeStt.ts";
+import { resolveFreeTranslatedSubtitlesForVideo } from "#modules/freePipeline/freeStt.ts";
+import { unlockFreeTtsAudioContext } from "#modules/freePipeline/freeTts.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
 import logger from "#utils/logger.ts";
 import { AudioDownloader } from "../audioDownloader";
 import { STREAM_TIMEOUT_MS } from "../audioDownloader/strategies/webAudioBridge";
 import { t } from "../localization/localizationProvider";
+import { openAuthWindow } from "../modules/auth/window";
 import { captureException } from "../modules/telemetry/client";
 import {
   getAudioFailureTags,
   getTranslationTags,
 } from "../modules/telemetry/context";
+import { deleteAccount } from "../stores/account";
 import type {
   DownloadedAudioData,
   DownloadedPartialAudioData,
@@ -485,16 +485,11 @@ export class VOTTranslationHandler {
     );
     throwIfAborted(signal);
 
-    if (
-      (!resolvedSubs || resolvedSubs.subtitles.length === 0) &&
-      !BrowserLiveSttRecognizer.isSupported()
-    ) {
+    if (!resolvedSubs || resolvedSubs.subtitles.length === 0) {
       return null;
     }
 
-    if (resolvedSubs && resolvedSubs.subtitles.length > 0) {
-      this.videoHandler.yandexSubtitles = resolvedSubs;
-    }
+    this.videoHandler.yandexSubtitles = resolvedSubs;
 
     const freeUrl = buildFreeTtsUrl({
       videoId: videoData.videoId,
@@ -520,6 +515,17 @@ export class VOTTranslationHandler {
     };
   }
 
+  private async handleTranslationUiError(uiError: unknown): Promise<void> {
+    if (!(uiError instanceof VOTLocalizedError)) return;
+
+    if (uiError.unlocalizedMessage === "VOTYandexTokenExpired") {
+      await deleteAccount(this.videoHandler);
+      await openAuthWindow();
+    } else if (uiError.unlocalizedMessage === "VOTAccountRequired") {
+      await openAuthWindow();
+    }
+  }
+
   async translateVideoImpl(
     videoData: VideoData,
     requestLang: RequestLang,
@@ -531,6 +537,8 @@ export class VOTTranslationHandler {
   ): Promise<
     (TranslatedVideoTranslationResponse & { usedLivelyVoice: boolean }) | null
   > {
+    // Браузер дозволяє звук лише під час кліку, тож до першого запиту
+    unlockFreeTtsAudioContext(this.videoHandler.getAudioContext());
     // Гарантуємо, що цільова мова ніколи не є російською ('ru')
     const safeResponseLang = sanitizeTargetLang(responseLang, "uk");
     const { disableLivelyVoice = false, retryAttempt = 0 } = options;
@@ -635,18 +643,6 @@ export class VOTTranslationHandler {
       ) {
         this.etaCountdown.stop();
         return { ...res, usedLivelyVoice: useLivelyVoice };
-      }
-
-      // Якщо сервер просить зачекати або завантажити аудіо, перевіряємо чи доступний миттєвий безкоштовний переклад через субтитри + WebSpeech
-      const instantFree = await this.tryFreeWebSpeechPipeline(
-        videoData,
-        requestLang,
-        safeResponseLang,
-        useLivelyVoicePreferred,
-        signal,
-      );
-      if (instantFree) {
-        return instantFree;
       }
 
       const message = res.message ?? t("translationTakeFewMinutes");
@@ -757,6 +753,7 @@ export class VOTTranslationHandler {
         });
       }
 
+      await this.handleTranslationUiError(uiError);
       await this.videoHandler.updateTranslationErrorMsg(
         getTranslationServerErrorMessage(uiError) ?? uiError,
         signal,

@@ -1,8 +1,10 @@
 import type { SubtitleLine } from "../../types/subtitles";
 import type { ProcessedSubtitles } from "../../types/subtitles";
 import type { VideoHandler } from "../../VideoHandler";
+import { hasSpeakableText } from "./cueCleanup";
 import {
   getSegmentedTranslatorForSubtitles,
+  isFreeSubtitlesFor,
   resolveFreeTranslatedSubtitlesForVideo,
   type SegmentedSubtitleTranslator,
 } from "./freeStt";
@@ -197,6 +199,7 @@ export class FreeLipSyncController {
   private preferEngine: VoiceEngine = "edge";
   private activeUrl = "";
   private activeCueIndex = -1;
+  private spokenCueIndex = -1;
   private cueAbortController: AbortController | null = null;
   private speakingNow = false;
   private cueBusy = false;
@@ -226,7 +229,7 @@ export class FreeLipSyncController {
 
   private readonly onVideoSeeked = () => {
     this.cancelCurrentUtterance();
-    this.activeCueIndex = -1;
+    this.resetCuePosition();
     const currentMs = (this.videoHandler.video?.currentTime || 0) * 1000;
     if (this.segmentedTranslator) {
       void this.segmentedTranslator
@@ -343,9 +346,17 @@ export class FreeLipSyncController {
     this.boundVideo = null;
   }
 
+  private resetCuePosition(): void {
+    this.activeCueIndex = -1;
+    this.spokenCueIndex = -1;
+  }
+
   private cancelCurrentUtterance(): void {
-    this.cueAbortController?.abort();
+    // Скидаємо контролер до abort(): він синхронно викликає onEnd, який інакше
+    // сприйняв би скасування за природне завершення репліки.
+    const abortController = this.cueAbortController;
     this.cueAbortController = null;
+    abortController?.abort();
     this.speakingNow = false;
     this.cueBusy = false;
     this.cueBusySinceMs = 0;
@@ -403,13 +414,17 @@ export class FreeLipSyncController {
     this.targetLang = parsed.responseLang;
     this.preferEngine = parsed.useLivelyVoice ? "edge" : "chrome";
 
-    const resolvedSubs =
-      preloadedSubtitles ??
-      (await resolveFreeTranslatedSubtitlesForVideo(
-        this.videoHandler,
-        this.sourceLang,
-        this.targetLang,
-      ));
+    const resolvedSubs = isFreeSubtitlesFor(
+      preloadedSubtitles,
+      parsed.videoId,
+      this.targetLang,
+    )
+      ? preloadedSubtitles
+      : await resolveFreeTranslatedSubtitlesForVideo(
+          this.videoHandler,
+          this.sourceLang,
+          this.targetLang,
+        );
 
     if (!resolvedSubs || resolvedSubs.subtitles.length === 0) {
       logger.warn("[FreeLipSyncController] No subtitles found for free TTS");
@@ -432,7 +447,10 @@ export class FreeLipSyncController {
       );
       this.preloadAroundIndex(firstUpcoming);
       const firstCue = this.cues[firstUpcoming];
-      if (firstCue) {
+      if (
+        firstCue &&
+        this.segmentedTranslator?.isCueTranslated(firstUpcoming) !== false
+      ) {
         await Promise.race([
           synthesizeCueAudioWithBidirectionalFallback(
             firstCue.text,
@@ -507,6 +525,7 @@ export class FreeLipSyncController {
         : 80;
 
     const currentMs = video.currentTime * 1000;
+    let translationReady: Promise<void> | undefined;
     if (this.segmentedTranslator) {
       const segMins = (
         this.videoHandler.data as
@@ -514,7 +533,8 @@ export class FreeLipSyncController {
           | undefined
       )?.translationSegmentMinutes;
       this.segmentedTranslator.setSegmentDurationMinutes(segMins);
-      void this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs);
+      translationReady =
+        this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs);
     }
 
     let cueIndex = this.findCueIndexAtMs(currentMs, earlyLeadInAllowanceMs);
@@ -538,7 +558,7 @@ export class FreeLipSyncController {
       }
     }
 
-    if (cueIndex === -1) {
+    if (cueIndex === -1 || cueIndex === this.spokenCueIndex) {
       return;
     }
 
@@ -554,26 +574,26 @@ export class FreeLipSyncController {
       }
     }
 
-    if (
-      this.segmentedTranslator &&
-      !this.segmentedTranslator.isCueTranslated(cueIndex)
-    ) {
-      void this.segmentedTranslator
-        .ensureTranslatedAtTimeMs(currentMs)
-        .then(() => {
-          if (
-            this.activeUrl &&
-            this.boundVideo &&
-            !this.boundVideo.paused &&
-            !this.cueBusy
-          ) {
-            this.syncToVideoTime("timeupdate");
-          }
-        });
+    const translator = this.segmentedTranslator;
+    if (translator && !translator.isCueTranslated(cueIndex)) {
+      void translationReady?.then(() => {
+        if (
+          translator === this.segmentedTranslator &&
+          translator.isCueTranslated(cueIndex) &&
+          this.boundVideo &&
+          !this.boundVideo.paused &&
+          !this.cueBusy
+        ) {
+          this.syncToVideoTime("timeupdate");
+        }
+      });
       return;
     }
 
     const cue = this.cues[cueIndex];
+    if (!hasSpeakableText(cue.text)) {
+      return;
+    }
     const nextCue =
       cueIndex + 1 < this.cues.length ? this.cues[cueIndex + 1] : undefined;
     const slotEndMs = nextCue
@@ -642,6 +662,7 @@ export class FreeLipSyncController {
           if (this.cueAbortController === abortController) {
             this.speakingNow = false;
             this.cueBusy = false;
+            this.spokenCueIndex = cueIndex;
             this.restoreUserVideoPlaybackRate();
             if (this.activeUrl && this.boundVideo && !this.boundVideo.paused) {
               this.syncToVideoTime("timeupdate");
@@ -673,7 +694,7 @@ export class FreeLipSyncController {
         this.segmentedTranslator &&
         !this.segmentedTranslator.isCueTranslated(i)
       ) {
-        await this.segmentedTranslator.translateRange(i, i + 120);
+        await this.segmentedTranslator.requireCueTranslation(i);
       }
       const cue = this.cues[i];
       const synthesized = await synthesizeCueAudioWithBidirectionalFallback(
@@ -700,7 +721,7 @@ export class FreeLipSyncController {
     this.segmentedTranslator = null;
     this.detachVideoListeners();
     this.activeUrl = "";
-    this.activeCueIndex = -1;
+    this.resetCuePosition();
     this.cues = [];
   }
 }

@@ -22,9 +22,10 @@ export const DETECT_RUST_SERVER_URL =
 
 export const GOOGLE_GTX_TRANSLATE_URL =
   "https://translate.googleapis.com/translate_a/single";
+export const GOOGLE_GTX_BATCH_URL =
+  "https://translate.googleapis.com/translate_a/t";
 
-export const MSEDGE_AUTH_URL = "https://edge.microsoft.com/translate/auth";
 export const MSEDGE_TRANSLATE_URL =
-  "https://api-edge.cognitive.microsofttranslator.com/translate";
+  "https://edge.microsoft.com/translate/translatetext";
 export const MYMEMORY_TRANSLATE_URL =
   "https://api.mymemory.translated.net/get";

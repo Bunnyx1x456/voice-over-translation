@@ -91,6 +91,35 @@ describe("localizationProvider.checkUpdates", () => {
   });
 });
 
+describe("localizationProvider.get", () => {
+  const FORK_PHRASE = "VOTTtsMaxSpeed";
+
+  test("uses bundled Ukrainian phrases missing from the downloaded locale", () => {
+    localizationProvider.lang = "uk";
+    localizationProvider.setLocaleFromJsonString(PHRASES);
+
+    expect(localizationProvider.get(FORK_PHRASE)).toMatch(/Межа прискорення/u);
+  });
+
+  test("prefers the downloaded phrase over the bundled one", () => {
+    localizationProvider.lang = "uk";
+    localizationProvider.setLocaleFromJsonString(
+      JSON.stringify({ [FORK_PHRASE]: "downloaded" }),
+    );
+
+    expect(localizationProvider.get(FORK_PHRASE)).toBe("downloaded");
+  });
+
+  test("falls back to English for other languages", () => {
+    localizationProvider.lang = "pl";
+    localizationProvider.setLocaleFromJsonString(PHRASES);
+
+    expect(localizationProvider.get(FORK_PHRASE)).toBe(
+      localizationProvider.getDefault(FORK_PHRASE),
+    );
+  });
+});
+
 describe("localizationProvider.hasUsableCache", () => {
   test("is false when phrases are empty", async () => {
     await seedCache({ localeLang: LANG, localePhrases: "  " });

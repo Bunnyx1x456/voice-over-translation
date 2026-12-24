@@ -1,5 +1,8 @@
 import YoutubeHelper from "@vot.js/ext/helpers/youtube";
-import { resolveFreeTranslatedSubtitlesForVideo } from "#modules/freePipeline/freeStt.ts";
+import {
+  resolveFreeTranslatedSubtitlesForVideo,
+  translateSubtitlesDuringPlayback,
+} from "#modules/freePipeline/freeStt.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
 import logger from "#utils/logger.ts";
 import { localizationProvider } from "../../localization/localizationProvider";
@@ -250,6 +253,7 @@ export async function changeSubtitlesLang(
     this.yandexSubtitles,
     sanitizeTargetLang(subtitlesObj.language, "uk"),
   );
+  translateSubtitlesDuringPlayback(this, fetchedSubtitles);
   overlayViewControls.setShowDownloadSubtitles(true);
   return this;
 }

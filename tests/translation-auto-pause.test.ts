@@ -109,6 +109,7 @@ function createTranslationHandlerForResponse(
     data: { useLivelyVoice: false },
     votClient: { translateVideo: async () => response },
     isLivelyVoiceAllowed: () => false,
+    getAudioContext: () => undefined,
     isYouTubeHosts: () => false,
     ensureProxySettingsResolved: async () => undefined,
     updateTranslationErrorMsg: async () => undefined,

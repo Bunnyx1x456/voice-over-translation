@@ -30,5 +30,16 @@ English version of README is available [here (README-EN.md)](./README-EN.md).
 1. Встановіть розширення [Tampermonkey](https://www.tampermonkey.net/) або [Violentmonkey](https://violentmonkey.github.io/).
 2. Відкрийте або імпортуйте файл `dist/vot.user.js`.
 
+### Збірка з коду
+
+Потрібен [Bun](https://bun.sh) 1.5 або новіший.
+
+```bash
+bun install
+bun run build:free
+```
+
+Готове розширення з'явиться в `dist-ext/vot-extension-chrome`. Не редагуйте там `content.js` вручну: кожна збірка його перезаписує.
+
 ## Ліцензія
 MIT License (виключно для вільного некомерційного використання).

@@ -1,14 +1,20 @@
-import { translate } from "#modules/translateText/service.ts";
+import { translateLines } from "#modules/translateText/service.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
 import logger from "#utils/logger.ts";
-import { SubtitlesProcessor } from "@vot.js/ext/utils/subtitles";
-import { YoutubeHelper } from "@vot.js/ext/helpers/youtube";
+import YoutubeHelper from "@vot.js/ext/helpers/youtube";
+import type { ResponseLang } from "@vot.js/shared/types/data";
+import { SubtitlesProcessor } from "../../subtitles/processor";
 import type {
   ProcessedSubtitles,
   SubtitleDescriptor,
   SubtitleLine,
 } from "../../types/subtitles";
 import type { VideoHandler } from "../../VideoHandler";
+import {
+  cleanupCuesForVoiceOver,
+  hasSpeakableText,
+  isMusicOnlyText,
+} from "./cueCleanup";
 import { formatSpeakerDescriptor, type SpeakerGender } from "./voices";
 
 const DIALOGUE_TURN_RE =
@@ -36,15 +42,20 @@ const SECOND_PERSON_FEMALE_RE =
 const SECOND_PERSON_MALE_RE =
   /\b(?:ти\s+(?:не\s+|вже\s+|ще\s+)?(?:був|зробив|сказав|пішов|прийшов|бачив|чув|знав|думав|хотів|міг|мав|став|радий|впевнений|готовий|сам|правий)|дорогий|друже|брате|тату|синку|пане|містере|сер)\b/iu;
 
-/** Тривалість одного сегмента (батчу) за замовчуванням для довгих відео (24+ год CS50 тощо) — 15 хвилин */
+/** На скільки хвилин відео наперед перекладати у фоні */
 export const DEFAULT_SEGMENT_DURATION_MINUTES = 15;
-export const DEFAULT_SEGMENT_DURATION_MS = DEFAULT_SEGMENT_DURATION_MINUTES * 60 * 1000;
 /** Розмір стартового вікна реплік для миттєвого запуску озвучки (< 0.8 с) */
 export const INSTANT_BOOT_CUES_COUNT = 80;
-/** Розмір фонового під-батчу всередині сегмента */
+/** Скільки найближчих реплік мають бути готові, щоб не чекати термінового перекладу */
+const READY_LOOKAHEAD_CUES = 15;
+/** Розмір фонового під-батчу */
 export const SEGMENT_SUB_BATCH_CUES = 100;
 /** Поріг кількості реплік, вище якого вмикається сегментний конвеєр */
 export const SEGMENTED_PIPELINE_THRESHOLD_CUES = 120;
+const BACKGROUND_BATCH_PAUSE_MS = 180;
+const RETRY_BASE_DELAY_MS = 2000;
+const RETRY_MAX_DELAY_MS = 30_000;
+const MAX_REQUIRED_CUE_ATTEMPTS = 4;
 
 export function detectGenderFromText(
   text: string,
@@ -302,8 +313,11 @@ export function assignMultiVoiceSpeakers(
 /**
  * Агрегує надто короткі уривчасті репліки в цілісні фрази для природного lip-sync.
  */
-export function coalesceCuesForLipSync(lines: SubtitleLine[]): SubtitleLine[] {
-  if (!lines || lines.length <= 1) return lines ?? [];
+export function coalesceCuesForLipSync(
+  rawLines: SubtitleLine[],
+): SubtitleLine[] {
+  const lines = cleanupCuesForVoiceOver(rawLines ?? []);
+  if (lines.length <= 1) return lines;
 
   const normalized = lines.map((line, idx) => {
     const next = idx + 1 < lines.length ? lines[idx + 1] : undefined;
@@ -330,6 +344,8 @@ export function coalesceCuesForLipSync(lines: SubtitleLine[]): SubtitleLine[] {
     if (
       last &&
       !hasTurnPrefix &&
+      !isMusicOnlyText(text) &&
+      !isMusicOnlyText(last.text) &&
       last.speakerId === line.speakerId &&
       line.startMs - (last.startMs + last.durationMs) <= 750 &&
       last.text.length + text.length <= 190 &&
@@ -342,7 +358,11 @@ export function coalesceCuesForLipSync(lines: SubtitleLine[]): SubtitleLine[] {
       );
       last.text = `${last.text} ${text}`.replace(/\s+/gu, " ").trim();
       last.durationMs = Math.max(600, newEndMs - last.startMs);
-      last.tokens = [...(last.tokens ?? []), ...(line.tokens ?? [])];
+      last.tokens = [
+        ...(last.tokens ?? []),
+        { text: " ", startMs: line.startMs, durationMs: 0, isWordLike: false },
+        ...(line.tokens ?? []),
+      ];
     } else {
       merged.push({
         ...line,
@@ -355,65 +375,64 @@ export function coalesceCuesForLipSync(lines: SubtitleLine[]): SubtitleLine[] {
   return merged;
 }
 
+function stripTurnMarker(text: string): string {
+  return text.replace(/^\s*(?:[-–—―]|>>)\s*/u, "").trim() || text;
+}
+
+function clampSegmentDurationMs(minutes?: number): number {
+  const safeMinutes = Number.isFinite(minutes)
+    ? Number(minutes)
+    : DEFAULT_SEGMENT_DURATION_MINUTES;
+  return Math.min(120, Math.max(5, safeMinutes)) * 60 * 1000;
+}
+
 /**
- * Менеджер погодинного сегментного перекладу для довгих і наддовгих відео (24+ годин, напр. курси CS50).
- * Замість перекладу всіх 24 годин одночасно:
- * 1. Миттєво перекладає стартове вікно (80 реплік ~ 8 хв) навколо поточного часу відтворення.
- * 2. Розбиває відео на сегменти по 1 годині (3 600 000 мс) і у фоні довантажує поточну годину
- *    під-батчами по 120 реплік.
- * 3. За 10 хвилин до кінця поточної години автоматично починає перекладати наступну годину.
- * 4. При перемотуванні (seek) на будь-яку іншу годину (напр. на 18-ту годину відео) миттєво
- *    перемикає пріоритет і перекладає вікно навколо нової позиції.
+ * Перекладає репліки довгого відео порціями навколо поточної позиції: спершу
+ * найближчі, далі у фоні — на `segmentDurationMinutes` наперед.
+ *
+ * `targetLines` — ті самі об'єкти, які читають плеєр озвучки та віджет
+ * субтитрів. Переклад записується в них на місці, тож копіювати їх після
+ * створення перекладача не можна: копії назавжди лишаться мовою оригіналу.
  */
 export class SegmentedSubtitleTranslator {
-  private readonly sourceLines: SubtitleLine[];
+  private readonly sourceTexts: string[];
   private readonly targetLines: SubtitleLine[];
   private readonly translatedFlags: Uint8Array;
+  private readonly pendingByCue = new Map<number, Promise<void>>();
   private readonly sourceLang: string;
-  private readonly targetLang: string;
+  private readonly descriptor: SubtitleDescriptor;
   private segmentDurationMs: number;
-  private activeSegmentIndex = -1;
+  private playheadIndex = 0;
+  private playheadMs = 0;
   private backgroundRunning = false;
   private stopped = false;
-  private inFlightRangePromise: Promise<void> | null = null;
+  private failedAttempts = 0;
+  private retryNotBeforeMs = 0;
 
   constructor(options: {
-    sourceLines: SubtitleLine[];
+    sourceTexts: string[];
     targetLines: SubtitleLine[];
     sourceLang: string;
-    targetLang: string;
+    descriptor: SubtitleDescriptor;
     segmentDurationMinutes?: number;
   }) {
-    this.sourceLines = options.sourceLines;
+    this.sourceTexts = options.sourceTexts;
     this.targetLines = options.targetLines;
-    this.translatedFlags = new Uint8Array(options.targetLines.length);
-    this.sourceLang = options.sourceLang;
-    this.targetLang = options.targetLang;
-    const mins = Math.min(
-      120,
-      Math.max(
-        5,
-        Number.isFinite(options.segmentDurationMinutes)
-          ? Number(options.segmentDurationMinutes)
-          : DEFAULT_SEGMENT_DURATION_MINUTES,
-      ),
+    this.translatedFlags = Uint8Array.from(options.sourceTexts, (text) =>
+      hasSpeakableText(text) ? 0 : 1,
     );
-    this.segmentDurationMs = mins * 60 * 1000;
+    this.sourceLang = options.sourceLang;
+    this.descriptor = options.descriptor;
+    this.segmentDurationMs = clampSegmentDurationMs(
+      options.segmentDurationMinutes,
+    );
   }
 
   setSegmentDurationMinutes(minutes?: number): void {
-    const mins = Math.min(
-      120,
-      Math.max(
-        5,
-        Number.isFinite(minutes)
-          ? Number(minutes)
-          : DEFAULT_SEGMENT_DURATION_MINUTES,
-      ),
-    );
-    this.segmentDurationMs = mins * 60 * 1000;
+    this.segmentDurationMs = clampSegmentDurationMs(minutes);
   }
 
+  /** Зупиняє фоновий переклад до наступного `ensureTranslatedAtTimeMs`. */
   stop(): void {
     this.stopped = true;
   }
@@ -440,151 +459,147 @@ export class SegmentedSubtitleTranslator {
     return Math.min(this.targetLines.length - 1, Math.max(0, low));
   }
 
-  async translateRange(startIndex: number, endIndexExclusive: number): Promise<void> {
-    if (this.stopped || this.targetLines.length === 0) return;
-    const start = Math.max(0, startIndex);
+  private isIdle(index: number): boolean {
+    return !this.isCueTranslated(index) && !this.pendingByCue.has(index);
+  }
+
+  async translateRange(
+    startIndex: number,
+    endIndexExclusive: number,
+  ): Promise<void> {
+    if (Date.now() < this.retryNotBeforeMs) return;
+    const indexes: number[] = [];
     const end = Math.min(this.targetLines.length, endIndexExclusive);
-    if (start >= end) return;
-
-    const indicesToTranslate: number[] = [];
-    const textsToTranslate: string[] = [];
-    for (let i = start; i < end; i++) {
-      if (this.translatedFlags[i] === 0) {
-        indicesToTranslate.push(i);
-        textsToTranslate.push(this.sourceLines[i].text);
-      }
+    for (let i = Math.max(0, startIndex); i < end; i++) {
+      if (this.isIdle(i)) indexes.push(i);
     }
-    if (indicesToTranslate.length === 0) return;
+    if (indexes.length === 0) return;
 
+    const batch = this.translateCues(indexes).finally(() => {
+      for (const index of indexes) this.pendingByCue.delete(index);
+    });
+    for (const index of indexes) this.pendingByCue.set(index, batch);
+    await batch;
+  }
+
+  private async translateCues(indexes: number[]): Promise<void> {
+    let translatedCount = 0;
     try {
-      const translated = await translate(
-        textsToTranslate,
+      const translated = await translateLines(
+        indexes.map((index) => this.sourceTexts[index]),
         this.sourceLang,
-        this.targetLang,
+        this.descriptor.language,
       );
-      const translatedArr = Array.isArray(translated)
-        ? translated
-        : [String(translated)];
-
-      for (let k = 0; k < indicesToTranslate.length; k++) {
-        const cueIdx = indicesToTranslate[k];
-        const newText =
-          (translatedArr[k] ?? this.sourceLines[cueIdx].text).trim() ||
-          this.sourceLines[cueIdx].text;
-        const cleanedText =
-          newText.replace(/^\s*(?:[-–—―]|>>)\s*/u, "").trim() || newText;
-        this.targetLines[cueIdx].text = cleanedText;
-        this.translatedFlags[cueIdx] = 1;
-
-        // Уточнюємо стать спікера за перекладеним українським текстом репліки
-        const detectedGender = detectGenderFromText(
-          `${cleanedText} ${this.sourceLines[cueIdx].text}`,
-        );
-        if (detectedGender) {
-          const currentId = this.targetLines[cueIdx].speakerId || "male:0:0";
-          if (!currentId.startsWith(`${detectedGender}:`)) {
-            const parts = currentId.split(":");
-            const globalId = Number.parseInt(parts[2] || "0", 10) || 0;
-            this.targetLines[cueIdx].speakerId = formatSpeakerDescriptor(
-              detectedGender,
-              globalId % 3,
-              globalId,
-            );
-          }
-        }
-      }
+      indexes.forEach((cueIndex, k) => {
+        const text = translated[k];
+        if (!text) return;
+        this.applyTranslation(cueIndex, text);
+        translatedCount += 1;
+      });
     } catch (err) {
       logger.warn("[SegmentedSTT] Range translation error:", err);
     }
+
+    if (translatedCount > 0) {
+      this.failedAttempts = 0;
+      return;
+    }
+    const delayMs = Math.min(
+      RETRY_MAX_DELAY_MS,
+      RETRY_BASE_DELAY_MS * 2 ** this.failedAttempts,
+    );
+    this.failedAttempts += 1;
+    this.retryNotBeforeMs = Date.now() + delayMs;
+    logger.warn(`[SegmentedSTT] Translation failed, retry in ${delayMs} ms`);
+  }
+
+  private applyTranslation(cueIndex: number, translatedText: string): void {
+    const line = this.targetLines[cueIndex];
+    const text = stripTurnMarker(translatedText.trim());
+    const [rendered] = SubtitlesProcessor.processTokens(
+      {
+        format: "json",
+        subtitles: [{ ...line, text, metadata: undefined }],
+      },
+      this.descriptor,
+    );
+    Object.assign(line, rendered);
+    this.translatedFlags[cueIndex] = 1;
+
+    // Уточнюємо стать спікера за перекладеним українським текстом репліки
+    const detectedGender = detectGenderFromText(
+      `${text} ${this.sourceTexts[cueIndex]}`,
+    );
+    const currentId = line.speakerId || "male:0:0";
+    if (detectedGender && !currentId.startsWith(`${detectedGender}:`)) {
+      const globalId = Number.parseInt(currentId.split(":")[2] || "0", 10) || 0;
+      line.speakerId = formatSpeakerDescriptor(
+        detectedGender,
+        globalId % 3,
+        globalId,
+      );
+    }
+  }
+
+  /** Перекладає репліку, перечікуючи тимчасові збої; кидає, якщо не вдалося. */
+  async requireCueTranslation(index: number): Promise<void> {
+    for (let attempt = 0; attempt < MAX_REQUIRED_CUE_ATTEMPTS; attempt++) {
+      const waitMs = this.retryNotBeforeMs - Date.now();
+      if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
+      await this.translateRange(index, index + SEGMENT_SUB_BATCH_CUES);
+      await this.pendingByCue.get(index);
+      if (this.isCueTranslated(index)) return;
+    }
+    throw new Error("Machine translation services are unavailable");
   }
 
   /**
-   * Гарантує, що репліки навколо поточного часу відтворення (timeMs) перекладені,
-   * та запускає фоновий переклад відповідного 1-годинного сегмента.
+   * Дочікується перекладу реплік навколо `timeMs` і запускає фоновий переклад
+   * наперед. Під час паузи після збою повертається одразу, тож після виклику
+   * готовність репліки треба перевіряти через `isCueTranslated`.
    */
   async ensureTranslatedAtTimeMs(timeMs: number): Promise<void> {
-    if (this.stopped || this.targetLines.length === 0) return;
-    const pivotIdx = this.findCueIndexNearMs(timeMs);
+    if (this.targetLines.length === 0) return;
+    this.stopped = false;
+    const pivot = this.findCueIndexNearMs(timeMs);
+    this.playheadIndex = pivot;
+    this.playheadMs = timeMs;
 
-    // Якщо поточна репліка або найближчі 15 реплік ще не перекладені (напр. при старті або перемотуванні на іншу годину)
-    let needsImmediateBoot = false;
-    const checkEnd = Math.min(this.targetLines.length, pivotIdx + 15);
-    for (let i = pivotIdx; i < checkEnd; i++) {
-      if (this.translatedFlags[i] === 0) {
-        needsImmediateBoot = true;
+    const lookaheadEnd = Math.min(
+      this.targetLines.length,
+      pivot + READY_LOOKAHEAD_CUES,
+    );
+    for (let i = pivot; i < lookaheadEnd; i++) {
+      if (this.isIdle(i)) {
+        await this.translateRange(pivot, pivot + INSTANT_BOOT_CUES_COUNT);
         break;
       }
     }
-
-    if (needsImmediateBoot) {
-      const bootEnd = Math.min(
-        this.targetLines.length,
-        pivotIdx + INSTANT_BOOT_CUES_COUNT,
-      );
-      if (this.inFlightRangePromise) {
-        await Promise.race([
-          this.inFlightRangePromise,
-          new Promise((r) => setTimeout(r, 300)),
-        ]);
-      }
-      this.inFlightRangePromise = this.translateRange(pivotIdx, bootEnd);
-      await this.inFlightRangePromise;
-      this.inFlightRangePromise = null;
-    }
-
-    const targetSegment = Math.floor(
-      Math.max(0, timeMs) / this.segmentDurationMs,
-    );
-    const offsetInSegmentMs = Math.max(0, timeMs) % this.segmentDurationMs;
-    const preloadNextThresholdMs = Math.max(
-      this.segmentDurationMs - 3 * 60 * 1000,
-      Math.floor(this.segmentDurationMs * 0.75),
-    );
-
-    if (targetSegment !== this.activeSegmentIndex || !this.backgroundRunning) {
-      this.activeSegmentIndex = targetSegment;
-      void this.runSegmentBackgroundLoop(targetSegment);
-    } else if (offsetInSegmentMs >= preloadNextThresholdMs) {
-      // Наприкінці поточного батчу наперед перекладаємо наступний батч (за замовчуванням 15 хв)!
-      void this.runSegmentBackgroundLoop(targetSegment + 1);
-    }
+    await this.pendingByCue.get(pivot);
+    void this.translateAhead();
   }
 
-  private async runSegmentBackgroundLoop(hourSegmentIndex: number): Promise<void> {
-    if (this.stopped || this.backgroundRunning) return;
+  private findIdleCueAhead(): number {
+    const horizonMs = this.playheadMs + this.segmentDurationMs;
+    for (
+      let i = this.playheadIndex;
+      i < this.targetLines.length && this.targetLines[i].startMs <= horizonMs;
+      i++
+    ) {
+      if (this.isIdle(i)) return i;
+    }
+    return -1;
+  }
+
+  private async translateAhead(): Promise<void> {
+    if (this.backgroundRunning) return;
     this.backgroundRunning = true;
     try {
-      const segStartMs = hourSegmentIndex * this.segmentDurationMs;
-      const segEndMs = segStartMs + this.segmentDurationMs;
-
-      const startIdx = this.findCueIndexNearMs(segStartMs);
-      let endIdx = startIdx;
-      while (
-        endIdx < this.targetLines.length &&
-        this.targetLines[endIdx].startMs <= segEndMs
-      ) {
-        endIdx++;
-      }
-
-      for (
-        let batchStart = startIdx;
-        batchStart < endIdx;
-        batchStart += SEGMENT_SUB_BATCH_CUES
-      ) {
-        if (this.stopped) break;
-        // Якщо користувач перемотав на іншу годину, перемикаємося на неї
-        if (
-          this.activeSegmentIndex !== hourSegmentIndex &&
-          this.activeSegmentIndex !== hourSegmentIndex - 1
-        ) {
-          break;
-        }
-        const batchEnd = Math.min(
-          endIdx,
-          batchStart + SEGMENT_SUB_BATCH_CUES,
-        );
-        await this.translateRange(batchStart, batchEnd);
-        await new Promise((r) => setTimeout(r, 180));
+      while (!this.stopped && Date.now() >= this.retryNotBeforeMs) {
+        const start = this.findIdleCueAhead();
+        if (start === -1) break;
+        await this.translateRange(start, start + SEGMENT_SUB_BATCH_CUES);
+        await new Promise((r) => setTimeout(r, BACKGROUND_BATCH_PAUSE_MS));
       }
     } finally {
       this.backgroundRunning = false;
@@ -604,225 +619,224 @@ export function getSegmentedTranslatorForSubtitles(
   return segmentedTranslatorBySubs.get(subs) ?? null;
 }
 
-/**
- * Перекладає масив субтитрів на цільову мову.
- * Для довгих відео (> 160 реплік, включно з 24-годинними курсами CS50) автоматично
- * використовує погодинний сегментний переклад із миттєвим стартом!
- */
-export async function translateSubtitleLinesFree(
-  lines: SubtitleLine[],
-  sourceLang: string,
-  targetLang: string,
-  initialTimeMs = 0,
-  segmentDurationMinutes = DEFAULT_SEGMENT_DURATION_MINUTES,
-): Promise<{
-  lines: SubtitleLine[];
-  segmentedTranslator: SegmentedSubtitleTranslator | null;
-}> {
-  const safeTarget = sanitizeTargetLang(targetLang, "uk");
-  const normalizedSource = (sourceLang || "auto").toLowerCase().split(/[-_]/)[0];
+const freeSubtitlesOrigin = new WeakMap<ProcessedSubtitles, string>();
 
-  const coalescedSource = coalesceCuesForLipSync(lines);
-  if (
-    coalescedSource.length === 0 ||
-    (normalizedSource !== "auto" && normalizedSource === safeTarget)
-  ) {
-    return {
-      lines: assignMultiVoiceSpeakers(coalescedSource, coalescedSource),
-      segmentedTranslator: null,
-    };
-  }
-
-  // Для коротких та середніх відео (<= 160 реплік) перекладаємо одразу весь масив
-  if (coalescedSource.length <= SEGMENTED_PIPELINE_THRESHOLD_CUES) {
-    const texts = coalescedSource.map((l) => l.text);
-    const translated = await translate(texts, normalizedSource, safeTarget);
-    const translatedArr = Array.isArray(translated)
-      ? translated
-      : [String(translated)];
-
-    const translatedRawLines = coalescedSource.map((line, idx) => ({
-      ...line,
-      text: (translatedArr[idx] ?? line.text).trim() || line.text,
-    }));
-
-    return {
-      lines: assignMultiVoiceSpeakers(translatedRawLines, coalescedSource),
-      segmentedTranslator: null,
-    };
-  }
-
-  // Для довгих і наддовгих відео (1..24+ годин, напр. CS50) запускаємо погодинний сегментний конвеєр!
-  const initialDiarized = assignMultiVoiceSpeakers(
-    coalescedSource.map((l) => ({ ...l })),
-    coalescedSource,
-  );
-  const segmentedTranslator = new SegmentedSubtitleTranslator({
-    sourceLines: coalescedSource,
-    targetLines: initialDiarized,
-    sourceLang: normalizedSource,
-    targetLang: safeTarget,
-    segmentDurationMinutes,
-  });
-
-  await segmentedTranslator.ensureTranslatedAtTimeMs(initialTimeMs);
-  return {
-    lines: initialDiarized,
-    segmentedTranslator,
-  };
+function getFreeSubtitlesOrigin(videoId: string, targetLang: string): string {
+  return `${videoId}|${sanitizeTargetLang(targetLang, "uk")}`;
 }
 
 /**
- * Отримує субтитри з поточного відео (YouTube / HTML5 track / Web Speech API),
- * перекладає їх безкоштовним MT (з погодинним сегментуванням для довгих відео 24+ год)
- * та готує для озвучення і віджету субтитрів.
+ * Чи підготував ці субтитри безкоштовний пайплайн саме для цього відео й мови.
+ * `videoHandler.yandexSubtitles` може містити й доріжку, вибрану в меню (напр.
+ * оригінальну англійську), — озвучувати її не можна.
+ */
+export function isFreeSubtitlesFor(
+  subs: ProcessedSubtitles | null | undefined,
+  videoId: string,
+  targetLang: string,
+): subs is ProcessedSubtitles {
+  return (
+    !!subs &&
+    freeSubtitlesOrigin.get(subs) === getFreeSubtitlesOrigin(videoId, targetLang)
+  );
+}
+
+const followedSubtitles = new WeakSet<ProcessedSubtitles>();
+
+/** Перекладає показані субтитри за ходом відео, навіть коли озвучку вимкнено. */
+export function translateSubtitlesDuringPlayback(
+  videoHandler: VideoHandler,
+  subs: ProcessedSubtitles,
+): void {
+  const translator = getSegmentedTranslatorForSubtitles(subs);
+  if (!translator || followedSubtitles.has(subs)) return;
+  followedSubtitles.add(subs);
+
+  const video = videoHandler.video;
+  const onTimeUpdate = () => {
+    if (videoHandler.yandexSubtitles !== subs) {
+      video.removeEventListener("timeupdate", onTimeUpdate);
+      followedSubtitles.delete(subs);
+      return;
+    }
+    void translator.ensureTranslatedAtTimeMs(video.currentTime * 1000);
+  };
+  video.addEventListener("timeupdate", onTimeUpdate);
+}
+
+/**
+ * Перекладає субтитри на цільову мову. Короткі відео — одразу цілком, довгі
+ * (або якщо частина рядків не переклалася) — через SegmentedSubtitleTranslator.
+ */
+async function translateSubtitleTrack(
+  lines: SubtitleLine[],
+  source: SubtitleDescriptor,
+  requestLang: string,
+  targetLang: ResponseLang,
+  initialTimeMs: number,
+  segmentDurationMinutes: number,
+): Promise<ProcessedSubtitles> {
+  const sourceLang = (source.language || requestLang || "auto")
+    .toLowerCase()
+    .split(/[-_]/)[0];
+  const cues = coalesceCuesForLipSync(lines);
+  const isTranslated = sourceLang !== targetLang;
+  const descriptor: SubtitleDescriptor = {
+    ...source,
+    language: targetLang,
+    ...(isTranslated && { translatedFromLanguage: source.language }),
+  };
+  const finalize = (translatedCues: SubtitleLine[]): ProcessedSubtitles => ({
+    format: "json",
+    subtitles: SubtitlesProcessor.processTokens(
+      {
+        format: "json",
+        subtitles: assignMultiVoiceSpeakers(translatedCues, cues),
+      },
+      descriptor,
+    ),
+  });
+
+  if (!isTranslated || cues.length === 0) return finalize(cues);
+
+  const sourceTexts = cues.map((cue) => cue.text);
+  if (cues.length <= SEGMENTED_PIPELINE_THRESHOLD_CUES) {
+    const translated = await translateLines(sourceTexts, sourceLang, targetLang);
+    if (translated.every((text) => text !== undefined)) {
+      return finalize(
+        cues.map((cue, i) => ({
+          ...cue,
+          text: translated[i] ?? cue.text,
+          metadata: undefined,
+        })),
+      );
+    }
+  }
+
+  // Токени кожної репліки перебудує її переклад; робити це наперед для всієї
+  // доріжки означає підвісити сторінку на багатогодинних відео.
+  const processed: ProcessedSubtitles = {
+    format: "json",
+    subtitles: assignMultiVoiceSpeakers(cues, cues),
+  };
+  const translator = new SegmentedSubtitleTranslator({
+    sourceTexts,
+    targetLines: processed.subtitles,
+    sourceLang,
+    descriptor,
+    segmentDurationMinutes,
+  });
+  await translator.ensureTranslatedAtTimeMs(initialTimeMs);
+  if (!translator.isCueTranslated(translator.findCueIndexNearMs(initialTimeMs))) {
+    throw new Error("Machine translation services are unavailable");
+  }
+  segmentedTranslatorBySubs.set(processed, translator);
+  return processed;
+}
+
+const resolvedSubtitlesByHandler = new WeakMap<
+  VideoHandler,
+  { key: string; subtitles: Promise<ProcessedSubtitles | null> }
+>();
+
+/**
+ * Отримує субтитри поточного відео, перекладає їх безкоштовним MT та готує для
+ * озвучення і віджету субтитрів. Озвучка й віджет отримують той самий об'єкт,
+ * тож відео перекладається один раз.
  */
 export async function resolveFreeTranslatedSubtitlesForVideo(
   videoHandler: VideoHandler,
   requestLang: string,
   responseLang: string,
 ): Promise<ProcessedSubtitles | null> {
-  const safeTargetLang = sanitizeTargetLang(responseLang, "uk");
-  const videoData = videoHandler.videoData;
-  if (!videoData) {
+  const videoId = videoHandler.videoData?.videoId;
+  if (!videoId) {
     return null;
   }
-  const currentTimeMs = Math.max(
-    0,
-    (videoHandler.video?.currentTime || 0) * 1000,
+  const targetLang = sanitizeTargetLang(responseLang, "uk");
+  const origin = getFreeSubtitlesOrigin(videoId, targetLang);
+  const key = `${origin}|${requestLang}`;
+
+  let entry = resolvedSubtitlesByHandler.get(videoHandler);
+  if (entry?.key !== key) {
+    entry = {
+      key,
+      subtitles: loadFreeTranslatedSubtitles(
+        videoHandler,
+        requestLang,
+        targetLang,
+      ),
+    };
+    resolvedSubtitlesByHandler.set(videoHandler, entry);
+  }
+
+  const subtitles = await entry.subtitles;
+  if (subtitles) {
+    freeSubtitlesOrigin.set(subtitles, origin);
+  } else if (resolvedSubtitlesByHandler.get(videoHandler) === entry) {
+    resolvedSubtitlesByHandler.delete(videoHandler);
+  }
+  return subtitles;
+}
+
+async function loadFreeTranslatedSubtitles(
+  videoHandler: VideoHandler,
+  requestLang: string,
+  targetLang: ResponseLang,
+): Promise<ProcessedSubtitles | null> {
+  const isRealTrack = (descriptor: SubtitleDescriptor) =>
+    !String(descriptor?.url || "").startsWith("vot-free-subs://");
+  const videoSubtitles = (videoHandler.videoData?.subtitles ?? []).filter(
+    isRealTrack,
   );
-  const segmentDurationMinutes =
-    (
-      videoHandler.data as
-        | { translationSegmentMinutes?: number }
-        | undefined
-    )?.translationSegmentMinutes ?? DEFAULT_SEGMENT_DURATION_MINUTES;
+  const isTargetTrack = (descriptor: SubtitleDescriptor) =>
+    descriptor?.language?.toLowerCase().split(/[-_]/)[0] === targetLang;
+
+  const translateTrack = async (
+    descriptor: SubtitleDescriptor | undefined,
+  ): Promise<ProcessedSubtitles | null> => {
+    if (!descriptor) return null;
+    const fetched = await SubtitlesProcessor.fetchSubtitles(descriptor);
+    if (fetched.subtitles.length === 0) return null;
+    return await translateSubtitleTrack(
+      fetched.subtitles,
+      descriptor,
+      requestLang,
+      targetLang,
+      Math.max(0, (videoHandler.video?.currentTime || 0) * 1000),
+      videoHandler.data?.translationSegmentMinutes ??
+        DEFAULT_SEGMENT_DURATION_MINUTES,
+    );
+  };
 
   if (videoHandler.site.host === "youtube") {
     try {
-      const ytTargetSubs = YoutubeHelper.getSubtitles(safeTargetLang) ?? [];
-      const ytOriginalSubs =
-        YoutubeHelper.getSubtitles(
+      const descriptors: SubtitleDescriptor[] = [
+        ...(YoutubeHelper.getSubtitles(targetLang) ?? []),
+        ...(YoutubeHelper.getSubtitles(
           requestLang === "auto" ? "en" : requestLang,
-        ) ?? [];
-      const allDescriptors: SubtitleDescriptor[] = [
-        ...ytTargetSubs,
-        ...ytOriginalSubs,
-        ...(videoData.subtitles ?? []),
+        ) ?? []),
+        ...videoSubtitles,
       ];
-
-      const directTargetDescriptor = allDescriptors.find(
-        (d) => d?.language?.toLowerCase().split(/[-_]/)[0] === safeTargetLang,
-      );
-      if (directTargetDescriptor) {
-        const fetched = await SubtitlesProcessor.fetchSubtitles(
-          directTargetDescriptor,
-        );
-        if (fetched.subtitles.length > 0) {
-          const coalesced = coalesceCuesForLipSync(fetched.subtitles);
-          const withSpeakers = assignMultiVoiceSpeakers(coalesced, coalesced);
-          return {
-            format: "json",
-            subtitles: SubtitlesProcessor.processTokens(
-              { format: "json", subtitles: withSpeakers },
-              { ...directTargetDescriptor, language: safeTargetLang },
-            ),
-          };
-        }
-      }
-
-      const sourceDescriptor =
-        allDescriptors.find((d) => !d.translatedFromLanguage) ??
-        allDescriptors[0];
-      if (sourceDescriptor) {
-        const fetchedSource =
-          await SubtitlesProcessor.fetchSubtitles(sourceDescriptor);
-        if (fetchedSource.subtitles.length > 0) {
-          const { lines: translatedLines, segmentedTranslator } =
-            await translateSubtitleLinesFree(
-              fetchedSource.subtitles,
-              sourceDescriptor.language || requestLang,
-              safeTargetLang,
-              currentTimeMs,
-              segmentDurationMinutes,
-            );
-          const processed: ProcessedSubtitles = {
-            format: "json",
-            subtitles: SubtitlesProcessor.processTokens(
-              { format: "json", subtitles: translatedLines },
-              {
-                ...sourceDescriptor,
-                language: safeTargetLang,
-                translatedFromLanguage: sourceDescriptor.language,
-              },
-            ),
-          };
-          if (segmentedTranslator) {
-            segmentedTranslatorBySubs.set(processed, segmentedTranslator);
-          }
-          return processed;
-        }
-      }
+      const subtitles =
+        (await translateTrack(descriptors.find(isTargetTrack))) ??
+        (await translateTrack(
+          descriptors.find((d) => !d.translatedFromLanguage) ?? descriptors[0],
+        ));
+      if (subtitles) return subtitles;
     } catch (err) {
       logger.warn("[FreeSTT] Failed to resolve YouTube captions:", err);
     }
   }
 
-  const candidateList: SubtitleDescriptor[] = [
+  const candidates: SubtitleDescriptor[] = [
     ...(Array.isArray(videoHandler.subtitles) ? videoHandler.subtitles : []),
-    ...(Array.isArray(videoData.subtitles) ? videoData.subtitles : []),
-  ];
-
-  const chosenDescriptor =
-    candidateList.find(
-      (d) => d?.language?.toLowerCase().split(/[-_]/)[0] === safeTargetLang,
-    ) ?? candidateList[0];
-
-  if (
-    chosenDescriptor &&
-    !String(chosenDescriptor.url || "").startsWith("vot-free-subs://")
-  ) {
-    try {
-      const fetched =
-        await SubtitlesProcessor.fetchSubtitles(chosenDescriptor);
-      if (fetched.subtitles.length > 0) {
-        const coalesced = coalesceCuesForLipSync(fetched.subtitles);
-        if (
-          chosenDescriptor.language?.toLowerCase().split(/[-_]/)[0] ===
-          safeTargetLang
-        ) {
-          const lines = assignMultiVoiceSpeakers(coalesced, coalesced);
-          return {
-            format: "json",
-            subtitles: SubtitlesProcessor.processTokens(
-              { format: "json", subtitles: lines },
-              { ...chosenDescriptor, language: safeTargetLang },
-            ),
-          };
-        }
-        const { lines, segmentedTranslator } = await translateSubtitleLinesFree(
-          fetched.subtitles,
-          chosenDescriptor.language || requestLang,
-          safeTargetLang,
-          currentTimeMs,
-          segmentDurationMinutes,
-        );
-        const processed: ProcessedSubtitles = {
-          format: "json",
-          subtitles: SubtitlesProcessor.processTokens(
-            { format: "json", subtitles: lines },
-            { ...chosenDescriptor, language: safeTargetLang },
-          ),
-        };
-        if (segmentedTranslator) {
-          segmentedTranslatorBySubs.set(processed, segmentedTranslator);
-        }
-        return processed;
-      }
-    } catch (err) {
-      logger.warn("[FreeSTT] Failed to fetch existing subtitle track:", err);
-    }
+    ...videoSubtitles,
+  ].filter(isRealTrack);
+  try {
+    return await translateTrack(candidates.find(isTargetTrack) ?? candidates[0]);
+  } catch (err) {
+    logger.warn("[FreeSTT] Failed to use the existing subtitle track:", err);
+    return null;
   }
-
-  return null;
 }

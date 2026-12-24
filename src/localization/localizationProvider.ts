@@ -7,6 +7,7 @@ import { lang } from "../utils/localization";
 import { votStorage } from "../utils/storage";
 import { getTimestamp, toFlatObj } from "../utils/utils";
 import rawDefaultLocale from "./locales/en.json";
+import rawUkrainianLocale from "./locales/uk.json";
 
 export type LangOverride = Locale | "auto";
 
@@ -19,6 +20,11 @@ const LOCALE_STORAGE_KEYS: readonly LocaleStorageKey[] = [
   "localeLangOverride",
 ];
 const DEFAULT_LOCALE: FlatPhrases = toFlatObj(rawDefaultLocale);
+// Locales are downloaded from the upstream repository, which has no phrases for
+// the settings added in this fork.
+const BUNDLED_LOCALES: Readonly<Record<string, Partial<FlatPhrases>>> = {
+  uk: toFlatObj(rawUkrainianLocale),
+};
 
 const repoBranch =
   typeof REPO_BRANCH !== "undefined" && REPO_BRANCH ? REPO_BRANCH : "master";
@@ -274,7 +280,12 @@ class LocalizationProvider {
   }
 
   get(key: Phrase) {
-    return this.getFromLocale(this.locale, key) ?? this.getDefault(key);
+    return (
+      this.locale[key] ??
+      BUNDLED_LOCALES[this.lang]?.[key] ??
+      this.getFromLocale(this.locale, key) ??
+      this.getDefault(key)
+    );
   }
 
   getLangLabel(lang: string) {

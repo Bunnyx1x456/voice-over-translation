@@ -95,6 +95,7 @@ describe("fatal audio upload failure keeps preparing source", () => {
         },
       },
       isLivelyVoiceAllowed: () => false,
+      getAudioContext: () => undefined,
       isYouTubeHosts: () => true,
       ensureProxySettingsResolved: async () => undefined,
       updateTranslationErrorMsg: async (message: unknown) => {
@@ -280,6 +281,7 @@ describe("fatal audio upload failure keeps preparing source", () => {
         },
       },
       isLivelyVoiceAllowed: () => false,
+      getAudioContext: () => undefined,
       isYouTubeHosts: () => true,
       ensureProxySettingsResolved: async () => undefined,
       updateTranslationErrorMsg: async () => undefined,
@@ -412,6 +414,7 @@ describe("fatal audio upload failure keeps preparing source", () => {
         },
       },
       isLivelyVoiceAllowed: () => false,
+      getAudioContext: () => undefined,
       isYouTubeHosts: () => true,
       ensureProxySettingsResolved: async () => undefined,
       updateTranslationErrorMsg: async () => undefined,

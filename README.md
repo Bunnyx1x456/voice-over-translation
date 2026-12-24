@@ -6,9 +6,9 @@ A free, non-commercial extension and userscript that automatically translates an
 
 ## Video: installation and live translation
 
-[![Watch the video: installing the extension and translating a 24-hour CS50 course (1:51)](./img/promo/install-and-demo.jpg)](https://github.com/Bunnyx1x456/voice-over-translation/raw/master/img/promo/install-and-demo.mp4)
+[![Watch the video: installing the extension and translating a 24-hour CS50 course (1:51)](./img/promo/install-and-demo.jpg)](https://youtu.be/Fy01HbfZBH8)
 
-▶ **[Watch the video (MP4 download, 8.8 MB, 1:51, sound starts at 0:55)](https://github.com/Bunnyx1x456/voice-over-translation/raw/master/img/promo/install-and-demo.mp4)**: downloading the ZIP, loading it into Chrome, then translating the 24-hour Harvard CS50 course into Ukrainian, starting from the middle of the video.
+▶ **[Watch on YouTube (1:51, sound starts at 0:55)](https://youtu.be/Fy01HbfZBH8)**: downloading the ZIP, loading it into Chrome, then translating the 24-hour Harvard CS50 course into Ukrainian, starting from the middle of the video.
 
 ## Key features of this fork
 

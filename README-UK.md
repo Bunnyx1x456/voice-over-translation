@@ -6,9 +6,9 @@ English version: [README.md](./README.md).
 
 ## Відео: встановлення і переклад наживо
 
-[![Дивитися відео: встановлення розширення і переклад 24-годинного курсу CS50 (1:51)](./img/promo/install-and-demo.jpg)](https://github.com/Bunnyx1x456/voice-over-translation/raw/master/img/promo/install-and-demo.mp4)
+[![Дивитися відео: встановлення розширення і переклад 24-годинного курсу CS50 (1:51)](./img/promo/install-and-demo.jpg)](https://youtu.be/Fy01HbfZBH8)
 
-▶ **[Дивитися відео (завантажиться MP4, 8,8 МБ, 1:51, звук починається з 0:55)](https://github.com/Bunnyx1x456/voice-over-translation/raw/master/img/promo/install-and-demo.mp4)**: завантаження ZIP, встановлення в Chrome і переклад 24-годинного курсу Harvard CS50 українською просто із середини відео.
+▶ **[Дивитися на YouTube (1:51, звук починається з 0:55)](https://youtu.be/Fy01HbfZBH8)**: завантаження ZIP, встановлення в Chrome і переклад 24-годинного курсу Harvard CS50 українською просто із середини відео.
 
 ## Ключові особливості цього форку
 

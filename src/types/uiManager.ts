@@ -1,16 +1,16 @@
-import { VideoHandler } from "..";
-import { Direction, Position } from "./components/votButton";
-import { StorageData } from "./storage";
+import type { IntervalIdleChecker } from "../utils/intervalIdleChecker";
+import type { VideoHandler } from "../VideoHandler";
+import type { StorageData } from "./storage";
 
-export type ButtonLayout = {
-  direction: Direction;
-  position: Position;
+export type OverlayMount = {
+  root: HTMLElement | ShadowRoot;
+  portalContainer: HTMLElement;
+  subtitlesMountContainer: HTMLElement | ShadowRoot;
 };
 
 export type UIManagerProps = {
-  root: HTMLElement;
-  portalContainer: HTMLElement;
-  tooltipLayoutRoot?: HTMLElement;
+  mount: OverlayMount;
   data?: Partial<StorageData>;
   videoHandler?: VideoHandler;
+  intervalIdleChecker: IntervalIdleChecker;
 };

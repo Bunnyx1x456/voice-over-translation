@@ -1,61 +1,9 @@
-import { AudioAdaptiveFormat } from "@vot.js/ext/types/helpers/youtube";
-import { AudioDownloader } from "../audioDownloader";
-
-export type ChunkRange = {
-  start: number;
-  end: number;
-  mustExist: boolean;
-};
-
-export type VideoIdPayload = {
-  videoId: string;
-};
-
-export type SerializedRequestInitData = {
-  body: Uint8Array;
-  cache?: RequestCache;
-  credentials?: RequestCredentials;
-  headersEntries?: [string, string][];
-  integrity?: string;
-  keepalive?: boolean;
-  method?: string;
-  mode?: RequestMode;
-  redirect?: RequestRedirect;
-  referrer?: string;
-  referrerPolicy?: ReferrerPolicy;
-};
-
-export type DownloadAudioDataIframeResponsePayload = {
-  requestInfo: string;
-  requestInit: RequestInit | SerializedRequestInitData;
-  adaptiveFormat: AudioAdaptiveFormat;
-  itag: number;
-};
-
-export type FetchMediaWithMetaOptions = {
-  mediaUrl: string;
-  chunkRange: ChunkRange;
-  requestInit: RequestInit;
-  signal: AbortSignal;
-  isUrlChanged?: boolean;
-};
-
-export type FetchMediaWithMetaResult = {
-  media: ArrayBuffer;
-  url: string | null;
-  isAcceptableLast: boolean;
-};
-
-export type FetchMediaWithMetaByChunkRangesResult = {
-  media: Uint8Array;
-  url: string | null;
-  isAcceptableLast: boolean;
-};
+import type { AudioDownloader } from "../audioDownloader";
 
 export type GetAudioFromAPIOptions = {
   videoId: string;
-  returnByParts?: boolean;
   signal: AbortSignal;
+  sourceLanguage?: string;
 };
 
 export type AudioDownloadRequestOptions = {
@@ -63,6 +11,7 @@ export type AudioDownloadRequestOptions = {
   translationId: string;
   videoId: string;
   signal: AbortSignal;
+  sourceLanguage?: string;
 };
 
 export type DownloadedAudioData = {

@@ -1,300 +1,901 @@
-import { VOTJSError } from "@vot.js/core/client";
 import {
-  StreamTranslationResponse,
-  TranslatedStreamTranslationResponse,
-  TranslatedVideoTranslationResponse,
-  TranslationHelp,
+  type TranslatedVideoTranslationResponse,
+  type VideoTranslationHelp,
+  type VideoTranslationResponse,
   VideoTranslationStatus,
-  WaitingStreamTranslationResponse,
-} from "@vot.js/core/types/yandex";
-import { RequestLang, ResponseLang } from "@vot.js/shared/types/data";
-
-import { VideoData, VideoHandler } from "..";
+} from "@vot.js/core/types/providers/yandex";
+import type { RequestLang, ResponseLang } from "@vot.js/shared/types/data";
+import {
+  buildFreeTtsUrl,
+  getFreeLipSyncController,
+} from "#modules/freePipeline/freeLipSyncPlayer.ts";
+import {
+  BrowserLiveSttRecognizer,
+  resolveFreeTranslatedSubtitlesForVideo,
+} from "#modules/freePipeline/freeStt.ts";
+import { sanitizeTargetLang } from "#utils/localization.ts";
+import logger from "#utils/logger.ts";
 import { AudioDownloader } from "../audioDownloader";
-import { localizationProvider } from "../localization/localizationProvider";
+import { STREAM_TIMEOUT_MS } from "../audioDownloader/strategies/webAudioBridge";
+import { t } from "../localization/localizationProvider";
+import { captureException } from "../modules/telemetry/client";
+import {
+  getAudioFailureTags,
+  getTranslationTags,
+} from "../modules/telemetry/context";
+import type {
+  DownloadedAudioData,
+  DownloadedPartialAudioData,
+} from "../types/audioDownloader";
+import type { VideoData } from "../types/videoHandler";
+import {
+  createAbortableDelay,
+  createAbortableWaiter,
+  NEVER_ABORTED_SIGNAL,
+  throwIfAborted,
+} from "../utils/abort";
+import { hasAccountToken } from "../utils/account";
 import debug from "../utils/debug";
-import { secsToStrTime } from "../utils/localization";
-import { waitForCondition } from "../utils/utils";
-import { VOTLocalizedError } from "../utils/VOTLocalizedError";
+import { getErrorMessage, isAbortError, makeAbortError } from "../utils/errors";
+import type { VideoHandler } from "../VideoHandler";
+import VOTLocalizedError from "../VOTLocalizedError";
+import {
+  getTranslationServerErrorMessage,
+  isTranslationAuthError,
+} from "./translationAuthError";
+import { mapVotClientErrorForUi } from "./translationClientError";
+import { notifyTranslationFailureIfNeeded } from "./translationErrors";
+import { TranslationEtaCountdown } from "./translationEtaCountdown";
+import { createTranslationPollState } from "./translationPollScheduler";
+
+type TranslateVideoImplOptions = {
+  disableLivelyVoice?: boolean;
+  retryAttempt?: number;
+  /** Called after the backend confirms the translation is still preparing. */
+  onTranslationWaiting?: () => void;
+};
+
+function summarizeTranslationResponse(
+  response: VideoTranslationResponse,
+): Record<string, unknown> {
+  return {
+    status: response.status,
+    translated: response.translated,
+    remainingTime: response.remainingTime,
+    translationId: response.translationId,
+  };
+}
 
 export class VOTTranslationHandler {
-  videoHandler: VideoHandler;
-  audioDownloader: AudioDownloader;
+  readonly videoHandler: VideoHandler;
+  readonly audioDownloader: AudioDownloader;
   downloading: boolean;
+  private readonly downloadSettlers = new Set<{
+    resolve: () => void;
+    reject: (error: Error) => void;
+  }>();
+  private readonly etaCountdown: TranslationEtaCountdown;
+  private readonly pollState = createTranslationPollState();
+  private readonly requestedFailAudio = new Set<string>();
+
+  private audioRunSeq = 0;
+  private audioRunController: AbortController | null = null;
+  private readonly audioRunExternalUnlinks = new Map<AbortSignal, () => void>();
+  private audioRunTranslationId: string | null = null;
+  private audioRunVideoId: string | null = null;
+
+  private linkAudioRunAbort(
+    externalSignal: AbortSignal,
+    controller: AbortController,
+  ): void {
+    if (externalSignal === NEVER_ABORTED_SIGNAL) return;
+    if (this.audioRunExternalUnlinks.has(externalSignal)) return;
+    if (externalSignal.aborted) {
+      controller.abort(makeAbortError());
+      return;
+    }
+    const onAbort = () => controller.abort(makeAbortError());
+    externalSignal.addEventListener("abort", onAbort, { once: true });
+    this.audioRunExternalUnlinks.set(externalSignal, () =>
+      externalSignal.removeEventListener("abort", onAbort),
+    );
+  }
+
+  private startAudioRun(
+    externalSignal: AbortSignal,
+    translationId: string,
+    videoId: string,
+  ): { signal: AbortSignal; runId: number } {
+    this.audioRunSeq += 1;
+    const runId = this.audioRunSeq;
+
+    const existing = this.audioRunController;
+    if (
+      existing &&
+      this.audioRunVideoId === videoId &&
+      !existing.signal.aborted
+    ) {
+      this.linkAudioRunAbort(externalSignal, existing);
+      this.audioRunTranslationId = translationId;
+      return { signal: existing.signal, runId };
+    }
+
+    if (existing) {
+      existing.abort(makeAbortError("New audio run started"));
+      this.cleanupAudioRun();
+    }
+    const controller = new AbortController();
+    this.audioRunController = controller;
+    this.audioRunVideoId = videoId;
+    this.audioRunTranslationId = translationId;
+    this.linkAudioRunAbort(externalSignal, controller);
+    return { signal: controller.signal, runId };
+  }
+
+  private cleanupAudioRun(): void {
+    for (const unlink of this.audioRunExternalUnlinks.values()) {
+      unlink();
+    }
+    this.audioRunExternalUnlinks.clear();
+    this.audioRunController = null;
+    this.audioRunTranslationId = null;
+    this.audioRunVideoId = null;
+  }
+
+  private finishAudioRun(runId: number): void {
+    if (runId !== this.audioRunSeq) return;
+    this.cleanupAudioRun();
+  }
+
+  private uploadResumeState: {
+    videoId: string;
+    fileId: string;
+    lastSuccessfulChunkId: number;
+    failed: boolean;
+  } | null = null;
 
   constructor(videoHandler: VideoHandler) {
     this.videoHandler = videoHandler;
     this.audioDownloader = new AudioDownloader();
     this.downloading = false;
-    this.audioDownloader
-      .addEventListener("downloadedAudio", async (translationId, data) => {
-        debug.log("downloadedAudio", data);
-        if (!this.downloading) {
-          debug.log("skip downloadedAudio");
-          return;
-        }
+    this.etaCountdown = new TranslationEtaCountdown(
+      (message, signal, options) =>
+        this.videoHandler.updateTranslationErrorMsg(message, signal, options),
+    );
 
-        const { videoId, fileId, audioData } = data;
-        const videoUrl = this.getCanonicalUrl(videoId);
-        try {
-          await this.videoHandler.votClient.requestVtransAudio(
+    this.audioDownloader
+      .addEventListener("downloadedAudio", this.onDownloadedAudio)
+      .addEventListener("downloadedPartialAudio", this.onDownloadedPartialAudio)
+      .addEventListener("downloadAudioError", this.onDownloadAudioError);
+  }
+
+  private readonly onDownloadedAudio = async (
+    translationId: string,
+    data: DownloadedAudioData,
+  ) => {
+    debug.log("downloadedAudio", data);
+    if (!this.downloading) {
+      debug.log("skip downloadedAudio");
+      return;
+    }
+    if (translationId !== this.audioRunTranslationId) {
+      debug.log("skip stale downloadedAudio", { translationId });
+      return;
+    }
+    const runId = this.audioRunSeq;
+    const signal = this.audioRunController?.signal ?? NEVER_ABORTED_SIGNAL;
+
+    const { videoId, fileId, audioData } = data;
+    const videoUrl = this.getCanonicalUrl(videoId);
+    try {
+      await this.retryAudioUpload(
+        (timeoutMs) =>
+          this.videoHandler.votClient.provider.requestVtransAudio(
             videoUrl,
             translationId,
             {
               audioFile: audioData,
               fileId,
             },
-          );
-        } catch {
-          /* empty */
-        }
-        this.downloading = false;
-      })
-      .addEventListener(
-        "downloadedPartialAudio",
-        async (translationId, data) => {
-          debug.log("downloadedPartialAudio", data);
-          if (!this.downloading) {
-            debug.log("skip downloadedPartialAudio");
-            return;
-          }
+            undefined as never,
+            {},
+            { timeout: timeoutMs },
+          ),
+        signal,
+      );
+    } catch (error) {
+      if (isAbortError(error) && signal.aborted) {
+        return;
+      }
+      debug.error("Failed to upload downloaded audio", error);
+      this.reportAudioFailure(error, "uploadAudio", "upload", videoId);
+      this.finishDownloadFailure(
+        error instanceof Error
+          ? error
+          : new Error("Audio downloader failed while uploading full audio"),
+        runId,
+      );
+      return;
+    }
+    this.audioDownloader.clearCachedAudio(videoId);
+    this.finishDownloadSuccess(runId);
+  };
 
-          const { audioData, fileId, videoId, amount, version, index } = data;
-          const videoUrl = this.getCanonicalUrl(videoId);
-          try {
-            await this.videoHandler.votClient.requestVtransAudio(
-              videoUrl,
-              translationId,
-              {
-                audioFile: audioData,
-                chunkId: index,
-              },
-              {
-                audioPartsLength: amount,
-                fileId,
-                version,
-              },
-            );
-          } catch {
-            this.downloading = false;
-          }
+  private readonly onDownloadedPartialAudio = async (
+    translationId: string,
+    data: DownloadedPartialAudioData,
+  ) => {
+    debug.log("downloadedPartialAudio", data);
+    if (!this.downloading) {
+      debug.log("skip downloadedPartialAudio");
+      return;
+    }
+    if (translationId !== this.audioRunTranslationId) {
+      debug.log("skip stale downloadedPartialAudio", { translationId });
+      return;
+    }
+    const runId = this.audioRunSeq;
+    const signal = this.audioRunController?.signal ?? NEVER_ABORTED_SIGNAL;
 
-          if (index === amount - 1) {
-            this.downloading = false;
-          }
-        },
-      )
-      .addEventListener("downloadAudioError", async (videoId) => {
-        if (!this.downloading) {
-          debug.log("skip downloadAudioError");
-          return;
-        }
+    const { audioData, fileId, videoId, amount, version, index } = data;
+    const videoUrl = this.getCanonicalUrl(videoId);
+    const resume = this.uploadResumeState;
+    if (
+      resume?.failed &&
+      resume.videoId === videoId &&
+      resume.fileId === fileId &&
+      index <= resume.lastSuccessfulChunkId
+    ) {
+      return;
+    }
+    try {
+      await this.retryAudioUpload(
+        (timeoutMs) =>
+          this.videoHandler.votClient.provider.requestVtransAudio(
+            videoUrl,
+            translationId,
+            {
+              audioFile: audioData,
+              chunkId: index,
+            },
+            {
+              audioPartsLength: amount ?? 0,
+              fileId,
+              version,
+            },
+            {},
+            { timeout: timeoutMs },
+          ),
+        signal,
+      );
+      this.uploadResumeState = {
+        videoId,
+        fileId,
+        lastSuccessfulChunkId: index,
+        failed: false,
+      };
+    } catch (error) {
+      if (isAbortError(error) && signal.aborted) {
+        return;
+      }
+      this.reportAudioFailure(error, "uploadAudio", "upload", videoId);
+      this.uploadResumeState = {
+        videoId,
+        fileId,
+        lastSuccessfulChunkId:
+          this.uploadResumeState?.videoId === videoId
+            ? this.uploadResumeState.lastSuccessfulChunkId
+            : index - 1,
+        failed: true,
+      };
+      this.finishDownloadFailure(
+        new VOTLocalizedError("VOTRetryTranslation"),
+        runId,
+      );
+      return;
+    }
 
-        debug.log(`Failed to download audio ${videoId}`);
-        const videoUrl = this.getCanonicalUrl(videoId);
-        await this.videoHandler.votClient.requestVtransFailAudio(videoUrl);
-        this.downloading = false;
-      });
+    if (amount !== undefined && index === amount - 1) {
+      this.uploadResumeState = null;
+      this.audioDownloader.clearCachedAudio(videoId);
+      this.finishDownloadSuccess(runId);
+    }
+  };
+
+  private readonly onDownloadAudioError = async (
+    translationId: string,
+    videoId: string,
+    signInSuggested = false,
+  ) => {
+    if (!this.downloading) {
+      return;
+    }
+    if (translationId !== this.audioRunTranslationId) {
+      return;
+    }
+    const runId = this.audioRunSeq;
+    const videoUrl = this.getCanonicalUrl(videoId);
+
+    const shouldUseFallback =
+      this.videoHandler.site.host === "youtube" &&
+      Boolean(this.videoHandler.data?.useAudioDownload);
+
+    if (signInSuggested || !shouldUseFallback) {
+      this.finishDownloadFailure(
+        new VOTLocalizedError(
+          signInSuggested
+            ? "VOTYouTubeSignInSuggested"
+            : "VOTFailedDownloadAudio",
+        ),
+        runId,
+      );
+      return;
+    }
+
+    try {
+      if (!this.requestedFailAudio.has(videoUrl)) {
+        await this.videoHandler.votClient.provider.requestVtransFailAudio(
+          videoUrl,
+        );
+        await this.videoHandler.votClient.provider.requestVtransAudio(
+          videoUrl,
+          translationId,
+          {
+            audioFile: new Uint8Array(0),
+            fileId: `fallback-empty-audio:video-translation:${videoId}`,
+          },
+        );
+
+        this.requestedFailAudio.add(videoUrl);
+      }
+
+      this.finishDownloadSuccess(runId);
+    } catch (error) {
+      this.reportAudioFailure(
+        error,
+        "uploadFallbackAudio",
+        "fallback",
+        videoId,
+      );
+      this.finishDownloadFailure(
+        new VOTLocalizedError("VOTFailedDownloadAudio"),
+        runId,
+      );
+    }
+  };
+
+  private reportAudioFailure(
+    error: unknown,
+    operation: string,
+    stage: string,
+    videoId: string,
+  ): void {
+    captureException(error, {
+      source: "audio",
+      operation,
+      dedupeKey: videoId,
+      redactedMessage: "Audio request failed",
+      tags: {
+        ...getTranslationTags(this.videoHandler),
+        ...getAudioFailureTags(error, stage),
+      },
+    });
+  }
+
+  private finishDownloadSuccess(runId?: number) {
+    if (runId !== undefined && runId !== this.audioRunSeq) return;
+    this.downloading = false;
+    this.settleDownloadWaiters();
+  }
+
+  private finishDownloadFailure(error: Error, runId?: number) {
+    if (runId !== undefined && runId !== this.audioRunSeq) return;
+    this.downloading = false;
+    this.settleDownloadWaiters(error);
   }
 
   private getCanonicalUrl(videoId: string) {
-    // i guess hardcoded > videoData.url (in this case)
     return `https://youtu.be/${videoId}`;
   }
 
-  private isWaitingStreamRes(
-    data: StreamTranslationResponse,
-  ): data is WaitingStreamTranslationResponse {
-    return !!(data as WaitingStreamTranslationResponse).message;
+  private static readonly AUDIO_UPLOAD_MAX_RETRIES = 5;
+  private static readonly AUDIO_UPLOAD_RETRY_DELAY_MS = 1500;
+  private static readonly AUDIO_UPLOAD_TIMEOUTS_MS = [15_000, 20_000, 30_000];
+
+  private async retryAudioUpload<T>(
+    fn: (timeoutMs: number) => Promise<T>,
+    signal: AbortSignal,
+  ): Promise<T> {
+    const maxRetries = VOTTranslationHandler.AUDIO_UPLOAD_MAX_RETRIES;
+    const delayMs = VOTTranslationHandler.AUDIO_UPLOAD_RETRY_DELAY_MS;
+    const timeouts = VOTTranslationHandler.AUDIO_UPLOAD_TIMEOUTS_MS;
+    let lastError: unknown;
+
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      throwIfAborted(signal);
+      const timeoutMs = timeouts[Math.min(attempt, timeouts.length - 1)];
+      try {
+        return await fn(timeoutMs);
+      } catch (error) {
+        if (signal.aborted) {
+          throw isAbortError(error) ? error : makeAbortError();
+        }
+        lastError = error;
+        if (attempt === maxRetries) {
+          throw error;
+        }
+        await createAbortableDelay(delayMs, signal);
+      }
+    }
+    throw lastError;
+  }
+
+  private isLivelyVoiceUnavailableError(value: unknown): boolean {
+    if (isTranslationAuthError(value)) {
+      return false;
+    }
+
+    const msg = getErrorMessage(value);
+    return !!msg && msg.toLowerCase().includes("обычная озвучка");
+  }
+
+  private async scheduleRetry<T>(
+    fn: () => Promise<T>,
+    delayMs: number,
+    signal: AbortSignal,
+  ): Promise<T> {
+    await createAbortableDelay(delayMs, signal, {
+      onScheduled: (timeoutId) => {
+        this.videoHandler.autoRetry = timeoutId;
+      },
+    });
+    return await fn();
+  }
+
+  private getRetryDelayMs(
+    retryAttempt: number,
+    remainingTimeSeconds: number | null = 0,
+    status?: unknown,
+  ): number {
+    return this.pollState.nextDelayMs({
+      retryAttempt,
+      remainingTimeSeconds,
+      status,
+    });
+  }
+
+  /**
+   * Безкоштовний пайплайн перекладу та озвучування (Web Speech API Chrome <-> Edge + безкоштовний MT/STT + lip-sync + multi-voice).
+   * Використовується для української мови ('uk') та всіх інших мов, або як миттєвий безкоштовний fallback без облікових записів.
+   */
+  private async tryFreeWebSpeechPipeline(
+    videoData: VideoData,
+    requestLang: RequestLang,
+    safeResponseLang: ResponseLang,
+    useLivelyVoice: boolean,
+    signal: AbortSignal,
+  ): Promise<
+    (TranslatedVideoTranslationResponse & { usedLivelyVoice: boolean }) | null
+  > {
+    throwIfAborted(signal);
+    const resolvedSubs = await resolveFreeTranslatedSubtitlesForVideo(
+      this.videoHandler,
+      requestLang,
+      safeResponseLang,
+    );
+    throwIfAborted(signal);
+
+    if (
+      (!resolvedSubs || resolvedSubs.subtitles.length === 0) &&
+      !BrowserLiveSttRecognizer.isSupported()
+    ) {
+      return null;
+    }
+
+    if (resolvedSubs && resolvedSubs.subtitles.length > 0) {
+      this.videoHandler.yandexSubtitles = resolvedSubs;
+    }
+
+    const freeUrl = buildFreeTtsUrl({
+      videoId: videoData.videoId,
+      requestLang,
+      responseLang: safeResponseLang,
+      useLivelyVoice,
+    });
+
+    const controller = getFreeLipSyncController(this.videoHandler);
+    const activated = await controller.activate(freeUrl, resolvedSubs);
+    if (!activated) {
+      return null;
+    }
+
+    this.etaCountdown.stop();
+    return {
+      translated: true,
+      url: freeUrl,
+      status: VideoTranslationStatus.FINISHED,
+      remainingTime: 0,
+      translationId: `free-${videoData.videoId}-${safeResponseLang}`,
+      usedLivelyVoice: useLivelyVoice,
+    };
   }
 
   async translateVideoImpl(
     videoData: VideoData,
     requestLang: RequestLang,
     responseLang: ResponseLang,
-    translationHelp: TranslationHelp[] | null = null,
+    translationHelp: VideoTranslationHelp[] | null = null,
     shouldSendFailedAudio = false,
-    signal = new AbortController().signal,
-  ): Promise<TranslatedVideoTranslationResponse | null> {
+    signal = NEVER_ABORTED_SIGNAL,
+    options: TranslateVideoImplOptions = {},
+  ): Promise<
+    (TranslatedVideoTranslationResponse & { usedLivelyVoice: boolean }) | null
+  > {
+    // Гарантуємо, що цільова мова ніколи не є російською ('ru')
+    const safeResponseLang = sanitizeTargetLang(responseLang, "uk");
+    const { disableLivelyVoice = false, retryAttempt = 0 } = options;
+    if (retryAttempt === 0) this.pollState.reset();
     clearTimeout(this.videoHandler.autoRetry);
-    this.downloading = false;
-    debug.log(
+    this.finishDownloadSuccess();
+
+    const useLivelyVoicePreferred =
+      !disableLivelyVoice &&
+      this.videoHandler.isLivelyVoiceAllowed(safeResponseLang) &&
+      this.videoHandler.data?.useLivelyVoice !== false;
+
+    logger.log(
+      `Translate video (requestLang: ${requestLang}, responseLang: ${safeResponseLang})`,
       videoData,
-      `Translate video (requestLang: ${requestLang}, responseLang: ${responseLang})`,
     );
+
+    // 1. Для української мови ('uk') та всіх мов поза базовим списком використовуємо безкоштовний WebSpeech/Edge/Chrome пайплайн одразу
+    const isDirectFreeTarget =
+      (videoData.duration ?? 0) > 14400 ||
+      (safeResponseLang !== ("en" as ResponseLang) &&
+        safeResponseLang !== ("kk" as ResponseLang));
+
+    if (isDirectFreeTarget) {
+      try {
+        const freeResult = await this.tryFreeWebSpeechPipeline(
+          videoData,
+          requestLang,
+          safeResponseLang,
+          useLivelyVoicePreferred,
+          signal,
+        );
+        if (freeResult) {
+          return freeResult;
+        }
+      } catch (freeErr) {
+        if (isAbortError(freeErr)) {
+          this.etaCountdown.stop();
+          return null;
+        }
+        debug.warn("[Translation] Direct free pipeline error:", freeErr);
+      }
+    }
+
+    let livelyDisabled = disableLivelyVoice;
+    let translationResponse: VideoTranslationResponse | undefined;
+
     try {
-      if (signal.aborted) {
-        throw new Error("AbortError");
+      throwIfAborted(signal);
+      await this.videoHandler.ensureProxySettingsResolved();
+      throwIfAborted(signal);
+
+      const livelyVoiceAllowed =
+        this.videoHandler.isLivelyVoiceAllowed(safeResponseLang);
+      const translationAttempt =
+        await this.requestTranslationWithLivelyFallback({
+          videoData,
+          requestLang,
+          responseLang: safeResponseLang,
+          translationHelp,
+          shouldSendFailedAudio,
+          livelyDisabled,
+          livelyVoiceAllowed,
+        });
+      livelyDisabled = translationAttempt.livelyDisabled;
+      const useLivelyVoice = translationAttempt.useLivelyVoice;
+      const res = translationAttempt.response;
+      translationResponse = res;
+
+      if (!res) {
+        throw new Error("Failed to get translation response");
       }
 
-      const useLivelyVoice =
-        this.videoHandler.isLivelyVoiceAllowed() &&
-        this.videoHandler.data?.useLivelyVoice;
-      const res = await this.videoHandler.votClient.translateVideo({
+      if (
+        isTranslationAuthError(res, {
+          hasAccountToken: hasAccountToken(this.videoHandler.data?.account),
+        })
+      ) {
+        // Замість вимоги платного чи авторизованого облікового запису перемикаємося на безкоштовний WebSpeech Chrome/Edge пайплайн
+        const freeFallback = await this.tryFreeWebSpeechPipeline(
+          videoData,
+          requestLang,
+          safeResponseLang,
+          useLivelyVoicePreferred,
+          signal,
+        );
+        if (freeFallback) {
+          return freeFallback;
+        }
+        throw mapVotClientErrorForUi(
+          res,
+          hasAccountToken(this.videoHandler.data?.account),
+        );
+      }
+
+      throwIfAborted(signal);
+
+      if (
+        res.translated &&
+        (res.status === VideoTranslationStatus.FINISHED ||
+          res.remainingTime < 1)
+      ) {
+        this.etaCountdown.stop();
+        return { ...res, usedLivelyVoice: useLivelyVoice };
+      }
+
+      // Якщо сервер просить зачекати або завантажити аудіо, перевіряємо чи доступний миттєвий безкоштовний переклад через субтитри + WebSpeech
+      const instantFree = await this.tryFreeWebSpeechPipeline(
         videoData,
         requestLang,
-        responseLang,
-        translationHelp,
-        extraOpts: {
-          useLivelyVoice,
-          videoTitle: this.videoHandler.videoData?.title,
-        },
-        shouldSendFailedAudio,
-      });
-      debug.log("Translate video result", res);
-      if (signal.aborted) {
-        throw new Error("AbortError");
-      }
-
-      if (res.translated && res.remainingTime < 1) {
-        debug.log("Video translation finished with this data: ", res);
-        return res;
-      }
-
-      const message =
-        res.message ?? localizationProvider.get("translationTakeFewMinutes");
-      await this.videoHandler.updateTranslationErrorMsg(
-        res.remainingTime > 0 ? secsToStrTime(res.remainingTime) : message,
+        safeResponseLang,
+        useLivelyVoicePreferred,
+        signal,
       );
+      if (instantFree) {
+        return instantFree;
+      }
+
+      const message = res.message ?? t("translationTakeFewMinutes");
+      if (res.remainingTime > 0) {
+        options.onTranslationWaiting?.();
+        await this.etaCountdown.sync(res.remainingTime, signal, {
+          countLongWaitOnFirstRender: true,
+        });
+      } else {
+        this.etaCountdown.stop();
+        await this.videoHandler.updateTranslationErrorMsg(message, signal);
+      }
 
       if (
         res.status === VideoTranslationStatus.AUDIO_REQUESTED &&
         this.videoHandler.isYouTubeHosts()
       ) {
-        debug.log("Start audio download");
+        this.videoHandler.hadAsyncWait = true;
         this.downloading = true;
-        await this.audioDownloader.runAudioDownload(
+        const { signal: audioSignal, runId } = this.startAudioRun(
+          signal,
+          res.translationId,
+          videoData.videoId,
+        );
+
+        const audioProducer = this.audioDownloader.runAudioDownload(
           videoData.videoId,
           res.translationId,
-          signal,
+          audioSignal,
+          requestLang,
         );
-
-        debug.log("waiting downloading finish");
-        // 15000 is fetch timeout, so there's no point in waiting longer
-        await waitForCondition(
-          () => !this.downloading || signal.aborted,
-          15000,
-        );
-        if (signal.aborted) {
-          debug.log("aborted after audio downloader vtrans");
-          throw new Error("AbortError");
+        try {
+          await Promise.all([
+            this.waitForAudioDownloadCompletion(audioSignal, STREAM_TIMEOUT_MS),
+            audioProducer,
+          ]);
+        } finally {
+          if (runId === this.audioRunSeq) {
+            this.downloading = false;
+          }
+          void audioProducer.then(
+            () => this.finishAudioRun(runId),
+            () => this.finishAudioRun(runId),
+          );
         }
 
-        // for get instant result on download end
         return await this.translateVideoImpl(
+          videoData,
+          requestLang,
+          safeResponseLang,
+          translationHelp,
+          true,
+          signal,
+          {
+            disableLivelyVoice: livelyDisabled,
+            retryAttempt,
+            onTranslationWaiting: options.onTranslationWaiting,
+          },
+        );
+      }
+    } catch (err) {
+      if (isAbortError(err)) {
+        this.etaCountdown.stop();
+        return null;
+      }
+
+      // Будь-яка помилка зовнішнього сервера автоматично перехоплюється безкоштовним WebSpeech (Chrome <-> Edge) пайплайном
+      try {
+        const fallbackFree = await this.tryFreeWebSpeechPipeline(
+          videoData,
+          requestLang,
+          safeResponseLang,
+          useLivelyVoicePreferred,
+          signal,
+        );
+        if (fallbackFree) {
+          return fallbackFree;
+        }
+      } catch {
+        // ignore fallback error and report below
+      }
+
+      this.etaCountdown.stop();
+      const uiError = mapVotClientErrorForUi(
+        err,
+        hasAccountToken(this.videoHandler.data?.account),
+      );
+      logger.error("[Translation] translation failed", {
+        videoId: videoData.videoId,
+        retryAttempt,
+        error: err,
+        mappedError: uiError,
+      });
+
+      if (
+        !isTranslationAuthError(err, {
+          hasAccountToken: hasAccountToken(this.videoHandler.data?.account),
+        })
+      ) {
+        captureException(err, {
+          source: "translation",
+          operation: "translateVideo",
+          dedupeKey: videoData.videoId,
+          tags: getTranslationTags(this.videoHandler, {
+            from: requestLang,
+            to: safeResponseLang,
+          }),
+        });
+      }
+
+      await this.videoHandler.updateTranslationErrorMsg(
+        getTranslationServerErrorMessage(uiError) ?? uiError,
+        signal,
+      );
+
+      this.videoHandler.hadAsyncWait = notifyTranslationFailureIfNeeded({
+        aborted: Boolean(
+          this.videoHandler.actionsAbortController?.signal?.aborted,
+        ),
+        translateApiErrorsEnabled: Boolean(
+          this.videoHandler.data?.translateAPIErrors,
+        ),
+        hadAsyncWait: this.videoHandler.hadAsyncWait,
+        videoId: videoData.videoId,
+        error: err,
+        notify: (params) =>
+          this.videoHandler.notifier.translationFailed(params),
+      });
+      return null;
+    }
+
+    this.videoHandler.hadAsyncWait = true;
+
+    const retryDelayMs = this.getRetryDelayMs(
+      retryAttempt,
+      translationResponse?.remainingTime ?? null,
+      translationResponse?.status,
+    );
+
+    return this.scheduleRetry(
+      () =>
+        this.translateVideoImpl(
+          videoData,
+          requestLang,
+          safeResponseLang,
+          translationHelp,
+          shouldSendFailedAudio,
+          signal,
+          {
+            disableLivelyVoice: livelyDisabled,
+            retryAttempt: retryAttempt + 1,
+            onTranslationWaiting: options.onTranslationWaiting,
+          },
+        ),
+      retryDelayMs,
+      signal,
+    );
+  }
+
+  stopTranslationEtaCountdown(): void {
+    this.etaCountdown.stop();
+  }
+
+  private async requestTranslationWithLivelyFallback({
+    videoData,
+    requestLang,
+    responseLang,
+    translationHelp,
+    shouldSendFailedAudio,
+    livelyDisabled,
+    livelyVoiceAllowed,
+  }: {
+    videoData: VideoData;
+    requestLang: RequestLang;
+    responseLang: ResponseLang;
+    translationHelp: VideoTranslationHelp[] | null;
+    shouldSendFailedAudio: boolean;
+    livelyDisabled: boolean;
+    livelyVoiceAllowed: boolean;
+  }): Promise<{
+    response?: VideoTranslationResponse;
+    useLivelyVoice: boolean;
+    livelyDisabled: boolean;
+  }> {
+    let useLivelyVoice =
+      !livelyDisabled &&
+      livelyVoiceAllowed &&
+      this.videoHandler.data?.useLivelyVoice !== false;
+
+    while (true) {
+      try {
+        const response = await this.videoHandler.votClient.translateVideo({
           videoData,
           requestLang,
           responseLang,
           translationHelp,
-          true,
-          signal,
-        );
-      }
-    } catch (err) {
-      if ((err as Error).message === "AbortError") {
-        debug.log("aborted video translation");
-        return null;
+          extraOpts: {
+            useLivelyVoice,
+            videoTitle: this.videoHandler.videoData?.title,
+          },
+          shouldSendFailedAudio,
+        });
+
+        if (
+          !useLivelyVoice ||
+          response.translated ||
+          !this.isLivelyVoiceUnavailableError(response)
+        ) {
+          return { response, useLivelyVoice, livelyDisabled };
+        }
+      } catch (err) {
+        if (!useLivelyVoice || !this.isLivelyVoiceUnavailableError(err)) {
+          throw err;
+        }
       }
 
-      await this.videoHandler.updateTranslationErrorMsg(
-        (err as any).data?.message ?? err,
-      );
-      console.error("[VOT]", err);
-      const cacheKey = `${videoData.videoId}_${requestLang}_${responseLang}_${this.videoHandler.data?.useLivelyVoice}`;
-      this.videoHandler.cacheManager.setTranslation(cacheKey, {
-        error: err as VOTJSError,
-      });
-      return null;
+      livelyDisabled = true;
+      useLivelyVoice = false;
     }
-    return new Promise((resolve) => {
-      this.videoHandler.autoRetry = setTimeout(async () => {
-        resolve(
-          await this.translateVideoImpl(
-            videoData,
-            requestLang,
-            responseLang,
-            translationHelp,
-            true,
-            signal,
-          ),
-        );
-      }, 20000);
+  }
+
+  private waitForAudioDownloadCompletion(
+    signal: AbortSignal,
+    timeoutMs: number,
+  ): Promise<void> {
+    if (!this.downloading) {
+      return Promise.resolve();
+    }
+
+    const { promise, settle } = createAbortableWaiter(signal, timeoutMs);
+    this.downloadSettlers.add(settle);
+    return promise.finally(() => {
+      this.downloadSettlers.delete(settle);
     });
   }
 
-  async translateStreamImpl(
-    videoData: VideoData,
-    requestLang: RequestLang,
-    responseLang: ResponseLang,
-    signal = new AbortController().signal,
-  ): Promise<TranslatedStreamTranslationResponse | null> {
-    clearTimeout(this.videoHandler.autoRetry);
-    debug.log(
-      videoData,
-      `Translate stream (requestLang: ${requestLang}, responseLang: ${responseLang})`,
-    );
-    try {
-      if (signal.aborted) {
-        throw new Error("AbortError");
-      }
+  private settleDownloadWaiters(error?: Error) {
+    if (!this.downloadSettlers.size) {
+      return;
+    }
 
-      const res = await this.videoHandler.votClient.translateStream({
-        videoData,
-        requestLang,
-        responseLang,
-      });
-
-      if (signal.aborted) {
-        throw new Error("AbortError");
+    const settlers = Array.from(this.downloadSettlers);
+    this.downloadSettlers.clear();
+    for (const settle of settlers) {
+      if (error) {
+        settle.reject(error);
+      } else {
+        settle.resolve();
       }
-
-      debug.log("Translate stream result", res);
-      if (!res.translated && res.interval === 10) {
-        await this.videoHandler.updateTranslationErrorMsg(
-          localizationProvider.get("translationTakeFewMinutes"),
-        );
-        return new Promise((resolve) => {
-          this.videoHandler.autoRetry = setTimeout(async () => {
-            resolve(
-              await this.translateStreamImpl(
-                videoData,
-                requestLang,
-                responseLang,
-                signal,
-              ),
-            );
-          }, res.interval * 1000);
-        });
-      }
-      if (this.isWaitingStreamRes(res)) {
-        debug.log(`Stream translation aborted! Message: ${res.message}`);
-        throw new VOTLocalizedError("streamNoConnectionToServer");
-      }
-
-      if (!res.result) {
-        debug.log("Failed to find translation result! Data:", res);
-        throw new VOTLocalizedError("audioNotReceived");
-      }
-
-      debug.log("Stream translated successfully. Running...", res);
-      this.videoHandler.streamPing = setInterval(async () => {
-        debug.log("Ping stream translation", res.pingId);
-        this.videoHandler.votClient.pingStream({
-          pingId: res.pingId,
-        });
-      }, res.interval * 1000);
-      return res;
-    } catch (err) {
-      if ((err as Error).message === "AbortError") {
-        debug.log("aborted stream translation");
-        return null;
-      }
-
-      console.error("[VOT] Failed to translate stream", err);
-      await this.videoHandler.updateTranslationErrorMsg(
-        (err as any).data?.message ?? err,
-      );
-      return null;
     }
   }
 }

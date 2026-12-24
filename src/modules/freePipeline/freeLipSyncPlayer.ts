@@ -1,0 +1,722 @@
+import type { SubtitleLine } from "../../types/subtitles";
+import type { ProcessedSubtitles } from "../../types/subtitles";
+import type { VideoHandler } from "../../VideoHandler";
+import {
+  getSegmentedTranslatorForSubtitles,
+  resolveFreeTranslatedSubtitlesForVideo,
+  type SegmentedSubtitleTranslator,
+} from "./freeStt";
+import {
+  type ActivePlaybackHandle,
+  hasNativeWebSpeechVoiceForLang,
+  type LipSyncSettingsConfig,
+  normalizeLipSyncSettings,
+  prefetchCueAudio,
+  speakCueWithBidirectionalFallback,
+  synthesizeCueAudioWithBidirectionalFallback,
+  unlockFreeTtsAudioContext,
+} from "./freeTts";
+import {
+  formatSpeakerDescriptor,
+  parseSpeakerDescriptor,
+  type SpeakerGender,
+  type VoiceEngine,
+} from "./voices";
+import { sanitizeTargetLang } from "#utils/localization.ts";
+import logger from "#utils/logger.ts";
+
+export const FREE_TTS_URL_PREFIX = "vot-free://";
+
+export function isFreeTtsUrl(url: unknown): url is string {
+  return typeof url === "string" && url.startsWith(FREE_TTS_URL_PREFIX);
+}
+
+export function buildFreeTtsUrl(options: {
+  videoId: string;
+  requestLang: string;
+  responseLang: string;
+  useLivelyVoice: boolean;
+}): string {
+  const safeTarget = sanitizeTargetLang(options.responseLang, "uk");
+  const mode = options.useLivelyVoice ? "live" : "standard";
+  return `${FREE_TTS_URL_PREFIX}${encodeURIComponent(options.videoId)}/${encodeURIComponent(options.requestLang || "auto")}/${encodeURIComponent(safeTarget)}/${mode}`;
+}
+
+export function parseFreeTtsUrl(url: string): {
+  videoId: string;
+  requestLang: string;
+  responseLang: string;
+  useLivelyVoice: boolean;
+} | null {
+  if (!isFreeTtsUrl(url)) return null;
+  const raw = url.slice(FREE_TTS_URL_PREFIX.length);
+  const [videoId = "", requestLang = "auto", responseLang = "uk", mode = "live"] =
+    raw.split("/").map((part) => decodeURIComponent(part));
+  return {
+    videoId,
+    requestLang,
+    responseLang: sanitizeTargetLang(responseLang, "uk"),
+    useLivelyVoice: mode === "live",
+  };
+}
+
+class VideoAcousticGenderDetector {
+  private analyser: AnalyserNode | null = null;
+  private sourceNode: MediaStreamAudioSourceNode | null = null;
+  private timeDomainBuf: Float32Array | null = null;
+  private sampleRate = 48000;
+  private readonly malePitchClusters: number[] = [];
+  private readonly femalePitchClusters: number[] = [];
+
+  attach(video: HTMLVideoElement, ctx: AudioContext | null): void {
+    this.detach();
+    if (!video || !ctx || ctx.state === "closed") return;
+    try {
+      const capVideo = video as HTMLVideoElement & {
+        captureStream?: () => MediaStream;
+        mozCaptureStream?: () => MediaStream;
+      };
+      const stream =
+        capVideo.captureStream?.() ?? capVideo.mozCaptureStream?.();
+      if (!stream || stream.getAudioTracks().length === 0) return;
+
+      this.sampleRate = ctx.sampleRate || 48000;
+      this.sourceNode = ctx.createMediaStreamSource(stream);
+      this.analyser = ctx.createAnalyser();
+      this.analyser.fftSize = 2048;
+      this.timeDomainBuf = new Float32Array(this.analyser.fftSize);
+      this.sourceNode.connect(this.analyser);
+    } catch {
+      this.detach();
+    }
+  }
+
+  detach(): void {
+    try {
+      this.sourceNode?.disconnect();
+      this.analyser?.disconnect();
+    } catch {
+      // ignore
+    }
+    this.sourceNode = null;
+    this.analyser = null;
+    this.timeDomainBuf = null;
+  }
+
+  detectCurrentVoiceDescriptor(fallbackSpeakerId?: string): string | null {
+    if (!this.analyser || !this.timeDomainBuf) return null;
+    try {
+      this.analyser.getFloatTimeDomainData(this.timeDomainBuf);
+      const buf = this.timeDomainBuf;
+      let rms = 0;
+      for (let i = 0; i < buf.length; i++) {
+        rms += buf[i] * buf[i];
+      }
+      rms = Math.sqrt(rms / buf.length);
+      if (rms < 0.015) return null;
+
+      const minLag = Math.max(8, Math.floor(this.sampleRate / 290));
+      const maxLag = Math.min(
+        buf.length >> 1,
+        Math.ceil(this.sampleRate / 82),
+      );
+
+      let bestLag = -1;
+      let bestCorr = 0;
+      const windowLen = buf.length >> 1;
+
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        let sum = 0;
+        let normA = 0;
+        let normB = 0;
+        for (let i = 0; i < windowLen; i += 2) {
+          const a = buf[i];
+          const b = buf[i + lag];
+          sum += a * b;
+          normA += a * a;
+          normB += b * b;
+        }
+        const denom = Math.sqrt(normA * normB);
+        const corr = denom > 1e-6 ? sum / denom : 0;
+        if (corr > bestCorr) {
+          bestCorr = corr;
+          bestLag = lag;
+        }
+      }
+
+      if (bestLag <= 0 || bestCorr < 0.55) return null;
+      const f0 = this.sampleRate / bestLag;
+      if (f0 < 82 || f0 > 290) return null;
+
+      const detectedGender: SpeakerGender = f0 < 162 ? "male" : "female";
+      const clusters =
+        detectedGender === "female"
+          ? this.femalePitchClusters
+          : this.malePitchClusters;
+      const thresholdHz = detectedGender === "female" ? 22 : 18;
+
+      let genderIdx = clusters.findIndex((c) => Math.abs(c - f0) <= thresholdHz);
+      if (genderIdx === -1) {
+        if (clusters.length < 4) {
+          clusters.push(f0);
+          genderIdx = clusters.length - 1;
+        } else {
+          let bestDist = Infinity;
+          genderIdx = 0;
+          for (let i = 0; i < clusters.length; i++) {
+            const d = Math.abs(clusters[i] - f0);
+            if (d < bestDist) {
+              bestDist = d;
+              genderIdx = i;
+            }
+          }
+        }
+      } else {
+        clusters[genderIdx] = clusters[genderIdx] * 0.8 + f0 * 0.2;
+      }
+
+      const parsedFallback = parseSpeakerDescriptor(fallbackSpeakerId);
+      return formatSpeakerDescriptor(
+        detectedGender,
+        genderIdx,
+        parsedFallback.globalId,
+      );
+    } catch {
+      return null;
+    }
+  }
+}
+
+export class FreeLipSyncController {
+  private readonly videoHandler: VideoHandler;
+  private readonly acousticDetector = new VideoAcousticGenderDetector();
+  private segmentedTranslator: SegmentedSubtitleTranslator | null = null;
+  private cues: SubtitleLine[] = [];
+  private targetLang = "uk";
+  private sourceLang = "auto";
+  private preferEngine: VoiceEngine = "edge";
+  private activeUrl = "";
+  private activeCueIndex = -1;
+  private cueAbortController: AbortController | null = null;
+  private speakingNow = false;
+  private cueBusy = false;
+  private cueBusySinceMs = 0;
+  private storedVolume = 1.0;
+  private needsNetworkPreload = false;
+  private userPlaybackRate = 1.0;
+  private appliedLipSyncVideoRate = 1.0;
+  private isInternalRateChange = false;
+  private readonly activePlaybackRef: { current: ActivePlaybackHandle | null } =
+    {
+      current: null,
+    };
+  private boundVideo: HTMLVideoElement | null = null;
+
+  private readonly onVideoTimeUpdate = () => {
+    this.syncToVideoTime("timeupdate");
+  };
+
+  private readonly onVideoPlay = () => {
+    this.syncToVideoTime("playing");
+  };
+
+  private readonly onVideoPause = () => {
+    this.cancelCurrentUtterance();
+  };
+
+  private readonly onVideoSeeked = () => {
+    this.cancelCurrentUtterance();
+    this.activeCueIndex = -1;
+    const currentMs = (this.videoHandler.video?.currentTime || 0) * 1000;
+    if (this.segmentedTranslator) {
+      void this.segmentedTranslator
+        .ensureTranslatedAtTimeMs(currentMs)
+        .then(() => {
+          if (this.activeUrl && this.boundVideo && !this.boundVideo.paused) {
+            this.syncToVideoTime("seeked");
+          }
+        });
+      return;
+    }
+    this.syncToVideoTime("seeked");
+  };
+
+  private readonly onVideoRateChange = () => {
+    const video = this.videoHandler.video;
+    if (!video) return;
+    if (
+      this.isInternalRateChange ||
+      Math.abs(video.playbackRate - this.appliedLipSyncVideoRate) < 0.015
+    ) {
+      return;
+    }
+    this.userPlaybackRate = video.playbackRate > 0 ? video.playbackRate : 1.0;
+    this.appliedLipSyncVideoRate = this.userPlaybackRate;
+  };
+
+  constructor(videoHandler: VideoHandler) {
+    this.videoHandler = videoHandler;
+  }
+
+  get isActive(): boolean {
+    return Boolean(this.activeUrl);
+  }
+
+  get isSpeakingCue(): boolean {
+    return this.speakingNow;
+  }
+
+  get src(): string {
+    return this.activeUrl;
+  }
+
+  get volume(): number {
+    return this.storedVolume;
+  }
+
+  set volume(val: number) {
+    this.storedVolume = Math.min(9, Math.max(0, Number.isFinite(val) ? val : 1));
+    if (this.activePlaybackRef.current) {
+      this.activePlaybackRef.current.setVolume(this.storedVolume);
+    }
+  }
+
+  private getLipSyncSettings(): LipSyncSettingsConfig {
+    const data = this.videoHandler.data as
+      | Partial<LipSyncSettingsConfig>
+      | undefined;
+    return normalizeLipSyncSettings(data);
+  }
+
+  private applyInternalVideoPlaybackRate(rate: number): void {
+    const video = this.videoHandler.video;
+    if (!video) return;
+    const clamped = Math.min(4.0, Math.max(0.25, Number(rate.toFixed(3))));
+    if (Math.abs(video.playbackRate - clamped) < 0.01) return;
+    this.isInternalRateChange = true;
+    this.appliedLipSyncVideoRate = clamped;
+    try {
+      video.playbackRate = clamped;
+    } catch {
+      // ignore
+    } finally {
+      setTimeout(() => {
+        this.isInternalRateChange = false;
+      }, 60);
+    }
+  }
+
+  private restoreUserVideoPlaybackRate(): void {
+    if (this.userPlaybackRate > 0) {
+      this.applyInternalVideoPlaybackRate(this.userPlaybackRate);
+    }
+  }
+
+  private attachVideoListeners(video: HTMLVideoElement): void {
+    this.detachVideoListeners();
+    this.boundVideo = video;
+    this.userPlaybackRate = video.playbackRate > 0 ? video.playbackRate : 1.0;
+    this.appliedLipSyncVideoRate = this.userPlaybackRate;
+    this.acousticDetector.attach(video, this.videoHandler.getAudioContext());
+    video.addEventListener("timeupdate", this.onVideoTimeUpdate);
+    video.addEventListener("playing", this.onVideoPlay);
+    video.addEventListener("play", this.onVideoPlay);
+    video.addEventListener("pause", this.onVideoPause);
+    video.addEventListener("waiting", this.onVideoPause);
+    video.addEventListener("ended", this.onVideoPause);
+    video.addEventListener("seeked", this.onVideoSeeked);
+    video.addEventListener("ratechange", this.onVideoRateChange);
+  }
+
+  private detachVideoListeners(): void {
+    if (!this.boundVideo) return;
+    this.acousticDetector.detach();
+    this.restoreUserVideoPlaybackRate();
+    this.boundVideo.removeEventListener("timeupdate", this.onVideoTimeUpdate);
+    this.boundVideo.removeEventListener("playing", this.onVideoPlay);
+    this.boundVideo.removeEventListener("play", this.onVideoPlay);
+    this.boundVideo.removeEventListener("pause", this.onVideoPause);
+    this.boundVideo.removeEventListener("waiting", this.onVideoPause);
+    this.boundVideo.removeEventListener("ended", this.onVideoPause);
+    this.boundVideo.removeEventListener("seeked", this.onVideoSeeked);
+    this.boundVideo.removeEventListener("ratechange", this.onVideoRateChange);
+    this.boundVideo = null;
+  }
+
+  private cancelCurrentUtterance(): void {
+    this.cueAbortController?.abort();
+    this.cueAbortController = null;
+    this.speakingNow = false;
+    this.cueBusy = false;
+    this.cueBusySinceMs = 0;
+    this.restoreUserVideoPlaybackRate();
+    if (this.activePlaybackRef.current) {
+      try {
+        this.activePlaybackRef.current.stop();
+      } catch {
+        // ignore
+      }
+      this.activePlaybackRef.current = null;
+    }
+    if (typeof globalThis.speechSynthesis !== "undefined") {
+      try {
+        globalThis.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  private preloadAroundIndex(startIdx: number): void {
+    if (!this.needsNetworkPreload || this.cues.length === 0) return;
+    const base = Math.max(0, startIdx);
+    for (let i = base; i < Math.min(this.cues.length, base + 6); i++) {
+      if (
+        this.segmentedTranslator &&
+        !this.segmentedTranslator.isCueTranslated(i)
+      ) {
+        continue;
+      }
+      const c = this.cues[i];
+      prefetchCueAudio(
+        c.text,
+        this.targetLang,
+        c.speakerId || "male:0:0",
+        this.preferEngine,
+      );
+    }
+  }
+
+  async activate(
+    freeUrl: string,
+    preloadedSubtitles?: ProcessedSubtitles | null,
+  ): Promise<boolean> {
+    const parsed = parseFreeTtsUrl(freeUrl);
+    if (!parsed) {
+      return false;
+    }
+
+    unlockFreeTtsAudioContext(this.videoHandler.getAudioContext());
+    this.stop();
+    this.activeUrl = freeUrl;
+    this.sourceLang = parsed.requestLang;
+    this.targetLang = parsed.responseLang;
+    this.preferEngine = parsed.useLivelyVoice ? "edge" : "chrome";
+
+    const resolvedSubs =
+      preloadedSubtitles ??
+      (await resolveFreeTranslatedSubtitlesForVideo(
+        this.videoHandler,
+        this.sourceLang,
+        this.targetLang,
+      ));
+
+    if (!resolvedSubs || resolvedSubs.subtitles.length === 0) {
+      logger.warn("[FreeLipSyncController] No subtitles found for free TTS");
+      this.activeUrl = "";
+      return false;
+    }
+
+    this.cues = resolvedSubs.subtitles;
+    this.segmentedTranslator = getSegmentedTranslatorForSubtitles(resolvedSubs);
+    this.videoHandler.yandexSubtitles = resolvedSubs;
+    this.needsNetworkPreload = !(await hasNativeWebSpeechVoiceForLang(
+      this.targetLang,
+    ));
+
+    if (this.needsNetworkPreload) {
+      const currentMs = (this.videoHandler.video?.currentTime || 0) * 1000;
+      const firstUpcoming = Math.max(
+        0,
+        this.cues.findIndex((c) => c.startMs + c.durationMs >= currentMs),
+      );
+      this.preloadAroundIndex(firstUpcoming);
+      const firstCue = this.cues[firstUpcoming];
+      if (firstCue) {
+        await Promise.race([
+          synthesizeCueAudioWithBidirectionalFallback(
+            firstCue.text,
+            this.targetLang,
+            firstCue.speakerId || "male:0:0",
+            this.preferEngine,
+            1.0,
+          ),
+          new Promise((r) => setTimeout(r, 900)),
+        ]);
+      }
+    }
+
+    this.attachVideoListeners(this.videoHandler.video);
+    if (!this.videoHandler.video.paused && !this.videoHandler.video.ended) {
+      this.syncToVideoTime("playing");
+    }
+
+    return true;
+  }
+
+  private findCueIndexAtMs(timeMs: number, leadInAllowanceMs = 80): number {
+    let low = 0;
+    let high = this.cues.length - 1;
+    while (low <= high) {
+      const mid = (low + high) >>> 1;
+      const cue = this.cues[mid];
+      const cueStart = cue.startMs;
+      const cueEnd = cue.startMs + cue.durationMs;
+      if (timeMs < cueStart - leadInAllowanceMs) {
+        high = mid - 1;
+      } else if (timeMs > cueEnd) {
+        low = mid + 1;
+      } else {
+        return mid;
+      }
+    }
+    return -1;
+  }
+
+  syncToVideoTime(
+    mode:
+      | "play"
+      | "playing"
+      | "pause"
+      | "waiting"
+      | "ended"
+      | "seeked"
+      | "ratechange"
+      | "timeupdate" = "timeupdate",
+  ): void {
+    const video = this.videoHandler.video;
+    if (!video || !this.activeUrl) return;
+
+    if (
+      mode === "pause" ||
+      mode === "waiting" ||
+      mode === "ended" ||
+      video.paused ||
+      video.ended
+    ) {
+      this.cancelCurrentUtterance();
+      return;
+    }
+
+    if (this.cues.length === 0) return;
+
+    const lipSyncSettings = this.getLipSyncSettings();
+    const earlyLeadInAllowanceMs =
+      lipSyncSettings.ttsLipSyncTolerance < 0
+        ? Math.min(600, Math.abs(lipSyncSettings.ttsLipSyncTolerance) * 10)
+        : 80;
+
+    const currentMs = video.currentTime * 1000;
+    if (this.segmentedTranslator) {
+      const segMins = (
+        this.videoHandler.data as
+          | { translationSegmentMinutes?: number }
+          | undefined
+      )?.translationSegmentMinutes;
+      this.segmentedTranslator.setSegmentDurationMinutes(segMins);
+      void this.segmentedTranslator.ensureTranslatedAtTimeMs(currentMs);
+    }
+
+    let cueIndex = this.findCueIndexAtMs(currentMs, earlyLeadInAllowanceMs);
+
+    if (
+      !this.cueBusy &&
+      this.activeCueIndex >= 0 &&
+      this.activeCueIndex + 1 < this.cues.length
+    ) {
+      const nextSequential = this.cues[this.activeCueIndex + 1];
+      const tailWindowMs =
+        lipSyncSettings.ttsLipSyncTolerance > 0
+          ? 1000 + lipSyncSettings.ttsLipSyncTolerance * 18
+          : 1200;
+      if (
+        currentMs >= nextSequential.startMs - earlyLeadInAllowanceMs &&
+        currentMs <=
+          nextSequential.startMs + nextSequential.durationMs + tailWindowMs
+      ) {
+        cueIndex = this.activeCueIndex + 1;
+      }
+    }
+
+    if (cueIndex === -1) {
+      return;
+    }
+
+    if (cueIndex === this.activeCueIndex && this.cueBusy) {
+      return;
+    }
+
+    if (mode === "timeupdate" && this.cueBusy) {
+      const busyElapsed = Date.now() - this.cueBusySinceMs;
+      if (this.speakingNow ? busyElapsed < 30000 : busyElapsed < 5000) {
+        this.preloadAroundIndex(cueIndex);
+        return;
+      }
+    }
+
+    if (
+      this.segmentedTranslator &&
+      !this.segmentedTranslator.isCueTranslated(cueIndex)
+    ) {
+      void this.segmentedTranslator
+        .ensureTranslatedAtTimeMs(currentMs)
+        .then(() => {
+          if (
+            this.activeUrl &&
+            this.boundVideo &&
+            !this.boundVideo.paused &&
+            !this.cueBusy
+          ) {
+            this.syncToVideoTime("timeupdate");
+          }
+        });
+      return;
+    }
+
+    const cue = this.cues[cueIndex];
+    const nextCue =
+      cueIndex + 1 < this.cues.length ? this.cues[cueIndex + 1] : undefined;
+    const slotEndMs = nextCue
+      ? Math.max(cue.startMs + cue.durationMs, nextCue.startMs)
+      : cue.startMs + Math.max(cue.durationMs, 2500);
+    const slotDurationMs = Math.max(500, slotEndMs - cue.startMs);
+    const elapsedInCueMs = Math.max(0, currentMs - cue.startMs);
+
+    if (
+      !lipSyncSettings.ttsAdaptiveSpeed &&
+      elapsedInCueMs > slotDurationMs * 0.92 &&
+      slotDurationMs > 900
+    ) {
+      return;
+    }
+
+    this.cancelCurrentUtterance();
+    this.activeCueIndex = cueIndex;
+    this.cueBusy = true;
+    this.cueBusySinceMs = Date.now();
+    this.preloadAroundIndex(cueIndex + 1);
+
+    const acousticDescriptor =
+      this.acousticDetector.detectCurrentVoiceDescriptor(cue.speakerId);
+    const resolvedSpeakerId =
+      acousticDescriptor || cue.speakerId || "male:0:0";
+    if (acousticDescriptor) {
+      cue.speakerId = acousticDescriptor;
+    }
+
+    const effectiveDurationMs = Math.max(
+      400,
+      slotEndMs - Math.max(cue.startMs, currentMs),
+    );
+    const abortController = new AbortController();
+    this.cueAbortController = abortController;
+
+    void speakCueWithBidirectionalFallback(
+      {
+        text: cue.text,
+        targetLang: this.targetLang,
+        speakerId: resolvedSpeakerId,
+        preferEngine: this.preferEngine,
+        durationMs: effectiveDurationMs,
+        videoPlaybackRate: this.userPlaybackRate,
+        volume: this.storedVolume,
+        lipSyncSettings,
+        audioContext: this.videoHandler.getAudioContext(),
+        signal: abortController.signal,
+        onStart: (timingInfo) => {
+          if (this.cueAbortController === abortController) {
+            this.speakingNow = true;
+            if (
+              lipSyncSettings.ttsSlowDownVideo &&
+              timingInfo.fallbackStage >= 2
+            ) {
+              this.applyInternalVideoPlaybackRate(
+                timingInfo.recommendedVideoRate,
+              );
+            } else {
+              this.restoreUserVideoPlaybackRate();
+            }
+          }
+        },
+        onEnd: () => {
+          if (this.cueAbortController === abortController) {
+            this.speakingNow = false;
+            this.cueBusy = false;
+            this.restoreUserVideoPlaybackRate();
+            if (this.activeUrl && this.boundVideo && !this.boundVideo.paused) {
+              this.syncToVideoTime("timeupdate");
+            }
+          }
+        },
+      },
+      this.activePlaybackRef,
+    ).then((ok) => {
+      if (!ok && this.cueAbortController === abortController) {
+        this.speakingNow = false;
+        this.cueBusy = false;
+        this.restoreUserVideoPlaybackRate();
+      }
+    });
+  }
+
+  async exportSynthesizedTrackBlob(
+    onProgress?: (progressPercent: number) => void,
+    signal?: AbortSignal,
+  ): Promise<Blob | null> {
+    if (this.cues.length === 0) return null;
+    const chunks: Uint8Array[] = [];
+    const total = this.cues.length;
+
+    for (let i = 0; i < total; i += 1) {
+      if (signal?.aborted) return null;
+      if (
+        this.segmentedTranslator &&
+        !this.segmentedTranslator.isCueTranslated(i)
+      ) {
+        await this.segmentedTranslator.translateRange(i, i + 120);
+      }
+      const cue = this.cues[i];
+      const synthesized = await synthesizeCueAudioWithBidirectionalFallback(
+        cue.text,
+        this.targetLang,
+        cue.speakerId || "male:0:0",
+        this.preferEngine,
+        1.0,
+        signal,
+      );
+      if (synthesized?.audioBytes) {
+        chunks.push(synthesized.audioBytes);
+      }
+      onProgress?.(Math.round(((i + 1) / total) * 100));
+    }
+
+    if (chunks.length === 0) return null;
+    return new Blob(chunks, { type: "audio/mpeg" });
+  }
+
+  stop(): void {
+    this.cancelCurrentUtterance();
+    this.segmentedTranslator?.stop();
+    this.segmentedTranslator = null;
+    this.detachVideoListeners();
+    this.activeUrl = "";
+    this.activeCueIndex = -1;
+    this.cues = [];
+  }
+}
+
+const controllerByVideoHandler = new WeakMap<
+  VideoHandler,
+  FreeLipSyncController
+>();
+
+export function getFreeLipSyncController(
+  videoHandler: VideoHandler,
+): FreeLipSyncController {
+  let ctrl = controllerByVideoHandler.get(videoHandler);
+  if (!ctrl) {
+    ctrl = new FreeLipSyncController(videoHandler);
+    controllerByVideoHandler.set(videoHandler, ctrl);
+  }
+  return ctrl;
+}

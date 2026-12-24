@@ -1,68 +1,77 @@
-import { convertSubs } from "@vot.js/shared/utils/subs";
-import type { VideoHandler } from "..";
 import {
-  actualCompatVersion,
-  maxAudioVolume,
-  repositoryUrl,
-} from "../config/config";
-import { localizationProvider } from "../localization/localizationProvider";
+  getFreeLipSyncController,
+  isFreeTtsUrl,
+} from "#modules/freePipeline/freeLipSyncPlayer.ts";
+import { matchesMedia } from "#utils/inputDevice.ts";
+import logger from "#utils/logger.ts";
+import { ACTUAL_COMPAT_VERSION, repositoryUrl } from "../config/config";
+import { t } from "../localization/localizationProvider";
+import { captureException } from "../modules/telemetry/client";
+import {
+  getAudioFailureTags,
+  getTranslationTags,
+} from "../modules/telemetry/context";
+import { serializeProcessedSubtitles } from "../subtitles/standards";
 import type { Status } from "../types/components/votButton";
 import type { StorageData } from "../types/storage";
-import type { UIManagerProps } from "../types/uiManager";
-import ui from "../ui";
+import type { OverlayMount, UIManagerProps } from "../types/uiManager";
+import type { VideoData } from "../types/videoHandler";
 import debug from "../utils/debug";
-import { GM_fetch, isSupportGMXhr } from "../utils/gm";
+import { downloadTranslation } from "../utils/download";
+import { GM_fetch } from "../utils/gm";
+import type { IntervalIdleChecker } from "../utils/intervalIdleChecker";
 import { votStorage } from "../utils/storage";
 import {
-  clamp,
   clearFileName,
+  clickDownloadAnchor,
+  type DownloadBlobOptions,
   downloadBlob,
-  downloadTranslation,
-  exitFullscreen,
-  openDownloadTranslation,
 } from "../utils/utils";
-import { VOTLocalizedError } from "../utils/VOTLocalizedError.js";
-import VOTButton from "./components/votButton";
-import { OverlayView } from "./views/overlay";
-import { SettingsView } from "./views/settings";
+import type { VideoHandler } from "../VideoHandler";
+import { safeSetPlayerVolume } from "../videoHandler/translationVolume";
+import { applyOverlayMountUpdate } from "./mount";
+import { OverlayController } from "./overlayController";
+import type { QuickAction } from "./quickAction";
+import { SettingsController } from "./settingsController";
+import {
+  createShadowMount,
+  destroyShadowMount,
+  reparentShadowMount,
+  type ShadowMount,
+} from "./shadowMount";
+import { handleTranslationButtonCommand } from "./translationCommands";
 
 export class UIManager {
-  root: HTMLElement;
-  portalContainer: HTMLElement;
-  tooltipLayoutRoot: HTMLElement | undefined;
+  mount: OverlayMount;
 
   private initialized = false;
-  private videoHandler?: VideoHandler;
+  private readonly videoHandler?: VideoHandler;
+  private readonly intervalIdleChecker: IntervalIdleChecker;
   data: Partial<StorageData>;
 
-  votGlobalPortal?: HTMLElement;
-  /**
-   * Contains all elements over video player e.g. button, menu and etc
-   */
-  votOverlayView?: OverlayView;
-  /**
-   * Dialog settings menu
-   */
-  votSettingsView?: SettingsView;
+  private globalPortalMount?: ShadowMount;
+  votOverlayView?: OverlayController;
+  votSettingsView?: SettingsController;
 
   constructor({
-    root,
-    portalContainer,
-    tooltipLayoutRoot,
+    mount,
     data = {},
     videoHandler,
+    intervalIdleChecker,
   }: UIManagerProps) {
-    this.root = root;
-    this.portalContainer = portalContainer;
-    this.tooltipLayoutRoot = tooltipLayoutRoot;
+    this.mount = mount;
     this.videoHandler = videoHandler;
     this.data = data;
+    this.intervalIdleChecker = intervalIdleChecker;
+  }
+
+  getSubtitlesMountContainer(): HTMLElement | ShadowRoot {
+    return this.votOverlayView?.root ?? this.mount.subtitlesMountContainer;
   }
 
   isInitialized(): this is {
-    votGlobalPortal: HTMLElement;
-    votOverlayView: OverlayView;
-    votSettingsView: SettingsView;
+    votOverlayView: OverlayController;
+    votSettingsView: SettingsController;
   } {
     return this.initialized;
   }
@@ -73,28 +82,90 @@ export class UIManager {
     }
 
     this.initialized = true;
+    try {
+      this.buildUI();
+    } catch (err) {
+      this.initialized = false;
+      this.releasePartialUI();
+      throw err;
+    }
 
-    this.votGlobalPortal = ui.createPortal();
-    document.documentElement.appendChild(this.votGlobalPortal);
+    return this;
+  }
 
-    this.votOverlayView = new OverlayView({
-      root: this.root,
-      portalContainer: this.portalContainer,
-      tooltipLayoutRoot: this.tooltipLayoutRoot,
-      globalPortal: this.votGlobalPortal,
+  private releasePartialUI() {
+    try {
+      this.votOverlayView?.release();
+    } catch {
+      /* ignore */
+    }
+    try {
+      this.votSettingsView?.release();
+    } catch {
+      /* ignore */
+    }
+    if (this.globalPortalMount) destroyShadowMount(this.globalPortalMount);
+    this.votOverlayView = undefined;
+    this.votSettingsView = undefined;
+    this.globalPortalMount = undefined;
+  }
+
+  private buildUI() {
+    const globalPortalMount = createShadowMount({
+      parent: this.getGlobalPortalHost(this.mount),
+      rootClasses: ["vot-portal"],
+    });
+    this.globalPortalMount = globalPortalMount;
+
+    this.votOverlayView = new OverlayController({
+      mount: this.mount,
       data: this.data,
       videoHandler: this.videoHandler,
+      intervalIdleChecker: this.intervalIdleChecker,
+      globalPortal: globalPortalMount.root,
     });
     this.votOverlayView.initUI();
 
-    this.votSettingsView = new SettingsView({
-      globalPortal: this.votGlobalPortal,
+    this.votSettingsView = new SettingsController({
+      globalPortal: globalPortalMount.root,
       data: this.data,
       videoHandler: this.videoHandler,
     });
     this.votSettingsView.initUI();
 
+    this.videoHandler?.subtitlesWidget?.updateMount({
+      container: this.getSubtitlesMountContainer(),
+    });
+
     return this;
+  }
+
+  updateMount(mount: OverlayMount) {
+    reparentShadowMount(
+      this.globalPortalMount,
+      this.getGlobalPortalHost(mount),
+    );
+
+    this.mount = applyOverlayMountUpdate(this.mount, mount, (nextMount) => {
+      this.votOverlayView?.updateMount(nextMount);
+    });
+
+    this.videoHandler?.subtitlesWidget?.updateMount({
+      container: this.getSubtitlesMountContainer(),
+    });
+
+    return this;
+  }
+
+  private getGlobalPortalHost(_mount: OverlayMount): HTMLElement | ShadowRoot {
+    const fullscreenInfo =
+      this.videoHandler?.fullscreenHelper?.getFullscreenInfo();
+
+    if (fullscreenInfo?.element && fullscreenInfo.belongsToCurrentVideo) {
+      return fullscreenInfo.shadowRoot ?? fullscreenInfo.element;
+    }
+
+    return document.documentElement;
   }
 
   initUIEvents() {
@@ -102,251 +173,329 @@ export class UIManager {
       throw new Error("[VOT] UIManager isn't initialized");
     }
 
-    // #region overlay view events
-    this.votOverlayView.initUIEvents();
-    this.votOverlayView
+    this.bindOverlayViewEvents();
+
+    this.votSettingsView.initUIEvents();
+    this.bindSettingsViewEvents();
+  }
+
+  async togglePictureInPicture() {
+    if (!this.videoHandler) {
+      return;
+    }
+
+    try {
+      const inPiP = document.pictureInPictureElement != null;
+      if (inPiP) {
+        await document.exitPictureInPicture();
+      } else {
+        await this.videoHandler.video.requestPictureInPicture();
+      }
+    } catch (err) {
+      logger.warn("Failed to toggle Picture-in-Picture", err);
+    }
+  }
+
+  async quickActionHandler(action: QuickAction) {
+    switch (action) {
+      case "subtitles":
+        await this.videoHandler?.toggleSubtitlesForCurrentLangPair();
+        break;
+      case "pip":
+        await this.togglePictureInPicture();
+        break;
+      case "autoPauseOnTranslate":
+        this.votSettingsView?.createAutoPauseOnTranslateHandler()(
+          !this.data.autoPauseOnTranslate,
+        );
+        break;
+      case "autoTranslate":
+        this.votSettingsView?.createAutoTranslateHandler()(
+          !this.data.autoTranslate,
+        );
+        break;
+    }
+  }
+
+  private bindOverlayViewEvents() {
+    const overlayView = this.votOverlayView;
+    if (!overlayView) {
+      return;
+    }
+
+    overlayView
       .addEventListener("click:translate", async () => {
         await this.handleTranslationBtnClick();
       })
-      .addEventListener("click:pip", async () => {
-        if (!this.videoHandler) {
-          return;
-        }
-
-        const isPiPActive =
-          this.videoHandler.video === document.pictureInPictureElement;
-        await (isPiPActive
-          ? document.exitPictureInPicture()
-          : this.videoHandler.video.requestPictureInPicture());
+      .addEventListener("click:quickAction", async (action) => {
+        await this.quickActionHandler(action);
       })
-      .addEventListener("click:settings", async () => {
-        this.videoHandler?.subtitlesWidget.releaseTooltip();
+      .addEventListener("click:settings", () => {
+        this.videoHandler?.subtitlesWidget?.releaseTooltip();
+        this.videoHandler?.overlayVisibility?.cancel();
+        this.videoHandler?.overlayVisibility?.show();
         this.votSettingsView.open();
-        await exitFullscreen();
       })
       .addEventListener("click:downloadTranslation", async () => {
-        if (
-          !this.votOverlayView.isInitialized() ||
-          !this.videoHandler?.downloadTranslationUrl ||
-          !this.videoHandler.videoData
-        ) {
-          return;
-        }
-
-        try {
-          if (!this.data.downloadWithName || !isSupportGMXhr) {
-            return openDownloadTranslation(
-              this.videoHandler.downloadTranslationUrl,
-            );
-          }
-
-          this.votOverlayView.downloadTranslationButton.progress = 0;
-          const res = await GM_fetch(this.videoHandler.downloadTranslationUrl, {
-            timeout: 0,
-          });
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-
-          const filename = clearFileName(
-            this.videoHandler.videoData.downloadTitle,
-          );
-          await downloadTranslation(res, filename, (progress) => {
-            this.votOverlayView.downloadTranslationButton!.progress = progress;
-          });
-        } catch (err) {
-          console.error("[VOT] Download translation failed:", err);
-          openDownloadTranslation(this.videoHandler.downloadTranslationUrl);
-        }
-
-        this.votOverlayView.downloadTranslationButton.progress = 0;
+        await this.handleDownloadTranslationClick();
       })
       .addEventListener("click:downloadSubtitles", async () => {
-        if (
-          !this.videoHandler ||
-          !this.videoHandler.yandexSubtitles ||
-          !this.videoHandler.videoData
-        ) {
-          return;
-        }
-
-        const subsFormat = this.data.subtitlesDownloadFormat ?? "json";
-        const subsContent = convertSubs(
-          this.videoHandler.yandexSubtitles,
-          subsFormat,
-        );
-        const blob = new Blob(
-          [
-            subsFormat === "json"
-              ? JSON.stringify(subsContent)
-              : (subsContent as string),
-          ],
-          {
-            type: "text/plain",
-          },
-        );
-        const filename = this.data.downloadWithName
-          ? clearFileName(this.videoHandler.videoData.downloadTitle)
-          : `subtitles_${this.videoHandler.videoData.videoId}`;
-        downloadBlob(blob, `${filename}.${subsFormat}`);
+        await this.handleDownloadSubtitlesClick();
       })
       .addEventListener("input:videoVolume", (volume) => {
         if (!this.videoHandler) {
           return;
         }
 
-        this.videoHandler.setVideoVolume(volume / 100);
+        if (volume === 0) {
+          this.videoHandler.setVideoMuted(true);
+        } else {
+          if (this.videoHandler.isMuted()) {
+            this.videoHandler.setVideoMuted(false);
+          }
+          const nextVolume01 = volume / 100;
+          this.videoHandler.setVideoVolume(nextVolume01);
+          this.videoHandler.applyManualVideoVolumeOverride(nextVolume01);
+        }
+
         if (!this.data.syncVolume) {
+          this.videoHandler.onVideoVolumeSliderSynced(volume);
           return;
         }
 
         this.videoHandler.syncVolumeWrapper("video", volume);
       })
-      .addEventListener("input:translationVolume", () => {
+      .addEventListener("input:translationVolume", (volume) => {
         if (!this.videoHandler) {
           return;
         }
 
-        const defaultVolume = this.data.defaultVolume ?? 100;
-        this.videoHandler.audioPlayer.player.volume = defaultVolume / 100;
+        const nextVolume = volume ?? this.data.defaultVolume ?? 100;
+        safeSetPlayerVolume(
+          this.videoHandler.audioPlayer.player,
+          nextVolume / 100,
+        );
+        getFreeLipSyncController(this.videoHandler).volume = nextVolume / 100;
         if (!this.data.syncVolume) {
+          this.videoHandler.onTranslationVolumeSliderSynced(nextVolume);
           return;
         }
-
-        this.videoHandler.syncVolumeWrapper("translation", defaultVolume);
-        if (
-          ["youtube", "googledrive"].includes(this.videoHandler.site.host) &&
-          this.videoHandler.site.additionalData !== "mobile"
-        ) {
-          this.videoHandler.setVideoVolume(
-            this.videoHandler.tempOriginalVolume / 100,
+        const syncResult = this.videoHandler.syncVolumeWrapper(
+          "translation",
+          nextVolume,
+        );
+        if (typeof syncResult?.nextVideo === "number") {
+          this.videoHandler.applyManualVideoVolumeOverride(
+            syncResult.nextVideo / 100,
           );
         }
       })
-      .addEventListener("select:subtitles", async (data) => {
-        await this.videoHandler?.changeSubtitlesLang(data);
-      });
-
-    // #endregion overlay view events
-    // #region settings view events
-    this.votSettingsView.initUIEvents();
-    this.votSettingsView
-      .addEventListener("update:account", async (account) => {
+      .addEventListener("select:fromLanguage", async () => {
         if (!this.videoHandler) {
           return;
         }
 
-        this.videoHandler.votClient.apiToken = account?.token;
+        await this.videoHandler.refreshAutoSubtitlesForCurrentLangPair();
+      })
+      .addEventListener("select:subtitles", (data) => {
+        if (!this.videoHandler) {
+          return;
+        }
+
+        this.runDetached(
+          this.videoHandler.changeSubtitlesLang(data),
+          "Failed to change subtitles language",
+        );
+      })
+      .addEventListener("select:voiceType", () => {
+        if (!this.videoHandler) {
+          return;
+        }
+
+        const wasActive = this.videoHandler.hasActiveSource();
+        this.runDetached(
+          (async () => {
+            await this.videoHandler?.stopTranslate();
+            if (wasActive) {
+              await this.handleTranslationBtnClick();
+            }
+          })(),
+          "Failed to restart translation after voice mode change",
+        );
+      });
+  }
+
+  private bindSettingsViewEvents() {
+    const settingsView = this.votSettingsView;
+    if (!settingsView) {
+      return;
+    }
+
+    settingsView
+      .addEventListener("update:account", (account) => {
+        if (!this.videoHandler) {
+          return;
+        }
+
+        if (this.videoHandler.data) {
+          this.videoHandler.data.account = account;
+        }
+        if (this.videoHandler.votClient) {
+          this.videoHandler.votClient.provider.apiToken = account?.token;
+        }
       })
       .addEventListener("change:autoTranslate", async (checked) => {
-        if (
-          checked &&
-          this.videoHandler &&
-          !this.videoHandler?.hasActiveSource()
-        ) {
+        const videoHandler = this.videoHandler;
+        if (checked && videoHandler && !videoHandler.hasActiveSource()) {
           await this.handleTranslationBtnClick();
         }
       })
-      .addEventListener("change:showVideoVolume", () => {
-        if (!this.votOverlayView.isInitialized()) {
+      .addEventListener("change:autoSubtitles", async (checked) => {
+        if (!checked || !this.videoHandler?.videoData?.videoId) {
           return;
         }
 
-        this.votOverlayView.videoVolumeSlider.container.hidden =
-          !this.data.showVideoSlider ||
-          this.votOverlayView.votButton.status !== "success";
+        await this.videoHandler.refreshAutoSubtitlesForCurrentLangPair();
       })
-      .addEventListener("change:audioBuster", async () => {
-        if (!this.votOverlayView.isInitialized()) {
+      .addEventListener("select:responseLanguageSubtitles", async () => {
+        if (
+          !this.videoHandler?.data.autoSubtitles ||
+          !this.videoHandler.videoData
+        ) {
           return;
         }
 
-        const currentVolume = this.votOverlayView.translationVolumeSlider.value;
-        this.votOverlayView.translationVolumeSlider.max = this.data.audioBooster
-          ? maxAudioVolume
-          : 100;
-        this.votOverlayView.translationVolumeSlider.value = clamp(
-          currentVolume,
-          0,
-          100,
+        await this.videoHandler.refreshAutoSubtitlesForCurrentLangPair();
+      })
+      .addEventListener("change:audioBooster", () => {
+        const overlayViewControls = this.votOverlayView.overlayViewControls;
+        if (!overlayViewControls) {
+          return;
+        }
+
+        const nextTranslation = overlayViewControls.getTranslationVolume();
+        this.videoHandler?.onTranslationVolumeSliderSynced(nextTranslation);
+        this.videoHandler?.syncTranslationPlaybackVolume();
+      })
+      .addEventListener("change:syncVolume", (checked) => {
+        if (!this.videoHandler) {
+          return;
+        }
+        this.videoHandler.setupAudioSettings();
+
+        const overlayViewControls = this.votOverlayView.overlayViewControls;
+        if (!overlayViewControls) {
+          return;
+        }
+
+        const nextTranslation = overlayViewControls.getTranslationVolume();
+        this.videoHandler.syncVolumeWrapper("translation", nextTranslation);
+        this.videoHandler.syncTranslationPlaybackVolume();
+        if (!checked) {
+          return;
+        }
+
+        this.videoHandler.resetVolumeLinkState(
+          overlayViewControls.getVideoVolume(),
+          nextTranslation,
         );
       })
-      .addEventListener("change:useLivelyVoice", () => {
-        this.videoHandler?.stopTranslate();
-      })
       .addEventListener("change:subtitlesHighlightWords", (checked) => {
-        this.videoHandler?.subtitlesWidget.setHighlightWords(
-          this.data.highlightWords ?? checked,
+        this.updateSubtitlesWidgetSetting(
+          checked,
+          this.data.highlightWords,
+          (widget, value) => {
+            widget.setHighlightWords(value);
+          },
+        );
+      })
+      .addEventListener("change:subtitlesSmartLayout", (checked) => {
+        this.updateSubtitlesWidgetSetting(
+          checked,
+          this.data.subtitlesSmartLayout,
+          (widget, value) => {
+            widget.setSmartLayout(value);
+          },
         );
       })
       .addEventListener("input:subtitlesMaxLength", (value) => {
-        this.videoHandler?.subtitlesWidget.setMaxLength(
-          this.data.subtitlesMaxLength ?? value,
+        this.updateSubtitlesWidgetSetting(
+          value,
+          this.data.subtitlesMaxLength,
+          (widget, nextValue) => {
+            widget.setMaxLength(nextValue);
+          },
         );
       })
       .addEventListener("input:subtitlesFontSize", (value) => {
-        this.videoHandler?.subtitlesWidget.setFontSize(
-          this.data.subtitlesFontSize ?? value,
+        this.updateSubtitlesWidgetSetting(
+          value,
+          this.data.subtitlesFontSize,
+          (widget, nextValue) => {
+            widget.setFontSize(nextValue);
+          },
+        );
+      })
+      .addEventListener("select:subtitlesFontFamily", (item) => {
+        this.updateSubtitlesWidgetSetting(
+          item,
+          this.data.subtitlesFontFamily,
+          (widget, nextValue) => {
+            widget.setFontFamily(nextValue);
+          },
         );
       })
       .addEventListener("input:subtitlesBackgroundOpacity", (value) => {
-        this.videoHandler?.subtitlesWidget.setOpacity(
-          this.data.subtitlesOpacity ?? value,
+        this.updateSubtitlesWidgetSetting(
+          value,
+          this.data.subtitlesOpacity,
+          (widget, nextValue) => {
+            widget.setOpacity(nextValue);
+          },
         );
       })
-      .addEventListener("change:proxyWorkerHost", (value) => {
-        if (!this.data.translateProxyEnabled || !this.videoHandler) {
+      .addEventListener("change:proxyWorkerHost", (_value) => {
+        if (!this.videoHandler) {
           return;
         }
 
-        this.videoHandler.votClient.host = this.data.proxyWorkerHost ?? value;
+        this.runDetached(
+          this.videoHandler.handleProxySettingsChanged("proxyWorkerHost"),
+          "Failed to apply proxyWorkerHost change",
+        );
+      })
+      .addEventListener("change:mediaProxyHost", () => {
+        if (!this.videoHandler) {
+          return;
+        }
+
+        this.runDetached(
+          this.videoHandler.handleProxySettingsChanged("mediaProxyHost"),
+          "Failed to apply mediaProxyHost change",
+        );
       })
       .addEventListener("select:proxyTranslationStatus", () => {
-        this.videoHandler?.initVOTClient();
+        if (!this.videoHandler) {
+          return;
+        }
+
+        this.runDetached(
+          this.videoHandler.handleProxySettingsChanged(
+            "proxyTranslationStatus",
+          ),
+          "Failed to apply proxyTranslationStatus change",
+        );
       })
       .addEventListener("change:useNewAudioPlayer", () => {
-        if (!this.videoHandler) {
-          return;
-        }
-
-        this.videoHandler.stopTranslate();
-        this.videoHandler.createPlayer();
+        void this.restartAudioPlayer();
       })
       .addEventListener("change:onlyBypassMediaCSP", () => {
-        if (!this.videoHandler) {
-          return;
-        }
-
-        this.videoHandler.stopTranslate();
-        this.videoHandler.createPlayer();
+        void this.restartAudioPlayer();
       })
       .addEventListener("select:translationTextService", () => {
-        if (!this.videoHandler) {
-          return;
-        }
-
-        this.videoHandler.subtitlesWidget.strTranslatedTokens = "";
-        this.videoHandler.subtitlesWidget.releaseTooltip();
-      })
-      .addEventListener("change:showPiPButton", () => {
-        if (!this.votOverlayView.isInitialized()) {
-          return;
-        }
-
-        this.votOverlayView.votButton.pipButton.hidden =
-          this.votOverlayView.votButton.separator2.hidden =
-            !this.votOverlayView.pipButtonVisible;
-      })
-      .addEventListener("select:buttonPosition", (item) => {
-        if (!this.votOverlayView.isInitialized()) {
-          return;
-        }
-
-        const newPosition = this.data.buttonPos ?? item;
-        this.votOverlayView.updateButtonLayout(
-          newPosition,
-          VOTButton.calcDirection(newPosition),
-        );
+        this.withSubtitlesWidget((widget) => {
+          widget.resetTranslationContext(true);
+        });
       })
       .addEventListener("select:menuLanguage", async () => {
         await this.reloadMenu();
@@ -360,27 +509,191 @@ export class UIManager {
           this.videoHandler.collectReportInfo(),
         ).toString();
 
-        window.open(`${repositoryUrl}/issues/new?${params}`, "_blank")?.focus();
+        globalThis
+          .open(`${repositoryUrl}/issues/new?${params}`, "_blank")
+          ?.focus();
       })
       .addEventListener("click:resetSettings", async () => {
         const valuesForClear = await votStorage.list();
-        await Promise.all(
-          valuesForClear.map(async (val) => await votStorage.delete(val)),
-        );
-        await votStorage.set("compatVersion", actualCompatVersion);
+        await Promise.all(valuesForClear.map((key) => votStorage.delete(key)));
+        await votStorage.set("compatVersion", ACTUAL_COMPAT_VERSION);
 
-        window.location.reload();
+        globalThis.location.reload();
       });
+  }
 
-    // #endregion settings view events
+  private async handleDownloadTranslationClick() {
+    const overlayViewControls = this.votOverlayView?.overlayViewControls;
+    const videoHandler = this.videoHandler;
+    const download = videoHandler?.downloadTranslation;
+    if (!download || !videoHandler.videoData) {
+      return;
+    }
+
+    const downloadVideoData = await this.getDownloadVideoData(
+      videoHandler,
+      download.videoId,
+    );
+    if (!downloadVideoData) {
+      return;
+    }
+
+    const downloadUrl = download.url;
+    const filename = this.data.downloadWithName
+      ? clearFileName(downloadVideoData.downloadTitle)
+      : `translation_${downloadVideoData.videoId}`;
+    const isMobile = this.isLikelyMobileDownloadContext();
+    const saveOptions: DownloadBlobOptions = { preferShare: isMobile };
+
+    const setProgress = (progress: number) => {
+      overlayViewControls?.setTranslationProgress(progress);
+    };
+
+    overlayViewControls?.setShowTranslationProgress(true);
+    setProgress(0);
+    try {
+      if (isFreeTtsUrl(downloadUrl)) {
+        const blob = await getFreeLipSyncController(
+          videoHandler,
+        ).exportSynthesizedTrackBlob(
+          setProgress,
+          videoHandler.actionsAbortController?.signal,
+        );
+        if (!blob) {
+          throw new Error("Failed to synthesize audio for download");
+        }
+        await downloadBlob(blob, `${filename}.mp3`, saveOptions);
+        return;
+      }
+
+      await this.downloadTranslationAudio(
+        downloadUrl,
+        filename,
+        setProgress,
+        saveOptions,
+      );
+    } catch (err) {
+      logger.error("Download translation failed:", err);
+      captureException(err, {
+        source: "audio",
+        operation: "downloadTranslation",
+        dedupeKey: download.videoId,
+        redactedMessage: "Translation audio download failed",
+        tags: {
+          ...getTranslationTags(videoHandler),
+          ...getAudioFailureTags(err, "save"),
+        },
+      });
+      if (
+        !isFreeTtsUrl(downloadUrl) &&
+        !clickDownloadAnchor(downloadUrl, `${filename}.mp3`, {
+          stopPropagation: false,
+        })
+      ) {
+        globalThis.open(downloadUrl, "_blank")?.focus();
+      }
+    } finally {
+      overlayViewControls?.setShowTranslationProgress(false);
+      setProgress(0);
+    }
+  }
+
+  private async getDownloadVideoData(
+    videoHandler: VideoHandler,
+    downloadVideoId: string,
+  ): Promise<VideoData | null> {
+    if (videoHandler.videoData?.videoId !== downloadVideoId) {
+      this.clearDownloadTranslation(videoHandler);
+      return null;
+    }
+
+    let videoData: VideoData;
+    try {
+      videoData = await videoHandler.getVideoData();
+    } catch (err) {
+      debug.log("Failed to refresh video data before download", err);
+      return null;
+    }
+
+    if (videoData.videoId !== downloadVideoId) {
+      this.clearDownloadTranslation(videoHandler);
+      return null;
+    }
+
+    videoHandler.videoData = videoData;
+    return videoData;
+  }
+
+  private clearDownloadTranslation(videoHandler: VideoHandler): void {
+    videoHandler.downloadTranslation = null;
+    this.votOverlayView?.overlayViewControls?.setShowDownloadTranslation(false);
+  }
+
+  private async downloadTranslationAudio(
+    downloadUrl: string,
+    filename: string,
+    onProgress: (progress: number) => void,
+    saveOptions: DownloadBlobOptions,
+  ) {
+    const response = await GM_fetch(downloadUrl, { timeout: 0 });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    await downloadTranslation(response, filename, onProgress, saveOptions);
+  }
+
+  private async handleDownloadSubtitlesClick() {
+    const videoHandler = this.videoHandler;
+    if (!videoHandler?.yandexSubtitles || !videoHandler.videoData) {
+      return;
+    }
+
+    const subsFormat = this.data.subtitlesDownloadFormat ?? "json";
+    const subsContent = serializeProcessedSubtitles(
+      videoHandler.yandexSubtitles,
+      subsFormat,
+      {
+        assTitle:
+          videoHandler.videoData.localizedTitle ??
+          videoHandler.videoData.title ??
+          videoHandler.videoData.downloadTitle,
+      },
+    );
+    const blob = new Blob(
+      [
+        subsFormat === "json"
+          ? JSON.stringify(subsContent)
+          : (subsContent as string),
+      ],
+      {
+        type: "text/plain",
+      },
+    );
+    const filename = this.data.downloadWithName
+      ? clearFileName(videoHandler.videoData.downloadTitle)
+      : `subtitles_${videoHandler.videoData.videoId}`;
+    const targetFilename = `${filename}.${subsFormat}`;
+    const isMobile = this.isLikelyMobileDownloadContext();
+    const saveOptions: DownloadBlobOptions = { preferShare: isMobile };
+
+    await downloadBlob(blob, targetFilename, saveOptions);
   }
 
   async reloadMenu() {
     if (!this.votOverlayView?.isInitialized()) {
-      throw new Error("[VOT] OverlayView isn't initialized");
+      throw new Error("[VOT] OverlayController isn't initialized");
     }
 
-    this.videoHandler?.stopTranslation();
+    const prevButtonOpacity =
+      this.votOverlayView.overlayViewControls.getButtonOpacity();
+    const prevButtonHidden =
+      this.votOverlayView.overlayViewControls.getButtonHidden();
+    const prevMenuHidden =
+      this.votOverlayView.overlayViewControls.getMenuHidden();
+    const settingsWasOpen = this.votSettingsView?.isOpen() === true;
+
+    await this.videoHandler?.stopTranslation();
     this.release();
     this.initUI();
     this.initUIEvents();
@@ -388,130 +701,141 @@ export class UIManager {
       return this;
     }
 
-    await this.videoHandler.updateSubtitlesLangSelect();
-    this.videoHandler.subtitlesWidget.portal =
-      this.votOverlayView.votOverlayPortal;
-    this.videoHandler.subtitlesWidget.strTranslatedTokens = "";
-  }
-
-  async handleTranslationBtnClick() {
-    if (!this.votOverlayView?.isInitialized()) {
-      throw new Error("[VOT] OverlayView isn't initialized");
-    }
-
-    if (!this.videoHandler) {
-      return this;
-    }
-
-    debug.log("[handleTranslationBtnClick] click translationBtn");
-    if (this.videoHandler.hasActiveSource()) {
-      debug.log("[handleTranslationBtnClick] video has active source");
-      this.videoHandler.stopTranslation();
-      return this;
-    }
-
-    if (
-      this.votOverlayView.votButton.status !== "none" ||
-      this.votOverlayView.votButton.loading
-    ) {
-      debug.log(
-        "[handleTranslationBtnClick] translationBtn isn't in none state",
+    try {
+      this.votOverlayView.overlayViewControls.setMenuHidden(prevMenuHidden);
+      this.votOverlayView.overlayViewControls.setButtonHidden(prevButtonHidden);
+      this.votOverlayView.overlayViewControls.setButtonOpacity(
+        prevButtonOpacity,
       );
-      this.videoHandler.actionsAbortController.abort();
-      this.videoHandler.stopTranslation();
-      return this;
+    } catch (err) {
+      debug.warn("Failed to restore overlay state after menu reload", err);
     }
 
     try {
-      debug.log("[handleTranslationBtnClick] trying execute translation");
-      if (!this.videoHandler.videoData?.videoId) {
-        throw new VOTLocalizedError("VOTNoVideoIDFound");
-      }
-
-      // for VK clips and Douyin, we need update current video ID
-      if (
-        (this.videoHandler.site.host === "vk" &&
-          this.videoHandler.site.additionalData === "clips") ||
-        this.videoHandler.site.host === "douyin"
-      ) {
-        this.videoHandler.videoData = await this.videoHandler.getVideoData();
-      }
-
-      debug.log(
-        "[handleTranslationBtnClick] Run translateFunc",
-        this.videoHandler.videoData.videoId,
-      );
-      await this.videoHandler.translateFunc(
-        this.videoHandler.videoData.videoId,
-        this.videoHandler.videoData.isStream,
-        this.videoHandler.videoData.detectedLanguage,
-        this.videoHandler.videoData.responseLanguage,
-        this.videoHandler.videoData.translationHelp,
-      );
+      this.videoHandler.rebindOverlayVisibilityTargets();
     } catch (err) {
-      console.error("[VOT]", err);
-      if (!(err instanceof Error)) {
-        this.transformBtn("error", String(err));
-        return this;
-      }
+      debug.warn("Failed to rebind overlay visibility targets", err);
+    }
 
-      const message =
-        err.name === "VOTLocalizedError"
-          ? (err as VOTLocalizedError).localizedMessage
-          : err.message;
-      this.transformBtn("error", message);
+    if (settingsWasOpen) {
+      try {
+        this.votSettingsView?.open();
+      } catch (err) {
+        debug.warn("Failed to reopen settings after menu reload", err);
+      }
+    }
+
+    await this.videoHandler.updateSubtitlesLangSelect();
+    const widget = this.videoHandler.subtitlesWidget;
+    if (widget) {
+      widget.resetTranslationContext(true);
     }
 
     return this;
   }
+
+  async handleTranslationBtnClick() {
+    if (!this.votOverlayView?.isInitialized()) {
+      throw new Error("[VOT] OverlayController isn't initialized");
+    }
+
+    await handleTranslationButtonCommand({
+      videoHandler: this.videoHandler,
+      currentStatus: this.votOverlayView.overlayViewControls?.getStatus(),
+      currentLoading: this.votOverlayView.overlayViewControls?.getIsLoading(),
+      transformBtn: (status, text) => {
+        this.transformBtn(status, text);
+      },
+    });
+    return this;
+  }
+
   private isLoadingText(text: string) {
+    const delayed = t("TranslationDelayed");
     return (
       typeof text === "string" &&
-      (text.includes(localizationProvider.get("translationTake")) ||
-        text.includes(localizationProvider.get("TranslationDelayed")))
+      (text.includes(t("translationTake")) ||
+        (delayed ? text.includes(delayed) : false))
     );
   }
 
   transformBtn(status: Status, text: string) {
     if (!this.votOverlayView?.isInitialized()) {
-      throw new Error("[VOT] OverlayView isn't initialized");
+      throw new Error("[VOT] OverlayController isn't initialized");
     }
 
-    this.votOverlayView.votButton.status = status;
-    this.votOverlayView.votButton.loading =
-      status === "error" && this.isLoadingText(text);
-    this.votOverlayView.votButton.setText(text);
-    this.votOverlayView.votButtonTooltip.setContent(text);
-    return this;
-  }
+    this.votOverlayView.overlayViewControls?.setStatus(status);
+    this.votOverlayView.overlayViewControls?.setIsLoading(
+      status === "error" && this.isLoadingText(text),
+    );
+    this.votOverlayView.overlayViewControls?.setLabelText(text);
 
-  releaseUI(initialized = false) {
-    if (!this.isInitialized()) {
-      throw new Error("[VOT] UIManager isn't initialized");
-    }
-
-    this.votOverlayView.releaseUI(true);
-    this.votSettingsView.releaseUI(true);
-    this.votGlobalPortal.remove();
-    this.initialized = initialized;
-
-    return this;
-  }
-
-  releaseUIEvents(initialized = false) {
-    if (!this.isInitialized()) {
-      throw new Error("[VOT] UIManager isn't initialized");
-    }
-
-    this.votOverlayView.releaseUIEvents(false);
-    this.votSettingsView.releaseUIEvents(false);
-    this.initialized = initialized;
     return this;
   }
 
   release() {
-    this.releaseUI(true);
-    this.releaseUIEvents(false);
+    if (!this.isInitialized()) {
+      return this;
+    }
+
+    this.votOverlayView?.release();
+    this.votSettingsView?.release();
+    if (this.globalPortalMount) destroyShadowMount(this.globalPortalMount);
+    this.globalPortalMount = undefined;
+
+    this.initialized = false;
     return this;
+  }
+
+  private withSubtitlesWidget(
+    callback: (widget: NonNullable<VideoHandler["subtitlesWidget"]>) => void,
+  ) {
+    const widget = this.videoHandler?.subtitlesWidget;
+    if (!widget) {
+      return;
+    }
+
+    callback(widget);
+  }
+
+  private updateSubtitlesWidgetSetting<T>(
+    nextValue: T,
+    storedValue: T | undefined,
+    apply: (
+      widget: NonNullable<VideoHandler["subtitlesWidget"]>,
+      value: T,
+    ) => void,
+  ) {
+    this.withSubtitlesWidget((widget) => {
+      apply(widget, storedValue ?? nextValue);
+    });
+  }
+
+  private runDetached(task: Promise<unknown>, errorMessage: string) {
+    void task.catch((err) => {
+      debug.warn(errorMessage, err);
+    });
+  }
+
+  private isLikelyMobileDownloadContext(): boolean {
+    if (this.videoHandler?.site.additionalData === "mobile") {
+      return true;
+    }
+
+    return matchesMedia("(pointer: coarse)");
+  }
+
+  private async restartAudioPlayer() {
+    const videoHandler = this.videoHandler;
+    if (!videoHandler) {
+      return;
+    }
+
+    try {
+      await videoHandler.stopTranslate();
+      videoHandler.createPlayer();
+    } catch (err) {
+      debug.warn("Failed to restart audio player", err);
+    }
   }
 }

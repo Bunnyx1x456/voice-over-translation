@@ -1,249 +1,267 @@
-import { availableTTS } from "@vot.js/shared/consts";
-import { ResponseLang } from "@vot.js/shared/types/data";
-import Bowser from "bowser";
-import { ID3Writer } from "browser-id3-writer";
+import { isAbortError } from "./errors";
 
-import { lang } from "./localization";
+export { calculatedResLang } from "./localization";
 
-export interface DocumentWithFullscreen extends Document {
-  webkitFullscreenElement?: Element | null;
-  webkitExitFullscreen?: () => Promise<void>;
-}
+const DEFAULT_OBJECT_URL_REVOKE_DELAY_MS = 30_000;
+const ASCII_CONTROL_CHARS_RE = /\p{Cc}/gu;
+const INVALID_FILENAME_CHARS_RE = /[\\/:*?"'<>|]+/g;
+const URL_PROTOCOL_RE = /^https?:\/\//i;
+const MULTIPLE_DASHES_RE = /-{2,}/g;
+const FILENAME_EDGE_WHITESPACE_RE = /^\s$/u;
 
-const textFilters =
-  /(?:https?|www|\bhttp\s+)[^\s/]*?(?:\.\s*[a-z]{2,}|\/)\S*|#[^\s#]+|auto-generated\s+by\s+youtube|provided\s+to\s+youtube\s+by|released\s+on|paypal?|0x[\da-f]{40}|[13][1-9a-z]{25,34}|4[\dab][1-9a-z]{93}|t[1-9a-z]{33}/gi;
-const slavicLangs = new Set([
-  "uk",
-  "be",
-  "bg",
-  "mk",
-  "sr",
-  "bs",
-  "hr",
-  "sl",
-  "pl",
-  "sk",
-  "cs",
-]);
-export const calculatedResLang: ResponseLang = (() => {
-  if (availableTTS.includes(lang as ResponseLang)) {
-    return lang as ResponseLang;
+const isFilenameEdgeChar = (char: string): boolean =>
+  char === "." || char === "-" || FILENAME_EDGE_WHITESPACE_RE.test(char);
+
+const trimFilenameEdgeChars = (value: string): string => {
+  let startIndex = 0;
+  let endIndex = value.length;
+
+  while (startIndex < endIndex && isFilenameEdgeChar(value[startIndex])) {
+    startIndex += 1;
+  }
+  while (endIndex > startIndex && isFilenameEdgeChar(value[endIndex - 1])) {
+    endIndex -= 1;
   }
 
-  if (slavicLangs.has(lang)) {
-    return "ru";
-  }
+  return value.slice(startIndex, endIndex);
+};
 
-  return "en";
-})();
-export const browserInfo = Bowser.getParser(
-  window.navigator.userAgent,
-).getResult();
+type NavigatorWithShare = Navigator & {
+  canShare?: (data?: ShareData) => boolean;
+};
+type DownloadFileWritable = {
+  write: (data: Blob) => Promise<void> | void;
+  close: () => Promise<void> | void;
+};
 
-export const isPiPAvailable = () =>
-  "pictureInPictureEnabled" in document && document.pictureInPictureEnabled;
+export type DownloadFileHandle = {
+  createWritable: () => Promise<DownloadFileWritable>;
+};
+export type DownloadBlobOptions = {
+  fileHandle?: DownloadFileHandle | null;
+  preferShare?: boolean;
+};
 
-function initHls() {
-  return typeof Hls != "undefined" && Hls?.isSupported()
-    ? new Hls({
-        debug: DEBUG_MODE,
-        lowLatencyMode: true,
-        backBufferLength: 90,
-      })
-    : undefined;
+function getDateFallbackFilename(): string {
+  return new Date().toISOString().slice(0, 10); // YYYY-MM-DD
 }
 
-function cleanText(title: string, description?: string) {
-  return (title + " " + (description || ""))
-    .replace(textFilters, "")
-    .replace(/[^\p{L}]+/gu, " ")
-    .substring(0, 450)
-    .trim();
+function stripAsciiControlChars(value: string): string {
+  return value.replace(ASCII_CONTROL_CHARS_RE, "");
 }
 
 /**
- * Downloads binary file with entered filename
+ * Small, deterministic hash for cache keys. (Not crypto.)
+ * @param str The string to hash
+ * @returns A base36 string representation of the hash
  */
-function downloadBlob(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function clearFileName(filename: string) {
-  if (filename.trim().length === 0) {
-    return new Date().toLocaleDateString("en-us").replaceAll("/", "-");
+export function fnv1a32ToKeyPart(str: string): string {
+  let hash = 0x811c9dc5; // 2166136261
+  let i = 0;
+  while (i < str.length) {
+    const codePoint = str.codePointAt(i) ?? 0;
+    hash ^= codePoint;
+    hash = Math.imul(hash, 0x01000193); // 16777619
+    i += codePoint > 0xffff ? 2 : 1;
   }
-
-  return filename.replace(/^https?:\/\//, "").replace(/[\\/:*?"'<>|]/g, "-");
+  // Unsigned 32-bit to a compact base36 string.
+  return (hash >>> 0).toString(36);
 }
 
-function getTimestamp() {
-  return Math.floor(Date.now() / 1000);
-}
+export const isPiPAvailable = () => Boolean(document.pictureInPictureEnabled);
 
-function getHeaders(headers: HeadersInit | undefined): Record<string, unknown> {
-  if (headers instanceof Headers) {
-    return Object.fromEntries(headers.entries());
-  }
-
-  if (Array.isArray(headers)) {
-    return Object.fromEntries(headers);
-  }
-
-  return headers || {};
-}
-
-function clamp(value: number, min = 0, max = 100) {
-  return Math.min(Math.max(value, min), max);
-}
-
-function toFlatObj<T extends Record<string, unknown>>(
-  data: Record<string, unknown>,
-): T {
-  // eslint-disable-next-line no-accumulating-spread
-  return Object.entries(data).reduce<Record<string, unknown>>(
-    (result, [key, val]) => {
-      if (val === undefined) {
-        return result;
-      }
-
-      if (typeof val !== "object") {
-        result[key] = val;
-        return result;
-      }
-
-      const nestedItem = Object.entries(
-        toFlatObj<T>(data[key] as Record<string, unknown>),
-      ).reduce<Record<string, unknown>>((res, [k, v]) => {
-        res[`${key}.${k}`] = v;
-        return res;
-      }, {});
-      return {
-        ...result,
-        ...nestedItem,
-      };
-    },
-    {},
-  ) as T;
-}
-
-async function exitFullscreen() {
-  const doc = document as DocumentWithFullscreen;
-  if (doc.fullscreenElement || doc.webkitFullscreenElement) {
-    doc.webkitExitFullscreen && (await doc.webkitExitFullscreen());
-    doc.exitFullscreen && (await doc.exitFullscreen());
+async function writeBlobToHandle(
+  handle: DownloadFileHandle,
+  blob: Blob,
+): Promise<boolean> {
+  try {
+    const writable = await handle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+    return true;
+  } catch {
+    return false;
   }
 }
 
-const sleep = (ms: number): Promise<void> =>
-  new Promise((resolve) => setTimeout(resolve, ms));
-
-function timeout(ms: number, message = "Operation timed out"): Promise<never> {
-  return new Promise((_, reject) => {
-    setTimeout(() => reject(new Error(message)), ms);
-  });
-}
-
-async function waitForCondition(
-  condition: () => boolean,
-  timeoutMs: number,
-  throwOnTimeout = false,
-): Promise<void> {
-  let timedOut = false;
-
-  return Promise.race([
-    (async () => {
-      while (!condition() && !timedOut) {
-        await sleep(100);
-      }
-    })(),
-    new Promise<void>((resolve, reject) => {
-      setTimeout(() => {
-        timedOut = true;
-        if (throwOnTimeout) {
-          reject(
-            new Error(`Wait for condition reached timeout of ${timeoutMs}`),
-          );
-        } else {
-          resolve();
-        }
-      }, timeoutMs);
-    }),
-  ]);
-}
-
-async function _downloadTranslationWithProgress(
-  res: Response,
-  contentLength: number,
-  onProgress = (_progress: number) => {},
-) {
-  const reader = res.body?.getReader();
-  if (!reader) {
-    throw new Error("Response body is not readable");
+async function shareBlob(
+  blob: Blob,
+  filename: string,
+): Promise<"shared" | "unsupported" | "error"> {
+  const nav =
+    typeof navigator === "undefined"
+      ? undefined
+      : (navigator as NavigatorWithShare);
+  if (!nav?.share || typeof File === "undefined") {
+    return "unsupported";
   }
-  const chunksBuffer = new Uint8Array(contentLength);
-  let offset = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) {
-      break;
+
+  let file: File;
+  try {
+    file = new File([blob], filename, {
+      type: blob.type || "application/octet-stream",
+    });
+  } catch {
+    return "unsupported";
+  }
+
+  if (typeof nav.canShare === "function" && !nav.canShare({ files: [file] })) {
+    return "unsupported";
+  }
+
+  try {
+    await nav.share({ files: [file], title: filename });
+    return "shared";
+  } catch (err) {
+    if (isAbortError(err)) {
+      // Treat user cancellation as a completed interaction.
+      return "shared";
     }
 
-    chunksBuffer.set(value, offset);
-    offset += value.length;
-    onProgress(Math.round((offset / contentLength) * 100));
+    return "error";
+  }
+}
+
+type DownloadAnchorOptions = {
+  stopPropagation?: boolean;
+};
+
+export function clickDownloadAnchor(
+  href: string,
+  filename: string,
+  { stopPropagation = true }: DownloadAnchorOptions = {},
+): boolean {
+  const anchor = document.createElement("a");
+  anchor.href = href;
+  anchor.download = filename;
+  // Cross-origin downloads can ignore `download`; keep navigation off the
+  // current tab in that case.
+  anchor.target = "_blank";
+  anchor.rel = "noopener noreferrer";
+  anchor.style.display = "none";
+
+  if (stopPropagation) {
+    anchor.addEventListener(
+      "click",
+      (event) => {
+        event.stopPropagation();
+      },
+      { once: true },
+    );
   }
 
-  return chunksBuffer.buffer;
+  try {
+    (document.body ?? document.documentElement).append(anchor);
+    anchor.click();
+    return true;
+  } catch {
+    return false;
+  } finally {
+    anchor.remove();
+  }
 }
 
-/**
- * Downloads a translation file and saves it as an MP3 file with metadata, if possible tracking progress.
- *
- * @param {Response} res - The response object from a fetch request
- * @param {string} filename - The name to assign to the downloaded file (without extension).
- * @param {function(number): void} [onProgress] - Optional callback function to track download progress.
- *        Receives a percentage (0 to 100) as its argument
- * @returns {Promise<boolean>} - Resolves to `true` when the download completed.
- */
-async function downloadTranslation(
-  res: Response,
+function triggerBlobDownload(blob: Blob, filename: string): boolean {
+  const url = URL.createObjectURL(blob);
+  try {
+    return clickDownloadAnchor(url, filename);
+  } finally {
+    revokeObjectUrlLater(url);
+  }
+}
+
+/** Downloads binary file with entered filename */
+export async function downloadBlob(
+  blob: Blob,
   filename: string,
-  onProgress = (_progress: number) => {},
-) {
-  const contentLength = +(res.headers.get("Content-Length") ?? 0);
-  const arrayBuffer = await (!contentLength
-    ? res.arrayBuffer()
-    : _downloadTranslationWithProgress(res, contentLength, onProgress));
-  onProgress(100);
-  const writer = new ID3Writer(arrayBuffer);
-  writer.setFrame("TIT2", filename);
-  writer.addTag();
-  downloadBlob(writer.getBlob(), `${filename}.mp3`);
-  return true;
+  options: DownloadBlobOptions = {},
+): Promise<boolean> {
+  if (options.fileHandle) {
+    const saved = await writeBlobToHandle(options.fileHandle, blob);
+    if (saved) {
+      return true;
+    }
+  }
+
+  if (options.preferShare) {
+    const shareResult = await shareBlob(blob, filename);
+    if (shareResult === "shared") {
+      return true;
+    }
+  }
+  return triggerBlobDownload(blob, filename);
 }
 
-function openDownloadTranslation(url: string) {
-  window.open(url, "_blank")?.focus();
+function revokeObjectUrlLater(
+  url: string,
+  delayMs = DEFAULT_OBJECT_URL_REVOKE_DELAY_MS,
+): void {
+  const safeDelayMs =
+    Number.isFinite(delayMs) && delayMs >= 0
+      ? delayMs
+      : DEFAULT_OBJECT_URL_REVOKE_DELAY_MS;
+
+  globalThis.setTimeout(() => URL.revokeObjectURL(url), safeDelayMs);
 }
 
-export {
-  initHls,
-  cleanText,
-  downloadBlob,
-  clearFileName,
-  getTimestamp,
-  getHeaders,
-  clamp,
-  toFlatObj,
-  exitFullscreen,
-  sleep,
-  timeout,
-  waitForCondition,
-  downloadTranslation,
-  openDownloadTranslation,
-};
+export function clearFileName(filename: string): string {
+  const trimmed = filename.trim();
+  if (!trimmed) return getDateFallbackFilename();
+
+  const normalized = stripAsciiControlChars(trimmed)
+    .replace(URL_PROTOCOL_RE, "")
+    .replace(INVALID_FILENAME_CHARS_RE, "-")
+    .replace(MULTIPLE_DASHES_RE, "-");
+  const sanitized = trimFilenameEdgeChars(normalized);
+
+  return sanitized || getDateFallbackFilename();
+}
+
+export const getTimestamp = () => Math.floor(Date.now() / 1000);
+
+export const getHeaders = (headers?: HeadersInit): Record<string, string> =>
+  headers ? Object.fromEntries(new Headers(headers)) : {};
+
+export function toFlatObj<T extends Record<string, unknown>>(
+  data: Record<string, unknown>,
+): T {
+  const out: Record<string, unknown> = {};
+  const stack: Array<[string, unknown]> = Object.entries(data);
+
+  while (stack.length) {
+    const entry = stack.pop();
+    if (!entry) continue;
+    const [key, val] = entry;
+    if (val === undefined) continue;
+
+    const isFlattenable =
+      val !== null && typeof val === "object" && !Array.isArray(val);
+    if (!isFlattenable) {
+      out[key] = val;
+      continue;
+    }
+
+    for (const [k, v] of Object.entries(val)) {
+      stack.push([`${key}.${k}`, v]);
+    }
+  }
+
+  return out as T;
+}
+
+export function base64UrlEncode(bytes: Uint8Array): string {
+  return btoa(String.fromCodePoint(...bytes))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replaceAll("=", "");
+}
+
+export function compareVersions(a: string, b: string): number {
+  const left = a.split(".").map((part) => Number.parseInt(part, 10) || 0);
+  const right = b.split(".").map((part) => Number.parseInt(part, 10) || 0);
+  for (let i = 0; i < Math.max(left.length, right.length); i++) {
+    const diff = (left[i] ?? 0) - (right[i] ?? 0);
+    if (diff !== 0) return Math.sign(diff);
+  }
+  return 0;
+}

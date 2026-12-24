@@ -1,9 +1,22 @@
-import { AudioDownloadType } from "@vot.js/core/types/yandex";
-import { getAudioFromWebApiWithReplacedFetch } from "./webApiGetAllGeneratingUrlsData";
+import type { GetAudioFromAPIOptions } from "../../types/audioDownloader";
+import {
+  SABR_STRATEGY,
+  WEB_ABR_STRATEGY,
+  WEB_MSE_PROXY_STRATEGY,
+} from "./audioStrategy";
+import { getAudioFromBridge } from "./webAudioBridge";
+
+import "./mseProxyHandler";
+
+export { SABR_STRATEGY, WEB_ABR_STRATEGY, WEB_MSE_PROXY_STRATEGY };
 
 export const strategies = {
-  [AudioDownloadType.WEB_API_GET_ALL_GENERATING_URLS_DATA_FROM_IFRAME]:
-    getAudioFromWebApiWithReplacedFetch,
+  [SABR_STRATEGY]: (options: GetAudioFromAPIOptions) =>
+    getAudioFromBridge(options, SABR_STRATEGY),
+  [WEB_ABR_STRATEGY]: (options: GetAudioFromAPIOptions) =>
+    getAudioFromBridge(options, WEB_ABR_STRATEGY),
+  [WEB_MSE_PROXY_STRATEGY]: (options: GetAudioFromAPIOptions) =>
+    getAudioFromBridge(options, WEB_MSE_PROXY_STRATEGY),
 } as const;
 
-export type AvailableAudioDownloadType = keyof typeof strategies;
+export type AvailableAudioDownloadType = keyof typeof strategies | "auto";

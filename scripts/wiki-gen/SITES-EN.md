@@ -4,10 +4,14 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?youtube.com`
-- `(www.)?youtube-nocookie.com`
-- `(www.)?youtubekids.com`
 - `m.youtube.com`
+- `youtube.com`
+- `youtube-nocookie.com`
+- `youtubekids.com`
+- `www.youtube.com`
+- `www.youtube-nocookie.com`
+- `www.youtubekids.com`
+- `music.youtube.com`
 
 Available paths:
 
@@ -28,15 +32,10 @@ Status: [✅] Working
 Available (sub)domains:
 
 - `yewtu.be`
-- `yt.artemislena.eu`
-- `invidious.flokinet.to`
-- `iv.melmac.space`
 - `inv.nadeko.net`
-- `inv.tux.pizza`
-- `invidious.private.coffee`
-- `yt.drgnz.club`
-- `vid.puffyan.us`
-- `invidious.dhusch.de`
+- `invidious.nerdvpn.de`
+- `invidious.protokolla.fi`
+- `invidious.materialio.us`
 
 Available paths:
 
@@ -58,33 +57,8 @@ Status: [✅] Working
 Available (sub)domains:
 
 - `piped.video`
-- `piped.tokhmi.xyz`
-- `piped.moomoo.me`
-- `piped.syncpundit.io`
-- `piped.mha.fi`
-- `watch.whatever.social`
-- `piped.garudalinux.org`
-- `efy.piped.pages.dev`
-- `watch.leptons.xyz`
-- `piped.lunar.icu`
-- `yt.dc09.ru`
-- `piped.mint.lgbt`
-- `il.ax`
-- `piped.privacy.com.de`
-- `piped.esmailelbob.xyz`
-- `piped.projectsegfau.lt`
-- `piped.in.projectsegfau.lt`
-- `piped.us.projectsegfau.lt`
-- `piped.privacydev.net`
-- `piped.palveluntarjoaja.eu`
-- `piped.smnz.de`
-- `piped.adminforge.de`
-- `piped.qdi.fi`
-- `piped.hostux.net`
-- `piped.chauvet.pro`
-- `piped.jotoma.de`
-- `piped.pfcd.me`
-- `piped.frontendfriendly.xyz`
+- `piped.kavin.rocks`
+- `piped.private.coffee`
 
 Available paths:
 
@@ -99,51 +73,37 @@ Limitations:
 - Doesn't work in the video preview
 - To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
 
-## Poketube
+## Preservetube
 
 Status: [✅] Working
 
 Available (sub)domains:
 
-- `poketube.fun`
-- `pt.sudovanilla.org`
-- `poke.ggtyler.dev`
-- `poke.uk2.littlekai.co.uk`
-- `poke.blahai.gay`
+- `preservetube.com`
 
-Available paths:
-
-- /watch
-- /embed
-- /shorts
-- /live
-- ?v=VIDEO_ID
-
-Limitations:
-
-- Doesn't work in the video preview
-- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
-
-## Ricktube
+## Zdf
 
 Status: [✅] Working
 
 Available (sub)domains:
 
-- `ricktube.ru`
+- `zdf.de`
+- `www.zdf.de`
+
+## Niconico
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `nicovideo.jp`
+- `www.nicovideo.jp`
+- `sp.nicovideo.jp`
+- `nico.ms`
 
 Available paths:
 
-- /watch
-- /embed
-- /shorts
-- /live
-- ?v=VIDEO_ID
-
-Limitations:
-
-- Doesn't work in the video preview
-- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+- /watch/VIDEO_ID
 
 ## Vk
 
@@ -151,15 +111,14 @@ Status: [✅] Working
 
 Available (sub)domains:
 
+- `m.vk.com`
+- `m.vk.ru`
 - `vk.com`
 - `vk.ru`
 - `www.vk.com`
 - `www.vk.ru`
-- `m.vk.com`
-- `m.vk.ru`
 - `vkvideo.ru`
-- `www.vkvideo.ru`
-- `m.vkvideo.ru`
+- `*.vkvideo.ru`
 
 Available paths:
 
@@ -191,7 +150,8 @@ Status: [✅] Working
 Available (sub)domains:
 
 - `m.twitch.tv`
-- `(www.)?twitch.tv`
+- `twitch.tv`
+- `www.twitch.tv`
 - `clips.twitch.tv`
 - `player.twitch.tv`
 
@@ -213,16 +173,6 @@ Status: [✅] Working
 Available (sub)domains:
 
 - `proxitok.pabloferreiro.es`
-- `proxitok.pussthecat.org`
-- `tok.habedieeh.re`
-- `proxitok.esmailelbob.xyz`
-- `proxitok.privacydev.net`
-- `tok.artemislena.eu`
-- `tok.adminforge.de`
-- `tt.vern.cc`
-- `cringe.whatever.social`
-- `proxitok.lunar.icu`
-- `proxitok.privacy.com.de`
 
 Available paths:
 
@@ -234,7 +184,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?tiktok.com`
+- `tiktok.com`
+- `www.tiktok.com`
 
 Available paths:
 
@@ -250,7 +201,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?douyin.com`
+- `douyin.com`
+- `www.douyin.com`
 
 Limitations:
 
@@ -262,8 +214,10 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `player.vimeo.com`
 - `vimeo.com`
+- `www.vimeo.com`
+- `m.vimeo.com`
+- `player.vimeo.com`
 
 Available paths:
 
@@ -286,10 +240,10 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?xvideos.com`
-- `(www.)?xvideos-ar.com`
-- `(www.)?xvideos\d\d\d.com`
-- `(www.)?xv-ru.com`
+- `xvideos*.com`
+- `www.xvideos*.com`
+- `xv-ru.com`
+- `www.xv-ru.com`
 
 Available paths:
 
@@ -299,14 +253,103 @@ Limitations:
 
 - To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
 
+## Xhamster
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `xhvid.com`
+- `*.xhamster.com`
+- `*.xhamster.desi`
+- `xhamster*.com`
+- `xhamster*.desi`
+
+Available paths:
+
+- /videos/VIDEO_NAME-VIDEO_ID
+
+## Spankbang
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `spankbang.com`
+- `*.spankbang.com`
+
+Available paths:
+
+- /VIDEO_ID/video
+- /VIDEO_ID/play/VIDEO_NAME
+- /VIDEO_ID/embed/VIDEO_NAME
+- /PLAYLIST_ID/playlist/PLAYLIST_NAME
+
+## Rule34video
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `rule34video.com`
+- `www.rule34video.com`
+
+Available paths:
+
+- /video/VIDEO_ID
+- /videos/VIDEO_ID
+
+## Joidatabase
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `s1.the-joi-database.com`
+- `the-joi-database.com`
+- `www.the-joi-database.com`
+
+## Picarto
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `picarto.tv`
+- `www.picarto.tv`
+
+Available paths:
+
+- /CHANNEL_NAME
+- /CHANNEL_NAME/videos/VIDEO_ID
+- /CHANNEL_NAME/profile/videos/VIDEO_ID
+- /videopopout/VIDEO_ID
+
+## Olympics_replay
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `olympics.com`
+- `www.olympics.com`
+
+Available paths:
+
+- /LANG/replay/VIDEO_NAME
+- /LANG/video/VIDEO_NAME
+- /LANG/videos/VIDEO_NAME
+- /LANG/original-series/episode/VIDEO_NAME
+- /LANG/paris-2024/replay/VIDEO_NAME
+
 ## Pornhub
 
 Status: [✅] Working
 
 Available (sub)domains:
 
-- `[a-z]+.pornhub.com`
-- `[a-z]+.pornhub.org`
+- `*.pornhub.com`
+- `*.pornhub.org`
 
 Available paths:
 
@@ -357,7 +400,7 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- facebook.com
+- `facebook.com`
 
 Available paths:
 
@@ -390,6 +433,9 @@ Available (sub)domains:
 - `www.bilibili.com`
 - `m.bilibili.com`
 - `player.bilibili.com`
+- `bilibili.tv`
+- `www.bilibili.tv`
+- `m.bilibili.tv`
 
 Available paths:
 
@@ -404,13 +450,20 @@ Available (sub)domains:
 
 - `my.mail.ru`
 
+Available paths:
+
+- /v/NICKNAME/video/...
+- /mail/NICKNAME/video/...
+- video/embed/VIDEO_ID
+
 ## Bitchute
 
 Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?bitchute.com`
+- `bitchute.com`
+- `www.bitchute.com`
 
 Available paths:
 
@@ -423,7 +476,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?eporner.com`
+- `eporner.com`
+- `www.eporner.com`
 
 Available paths:
 
@@ -435,24 +489,24 @@ Status: [✅] Working
 
 Available (sub)domains:
 
+- `peertube.tmp.rcp.tf`
+- `dalek.zone`
+- `video.sadmin.io`
+- `videos.viorsan.com`
 - `peertube.1312.media`
 - `tube.shanti.cafe`
 - `bee-tube.fr`
-- `video.sadmin.io`
-- `dalek.zone`
-- `review.peertube.biz`
-- `peervideo.club`
-- `tube.la-dina.net`
-- `peertube.tmp.rcp.tf`
-- `peertube.su`
 - `video.blender.org`
-- `videos.viorsan.com`
-- `tube-sciences-technologies.apps.education.fr`
-- `tube-numerique-educatif.apps.education.fr`
-- `tube-arts-lettres-sciences-humaines.apps.education.fr`
 - `beetoons.tv`
-- `comics.peertube.biz`
 - `makertube.net`
+- `peertube.tv`
+- `framatube.org`
+- `tilvids.com`
+- `diode.zone`
+- `fedimovie.com`
+- `video.hardlimit.com`
+- `share.tube`
+- `peervideo.club`
 
 Available paths:
 
@@ -468,8 +522,11 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `geo.dailymotion.com (embedded player, on www.dailymotion.com it works)`
-- `geo[\d]+.dailymotion.com`
+- `dailymotion.com`
+- `www.dailymotion.com`
+- `player.dailymotion.com`
+- `geo*.dailymotion.com` (embedded player, on www.dailymotion.com it works)
+- `dai.ly`
 
 Available paths:
 
@@ -497,9 +554,23 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `disk.yandex.(ru|kz|com(.am)?|by|az|co.il|ee|lt|lv|md|net|tj|tm|uz)`
-- `disk.yandex.(ru|kz|com(.ge)?|by|az|co.il|ee|lt|lv|md|net|tj|tm|uz)`
-- `disk.yandex.(ru|kz|com(.tr)?|by|az|co.il|ee|lt|lv|md|net|tj|tm|uz)`
+- `disk.yandex.ru`
+- `disk.yandex.kz`
+- `disk.yandex.com`
+- `disk.yandex.com.am`
+- `disk.yandex.com.ge`
+- `disk.yandex.com.tr`
+- `disk.yandex.by`
+- `disk.yandex.az`
+- `disk.yandex.co.il`
+- `disk.yandex.ee`
+- `disk.yandex.lt`
+- `disk.yandex.lv`
+- `disk.yandex.md`
+- `disk.yandex.net`
+- `disk.yandex.tj`
+- `disk.yandex.tm`
+- `disk.yandex.uz`
 
 Available paths:
 
@@ -517,6 +588,10 @@ Status: [✅] Working
 Available (sub)domains:
 
 - `ok.ru`
+
+Available paths:
+
+- /video/VIDEO_ID
 
 ## Google Drive
 
@@ -540,7 +615,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?banned.video|madmaxworld.tv`
+- `banned.video`
+- `www.banned.video`
 
 Available paths:
 
@@ -563,13 +639,31 @@ Limitations:
 
 - Translation of live broadcasts is not available
 
+## Weibo
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `weibo.com`
+- `www.weibo.com`
+- `video.weibo.com`
+
+Available paths:
+
+- /USER_ID/VIDEO_CODE
+- /0/VIDEO_CODE
+- /tv/show/FID
+- /show?fid=FID (video.weibo.com)
+
 ## Newgrounds
 
 Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?newgrounds.com`
+- `newgrounds.com`
+- `www.newgrounds.com`
 
 Available paths:
 
@@ -618,9 +712,7 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `kodik.info`
-- `kodik.biz`
-- `kodik.cc`
+- `kodikplayer.com`
 
 ## Patreon
 
@@ -628,7 +720,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?patreon.com`
+- `patreon.com`
+- `www.patreon.com`
 
 Available paths:
 
@@ -640,10 +733,10 @@ Status: [✅] Working
 
 Available (sub)domains:
 
+- `old.reddit.com`
 - `reddit.com`
 - `www.reddit.com`
 - `new.reddit.com`
-- `old.reddit.com`
 
 Available paths:
 
@@ -719,6 +812,10 @@ Available (sub)domains:
 - `coursehunter.net`
 - `coursetrain.net`
 
+Available paths:
+
+- /course/COURSE_ID
+
 ## Sap
 
 Status: [✅] Working
@@ -752,6 +849,16 @@ Limitations:
 
 - You must be logged in to the site
 
+## Datacamp
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `datacamp.com`
+- `campus.datacamp.com`
+- `projector.datacamp.com`
+
 ## Coursera
 
 Status: [✅] Working
@@ -782,13 +889,23 @@ Available paths:
 - /video/VIDEO_ID/VIDEO_NAME
 - /embed/VIDEO_ID
 
+## Jove
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `app.jove.com`
+- `www.jove.com`
+
 ## Linkedin
 
 Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?linkedin.com`
+- `linkedin.com`
+- `www.linkedin.com`
 
 Available paths:
 
@@ -797,20 +914,6 @@ Available paths:
 Limitations:
 
 - To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
-
-## Incestflix
-
-Status: [✅] Working
-
-Available (sub)domains:
-
-- `(www.)?incestflix.net`
-- `(www.)?incestflix.to`
-- `(www.)?incestflix.com`
-
-Available paths:
-
-- /watch/VIDEO_ID
 
 ## Dzen
 
@@ -824,6 +927,16 @@ Available paths:
 
 - /video/watch/VIDEO_ID
 
+## Bunnystream
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `video.bunnycdn.com`
+- `iframe.mediadelivery.net`
+- `*b-cdn.net`
+
 ## Cloudflarestream
 
 Status: [✅] Working
@@ -833,7 +946,7 @@ Available (sub)domains:
 - `watch.cloudflarestream.com`
 - `embed.cloudflarestream.com`
 - `iframe.cloudflarestream.com`
-- `customer-[^.]+.cloudflarestream.com`
+- `customer-*.cloudflarestream.com`
 
 ## Loom
 
@@ -841,7 +954,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?loom.com`
+- `loom.com`
+- `www.loom.com`
 
 Available paths:
 
@@ -858,7 +972,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?artstation.com`
+- `artstation.com`
+- `www.artstation.com`
 
 Available paths:
 
@@ -870,7 +985,17 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?rt.com`
+- `rt.com`
+- `www.rt.com`
+
+## Noodlemagazine
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `noodlemagazine.com`
+- `hot.noodlemagazine.com`
 
 ## Bitview
 
@@ -878,7 +1003,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?bitview.net`
+- `bitview.net`
+- `www.bitview.net`
 
 Available paths:
 
@@ -891,7 +1017,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?kickstarter.com`
+- `kickstarter.com`
+- `www.kickstarter.com`
 
 ## Thisvid
 
@@ -899,7 +1026,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?thisvid.com`
+- `thisvid.com`
+- `www.thisvid.com`
 
 Available paths:
 
@@ -912,9 +1040,8 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- `(www.)?ign.com`
 - `ign.com`
-- `\w{2}.ign.com`
+- `*.ign.com`
 
 Available paths:
 
@@ -934,19 +1061,37 @@ Available (sub)domains:
 - `bunkr.red`
 - `bunkr.ws`
 - `bunkr.org`
-- `bunkr.s[kiu]`
-- `bunkr.c[ir]`
+- `bunkr.sk`
+- `bunkr.si`
+- `bunkr.su`
+- `bunkr.ci`
+- `bunkr.cr`
 - `bunkr.fi`
-- `bunkr.p[hks]`
+- `bunkr.ph`
+- `bunkr.pk`
+- `bunkr.ps`
 - `bunkr.ru`
 - `bunkr.la`
 - `bunkr.is`
 - `bunkr.to`
-- `bunkr.a[cx]`
+- `bunkr.ac`
+- `bunkr.ax`
 
 Available paths:
 
 - /f/VIDEO_ID
+
+## Kinopoisk
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `kinopoisk.ru`
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
 
 ## Imdb
 
@@ -967,7 +1112,7 @@ Status: [✅] Working
 
 Available (sub)domains:
 
-- web.telegram.org
+- `web.telegram.org`
 
 Available paths:
 
@@ -1015,6 +1160,343 @@ Available (sub)domains:
 Available paths:
 
 - /content/i2cs/*
+- /authoring-resources/*
+
+## Mediafile
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `mediafile.cc`
+- `www.mediafile.cc`
+
+## Skilljar
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `skilljar.com`
+
+## Dropout
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `watch.dropout.tv`
+
+## edX
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `courses.edx.org`
+
+## Wistia
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `fast.wistia.net`
+
+## BFMTV
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `bfmtv.com`
+- `www.bfmtv.com`
+- `rmc.bfmtv.com`
+
+## VideoPress
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `videopress.com`
+- `video.wordpress.com`
+
+Available paths:
+
+- /embed/VIDEO_ID
+
+## VidLii
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `vidlii.com`
+- `www.vidlii.com`
+
+Available paths:
+
+- /watch?v=VIDEO_ID
+
+## NYTimes
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `nytimes.com`
+- `www.nytimes.com`
+- `graphics8.nytimes.com`
+
+Available paths:
+
+- /video/video/VIDEO_ID
+
+## WSJ / Barron's
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `wsj.com`
+- `barrons.com`
+- `www.wsj.com`
+- `www.barrons.com`
+
+Available paths:
+
+- /video/x/VIDEO_ID
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+
+## AcFun
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `acfun.cn`
+- `www.acfun.cn`
+
+Available paths:
+
+- /v/acVIDEO_ID
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+
+## GETTR
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `gettr.com`
+- `www.gettr.com`
+
+Available paths:
+
+- /post/POST_ID
+
+## Huya
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `huya.com`
+- `www.huya.com`
+- `v.huya.com`
+
+Available paths:
+
+- /video/play/VIDEO_ID
+
+## Medal.tv
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `medal.tv`
+- `www.medal.tv`
+
+## RedGIFs
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `redgifs.com`
+- `www.redgifs.com`
+- `thumbs2.redgifs.com`
+
+Available paths:
+
+- /watch/VIDEO_ID
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+
+## Naver TV
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `m.naver.com`
+- `tv.naver.com`
+
+Available paths:
+
+- /shorts (m.naver.com)
+- /v/VIDEO_ID (tv.naver.com)
+- /embed/VIDEO_ID (tv.naver.com)
+
+## CHZZK
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `chzzk.naver.com`
+
+Available paths:
+
+- /video/VIDEO_ID
+
+## Zhihu
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `zhihu.com`
+- `www.zhihu.com`
+
+Available paths:
+
+- /zvideo/VIDEO_ID
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+
+## Snapchat
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `snapchat.com`
+- `www.snapchat.com`
+
+Available paths:
+
+- /spotlight/VIDEO_ID
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+
+## Beacon
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `beacon.tv`
+- `www.beacon.tv`
+
+Available paths:
+
+- /content/CONTENT_ID
+
+## Brightcove
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `players.brightcove.net`
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+
+## Craftsy
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `craftsy.com`
+- `www.craftsy.com`
+
+Available paths:
+
+- /class/CLASS_NAME
+
+## JW Platform
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `content.jwplatform.com`
+- `cdn.jwplayer.com`
+
+Available paths:
+
+- /players/PLAYER_ID
+
+Limitations:
+
+- To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](https://github.com/ilyhalight/voice-over-translation/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way
+
+## NZ Herald
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `nzherald.co.nz`
+- `www.nzherald.co.nz`
+
+## OneFootball
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `onefootball.com`
+- `www.onefootball.com`
+
+## Vid.ly
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `vid.ly`
+- `s.vid.ly`
+
+## Bluesky
+
+Status: [✅] Working
+
+Available (sub)domains:
+
+- `bsky.app`
+
+Available paths:
+
+- /profile/USER/post/POST_ID
 
 ## Direct link to MP4/WEBM
 
@@ -1023,3 +1505,12 @@ Status: [✅] Working
 Available (sub)domains:
 
 - `any`
+
+Available paths:
+
+- /*.mp4
+- /*.webm
+
+Limitations:
+
+- Local videos can't be translated

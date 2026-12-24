@@ -1,0 +1,2 @@
+# Keep the demo video out of "Download ZIP" so the extension stays quick to download
+img/promo/install-and-demo.mp4 export-ignore

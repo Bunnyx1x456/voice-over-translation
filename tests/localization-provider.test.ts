@@ -7,7 +7,10 @@ import {
   test,
 } from "vitest";
 
-import { localizationProvider } from "../src/localization/localizationProvider";
+import {
+  localizationProvider,
+  resolveMenuLang,
+} from "../src/localization/localizationProvider";
 import { votStorage } from "../src/utils/storage";
 
 const originalFetch = globalThis.fetch;
@@ -91,6 +94,46 @@ describe("localizationProvider.checkUpdates", () => {
   });
 });
 
+describe("menu language", () => {
+  test("is the browser language until the user picks another one", async () => {
+    await votStorage.delete("localeLangOverride");
+    await localizationProvider.init();
+    expect(localizationProvider.langOverride).toBe("auto");
+    expect(localizationProvider.lang).toBe(resolveMenuLang(navigator.language));
+  });
+
+  test.each([
+    ["uk-UA", "uk"],
+    ["pl", "pl"],
+    ["zh_TW", "zh"],
+    // No such menu translation: "fil" must not turn into Finnish
+    ["fil-PH", "en"],
+    ["he-IL", "en"],
+    ["", "en"],
+    [undefined, "en"],
+  ])("browser language %s gives %s", (browserLang, expected) => {
+    const available = ["auto", "en", "uk", "fi", "pl", "zh"];
+    expect(resolveMenuLang(browserLang, available)).toBe(expected);
+  });
+
+  test("keeps the picked language", async () => {
+    await votStorage.set("localeLangOverride", "uk");
+    await localizationProvider.init();
+    expect(localizationProvider.lang).toBe("uk");
+    expect(localizationProvider.get("VOTSettings")).toBe("Налаштування");
+    await votStorage.delete("localeLangOverride");
+    await localizationProvider.init();
+  });
+
+  test("does not download the languages shipped with the build", async () => {
+    for (const lang of ["en", "uk"]) {
+      localizationProvider.lang = lang;
+      await localizationProvider.update(true);
+    }
+    expect(requestedUrls).toHaveLength(0);
+  });
+});
+
 describe("localizationProvider.get", () => {
   const FORK_PHRASE = "VOTTtsMaxSpeed";
 
@@ -98,7 +141,7 @@ describe("localizationProvider.get", () => {
     localizationProvider.lang = "uk";
     localizationProvider.setLocaleFromJsonString(PHRASES);
 
-    expect(localizationProvider.get(FORK_PHRASE)).toMatch(/Межа прискорення/u);
+    expect(localizationProvider.get(FORK_PHRASE)).toMatch(/швидкість голосу/u);
   });
 
   test("keeps the bundled Ukrainian phrases over the downloaded ones", () => {
@@ -111,19 +154,8 @@ describe("localizationProvider.get", () => {
     );
 
     expect(localizationProvider.get("VOTSettings")).toBe("Налаштування");
-    expect(localizationProvider.get("VOTStandardVoicesTitle")).not.toMatch(
-      /стандартні голоси/iu,
-    );
-  });
-
-  test("uses the downloaded phrase when Ukrainian has no bundled one", () => {
-    localizationProvider.lang = "uk";
-    localizationProvider.setLocaleFromJsonString(
-      JSON.stringify({ VOTFailedDownloadAudio: "downloaded" }),
-    );
-
-    expect(localizationProvider.get("VOTFailedDownloadAudio")).toBe(
-      "downloaded",
+    expect(localizationProvider.get("VOTStandardVoicesTitle")).toBe(
+      "Стандартні голоси",
     );
   });
 

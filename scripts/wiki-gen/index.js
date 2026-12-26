@@ -15,7 +15,6 @@ const REGEX_FLAGS = "dgimsuvy";
 const hostTitleMap = {
   nine_gag: "9GAG",
   mailru: "Mail.ru",
-  yandexdisk: "Yandex Disk",
   googledrive: "Google Drive",
   okru: "OK.ru",
   custom: "Direct link to MP4/WEBM",

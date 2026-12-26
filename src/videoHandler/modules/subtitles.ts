@@ -8,18 +8,13 @@ import logger from "#utils/logger.ts";
 import { localizationProvider } from "../../localization/localizationProvider";
 import { captureException } from "../../modules/telemetry/client";
 import { getTranslationTags } from "../../modules/telemetry/context";
-import {
-  SubtitlesProcessor,
-  SubtitlesRequestError,
-} from "../../subtitles/processor";
+import { SubtitlesProcessor, sortSubtitles } from "../../subtitles/processor";
 import type {
   ProcessedSubtitles,
   SubtitleDescriptor,
-  VideoDataForSubtitles,
 } from "../../types/subtitles";
 import debug from "../../utils/debug";
 import type { VideoHandler } from "../../VideoHandler";
-import { proxifyYandexSubtitlesUrl } from "./proxyShared";
 import {
   buildSubtitlesSelectOptions,
   DISABLED_SUBTITLES_VALUE,
@@ -27,6 +22,7 @@ import {
   getSubtitleDescriptorAtIndex,
   parseSubtitlesOptionIndex,
   pickBestSubtitlesIndex,
+  VOT_SUBTITLES_SOURCE,
 } from "./subtitlesShared";
 
 export { resolveSubtitlesLanguage } from "./subtitlesShared";
@@ -108,11 +104,13 @@ function filterAndDedupeSubtitles(
 
   if (!hasTargetTrack && videoId) {
     result.unshift({
-      source: "yandex",
+      source: VOT_SUBTITLES_SOURCE,
       format: "json",
       language: safeTarget,
       translatedFromLanguage:
-        sourceLanguage && sourceLanguage !== "auto" ? sourceLanguage : undefined,
+        sourceLanguage && sourceLanguage !== "auto"
+          ? sourceLanguage
+          : undefined,
       url: `${FREE_SUBS_URL_PREFIX}${encodeURIComponent(videoId)}/${encodeURIComponent(sourceLanguage || "auto")}/${encodeURIComponent(safeTarget)}`,
     });
   }
@@ -120,37 +118,14 @@ function filterAndDedupeSubtitles(
   return result;
 }
 
-function enrichYoutubeSubtitlesForPreference(
+function getSiteSubtitles(
   handler: VideoHandler,
   subtitleLanguage: string,
-): VideoDataForSubtitles {
-  const videoData = handler.videoData;
-  if (!videoData) {
-    throw new Error("Video data is required to load subtitles");
-  }
-
-  if (handler.site.host !== "youtube" || !subtitleLanguage) {
-    return videoData;
-  }
-
-  const preferredYoutubeSubtitles =
-    YoutubeHelper.getSubtitles(subtitleLanguage);
-  if (!preferredYoutubeSubtitles.length) {
-    return videoData;
-  }
-
-  return {
-    ...videoData,
-    subtitles: filterAndDedupeSubtitles(
-      [
-        ...preferredYoutubeSubtitles,
-        ...(Array.isArray(videoData.subtitles) ? videoData.subtitles : []),
-      ],
-      subtitleLanguage,
-      videoData.detectedLanguage,
-      videoData.videoId,
-    ),
-  };
+): readonly SubtitleDescriptor[] {
+  const siteSubtitles = handler.videoData?.subtitles ?? [];
+  return handler.site.host === "youtube"
+    ? [...YoutubeHelper.getSubtitles(subtitleLanguage), ...siteSubtitles]
+    : siteSubtitles;
 }
 
 function nextSubtitlesSelectionRequestVersion(handler: VideoHandler): number {
@@ -177,7 +152,7 @@ function clearSelectedSubtitles(
     handler.subtitlesWidget?.setContent(null);
   }
   overlayView.overlayViewControls?.setShowDownloadSubtitles(false);
-  handler.yandexSubtitles = null;
+  handler.activeSubtitles = null;
   return handler;
 }
 
@@ -210,35 +185,22 @@ export async function changeSubtitlesLang(
     return clearSelectedSubtitles(this, overlayView);
   }
 
-  await this.ensureProxySettingsResolved();
-  if (!isCurrentSubtitlesSelectionRequest(this, requestVersion)) return this;
-
-  let subtitlesObj: SubtitleDescriptor = { ...descriptor };
   let fetchedSubtitles: ProcessedSubtitles;
 
-  if (subtitlesObj.url.startsWith(FREE_SUBS_URL_PREFIX)) {
+  if (descriptor.url.startsWith(FREE_SUBS_URL_PREFIX)) {
     const resolvedFree = await resolveFreeTranslatedSubtitlesForVideo(
       this,
-      subtitlesObj.translatedFromLanguage ??
+      descriptor.translatedFromLanguage ??
         this.videoData?.detectedLanguage ??
         "auto",
-      subtitlesObj.language,
-    );
+      descriptor.language,
+    ).catch((error) => {
+      logger.warn("Failed to translate subtitles:", error);
+      return null;
+    });
     fetchedSubtitles = resolvedFree ?? { format: "json", subtitles: [] };
   } else {
-    const proxiedSubtitlesUrl = proxifyYandexSubtitlesUrl(subtitlesObj.url, {
-      translateProxyEnabled: this.data?.translateProxyEnabled,
-      proxyWorkerHost: this.data?.proxyWorkerHost,
-    });
-    if (proxiedSubtitlesUrl !== subtitlesObj.url) {
-      subtitlesObj = {
-        ...subtitlesObj,
-        url: proxiedSubtitlesUrl,
-      };
-      logger.log(`Subs proxied via ${subtitlesObj.url}`);
-    }
-
-    fetchedSubtitles = await SubtitlesProcessor.fetchSubtitles(subtitlesObj, {
+    fetchedSubtitles = await SubtitlesProcessor.fetchSubtitles(descriptor, {
       dedupeKey: this.videoData?.videoId,
       tags: getTranslationTags(this),
     });
@@ -248,10 +210,10 @@ export async function changeSubtitlesLang(
     return this;
   }
 
-  this.yandexSubtitles = fetchedSubtitles;
+  this.activeSubtitles = fetchedSubtitles;
   this.getSubtitlesWidget().setContent(
-    this.yandexSubtitles,
-    sanitizeTargetLang(subtitlesObj.language, "uk"),
+    fetchedSubtitles,
+    sanitizeTargetLang(descriptor.language, "uk"),
   );
   translateSubtitlesDuringPlayback(this, fetchedSubtitles);
   overlayViewControls.setShowDownloadSubtitles(true);
@@ -388,56 +350,28 @@ export async function loadSubtitles(this: VideoHandler) {
     subtitleLanguage,
   );
   try {
-    let cachedSubs = this.cacheManager.getSubtitles(cacheKey);
-    if (!cachedSubs) {
-      await this.ensureProxySettingsResolved();
-      let inflight = this.subtitlesLoadPromises.get(cacheKey);
-      if (inflight === undefined) {
-        const videoDataForSubtitles = enrichYoutubeSubtitlesForPreference(
-          this,
-          subtitleLanguage,
-        );
-        inflight = SubtitlesProcessor.getSubtitles(
-          this.votClient,
-          videoDataForSubtitles,
-        );
-        this.subtitlesLoadPromises.set(cacheKey, inflight);
-      }
-
-      try {
-        cachedSubs = await inflight;
-        cachedSubs = filterAndDedupeSubtitles(
-          Array.isArray(cachedSubs) ? cachedSubs : [],
-          subtitleLanguage,
-          this.videoData.detectedLanguage,
-          this.videoData.videoId,
-        );
-        this.cacheManager.setSubtitles(cacheKey, cachedSubs);
-      } finally {
-        if (this.subtitlesLoadPromises.get(cacheKey) === inflight) {
-          this.subtitlesLoadPromises.delete(cacheKey);
-        }
-      }
+    let subtitles = this.cacheManager.getSubtitles(cacheKey);
+    if (!subtitles) {
+      subtitles = filterAndDedupeSubtitles(
+        sortSubtitles(getSiteSubtitles(this, subtitleLanguage)),
+        subtitleLanguage,
+        this.videoData.detectedLanguage,
+        this.videoData.videoId,
+      );
+      this.cacheManager.setSubtitles(cacheKey, subtitles);
     }
-    this.subtitles = Array.isArray(cachedSubs) ? cachedSubs : [];
+    this.subtitles = subtitles;
     this.subtitlesCacheKey = cacheKey;
   } catch (error) {
     logger.error("Failed to load subtitles:", error);
     captureException(error, {
       source: "subtitles",
       operation: "fetchSubtitleList",
-      dedupeKey: this.videoData?.videoId,
-      tags: {
-        ...getTranslationTags(this),
-        ...(error instanceof SubtitlesRequestError && {
-          subtitles_source: "yandex",
-        }),
-      },
+      dedupeKey: this.videoData.videoId,
+      tags: getTranslationTags(this),
     });
-    const fallbackRaw =
-      error instanceof SubtitlesRequestError ? error.fallbackSubtitles : [];
     this.subtitles = filterAndDedupeSubtitles(
-      fallbackRaw,
+      [],
       subtitleLanguage,
       this.videoData.detectedLanguage,
       this.videoData.videoId,

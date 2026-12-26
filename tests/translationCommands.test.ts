@@ -1,28 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { t } from "../src/localization/localizationProvider";
 import { handleTranslationButtonCommand } from "../src/ui/translationCommands";
 
-type OpenCall = {
-  url?: string;
-  target?: string;
-  features?: string;
-};
-
-const openCalls: OpenCall[] = [];
-Object.defineProperty(globalThis, "open", {
-  configurable: true,
-  writable: true,
-  value: (url?: string, target?: string, features?: string) => {
-    openCalls.push({ url, target, features });
-    return {
-      focus() {
-        return undefined;
-      },
-    };
-  },
-});
-
-function createVideoHandler(account?: { token?: string; expires?: number }) {
+function createVideoHandler() {
   const calls = {
     ensureDetectedLanguage: 0,
     translateFunc: 0,
@@ -30,18 +9,10 @@ function createVideoHandler(account?: { token?: string; expires?: number }) {
 
   return {
     calls,
-    data: {
-      account,
-      useLivelyVoice: true,
-    },
+    data: { useLivelyVoice: true },
     site: {
       host: "youtube",
       additionalData: undefined,
-    },
-    votClient: {
-      provider: {
-        apiToken: account?.token,
-      },
     },
     actionsAbortController: new AbortController(),
     hasActiveSource: () => false,
@@ -49,7 +20,7 @@ function createVideoHandler(account?: { token?: string; expires?: number }) {
       videoId: "video",
       isStream: false,
       detectedLanguage: "en",
-      responseLanguage: "ru",
+      responseLanguage: "uk",
     },
     getVideoData: async () => {
       throw new Error("getVideoData should not run");
@@ -67,34 +38,8 @@ function createVideoHandler(account?: { token?: string; expires?: number }) {
   };
 }
 
-describe("translation auth command", () => {
-  test("shows expired session separately from login-required live voice state", async () => {
-    const videoHandler = createVideoHandler({
-      token: "token",
-      expires: Date.now() - 1,
-    });
-    const buttonStates: Array<[string, string]> = [];
-
-    await handleTranslationButtonCommand({
-      videoHandler: videoHandler as any,
-      currentStatus: "none",
-      currentLoading: false,
-      transformBtn: (status, text) => {
-        buttonStates.push([status, text]);
-      },
-    });
-
-    expect(videoHandler.data.useLivelyVoice).toBe(true);
-    expect(videoHandler.data.account).toEqual({});
-    expect(videoHandler.votClient.provider.apiToken).toBeUndefined();
-    expect(localStorage.getItem("useLivelyVoice")).toBeNull();
-    expect(openCalls).toHaveLength(1);
-    expect(buttonStates).toEqual([["error", t("VOTYandexTokenExpired")]]);
-    expect(videoHandler.calls.ensureDetectedLanguage).toBe(0);
-    expect(videoHandler.calls.translateFunc).toBe(0);
-  });
-
-  test("requests live voice translation without token and without pre-auth", async () => {
+describe("translation button command", () => {
+  test("starts the translation without signing in anywhere", async () => {
     const videoHandler = createVideoHandler();
     const buttonStates: Array<[string, string]> = [];
 
@@ -109,7 +54,6 @@ describe("translation auth command", () => {
 
     expect(videoHandler.data.useLivelyVoice).toBe(true);
     expect(localStorage.getItem("useLivelyVoice")).toBeNull();
-    expect(openCalls).toHaveLength(1);
     expect(buttonStates).toEqual([]);
     expect(videoHandler.calls.ensureDetectedLanguage).toBe(1);
     expect(videoHandler.calls.translateFunc).toBe(1);

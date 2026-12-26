@@ -1,7 +1,7 @@
 import type { DetectService, TranslateTextService } from "./types";
 
 // Services supported by our Free + FOSWLY Translate API wrapper
-export const TRANSLATE_TEXT_SERVICES = ["msedge", "yandexbrowser"] as const;
+export const TRANSLATE_TEXT_SERVICES = ["msedge", "google"] as const;
 
 export const DEFAULT_TRANSLATION_SERVICE: TranslateTextService = "msedge";
 

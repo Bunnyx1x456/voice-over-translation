@@ -8,19 +8,6 @@ export type ActionContext = {
 };
 
 export type ApplyTranslationSourceResult =
-  | {
-      status: "success";
-      didSetSource: boolean;
-      appliedSourceUrl: string | null;
-    }
-  | {
-      status: "stale";
-      didSetSource: boolean;
-      appliedSourceUrl: string | null;
-    }
-  | {
-      status: "error";
-      didSetSource: boolean;
-      appliedSourceUrl: string | null;
-      error: unknown;
-    };
+  | { status: "success" }
+  | { status: "stale" }
+  | { status: "error"; error: unknown };

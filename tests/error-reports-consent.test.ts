@@ -86,7 +86,7 @@ describe("background telemetry guard", () => {
     process.env.FIREFOX = "true";
     getAll = async () => ({ data_collection: [] });
 
-    expect(await isTelemetryBlocked("https://api.browser.yandex.ru/x")).toBe(
+    expect(await isTelemetryBlocked("https://translate.googleapis.com/x")).toBe(
       false,
     );
     expect(await isTelemetryBlocked("https://evil.com/ingest.nirel.cc")).toBe(

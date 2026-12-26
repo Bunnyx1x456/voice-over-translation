@@ -1,12 +1,12 @@
 import YoutubeHelper from "@vot.js/ext/helpers/youtube";
 import { getVideoID } from "@vot.js/ext/utils/videoData";
-import { FREE_AVAILABLE_SOURCE_LANGS } from "../../utils/localization";
 import type { RequestLang } from "@vot.js/shared/types/data";
 import { DEFAULT_AUTO_HIDE_DELAY } from "../../config/config";
 import {
   isDesktopYouTubeLikeSite,
   isMuteSyncDisabledHost,
   isYouTubeLikeHost,
+  isYouTubeShorts,
 } from "../../core/hostPolicies";
 import { resetAndHideLifecycle } from "../../core/lifecycleShared";
 import { getPlatformEventConfig } from "../../core/platformEvents";
@@ -14,9 +14,9 @@ import debug from "../../utils/debug";
 import { containsCrossShadow } from "../../utils/dom";
 import { GM_fetch } from "../../utils/gm";
 import { isIframe } from "../../utils/iframeConnector";
+import { FREE_AVAILABLE_SOURCE_LANGS } from "../../utils/localization";
 import { clampPercentInt } from "../../utils/volume";
 import type { VideoHandler } from "../../VideoHandler";
-import { handlePlaybackResumedTranslationRefresh } from "./translation";
 
 type ScopedAddListener = (
   element: EventTarget,
@@ -115,7 +115,7 @@ function syncAudioTranslationVolumeFromVideo(
   // While smart ducking is active, the script drives video volume itself.
   // Ignore observer-driven sync to avoid feedback loops/jitter.
   if (self.smartVolumeDuckingInterval !== undefined) return;
-  if (!self.data?.syncVolume || !self.audioPlayer?.player?.src) return;
+  if (!self.data?.syncVolume || !self.hasActiveSource()) return;
   if (self.isLikelyInternalVideoVolumeChange(videoPercent)) return;
   self.syncVolumeWrapper("video", videoPercent);
 }
@@ -128,7 +128,7 @@ function bindYouTubeVolumeSync(ctx: ExtraEventsContext): void {
   const { self } = ctx;
   if (!isDesktopYouTubeLikeSite(self.site)) return;
   self.syncVolumeObserver = new MutationObserver((mutations) => {
-    if (!self.audioPlayer?.player?.src) return;
+    if (!self.hasActiveSource()) return;
     let hasVolumeMutation = false;
     for (const mutation of mutations) {
       if (
@@ -176,7 +176,12 @@ function bindAudioTrackLanguageSync(ctx: ExtraEventsContext): void {
           ? currentTrackId.toLowerCase().split(/[-_.]/)[0]
           : undefined;
       if (!currentLanguageCode) return;
-      if (!FREE_AVAILABLE_SOURCE_LANGS.includes(currentLanguageCode as RequestLang)) return;
+      if (
+        !FREE_AVAILABLE_SOURCE_LANGS.includes(
+          currentLanguageCode as RequestLang,
+        )
+      )
+        return;
       const currentLanguage = currentLanguageCode as RequestLang;
       if (currentLanguage === lastSyncedAudioTrackLanguage) return;
       lastSyncedAudioTrackLanguage = currentLanguage;
@@ -190,7 +195,7 @@ function bindAudioTrackLanguageSync(ctx: ExtraEventsContext): void {
         self.videoData.responseLanguage,
       );
       if (
-        self.data?.autoTranslate &&
+        self.isAutoTranslateEnabled() &&
         currentLanguage !== self.videoData.responseLanguage
       ) {
         debug.log(
@@ -331,33 +336,6 @@ function bindGlobalDismiss(ctx: ExtraEventsContext): void {
     self.container.draggable = false;
   }
 }
-function bindPlaybackRefreshOnResume(ctx: ExtraEventsContext): void {
-  const { self, add } = ctx;
-  let wasPausedSinceLastPlay = false;
-
-  const resetPauseState = () => {
-    wasPausedSinceLastPlay = false;
-  };
-
-  add(self.video, "pause", () => {
-    // Pauses made by autoPauseOnTranslate must not trigger a refresh on resume.
-    if (self.pausedByTranslation) return;
-    wasPausedSinceLastPlay = true;
-  });
-
-  add(self.video, "playing", () => {
-    if (!wasPausedSinceLastPlay || document.visibilityState === "hidden") {
-      return;
-    }
-    wasPausedSinceLastPlay = false;
-    handlePlaybackResumedTranslationRefresh.call(self).catch((error) => {
-      debug.log("Failed to refresh translation after playback resumed", error);
-    });
-  });
-
-  add(self.video, "loadstart", resetPauseState);
-  add(self.video, "emptied", resetPauseState);
-}
 function bindVideoLifecycleEvents(ctx: ExtraEventsContext): void {
   const { self, overlayView, add } = ctx;
   const safeSetCanPlay = async () => {
@@ -428,7 +406,7 @@ function bindVideoLifecycleEvents(ctx: ExtraEventsContext): void {
   if (self.site.host === "youtube" && !self.site.additionalData) {
     add(document, "yt-page-data-updated", () => {
       debug.log("yt-page-data-updated");
-      if (!globalThis.location.pathname.startsWith("/shorts/")) return;
+      if (!isYouTubeShorts(self.site.host)) return;
       queueSetCanPlay();
     });
   }
@@ -464,7 +442,6 @@ export function initExtraEvents(this: VideoHandler) {
     add,
     addMany,
   };
-  bindPlaybackRefreshOnResume(ctx);
   bindOverlayMountEvents(ctx);
   bindYouTubeVolumeSync(ctx);
   bindAudioTrackLanguageSync(ctx);

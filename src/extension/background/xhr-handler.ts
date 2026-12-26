@@ -17,7 +17,6 @@ import {
 } from "../shared/bodySerialization";
 import { PORT_NAME } from "../shared/constants";
 import {
-  ensureDnrHeaderRuleForYandex,
   ensureDnrOriginStripRuleForYoutubei,
   ensureDnrStripRuleForGooglevideo,
   isForbiddenToSetViaFetch,
@@ -548,7 +547,6 @@ export function registerXhrPortListener(): void {
         try {
           await ensureDnrStripRuleForGooglevideo(url, forbiddenHeaders);
           await ensureDnrOriginStripRuleForYoutubei(url, forbiddenHeaders);
-          await ensureDnrHeaderRuleForYandex(url, forbiddenHeaders);
         } catch (e) {
           logger.warn(
             "[VOT Extension] Failed to apply DNR header rules; requests may break:",

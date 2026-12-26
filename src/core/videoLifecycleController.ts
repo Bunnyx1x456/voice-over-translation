@@ -1,9 +1,9 @@
-import type { VideoDataSubtitle } from "@vot.js/core/types/client";
 import type { ServiceConf, VideoService } from "@vot.js/ext/types/service";
 import type { RequestLang, ResponseLang } from "@vot.js/shared/types/data";
 
 import type { OverlayViewControls } from "../components/OverlayView/OverlayView";
 import type { StorageData } from "../types/storage";
+import type { SubtitleDescriptor } from "../types/subtitles";
 import type { VideoData } from "../types/videoHandler";
 import debug from "../utils/debug";
 import { containsCrossShadow } from "../utils/dom";
@@ -23,13 +23,13 @@ export interface VideoLifecycleHost {
   };
   getVideoData(): Promise<VideoData | undefined>;
   cacheManager: {
-    getSubtitles(key: string): VideoDataSubtitle[] | undefined;
+    getSubtitles(key: string): SubtitleDescriptor[] | undefined;
   };
   updateSubtitlesLangSelect(): Promise<void>;
   setSelectMenuValues(from: RequestLang, to: ResponseLang): void;
   translateToLang: ResponseLang | string;
   data: Partial<StorageData>;
-  subtitles: VideoDataSubtitle[];
+  subtitles: SubtitleDescriptor[];
   subtitlesCacheKey: string | null;
   videoData?: VideoData;
   actionsAbortController?: AbortController;

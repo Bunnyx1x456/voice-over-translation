@@ -1,7 +1,5 @@
 import logger from "#utils/logger.ts";
 import { t } from "../localization/localizationProvider";
-import { openAuthWindow } from "../modules/auth/window";
-import { deleteExpiredAccount } from "../stores/account";
 import type { Status } from "../types/components/votButton";
 import debug from "../utils/debug";
 import { isAbortError } from "../utils/errors";
@@ -37,22 +35,6 @@ function shouldRefreshVideoDataBeforeTranslation(videoHandler: VideoHandler) {
       videoHandler.site.additionalData === "clips") ||
     videoHandler.site.host === "douyin"
   );
-}
-
-async function prepareAuthStateForTranslation(
-  videoHandler: VideoHandler,
-): Promise<void> {
-  // Missing account and expired session are different states. Live voices may be
-  // requested without an account, but an expired saved session should be shown to
-  // the user explicitly instead of falling through to a generic login-required
-  // backend response.
-  const expired = await deleteExpiredAccount(videoHandler);
-  if (!expired) {
-    return;
-  }
-
-  await openAuthWindow();
-  throw new VOTLocalizedError("VOTYandexTokenExpired");
 }
 
 function handleTranslationButtonError(
@@ -104,8 +86,6 @@ export async function handleTranslationButtonCommand(
   }
 
   try {
-    await prepareAuthStateForTranslation(videoHandler);
-
     debug.log("[handleTranslationBtnClick] trying execute translation");
     const videoData = await getVideoDataForTranslation(videoHandler);
     if (
@@ -144,7 +124,6 @@ export async function handleTranslationButtonCommand(
       videoData.isStream,
       requestLang,
       videoData.responseLanguage,
-      videoData.translationHelp,
     );
   } catch (err) {
     handleTranslationButtonError(deps, err);

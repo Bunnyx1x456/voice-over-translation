@@ -1,7 +1,14 @@
+import { isChromeWithoutEdgeVoices } from "#utils/edgeBrowser.ts";
 import { GM_fetch } from "#utils/gm.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
 import logger from "#utils/logger.ts";
 import {
+  convertVoice,
+  medianPitch,
+  type VoiceConversionTarget,
+} from "./voiceConversion";
+import {
+  getGoogleVoiceConversion,
   getMultiSpeakerPitch,
   getSpeakerTimbreProfile,
   getVoiceConfigForTargetLang,
@@ -77,6 +84,8 @@ const EDGE_CHROMIUM_FULL_VERSION = "155.0.4283.45";
 const EDGE_SEC_MS_GEC_VERSION = `1-${EDGE_CHROMIUM_FULL_VERSION}`;
 const WIN_EPOCH_OFFSET_SEC = 11644473600;
 const GOOGLE_TTS_MAX_CHARS = 175;
+/** Longer than `EDGE_WS_TOTAL_TIMEOUT_MS` in the background worker. */
+const EXTENSION_TTS_TIMEOUT_MS = 4500;
 const MAX_SYNTH_AUDIO_CACHE_ITEMS = 80;
 
 const synthesizedAudioCache = new Map<string, SynthesizedCueAudio>();
@@ -84,10 +93,7 @@ const synthesizedAudioInFlight = new Map<
   string,
   Promise<SynthesizedCueAudio | null>
 >();
-let directPageEdgeWsFailed =
-  typeof navigator !== "undefined" &&
-  /Chrome\//i.test(navigator.userAgent) &&
-  !/Edg\//i.test(navigator.userAgent);
+let directPageEdgeWsFailed = false;
 
 function getSynthCacheKey(
   text: string,
@@ -95,6 +101,10 @@ function getSynthCacheKey(
   speakerId: string | number,
   preferEngine: VoiceEngine,
 ): string {
+  if (preferEngine === "chrome" || isChromeWithoutEdgeVoices()) {
+    // The only Google voice is converted after loading
+    return `chrome|${targetLang}|${text.trim()}`;
+  }
   const desc = parseSpeakerDescriptor(speakerId);
   return `${preferEngine}|${targetLang}|${desc.gender}:${desc.genderIndex}|${text.trim()}`;
 }
@@ -202,10 +212,7 @@ export function computeLipSyncPlaybackPlan(options: {
         cfg.ttsAdaptiveSpeed || cfg.ttsSpeedUp
           ? requiredMultiplierForExactSlot
           : 1.0;
-    } else if (
-      cfg.ttsAdaptiveSpeed &&
-      requiredMultiplierForExactSlot < 0.85
-    ) {
+    } else if (cfg.ttsAdaptiveSpeed && requiredMultiplierForExactSlot < 0.85) {
       stage1Multiplier = Math.max(0.92, requiredMultiplierForExactSlot);
     }
 
@@ -230,10 +237,7 @@ export function computeLipSyncPlaybackPlan(options: {
 
   // Етап 1 досяг своєї верхньої межі (maxAllowedMultiplier):
   let ttsMultiplier = maxAllowedMultiplier;
-  let ttsRate = Math.min(
-    2.5,
-    Math.max(0.5, safeBaseVideoRate * ttsMultiplier),
-  );
+  let ttsRate = Math.min(2.5, Math.max(0.5, safeBaseVideoRate * ttsMultiplier));
   let effectiveDurationSec = naturalSec / ttsRate;
 
   // === ЕТАП 2 (Fallback 1): Сповільнення відео під точне накладання TTS ===
@@ -485,8 +489,9 @@ export function extractMp3BytesFromGoogleBatchExecute(
     }
   }
 
-  const regexMatch =
-    /"jQ1olc"\s*,\s*"\[\s*\\"([A-Za-z0-9+/=_\\-]+)\\"/u.exec(rawResponseText);
+  const regexMatch = /"jQ1olc"\s*,\s*"\[\s*\\"([A-Za-z0-9+/=_\\-]+)\\"/u.exec(
+    rawResponseText,
+  );
   if (regexMatch?.[1]) {
     const unescaped = regexMatch[1].replaceAll("\\u003d", "=");
     return base64ToUint8Array(unescaped);
@@ -509,9 +514,7 @@ function isChromeGoogleVoice(voice: SpeechSynthesisVoice): boolean {
   const name = (voice.name || "").toLowerCase();
   const uri = (voice.voiceURI || "").toLowerCase();
   return (
-    name.includes("google") ||
-    uri.includes("google") ||
-    uri.includes("chrome")
+    name.includes("google") || uri.includes("google") || uri.includes("chrome")
   );
 }
 
@@ -710,13 +713,11 @@ export function selectWebSpeechVoicePool(
   fallbackPool: SpeechSynthesisVoice[];
 } {
   const matching = voices.filter((v) => voiceMatchesLang(v, targetLang));
-  const edgeVoices = matching
-    .filter(isEdgeVoice)
-    .sort((a, b) => {
-      const aNat = a.name.toLowerCase().includes("natural") ? 0 : 1;
-      const bNat = b.name.toLowerCase().includes("natural") ? 0 : 1;
-      return aNat - bNat;
-    });
+  const edgeVoices = matching.filter(isEdgeVoice).sort((a, b) => {
+    const aNat = a.name.toLowerCase().includes("natural") ? 0 : 1;
+    const bNat = b.name.toLowerCase().includes("natural") ? 0 : 1;
+    return aNat - bNat;
+  });
   const chromeVoices = matching.filter(isChromeGoogleVoice);
   const otherVoices = matching.filter(
     (v) => !isEdgeVoice(v) && !isChromeGoogleVoice(v),
@@ -844,7 +845,7 @@ async function requestExtensionBackgroundTts(
     speechRate: number;
   },
   signal?: AbortSignal,
-): Promise<Uint8Array | null> {
+): Promise<SynthesizedCueAudio | null> {
   if (
     typeof globalThis.window === "undefined" ||
     typeof globalThis.CustomEvent === "undefined"
@@ -859,9 +860,9 @@ async function requestExtensionBackgroundTts(
   }
 
   const reqId = `vot_tts_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
-  return await new Promise<Uint8Array | null>((resolve) => {
+  return await new Promise<SynthesizedCueAudio | null>((resolve) => {
     let settled = false;
-    const finish = (bytes: Uint8Array | null) => {
+    const finish = (audio: SynthesizedCueAudio | null) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
@@ -869,20 +870,24 @@ async function requestExtensionBackgroundTts(
         "vot-ext-tts-response",
         onResponse as EventListener,
       );
-      resolve(bytes);
+      resolve(audio);
     };
 
     const onResponse = (event: Event) => {
       const detail = (event as CustomEvent)?.detail;
       if (!detail || detail.reqId !== reqId) return;
       if (detail.ok && typeof detail.base64 === "string" && detail.base64) {
-        finish(base64ToUint8Array(detail.base64));
+        const audioBytes = base64ToUint8Array(detail.base64);
+        // The worker may have replaced a missing Edge voice with the Google one
+        const engine: VoiceEngine =
+          detail.engine === "chrome" ? "chrome" : payload.engine;
+        finish(audioBytes && { audioBytes, engine });
         return;
       }
       finish(null);
     };
 
-    const timer = setTimeout(() => finish(null), 3500);
+    const timer = setTimeout(() => finish(null), EXTENSION_TTS_TIMEOUT_MS);
     signal?.addEventListener("abort", () => finish(null), { once: true });
 
     globalThis.window.addEventListener(
@@ -903,14 +908,14 @@ export async function synthesizeEdgeNeuralAudio(
   speakerId: string | number = 0,
   speechRate = 1.0,
   signal?: AbortSignal,
-): Promise<Uint8Array | null> {
+): Promise<SynthesizedCueAudio | null> {
   if (!text.trim()) {
     return null;
   }
 
   const safeLang = sanitizeTargetLang(targetLang, "uk");
 
-  const bgBytes = await requestExtensionBackgroundTts(
+  const extensionAudio = await requestExtensionBackgroundTts(
     {
       engine: "edge",
       text,
@@ -920,14 +925,35 @@ export async function synthesizeEdgeNeuralAudio(
     },
     signal,
   );
-  if (bgBytes) {
-    return bgBytes;
+  if (extensionAudio) {
+    return extensionAudio;
   }
 
-  if (directPageEdgeWsFailed || typeof WebSocket === "undefined") {
+  if (
+    directPageEdgeWsFailed ||
+    isChromeWithoutEdgeVoices() ||
+    typeof WebSocket === "undefined"
+  ) {
     return null;
   }
 
+  const audioBytes = await synthesizeEdgeNeuralAudioInPage(
+    text,
+    safeLang,
+    speakerId,
+    speechRate,
+    signal,
+  );
+  return audioBytes && { audioBytes, engine: "edge" };
+}
+
+async function synthesizeEdgeNeuralAudioInPage(
+  text: string,
+  safeLang: string,
+  speakerId: string | number,
+  speechRate: number,
+  signal?: AbortSignal,
+): Promise<Uint8Array | null> {
   const config = getVoiceConfigForTargetLang(safeLang);
   const voiceName = pickEdgeNeuralVoice(safeLang, speakerId);
   const desc = parseSpeakerDescriptor(speakerId);
@@ -1020,7 +1046,10 @@ export async function synthesizeEdgeNeuralAudio(
               finish(null, true);
               return;
             }
-            const totalLen = audioChunks.reduce((acc, c) => acc + c.byteLength, 0);
+            const totalLen = audioChunks.reduce(
+              (acc, c) => acc + c.byteLength,
+              0,
+            );
             const merged = new Uint8Array(totalLen);
             let offset = 0;
             for (const chunk of audioChunks) {
@@ -1105,7 +1134,7 @@ async function fetchSingleChromeGoogleTtsChunk(
   speakerId: string | number = 0,
   signal?: AbortSignal,
 ): Promise<Uint8Array | null> {
-  const bgBytes = await requestExtensionBackgroundTts(
+  const extensionAudio = await requestExtensionBackgroundTts(
     {
       engine: "chrome",
       text: chunkText,
@@ -1115,8 +1144,8 @@ async function fetchSingleChromeGoogleTtsChunk(
     },
     signal,
   );
-  if (bgBytes) {
-    return bgBytes;
+  if (extensionAudio) {
+    return extensionAudio.audioBytes;
   }
 
   const batchBytes = await fetchGoogleBatchExecuteTtsChunk(
@@ -1230,61 +1259,25 @@ export async function synthesizeCueAudioWithBidirectionalFallback(
     return await inflight;
   }
 
-  const task = (async (): Promise<SynthesizedCueAudio | null> => {
-    const isChromeBrowser =
-      typeof navigator !== "undefined" &&
-      /Chrome\//i.test(navigator.userAgent) &&
-      !/Edg\//i.test(navigator.userAgent);
-
-    if (preferEngine === "edge" && !isChromeBrowser) {
-      const edgeBytes = await synthesizeEdgeNeuralAudio(
-        text,
-        safeLang,
-        speakerId,
-        1.0,
-        signal,
-      );
-      if (edgeBytes) {
-        const res: SynthesizedCueAudio = {
-          audioBytes: edgeBytes,
-          engine: "edge",
-        };
-        setSynthCache(cacheKey, res);
-        return res;
-      }
-    }
-
-    const chromeBytes = await synthesizeChromeGoogleAudio(
+  const synthesizeEdge = () =>
+    synthesizeEdgeNeuralAudio(text, safeLang, speakerId, 1.0, signal);
+  const synthesizeGoogle = async (): Promise<SynthesizedCueAudio | null> => {
+    const audioBytes = await synthesizeChromeGoogleAudio(
       text,
       safeLang,
       speakerId,
       signal,
     );
-    if (chromeBytes) {
-      const res: SynthesizedCueAudio = {
-        audioBytes: chromeBytes,
-        engine: "chrome",
-      };
-      setSynthCache(cacheKey, res);
-      return res;
-    }
-
-    const edgeBytes = await synthesizeEdgeNeuralAudio(
-      text,
-      safeLang,
-      speakerId,
-      1.0,
-      signal,
-    );
-    if (edgeBytes) {
-      const res: SynthesizedCueAudio = {
-        audioBytes: edgeBytes,
-        engine: "edge",
-      };
-      setSynthCache(cacheKey, res);
-      return res;
-    }
-    return null;
+    return audioBytes && { audioBytes, engine: "chrome" };
+  };
+  const task = (async () => {
+    const prefersEdge = preferEngine === "edge" && !isChromeWithoutEdgeVoices();
+    const audio =
+      (prefersEdge ? await synthesizeEdge() : null) ??
+      (await synthesizeGoogle()) ??
+      (await synthesizeEdge());
+    if (audio) setSynthCache(cacheKey, audio);
+    return audio;
   })();
 
   if (!signal) {
@@ -1378,9 +1371,58 @@ function getOrCreateTtsAudioContext(
   }
 }
 
+/** Speech needs no more, and fewer samples are faster to work with. */
+const MAX_CONVERSION_SAMPLE_RATE = 48_000;
+/** The pitch of the only voice that Google has for a language. */
+const googleVoiceHz = new Map<string, number>();
+
+function getGoogleVoiceHz(lang: string, audio: AudioBuffer): number | null {
+  const known = googleVoiceHz.get(lang);
+  if (known) return known;
+  const hz = medianPitch(audio.getChannelData(0), audio.sampleRate);
+  if (hz) googleVoiceHz.set(lang, hz);
+  return hz;
+}
+
+/**
+ * Keeps the sample rate of the output: Chrome joins samples of a lower rate
+ * with straight lines, and "s" and "sh" get a metallic ring.
+ */
+async function decodeForConversion(
+  ctx: AudioContext,
+  bytes: ArrayBuffer,
+): Promise<AudioBuffer> {
+  if (ctx.sampleRate <= MAX_CONVERSION_SAMPLE_RATE) {
+    return await ctx.decodeAudioData(bytes);
+  }
+  return await new OfflineAudioContext(
+    1,
+    1,
+    MAX_CONVERSION_SAMPLE_RATE,
+  ).decodeAudioData(bytes);
+}
+
+function convertAudioBuffer(
+  ctx: AudioContext,
+  audio: AudioBuffer,
+  target: VoiceConversionTarget,
+  tempo: number,
+): AudioBuffer {
+  const samples = convertVoice(
+    audio.getChannelData(0),
+    audio.sampleRate,
+    target,
+    tempo,
+  );
+  const result = ctx.createBuffer(1, samples.length, audio.sampleRate);
+  result.getChannelData(0).set(samples);
+  return result;
+}
+
 async function playAudioBytesWithWebAudioOrElement(
   audioBytes: Uint8Array,
   engine: VoiceEngine,
+  targetLang: string,
   durationMs: number,
   videoPlaybackRate: number,
   lipSyncSettings: Partial<LipSyncSettingsConfig> | undefined,
@@ -1406,7 +1448,9 @@ async function playAudioBytesWithWebAudioOrElement(
       if (ctx.state === "running") {
         const copyBuffer = new ArrayBuffer(audioBytes.byteLength);
         new Uint8Array(copyBuffer).set(audioBytes);
-        const decodedBuffer = await ctx.decodeAudioData(copyBuffer);
+        const decodedBuffer = await (engine === "chrome"
+          ? decodeForConversion(ctx, copyBuffer)
+          : ctx.decodeAudioData(copyBuffer));
         if (signal?.aborted) return false;
 
         const exactPlan = computeLipSyncPlaybackPlan({
@@ -1417,15 +1461,28 @@ async function playAudioBytesWithWebAudioOrElement(
           lipSyncSettings,
         });
 
-        // Незалежний зсув висоти тону (pitchRatio) + WSOLA розтягування/стискання часу (wsolaTempo)
-        // гарантує точну тривалість exactPlan.ttsRate І правильний чоловічий/жіночий голос (для 1..4+ спікерів)!
-        const pitchRatio = Math.pow(2, timbre.pitchSemitones / 12);
-        const wsolaTempo = exactPlan.ttsRate / pitchRatio;
-        const processedBuffer = timeStretchAudioBufferWsola(
-          ctx,
-          decodedBuffer,
-          wsolaTempo,
-        );
+        const conversion =
+          engine === "chrome"
+            ? getGoogleVoiceConversion(
+                speakerId,
+                getGoogleVoiceHz(targetLang, decodedBuffer),
+              )
+            : null;
+        // Без зміни статі досить зсунути висоту тону (pitchRatio), а WSOLA
+        // повертає тривалість до exactPlan.ttsRate
+        const pitchRatio = conversion ? 1 : 2 ** (timbre.pitchSemitones / 12);
+        const processedBuffer = conversion
+          ? convertAudioBuffer(
+              ctx,
+              decodedBuffer,
+              conversion,
+              exactPlan.ttsRate,
+            )
+          : timeStretchAudioBufferWsola(
+              ctx,
+              decodedBuffer,
+              exactPlan.ttsRate / pitchRatio,
+            );
 
         return await new Promise<boolean>((resolve) => {
           const source = ctx.createBufferSource();
@@ -1437,7 +1494,7 @@ async function playAudioBytesWithWebAudioOrElement(
 
           eqFilter.type = timbre.eqType;
           eqFilter.frequency.value = timbre.eqFrequencyHz;
-          eqFilter.gain.value = timbre.eqGainDb;
+          eqFilter.gain.value = conversion ? 0 : timbre.eqGainDb;
 
           gainNode.gain.value = Math.min(9, Math.max(0, volume));
           source.connect(eqFilter);
@@ -1722,6 +1779,7 @@ export async function speakCueWithBidirectionalFallback(
   return await playAudioBytesWithWebAudioOrElement(
     netAudio.audioBytes,
     netAudio.engine,
+    safeLang,
     durationMs,
     videoPlaybackRate,
     lipSyncSettings,

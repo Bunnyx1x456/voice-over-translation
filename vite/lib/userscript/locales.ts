@@ -6,7 +6,7 @@ const localesDir = path.resolve(SOURCE_DIR, "localization", "locales");
 const localeHeadersDir = path.resolve(localesDir, "headers");
 const hashesPath = path.resolve(SOURCE_DIR, "localization", "hashes.json");
 
-const priorityLocales = ["auto", "en", "ru"] as const;
+const priorityLocales = ["auto", "en", "uk"] as const;
 type PriorityLocale = (typeof priorityLocales)[number];
 
 export interface LocaleHeadersFile {

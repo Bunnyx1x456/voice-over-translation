@@ -6,6 +6,7 @@ import {
   createIntervalIdleChecker,
   type IntervalIdleChecker,
 } from "./intervalIdleChecker";
+import { captureVideoStream } from "./videoAudio";
 
 const AD_ATTRS = ["class", "id", "title"] as const;
 const AD_KEYWORDS = [
@@ -31,11 +32,6 @@ type HTMLVideoWithAudioMetadata = HTMLVideoElement & {
   audioTracks?: { length: number };
   mozHasAudio?: boolean;
   webkitAudioDecodedByteCount?: number;
-};
-
-type HTMLVideoWithCaptureStream = HTMLVideoElement & {
-  captureStream?: () => MediaStream;
-  mozCaptureStream?: () => MediaStream;
 };
 
 type AttachShadowSubscriber = (root: ShadowRoot) => void;
@@ -197,13 +193,8 @@ export class VideoObserver {
   }
 
   private getCapturedAudioTrackCount(video: HTMLVideoElement): number | null {
-    const candidate = video as HTMLVideoWithCaptureStream;
-    const captureStream = candidate.captureStream ?? candidate.mozCaptureStream;
-    if (typeof captureStream !== "function") return null;
-
     try {
-      const stream = captureStream.call(video);
-      return stream.getAudioTracks().length;
+      return captureVideoStream(video)?.getAudioTracks().length ?? null;
     } catch {
       // Some platforms restrict captureStream for media elements.
       return null;

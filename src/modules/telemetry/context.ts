@@ -15,11 +15,8 @@ export type EnvironmentInfo = {
 
 export type TranslationContextSource = {
   site?: { host?: string };
-  data?: { newAudioPlayer?: boolean; translateProxyEnabled?: number };
   videoData?: { isStream?: boolean };
 };
-
-const PROXY_MODES = ["direct", "proxy-client", "proxy-full"];
 
 export function compactTags(tags: Record<string, string | undefined>): Tags {
   return Object.fromEntries(
@@ -29,11 +26,6 @@ export function compactTags(tags: Record<string, string | undefined>): Tags {
 
 function formatDetails({ name, version }: Details): string | undefined {
   return name && (version ? `${name} ${version}` : name);
-}
-
-function getAudioPlayer(newAudioPlayer?: boolean): string | undefined {
-  if (newAudioPlayer === undefined) return undefined;
-  return newAudioPlayer ? "web-audio" : "audio-element";
 }
 
 export function buildEnvironmentTags(env: EnvironmentInfo): Tags {
@@ -61,20 +53,15 @@ export function buildContexts({
   return contexts;
 }
 
-/** Whitelisted translation state: never ids, urls, titles or proxy hosts. */
+/** Whitelisted translation state: never ids, urls or titles. */
 export function getTranslationTags(
-  { site, data, videoData }: TranslationContextSource,
+  { site, videoData }: TranslationContextSource,
   langs: { from?: string; to?: string } = {},
 ): Tags {
   return compactTags({
     service: site?.host,
     from_lang: langs.from,
     to_lang: langs.to,
-    proxy_mode:
-      data?.translateProxyEnabled === undefined
-        ? undefined
-        : PROXY_MODES[data.translateProxyEnabled],
-    audio_player: getAudioPlayer(data?.newAudioPlayer),
     is_stream: videoData ? String(Boolean(videoData.isStream)) : undefined,
   });
 }
@@ -105,51 +92,4 @@ export function getAudioFailureTags(error: unknown, stage: string): Tags {
     media_error_code:
       mediaErrorCode === undefined ? undefined : String(mediaErrorCode),
   });
-}
-
-const SESSION_MODULES = new Set([
-  "video-translation",
-  "summarization",
-  "neuroapi",
-  "neuroedit",
-]);
-
-/** Fixed-set description of a failed session creation; never ids or secrets. */
-export function getSessionFailureTags(error: unknown, module: string): Tags {
-  // VOTJSError carries the raw response: `data` is the transport error message
-  // when the request failed, or the response body otherwise.
-  const detail = (error as { data?: { data?: unknown } } | null)?.data?.data;
-  let failure: string;
-  if (detail === undefined) failure = categorizeFailure(error);
-  else if (typeof detail === "string") failure = categorizeFailure(detail);
-  else failure = "bad_response";
-
-  return compactTags({
-    session_module: SESSION_MODULES.has(module) ? module : "other",
-    session_failure: failure,
-  });
-}
-
-export type StrategyFailure = { strategy: string; error: unknown };
-
-/**
- * Failed download strategies worth a warning. When the whole download failed,
- * the representative failure is excluded: the final download event already
- * carries it. Falls back to dropping the last failure when no representative
- * is known.
- */
-export function selectStrategyFailuresToReport(
-  failures: StrategyFailure[],
-  downloadSucceeded: boolean,
-  representativeError?: unknown,
-): (StrategyFailure & { recovered: boolean })[] {
-  const filtered = downloadSucceeded
-    ? failures
-    : representativeError !== undefined
-      ? failures.filter((f) => f.error !== representativeError)
-      : failures.slice(0, -1);
-
-  return filtered
-    .filter(({ error }) => categorizeFailure(error) !== "abort")
-    .map((failure) => ({ ...failure, recovered: downloadSucceeded }));
 }

@@ -2,7 +2,6 @@ const EXTERNAL_VOLUME_HOSTS = new Set(["youtube", "googledrive"]);
 const YOUTUBE_LIKE_HOSTS = EXTERNAL_VOLUME_HOSTS;
 
 const MUTE_SYNC_DISABLED_HOSTS = new Set(["rutube", "ok"]);
-const TRANSLATION_DOWNLOAD_HOSTS = new Set(["youtube", "invidious", "piped"]);
 
 export function isExternalVolumeHost(host: string): boolean {
   return EXTERNAL_VOLUME_HOSTS.has(host);
@@ -23,6 +22,9 @@ export function isDesktopYouTubeLikeSite(site: {
   return isYouTubeLikeHost(site.host) && site.additionalData !== "mobile";
 }
 
-export function isTranslationDownloadHost(host: string): boolean {
-  return TRANSLATION_DOWNLOAD_HOSTS.has(host);
+export function isYouTubeShorts(
+  host: string,
+  pathname: string = globalThis.location?.pathname ?? "",
+): boolean {
+  return host === "youtube" && pathname.startsWith("/shorts/");
 }

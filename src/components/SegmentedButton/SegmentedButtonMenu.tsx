@@ -1,7 +1,5 @@
 import { createSignal, type JSX, mergeProps, Show } from "solid-js";
 
-import { VideoService } from "@vot.js/ext/types/service";
-import { getVideoID } from "@vot.js/ext/utils/videoData";
 import type { RequestLang, ResponseLang } from "@vot.js/shared/types/data";
 import { effect } from "solid-js/web";
 import {
@@ -10,14 +8,10 @@ import {
   sanitizeTargetLang,
 } from "#utils/localization.ts";
 import { clamp } from "#utils/number.ts";
-import { AudioDownloader } from "../../audioDownloader";
 import { t } from "../../localization/localizationProvider";
 import { setSettings, settings } from "../../stores/settings";
 import type { LanguageSelectKey } from "../../types/components/select";
 import type { Status } from "../../types/components/votButton";
-import debug from "../../utils/debug";
-import { GM_fetch } from "../../utils/gm";
-import { downloadBlob } from "../../utils/utils";
 import { IconButton } from "../Button/IconButton";
 import { ProgressIconButton } from "../Button/ProgressIconButton";
 import {
@@ -86,75 +80,11 @@ export function MenuHeaderContent(props: MenuHeaderContentProps): JSX.Element {
           <SubtitlesIcon />
         </IconButton>
       </Show>
-      <DebugYTAudioComponent />
       <IconButton ariaLabel={t("VOTSettings")} onClick={props.onSettingsClick}>
         <GearIcon />
       </IconButton>
     </vot-block>
   );
-}
-
-function DebugYTAudioComponent() {
-  return DEBUG_MODE && globalThis.location.hostname === "www.youtube.com" ? (
-    <IconButton
-      ariaLabel={"debug: download yt audio"}
-      onClick={async () => {
-        debug.log("clicked download yt audio");
-        const audioDownloader = new AudioDownloader();
-        const partialAudio: Uint8Array[] = [];
-        audioDownloader
-          .addEventListener("downloadedAudio", (translationId, data) => {
-            debug.log("downloadedAudio", translationId, data);
-          })
-          .addEventListener(
-            "downloadedPartialAudio",
-            async (translationId, data) => {
-              debug.log("downloadedPartialAudio", translationId, data);
-              partialAudio[data.index] = data.audioData;
-              if (data.amount !== undefined && data.index === data.amount - 1) {
-                const blobParts = partialAudio.map((chunk) => {
-                  const copy = new Uint8Array(chunk.byteLength);
-                  copy.set(chunk);
-                  return copy.buffer;
-                });
-                await downloadBlob(
-                  new Blob(blobParts, { type: "audio/webm" }),
-                  `${data.videoId}.webm`,
-                );
-              }
-            },
-          )
-          .addEventListener(
-            "downloadAudioError",
-            (
-              translationId: string,
-              videoId: string,
-              signInSuggested: boolean,
-            ) => {
-              debug.log(
-                "downloadAudioError",
-                translationId,
-                videoId,
-                signInSuggested,
-              );
-            },
-          );
-        await audioDownloader.runAudioDownload(
-          await getVideoID(
-            { host: VideoService.youtube, url: "https://youtu.be/" },
-            {
-              fetchFn: GM_fetch,
-            },
-          ),
-          "test-id",
-          new AbortController().signal,
-          "auto",
-        );
-      }}
-    >
-      <DownloadIcon />
-    </IconButton>
-  ) : undefined;
 }
 
 export type LanguagePairSelectControls = {

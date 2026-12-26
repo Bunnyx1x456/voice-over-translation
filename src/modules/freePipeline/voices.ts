@@ -1,4 +1,5 @@
 import { sanitizeTargetLang } from "#utils/localization.ts";
+import type { VoiceConversionTarget } from "./voiceConversion.ts";
 
 export type VoiceEngine = "chrome" | "edge";
 export type SpeakerGender = "male" | "female";
@@ -118,7 +119,11 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceConfig> = {
   },
   it: {
     bcp47: "it-IT",
-    edgeVoices: ["it-IT-DiegoNeural", "it-IT-ElsaNeural", "it-IT-IsabellaNeural"],
+    edgeVoices: [
+      "it-IT-DiegoNeural",
+      "it-IT-ElsaNeural",
+      "it-IT-IsabellaNeural",
+    ],
     edgeMaleVoices: ["it-IT-DiegoNeural"],
     edgeFemaleVoices: ["it-IT-ElsaNeural", "it-IT-IsabellaNeural"],
     chromeKeywords: ["Google italiano", "Italian", "it-IT"],
@@ -364,13 +369,45 @@ export function pickEdgeNeuralVoice(
   const config = getVoiceConfigForTargetLang(langCode);
   const desc = parseSpeakerDescriptor(speakerIdOrIndex);
   const pool =
-    desc.gender === "female"
-      ? config.edgeFemaleVoices
-      : config.edgeMaleVoices;
+    desc.gender === "female" ? config.edgeFemaleVoices : config.edgeMaleVoices;
   if (pool && pool.length > 0) {
     return pool[desc.genderIndex % pool.length];
   }
   return config.edgeVoices[desc.globalId % config.edgeVoices.length];
+}
+
+/** Нижчі за цю висоту голоси Google (наприклад, польський) уже чоловічі. */
+const MALE_VOICE_MAX_HZ = 155;
+
+const MALE_CONVERSIONS: VoiceConversionTarget[] = [
+  { medianHz: 112, formantRatio: 0.84, melody: 0.9 },
+  { medianHz: 128, formantRatio: 0.87, melody: 0.9 },
+  { medianHz: 98, formantRatio: 0.82, melody: 0.85 },
+  { medianHz: 120, formantRatio: 0.85, melody: 0.8 },
+];
+
+const FEMALE_CONVERSIONS: VoiceConversionTarget[] = [
+  { medianHz: 205, formantRatio: 1.15, melody: 1 },
+  { medianHz: 225, formantRatio: 1.18, melody: 1 },
+  { medianHz: 185, formantRatio: 1.12, melody: 1 },
+  { medianHz: 215, formantRatio: 1.15, melody: 0.9 },
+];
+
+/**
+ * Google має лише один голос на мову. Повертає, на який голос його
+ * перетворити, або `null`, якщо стать уже та, що треба.
+ */
+export function getGoogleVoiceConversion(
+  speakerIdOrIndex: string | number,
+  voiceHz: number | null,
+): VoiceConversionTarget | null {
+  if (voiceHz === null) return null;
+  const { gender, genderIndex } = parseSpeakerDescriptor(speakerIdOrIndex);
+  const voiceGender: SpeakerGender =
+    voiceHz < MALE_VOICE_MAX_HZ ? "male" : "female";
+  if (gender === voiceGender) return null;
+  const targets = gender === "male" ? MALE_CONVERSIONS : FEMALE_CONVERSIONS;
+  return targets[genderIndex % targets.length];
 }
 
 /**
@@ -390,9 +427,7 @@ export function getSpeakerTimbreProfile(
     const edgeOffsetsSemitones = [0, 1.35, -1.35, 0.75];
     const edgeWebSpeechPitches = [1.0, 1.09, 0.91, 1.05];
     const eqFreqs =
-      desc.gender === "male"
-        ? [220, 1650, 180, 2400]
-        : [2600, 3400, 420, 2900];
+      desc.gender === "male" ? [220, 1650, 180, 2400] : [2600, 3400, 420, 2900];
     const eqGains = [0, 2.5, 3.0, 2.0];
     const eqTypes: BiquadFilterType[] = [
       "peaking",
@@ -411,28 +446,9 @@ export function getSpeakerTimbreProfile(
     };
   }
 
-  // Для Chrome Google TTS (де базовий голос української та більшості мов — жіночий мецо-сопрано):
   if (desc.gender === "male") {
-    // Формантно-тональні профілі для різних чоловіків (Баритон №1, Тенор №2, Бас-баритон №3, Молодий голос №4)
-    const maleSemitones = [-3.2, -2.1, -4.2, -2.7];
-    const maleEqFreqs = [210, 1550, 175, 1950];
-    const maleEqGains = [4.2, 2.8, 5.0, 3.2];
-    const maleEqTypes: BiquadFilterType[] = [
-      "lowshelf",
-      "peaking",
-      "lowshelf",
-      "peaking",
-    ];
-    const maleWebPitches = [0.88, 0.94, 0.82, 0.91];
-    return {
-      gender: "male",
-      genderIndex: desc.genderIndex,
-      pitchSemitones: maleSemitones[variant],
-      eqFrequencyHz: maleEqFreqs[variant],
-      eqGainDb: maleEqGains[variant],
-      eqType: maleEqTypes[variant],
-      webSpeechPitch: maleWebPitches[variant],
-    };
+    // Чоловічий голос із голосу Google робить getGoogleVoiceConversion
+    return getSpeakerTimbreProfile(speakerIdOrIndex, "edge");
   }
 
   // Формантно-тональні профілі для різних жінок (Природне мецо №1, Високе сопрано №2, Тепле контральто №3, Яскравий голос №4)

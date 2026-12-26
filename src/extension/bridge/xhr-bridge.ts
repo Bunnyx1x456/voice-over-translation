@@ -18,13 +18,8 @@ import {
   lastErrorMessage,
   runtimeMessagesUseStructuredClone,
 } from "../shared/webext";
-import {
-  isYandexApiHostname,
-  shouldStripYandexHeader,
-} from "../shared/yandexHeaders";
 import { formatBridgeRestartError } from "./lifecycle";
 
-type UaBrandVersion = { brand: string; version: string };
 type XhrPortState = {
   readonly requestId: string;
   port: {
@@ -39,145 +34,9 @@ type XhrPortState = {
   totalBytes: number;
 };
 
-const UA_CH_CACHE_TTL_MS = 10 * 60 * 1000;
-const UA_CH_HIGH_ENTROPY_HINTS = ["fullVersionList"];
 const TERMINAL_XHR_EVENT_TYPES = new Set(["load", "error", "timeout", "abort"]);
-const EMPTY_HEADERS = Object.freeze({}) as Readonly<Record<string, string>>;
-const ESCAPED_DOUBLE_QUOTE = String.raw`\"`;
-
-let cachedUaChHeaders: Readonly<Record<string, string>> = EMPTY_HEADERS;
-let cachedUaChHeadersExpiresAt = 0;
-let cachedUaChHeadersPromise: Promise<Readonly<Record<string, string>>> | null =
-  null;
 
 const xhrPorts = new Map<string, XhrPortState>();
-
-function escapeHeaderValue(value: string): string {
-  return value.replaceAll('"', ESCAPED_DOUBLE_QUOTE);
-}
-
-function formatUaBrands(brands: UaBrandVersion[]): string {
-  return brands
-    .filter(
-      (b) => b && typeof b.brand === "string" && typeof b.version === "string",
-    )
-    .map(
-      (b) =>
-        `"${escapeHeaderValue(b.brand)}";v="${escapeHeaderValue(b.version)}"`,
-    )
-    .join(", ");
-}
-
-async function getUaChHeaders(): Promise<Record<string, string>> {
-  const uaData = (
-    navigator as Navigator & {
-      userAgentData?: {
-        brands?: UaBrandVersion[];
-        uaList?: UaBrandVersion[];
-        mobile?: boolean;
-        platform?: string;
-        getHighEntropyValues?: (
-          values: string[],
-        ) => Promise<{ fullVersionList?: UaBrandVersion[] }>;
-      };
-    }
-  )?.userAgentData;
-  if (!uaData) return {};
-
-  const headers: Record<string, string> = {};
-  const brands: UaBrandVersion[] =
-    (Array.isArray(uaData.brands) && uaData.brands) ||
-    (Array.isArray(uaData.uaList) && uaData.uaList) ||
-    [];
-
-  if (brands.length) headers["sec-ch-ua"] = formatUaBrands(brands);
-  if (typeof uaData.mobile === "boolean") {
-    headers["sec-ch-ua-mobile"] = uaData.mobile ? "?1" : "?0";
-  }
-  if (typeof uaData.platform === "string" && uaData.platform) {
-    headers["sec-ch-ua-platform"] = `"${escapeHeaderValue(uaData.platform)}"`;
-  }
-
-  try {
-    const high = await uaData.getHighEntropyValues?.(UA_CH_HIGH_ENTROPY_HINTS);
-    if (Array.isArray(high?.fullVersionList) && high.fullVersionList.length) {
-      headers["sec-ch-ua-full-version-list"] = formatUaBrands(
-        high.fullVersionList,
-      );
-    }
-  } catch {
-    // ignore optional high entropy lookup failures
-  }
-
-  return headers;
-}
-
-async function getCachedUaChHeaders(): Promise<
-  Readonly<Record<string, string>>
-> {
-  const now = Date.now();
-  if (now < cachedUaChHeadersExpiresAt) {
-    return cachedUaChHeaders;
-  }
-  if (cachedUaChHeadersPromise !== null) {
-    return await cachedUaChHeadersPromise;
-  }
-
-  cachedUaChHeadersPromise = (async () => {
-    const headers = Object.freeze({ ...(await getUaChHeaders()) });
-    cachedUaChHeaders = headers;
-    cachedUaChHeadersExpiresAt = Date.now() + UA_CH_CACHE_TTL_MS;
-    return headers;
-  })();
-
-  try {
-    return await cachedUaChHeadersPromise;
-  } finally {
-    cachedUaChHeadersPromise = null;
-  }
-}
-
-function ensureHeadersObject(details: AnyObject): Record<string, string> {
-  const raw = details?.headers;
-  const headers: Record<string, unknown> =
-    raw && typeof raw === "object" ? raw : {};
-  for (const [name, value] of Object.entries(headers)) {
-    if (typeof value === "string") continue;
-    if (typeof value === "number" || typeof value === "boolean") {
-      headers[name] = String(value);
-      continue;
-    }
-    delete headers[name];
-  }
-
-  details.headers = headers;
-  return headers as Record<string, string>;
-}
-
-function stripYandexHeaders(headers: Record<string, string>): void {
-  for (const headerName of Object.keys(headers)) {
-    if (shouldStripYandexHeader(headerName)) {
-      delete headers[headerName];
-    }
-  }
-}
-
-function mergeHeadersIfMissing(
-  headers: Record<string, string>,
-  additions: Readonly<Record<string, string>>,
-): void {
-  const existingNames = new Set(
-    Object.keys(headers).map((name) => name.toLowerCase()),
-  );
-
-  for (const [name, value] of Object.entries(additions)) {
-    if (!value) continue;
-    const normalizedName = name.toLowerCase();
-    if (existingNames.has(normalizedName)) continue;
-    headers[name] = value;
-    existingNames.add(normalizedName);
-  }
-}
 
 function settleXhrPort(state: XhrPortState, abort = false): void {
   if (!isRequestStateActive(state)) return;
@@ -394,32 +253,6 @@ function handleBridgePortDisconnect(
   failBridgeXhr(requestId, st.url, error);
 }
 
-async function normalizeYandexBridgeHeaders(
-  safeDetails: AnyObject,
-  state: XhrPortState,
-): Promise<void> {
-  const urlStr = String(safeDetails?.url ?? "");
-  try {
-    if (!isYandexApiHostname(new URL(urlStr).hostname)) return;
-  } catch {
-    return;
-  }
-
-  const headers = ensureHeadersObject(safeDetails);
-  stripYandexHeaders(headers);
-
-  const uaCh = await getCachedUaChHeaders();
-  if (!isRequestStateActive(state)) return;
-  mergeHeadersIfMissing(headers, uaCh);
-
-  debug.log("[VOT EXT][bridge] yandex header normalization", {
-    requestId: state.requestId,
-    url: urlStr,
-    headerCount: Object.keys(headers).length,
-    headerNames: Object.keys(headers),
-  });
-}
-
 export async function startBridgeXhr(
   requestId: string,
   details: AnyObject,
@@ -478,9 +311,6 @@ export async function startBridgeXhr(
       // Always consume lastError, including callbacks from obsolete ports.
       handleBridgePortDisconnect(nextState, lastErrorMessage());
     });
-    await normalizeYandexBridgeHeaders(safeDetails, state);
-
-    if (!isRequestStateActive(state)) return;
 
     const data =
       isBodySerializedForPort(safeDetails.data) ||

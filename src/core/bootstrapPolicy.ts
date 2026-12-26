@@ -1,10 +1,9 @@
-export type BootstrapMode = "skip" | "auth-eager" | "lazy";
+export type BootstrapMode = "skip" | "lazy";
 
 export type BootstrapPolicyInput = {
   isIframe: boolean;
   href: string;
   origin: string;
-  authOrigin: string;
 };
 
 function shouldSkipIframeBootstrap(input: BootstrapPolicyInput): boolean {
@@ -12,8 +11,6 @@ function shouldSkipIframeBootstrap(input: BootstrapPolicyInput): boolean {
   return (
     input.href === "about:blank" ||
     input.href.startsWith("about:srcdoc") ||
-    (input.origin === "https://www.youtube.com" &&
-      input.href.includes("#ya_iframe")) ||
     input.origin === "null"
   );
 }
@@ -21,11 +18,5 @@ function shouldSkipIframeBootstrap(input: BootstrapPolicyInput): boolean {
 export function resolveBootstrapMode(
   input: BootstrapPolicyInput,
 ): BootstrapMode {
-  if (shouldSkipIframeBootstrap(input)) {
-    return "skip";
-  }
-  if (!input.isIframe && input.origin === input.authOrigin) {
-    return "auth-eager";
-  }
-  return "lazy";
+  return shouldSkipIframeBootstrap(input) ? "skip" : "lazy";
 }

@@ -1,9 +1,3 @@
-import {
-  m3u8ProxyHost,
-  PROXY_WORKER_HOST,
-  proxyWorkerHostMode1,
-  workerHost,
-} from "../../config/config";
 import { isAbortError } from "../../utils/errors";
 import type { GmFetchFailure } from "../../utils/gm";
 import {
@@ -25,14 +19,17 @@ import {
 
 const MAX_EVENTS_PER_SESSION = 20;
 
-// Users can point VOT at private proxy hosts, so only these are reported by name.
+// Pages of any site can trigger requests, so only these hosts are named.
 const PUBLIC_HOSTS = [
-  workerHost,
-  PROXY_WORKER_HOST,
-  proxyWorkerHostMode1,
-  m3u8ProxyHost.split("/")[0],
   "youtube.com",
   "googlevideo.com",
+  "googleapis.com",
+  "google.com",
+  "microsoft.com",
+  "microsofttranslator.com",
+  "bing.com",
+  "msedgeservices.com",
+  "mymemory.translated.net",
 ];
 
 export function toPublicHost(host: string | undefined): string | undefined {
@@ -52,12 +49,10 @@ export type CaptureOptions = {
     | "playback"
     | "bootstrap"
     | "network"
-    | "auth"
     | "subtitles"
     | "init"
     | "videoData"
-    | "audio"
-    | "session";
+    | "audio";
   operation?: string;
   /**
    * Replaces the message and drops the cause chain, keeping the error name and
@@ -137,21 +132,6 @@ function redactError(error: Error, message: string): Error {
   return redacted;
 }
 
-// Message of the VOTJSError that @vot.js/core throws when Yandex reports the
-// FAILED status. Other VOTJSError messages indicate transport or parsing bugs.
-const YANDEX_REFUSAL_MESSAGE = "Yandex couldn't translate video";
-
-/** Server-side translation refusals are expected noise, not client bugs. */
-export function classifyLevel(error: unknown): EventLevel {
-  const { name, message } = (error ?? {}) as {
-    name?: unknown;
-    message?: unknown;
-  };
-  return name === "VOTJSError" && message === YANDEX_REFUSAL_MESSAGE
-    ? "warning"
-    : "error";
-}
-
 function isObject(value: unknown): value is object {
   return typeof value === "object" && value !== null;
 }
@@ -197,7 +177,7 @@ export function createReporter({
         version,
         environment,
         debugIds,
-        level: options.level ?? classifyLevel(error),
+        level: options.level ?? "error",
         tags: compactTags({
           ...buildEnvironmentTags(env),
           ...options.tags,

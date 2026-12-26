@@ -39,7 +39,9 @@ export const FREE_AVAILABLE_TTS = [
   "he",
 ] as const;
 
-export type FreeResponseLang = (typeof FREE_AVAILABLE_TTS)[number] | ResponseLang;
+export type FreeResponseLang =
+  | (typeof FREE_AVAILABLE_TTS)[number]
+  | ResponseLang;
 
 /**
  * Вхідні мови відео (джерела), з яких можна перекладати.
@@ -83,7 +85,7 @@ function getNavigatorLang(): string {
     return "uk";
   }
 
-  return navigator.language?.substring(0, 2).toLowerCase() || "uk";
+  return navigator.language?.toLowerCase().split(/[-_]/u)[0] || "uk";
 }
 
 /**
@@ -105,7 +107,10 @@ export function sanitizeTargetLang(
   const normalized = candidate.trim().toLowerCase();
   const base = normalized.split(/[-_]/)[0];
 
-  if (FORBIDDEN_TARGET_LANGS.has(normalized) || FORBIDDEN_TARGET_LANGS.has(base)) {
+  if (
+    FORBIDDEN_TARGET_LANGS.has(normalized) ||
+    FORBIDDEN_TARGET_LANGS.has(base)
+  ) {
     return safeFallback;
   }
 

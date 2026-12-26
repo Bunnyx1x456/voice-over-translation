@@ -8,7 +8,6 @@ import type {
 import { EXT_NAME_FALLBACK } from "../config/config";
 import type { FetchOpts } from "../types/utils/gm";
 import { createTimeoutSignal } from "./abort";
-import { browserInfo } from "./browserInfo";
 import debug from "./debug";
 import {
   categorizeFailure,
@@ -20,7 +19,6 @@ import { normalizeHttpMethod } from "./http";
 import { executeWithResponseCache } from "./responseCache";
 import { getHeaders } from "./utils";
 
-const YANDEX_API_HOST = "api.browser.yandex.ru";
 const GOOGLEVIDEO_HOST_SUFFIX = "googlevideo.com";
 // These services send no CORS headers for third-party pages, so a page-level
 // fetch always fails before the GM fallback kicks in.
@@ -70,8 +68,6 @@ export function setGmFetchFailureHandler(
   gmFetchFailureHandler = handler;
 }
 
-const scriptHandler = getGMInfo()?.scriptHandler;
-
 export function getScriptTitle(): string {
   const safeGMInfo = getGMInfo();
   if (!safeGMInfo) {
@@ -112,10 +108,6 @@ function hasSupportedGmXhr(): boolean {
   return !!(getCallbackGmXhr() || getPromiseGmXhr());
 }
 
-export const IS_PROXY_ONLY_EXTENSION =
-  !(typeof IS_EXTENSION !== "undefined" && IS_EXTENSION) &&
-  (browserInfo.browser?.name === "Safari" ||
-    !["Tampermonkey", "Violentmonkey"].includes(scriptHandler));
 /**
  * Returns true when the GM4 promise-based API is available.
  *
@@ -160,14 +152,12 @@ function shouldUseGmXhr(
   if (!host) {
     const lowerUrl = url.toLowerCase();
     return (
-      lowerUrl.includes(YANDEX_API_HOST) ||
       lowerUrl.includes(GOOGLEVIDEO_HOST_SUFFIX) ||
       FREE_CORS_HOSTS.some((freeHost) => lowerUrl.includes(freeHost))
     );
   }
 
   return (
-    isHostOrSubdomain(host, YANDEX_API_HOST) ||
     isHostOrSubdomain(host, GOOGLEVIDEO_HOST_SUFFIX) ||
     FREE_CORS_HOSTS.some((freeHost) => isHostOrSubdomain(host, freeHost))
   );

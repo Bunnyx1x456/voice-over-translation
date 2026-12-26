@@ -4,9 +4,7 @@ import {
   buildEnvironmentTags,
   getAudioFailureTags,
   getMediaErrorCode,
-  getSessionFailureTags,
   getTranslationTags,
-  selectStrategyFailuresToReport,
 } from "../src/modules/telemetry/context";
 import {
   buildAuthHeader,
@@ -21,7 +19,6 @@ import {
 } from "../src/modules/telemetry/event";
 import {
   type CaptureOptions,
-  classifyLevel,
   createGmFetchFailureHandler,
   createReporter,
   isExpectedError,
@@ -287,12 +284,6 @@ describe("tags and contexts", () => {
   test("builds whitelisted translation tags", () => {
     const handler = {
       site: { host: "twitch", url: "https://twitch.tv/secret" },
-      data: {
-        newAudioPlayer: true,
-        translateProxyEnabled: 2,
-        proxyWorkerHost: "worker.example.com",
-        account: { token: "secret" },
-      },
       videoData: { isStream: true, videoId: "abc123" },
     };
 
@@ -302,11 +293,9 @@ describe("tags and contexts", () => {
       service: "twitch",
       from_lang: "en",
       to_lang: "ru",
-      proxy_mode: "proxy-full",
-      audio_player: "web-audio",
       is_stream: "true",
     });
-    expect(JSON.stringify(tags)).not.toMatch(/secret|worker|abc123/);
+    expect(JSON.stringify(tags)).not.toMatch(/secret|abc123/);
   });
 
   test("tolerates a handler without state", () => {
@@ -335,20 +324,6 @@ function votError(message: string): Error {
   error.name = "VOTJSError";
   return error;
 }
-
-describe("classifyLevel", () => {
-  test("downgrades only the Yandex translation refusal", () => {
-    expect(classifyLevel(votError("Yandex couldn't translate video"))).toBe(
-      "warning",
-    );
-    expect(classifyLevel(votError("Audio link wasn't received"))).toBe("error");
-    expect(
-      classifyLevel(new TypeError("Yandex couldn't translate video")),
-    ).toBe("error");
-    expect(classifyLevel("Yandex couldn't translate video")).toBe("error");
-    expect(classifyLevel(null)).toBe("error");
-  });
-});
 
 describe("reporter", () => {
   const options: CaptureOptions = { source: "translation" };
@@ -492,19 +467,6 @@ describe("reporter", () => {
     expect(sent).toHaveLength(1);
   });
 
-  test("sends Yandex refusals as warnings and others as errors", async () => {
-    const { sent, report } = setup();
-    await report(votError("Yandex couldn't translate video"), options);
-    await report(votError("Failed to request video translation"), options);
-    await report(new Error("Yandex couldn't translate video"), options);
-
-    expect(sent.map((event) => event.level)).toEqual([
-      "warning",
-      "error",
-      "error",
-    ]);
-  });
-
   test("does not resend a captured non-Error object", async () => {
     const { sent, report } = setup();
     const thrown = { message: "plain object" };
@@ -533,7 +495,7 @@ describe("GM_fetch failure handler", () => {
       calls.push([error, options]),
     );
 
-    handler({ ...failure, host: "api.browser.yandex.ru" });
+    handler({ ...failure, host: "speech.platform.bing.com" });
 
     expect(calls).toHaveLength(1);
     const [error, options] = calls[0];
@@ -542,7 +504,7 @@ describe("GM_fetch failure handler", () => {
       source: "network",
       operation: "GM_fetch",
       dedupe: false,
-      tags: { request_host: "api.browser.yandex.ru", request_method: "GET" },
+      tags: { request_host: "bing.com", request_method: "GET" },
       extra: { attempts: ["GM_xmlhttpRequest: timeout"] },
     });
   });
@@ -571,8 +533,7 @@ describe("GM_fetch failure handler", () => {
 
 describe("toPublicHost", () => {
   test("keeps known hosts and collapses subdomains", () => {
-    expect(toPublicHost("api.browser.yandex.ru")).toBe("api.browser.yandex.ru");
-    expect(toPublicHost("vot-worker.eu.cc")).toBe("vot-worker.eu.cc");
+    expect(toPublicHost("translate.googleapis.com")).toBe("googleapis.com");
     expect(toPublicHost("rr3---sn-abc.googlevideo.com")).toBe(
       "googlevideo.com",
     );
@@ -749,17 +710,11 @@ describe("redactedMessage", () => {
   });
 });
 
-describe("proxy_mode", () => {
-  test("is omitted when the settings are unknown", () => {
+describe("translation tags", () => {
+  test("keep only the known parts", () => {
     expect(getTranslationTags({ site: { host: "youtube" } })).toEqual({
       service: "youtube",
     });
-  });
-
-  test("maps known modes", () => {
-    expect(
-      getTranslationTags({ data: { translateProxyEnabled: 0 } }).proxy_mode,
-    ).toBe("direct");
   });
 });
 
@@ -808,77 +763,6 @@ describe("audio failure helpers", () => {
 
     expect(isExpectedError(named("NotAllowedError"))).toBe(true);
     expect(isExpectedError(named("NotSupportedError"))).toBe(false);
-  });
-});
-
-describe("getSessionFailureTags", () => {
-  const votError = (data: unknown) =>
-    Object.assign(new Error("Failed to request create session"), { data });
-
-  test("categorizes transport errors from the response data", () => {
-    expect(
-      getSessionFailureTags(
-        votError({ success: false, data: "Failed to fetch" }),
-        "video-translation",
-      ),
-    ).toEqual({
-      session_module: "video-translation",
-      session_failure: "network",
-    });
-    expect(
-      getSessionFailureTags(
-        votError({ success: false, data: "The operation was aborted" }),
-        "video-translation",
-      ).session_failure,
-    ).toBe("abort");
-  });
-
-  test("never reads response bodies and hides unknown modules", () => {
-    const tags = getSessionFailureTags(
-      votError({ success: false, data: new ArrayBuffer(8) }),
-      "SECRET-module",
-    );
-
-    expect(tags).toEqual({
-      session_module: "other",
-      session_failure: "bad_response",
-    });
-  });
-
-  test("falls back to the error itself without response data", () => {
-    expect(
-      getSessionFailureTags(new Error("Timeout"), "neuroapi").session_failure,
-    ).toBe("timeout");
-  });
-});
-
-describe("selectStrategyFailuresToReport", () => {
-  const sabr = { strategy: "web_sabr", error: new Error("Timeout") };
-  const abr = { strategy: "web_abr", error: new Error("boom") };
-  const mse = { strategy: "web_mse_proxy", error: new Error("boom2") };
-
-  test("reports every failure as recovered when the download succeeded", () => {
-    expect(selectStrategyFailuresToReport([sabr, abr], true)).toEqual([
-      { ...sabr, recovered: true },
-      { ...abr, recovered: true },
-    ]);
-  });
-
-  test("leaves the last failure to the final event when all failed", () => {
-    expect(selectStrategyFailuresToReport([sabr, abr, mse], false)).toEqual([
-      { ...sabr, recovered: false },
-      { ...abr, recovered: false },
-    ]);
-    expect(selectStrategyFailuresToReport([sabr], false)).toEqual([]);
-    expect(selectStrategyFailuresToReport([], true)).toEqual([]);
-  });
-
-  test("skips aborted attempts", () => {
-    const aborted = { strategy: "web_abr", error: new Error("aborted") };
-
-    expect(selectStrategyFailuresToReport([aborted, sabr], true)).toEqual([
-      { ...sabr, recovered: true },
-    ]);
   });
 });
 

@@ -4,7 +4,6 @@ import { votStorage } from "#utils/storage.ts";
 import { compareVersions } from "#utils/utils.ts";
 import { REMOTE_VERSION_URL, UPDATE_CHECK_INTERVAL } from "./const.ts";
 import { setUpdaterInfo, type UpdaterInfoStore, updaterInfo } from "./store.ts";
-import type { ReleaseSchema } from "./types.ts";
 
 async function fetchRemoteVersion(): Promise<string> {
   const res = await GM_fetch(REMOTE_VERSION_URL);
@@ -12,10 +11,9 @@ async function fetchRemoteVersion(): Promise<string> {
     throw new Error(`Failed to fetch remote version: ${res.status}`);
   }
 
-  const data = (await res.json()) as ReleaseSchema;
-  const version = Object.values(data?.addons ?? {})[0]?.updates?.[0]?.version;
+  const { version } = (await res.json()) as { version?: string };
   if (!version) {
-    throw new Error("Remote version is missing in the updates manifest");
+    throw new Error("Remote version is missing");
   }
   return version;
 }

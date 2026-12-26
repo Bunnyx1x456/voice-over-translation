@@ -1,44 +1,22 @@
-import { VOTNextWorkerProvider } from "@vot.js/core/providers/votworker";
-import { YandexProvider } from "@vot.js/core/providers/yandex";
-import type { VOTOpts } from "@vot.js/core/types/client";
-import VOTClient from "@vot.js/ext/client";
 import type { ServiceConf } from "@vot.js/ext/types/service";
 import type { RequestLang, ResponseLang } from "@vot.js/shared/types/data";
-import type { ClientSession, SessionModule } from "@vot.js/shared/types/secure";
-import Chaimu from "chaimu/client";
-import { initAudioContext } from "chaimu/player";
-import {
-  CacheManager,
-  VOTSessionStorageCache,
-} from "#modules/cache/manager.ts";
+import { CacheManager } from "#modules/cache/manager.ts";
 import { getFreeLipSyncController } from "#modules/freePipeline/freeLipSyncPlayer.ts";
+import { getLiveSpeech } from "#modules/freePipeline/liveSpeech.ts";
 import { FullscreenHelper } from "#modules/fullscreen/helper.ts";
-import { translate } from "#modules/translateText/service.ts";
 import { getHostElement } from "#utils/dom.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
 import logger from "#utils/logger.ts";
-import {
-  minLongWaitingCount,
-  PROXY_ONLY_COUNTRIES,
-  proxyWorkerHostMode1,
-  workerHost,
-} from "./config/config";
+import { isYouTubeShorts } from "./core/hostPolicies";
 import { resolveOverlayMountTargets } from "./core/overlayMountTargets";
 import { VOTTranslationHandler } from "./core/translationHandler";
 import { TranslationOrchestrator } from "./core/translationOrchestrator";
 import { VideoLifecycleController } from "./core/videoLifecycleController";
 import { createVideoLifecycleHost } from "./core/videoLifecycleHost";
 import { VOTVideoManager } from "./core/videoManager";
-import { localizationProvider, t } from "./localization/localizationProvider";
+import { t } from "./localization/localizationProvider";
 import { HotkeyController } from "./modules/hotkeys/controller";
-import { captureException } from "./modules/telemetry/client";
-import {
-  getSessionFailureTags,
-  getTranslationTags,
-} from "./modules/telemetry/context";
-import { toPublicHost } from "./modules/telemetry/reporter";
 import { Notifier } from "./notify";
-import { setSettings } from "./stores/settings";
 import { SubtitlesWidget } from "./subtitles/widget";
 import type { ResponseLanguageSubtitles, StorageData } from "./types/storage";
 import type { ProcessedSubtitles } from "./types/subtitles";
@@ -47,16 +25,14 @@ import type { VideoData } from "./types/videoHandler";
 import { UIManager } from "./ui/manager";
 import { isSameOverlayMount } from "./ui/mount";
 import { OverlayVisibilityController } from "./ui/overlayVisibilityController";
-import { hasValidAccountToken } from "./utils/account";
 import debug from "./utils/debug";
 import { getEnvironmentInfo as getEnvironmentInfoImpl } from "./utils/environment";
-import { GM_fetch, isSupportGMXhr } from "./utils/gm";
+import { getErrorMessage } from "./utils/errors";
 import {
   createIntervalIdleChecker,
   type IntervalIdleChecker,
 } from "./utils/intervalIdleChecker";
-import { stringifyCircularSafe } from "./utils/json";
-import { calculatedResLang, fnv1a32ToKeyPart } from "./utils/utils";
+import { calculatedResLang } from "./utils/utils";
 import {
   clampPercentInt,
   snapVolume01,
@@ -72,11 +48,6 @@ import {
 } from "./videoHandler/modules/events";
 import { init as initVideoHandler } from "./videoHandler/modules/init";
 import {
-  isProxyClientEnabled,
-  resolveProxyWorkerHost,
-  shouldForceProxyClientGmXhr,
-} from "./videoHandler/modules/proxyShared";
-import {
   changeSubtitlesLang as changeSubtitlesLangImpl,
   enableSubtitlesForCurrentLangPair as enableSubtitlesForCurrentLangPairImpl,
   ensureSubtitlesForCurrentLangPair as ensureSubtitlesForCurrentLangPairImpl,
@@ -89,19 +60,12 @@ import {
 import {
   applyManualVideoVolumeOverride as applyManualVideoVolumeOverrideImpl,
   cancelDeferredTranslationResume as cancelDeferredTranslationResumeImpl,
-  handleProxySettingsChanged as handleProxySettingsChangedImpl,
-  isMultiMethodS3 as isMultiMethodS3Impl,
-  isYouTubeHosts as isYouTubeHostsImpl,
-  proxifyAudio as proxifyAudioImpl,
-  refreshTranslationAudio as refreshTranslationAudioImpl,
   setupAudioSettings as setupAudioSettingsImpl,
   stopSmartVolumeDucking as stopSmartVolumeDuckingImpl,
   syncTranslationPlaybackVolume as syncTranslationPlaybackVolumeImpl,
   translateFunc as translateFuncImpl,
-  unproxifyAudio as unproxifyAudioImpl,
   updateTranslation as updateTranslationImpl,
 } from "./videoHandler/modules/translation";
-import { ensureCountryCode, getCountryCode } from "./videoHandler/shared";
 import {
   type ApplyVolumeLinkDeltaResult,
   applyVolumeLinkDelta,
@@ -110,16 +74,14 @@ import {
 } from "./videoHandler/volumeLink";
 
 const RESOLVED_VOID_PROMISE: Promise<void> = Promise.resolve();
-const TRANSLATION_LOADING_MESSAGES = new Set([
-  "Подготавливаем перевод",
-  "Видео передано в обработку",
-  "Ожидаем перевод видео",
-  "Загружаем переведенное аудио",
-]);
 
-export type UpdateTranslationErrorMsgOptions = {
-  countLongWait?: boolean;
-};
+function getWebkitAudioContext(): typeof AudioContext | undefined {
+  return (
+    globalThis as typeof globalThis & {
+      webkitAudioContext?: typeof AudioContext;
+    }
+  ).webkitAudioContext;
+}
 
 type InternalVideoVolumeSetHistoryEntry = {
   at: number;
@@ -156,12 +118,6 @@ export class VideoHandler {
   firstPlay = true;
   audioContext?: AudioContext;
 
-  votClient!: VOTClient;
-  private votClientInitPromise?: Promise<this>;
-  private votClientProxyKey?: string;
-  private proxyReadyPromise?: Promise<this>;
-  audioPlayer!: Chaimu;
-
   abortController!: AbortController;
   actionsAbortController!: AbortController;
 
@@ -170,14 +126,8 @@ export class VideoHandler {
   notifier: Notifier = new Notifier();
 
   cacheManager!: CacheManager;
-  votSessionStorage = new VOTSessionStorageCache();
-  subtitlesLoadPromises = new Map<string, Promise<any[]>>();
   downloadTranslation: DownloadTranslationState | null = null;
 
-  isRefreshingTranslation = false;
-
-  autoRetry?: ReturnType<typeof setTimeout>;
-  votOpts?: VOTOpts;
   volumeOnStart?: number;
   autoVolumeMutedOnStart?: boolean;
 
@@ -205,7 +155,6 @@ export class VideoHandler {
 
   smartVolumeSpeechGateOpen = false;
   smartVolumeIsDucked = false;
-  longWaitingResCount = 0;
   hadAsyncWait = false;
 
   pausedByTranslation = false;
@@ -228,14 +177,14 @@ export class VideoHandler {
   videoManager!: VOTVideoManager;
   hotkeyController: HotkeyController;
 
-  yandexSubtitles: ProcessedSubtitles | null = null;
+  /** Субтитри, які зараз показано або озвучено */
+  activeSubtitles: ProcessedSubtitles | null = null;
 
   syncVolumeObserver?: MutationObserver;
 
   initialized = false;
 
   private mountCache?: MountCache;
-  private readonly errorTranslationCache = new Map<string, string>();
   fullscreenHelper?: FullscreenHelper;
 
   private getFullscreenOverlayRoot(): HTMLElement | ShadowRoot | null {
@@ -295,22 +244,11 @@ export class VideoHandler {
     };
   }
 
-  getTranslationCacheKey(
-    videoId: string,
-    from: string,
-    to: string,
-    translationHelp?: unknown,
-  ): string {
-    const requestLangForApi = from as RequestLang;
+  getTranslationCacheKey(videoId: string, from: string, to: string): string {
     const safeTo = sanitizeTargetLang(to, "uk");
     const useLivelyVoice =
       this.isLivelyVoiceAllowed(safeTo) && this.data?.useLivelyVoice;
-    const helpStr =
-      translationHelp === undefined || translationHelp === null
-        ? ""
-        : stringifyCircularSafe(translationHelp, { sortKeys: true });
-    const helpHash = helpStr ? fnv1a32ToKeyPart(helpStr) : "0";
-    return `${videoId}_${requestLangForApi}_${safeTo}_${useLivelyVoice}_${helpHash}`;
+    return `${videoId}_${from}_${safeTo}_${useLivelyVoice}`;
   }
 
   getSubtitlesCacheKey(
@@ -330,11 +268,7 @@ export class VideoHandler {
   ): string | undefined {
     const safeResLang = sanitizeTargetLang(responseLanguage, "uk");
     return (
-      resolveSubtitlesLanguage(
-        preference,
-        detectedLanguage,
-        safeResLang,
-      ) ??
+      resolveSubtitlesLanguage(preference, detectedLanguage, safeResLang) ??
       safeResLang ??
       detectedLanguage
     );
@@ -348,14 +282,6 @@ export class VideoHandler {
     );
   }
 
-  private updateVOTClientRequestSignal(): void {
-    if (!this.votClient) return;
-    this.votClient.provider.fetchOpts = {
-      ...this.votClient.provider.fetchOpts,
-      signal: this.actionsAbortController.signal,
-    };
-  }
-
   resetActionsAbortController(reason?: any): void {
     try {
       this.actionsAbortController?.abort(reason);
@@ -364,7 +290,6 @@ export class VideoHandler {
     }
     this.actionsAbortController = new AbortController();
     this.actionsGeneration++;
-    this.updateVOTClientRequestSignal();
   }
 
   constructor(
@@ -406,7 +331,7 @@ export class VideoHandler {
       setFirstPlay: (next: boolean) => {
         this.firstPlay = next;
       },
-      isAutoTranslateEnabled: () => Boolean(this.data?.autoTranslate),
+      isAutoTranslateEnabled: () => this.isAutoTranslateEnabled(),
       getVideoId: () => this.videoData?.videoId,
       scheduleAutoTranslate: () => this.runAutoTranslate(),
       isMobileYouTubeMuted: () =>
@@ -525,6 +450,15 @@ export class VideoHandler {
     );
   }
 
+  /** Shorts мають власний перемикач */
+  isAutoTranslateEnabled(): boolean {
+    return Boolean(
+      isYouTubeShorts(this.site.host)
+        ? this.data?.autoTranslateShorts
+        : this.data?.autoTranslate,
+    );
+  }
+
   async runAutoTranslate() {
     await this.videoManager.videoValidator();
     await this.uiManager.handleTranslationBtnClick();
@@ -534,7 +468,9 @@ export class VideoHandler {
     if (this.audioContext) return this.audioContext;
     if (!this.isAudioContextSupported) return undefined;
     try {
-      this.audioContext = initAudioContext();
+      const AudioContextClass =
+        globalThis.AudioContext ?? getWebkitAudioContext();
+      this.audioContext = new AudioContextClass();
       return this.audioContext;
     } catch (err) {
       logger.warn("Failed to init AudioContext, falling back:", err);
@@ -543,42 +479,10 @@ export class VideoHandler {
   }
 
   get isAudioContextSupported() {
-    const webkitAudioContext = (
-      globalThis as typeof globalThis & {
-        webkitAudioContext?: typeof AudioContext;
-      }
-    ).webkitAudioContext;
     return (
-      globalThis.AudioContext !== undefined || webkitAudioContext !== undefined
+      globalThis.AudioContext !== undefined ||
+      getWebkitAudioContext() !== undefined
     );
-  }
-
-  getPreferAudio() {
-    if (!this.getAudioContext()) return true;
-    if (!this.data) return true;
-    if (!this.data.newAudioPlayer) return true;
-    if (this.videoData?.isStream) return true;
-    if (this.data.newAudioPlayer && !this.data.onlyBypassMediaCSP) return false;
-    return !this.site.needBypassCSP;
-  }
-
-  createPlayer() {
-    const preferAudio = this.getPreferAudio();
-    const audioContext = this.getAudioContext();
-    debug.log("preferAudio:", preferAudio);
-    this.audioPlayer = new Chaimu({
-      video: this.video,
-      debug: Boolean(DEBUG_MODE),
-      fetchFn: GM_fetch,
-      fetchOpts: {
-        timeout: 0,
-      },
-      preferAudio,
-    });
-    if (preferAudio && audioContext) {
-      (this.audioPlayer as any).audioContext = audioContext;
-    }
-    return this;
   }
 
   isLikelyInternalVideoVolumeChange(observedPercent: number) {
@@ -606,155 +510,14 @@ export class VideoHandler {
     return initVideoHandler.call(this);
   }
 
-  async initVOTClient() {
-    const pendingInit = this.votClientInitPromise;
-    if (pendingInit !== undefined) {
-      await pendingInit.catch(() => undefined);
-      return this.initVOTClient();
-    }
-
-    const proxyKey = this.getVOTClientProxyKey();
-    if (this.votClient && this.votClientProxyKey === proxyKey) {
-      return this;
-    }
-
-    const initPromise = this.buildVOTClient();
-    this.votClientInitPromise = initPromise;
-    try {
-      await initPromise;
-      this.votClientProxyKey = proxyKey;
-    } finally {
-      if (this.votClientInitPromise === initPromise) {
-        this.votClientInitPromise = undefined;
-      }
-    }
-
-    return this;
-  }
-
-  private getVOTClientProxyKey(): string {
-    return `${this.data?.translateProxyEnabled ?? 0}|${this.data?.proxyWorkerHost ?? ""}`;
-  }
-
-  private async buildVOTClient() {
-    const proxyClientEnabled = isProxyClientEnabled(this.data ?? {});
-    let transportHost = workerHost;
-    if (this.data?.translateProxyEnabled === 1) {
-      transportHost = proxyWorkerHostMode1;
-    } else if (proxyClientEnabled) {
-      transportHost = resolveProxyWorkerHost(this.data?.proxyWorkerHost);
-    }
-    this.votOpts = {
-      fetchFn: GM_fetch,
-      fetchOpts: {
-        signal: this.actionsAbortController.signal,
-        forceGmXhr: shouldForceProxyClientGmXhr({
-          ...this.data,
-          gmXhrSupported: isSupportGMXhr,
-        }),
-      },
-      apiToken: hasValidAccountToken(this.data?.account)
-        ? this.data?.account?.token
-        : undefined,
-      host: transportHost,
-      provider: proxyClientEnabled ? VOTNextWorkerProvider : YandexProvider,
-    };
-    this.votClient = new VOTClient(this.votOpts);
-    this.votClient.provider.sessions = await this.votSessionStorage.restore(
-      transportHost,
-      this.votClient.provider.sessions,
-    );
-
-    const originalGetSession = this.votClient.provider.getSession.bind(
-      this.votClient.provider,
-    );
-    const inFlightSessions = new Map<SessionModule, Promise<ClientSession>>();
-    const provider = this.votClient.provider;
-    provider.getSession = (module: SessionModule): Promise<ClientSession> => {
-      const pending = inFlightSessions.get(module);
-      if (pending !== undefined) {
-        return pending;
-      }
-      const request = (async () => {
-        let session: ClientSession;
-        try {
-          session = await originalGetSession(module);
-        } catch (err) {
-          this.reportSessionFailure(err, module, transportHost);
-          throw err;
-        }
-        await this.votSessionStorage.persist(transportHost, provider.sessions);
-        return session;
-      })().finally(() => {
-        inFlightSessions.delete(module);
-      });
-      inFlightSessions.set(module, request);
-      return request;
-    };
-
-    return this;
-  }
-
-  private reportSessionFailure(
-    error: unknown,
-    module: SessionModule,
-    transportHost: string,
-  ): void {
-    const sessionTags = getSessionFailureTags(error, module);
-    if (
-      this.actionsAbortController.signal.aborted ||
-      sessionTags.session_failure === "abort"
-    ) {
-      return;
-    }
-
-    captureException(error, {
-      source: "session",
-      operation: "createSession",
-      dedupeKey: module,
-      redactedMessage: "Failed to create session",
-      tags: {
-        ...getTranslationTags(this),
-        request_host: toPublicHost(transportHost) ?? "other",
-        ...sessionTags,
-      },
-    });
-  }
-
-  async ensureProxySettingsResolved(): Promise<this> {
-    this.proxyReadyPromise ??= (async () => {
-      await ensureCountryCode();
-      if (
-        this.data?.translateProxyEnabledDefault &&
-        PROXY_ONLY_COUNTRIES.includes(getCountryCode() ?? "")
-      ) {
-        this.data.translateProxyEnabled = 2;
-        setSettings("translateProxyEnabled", 2);
-      }
-      await this.initVOTClient();
-      return this;
-    })();
-    try {
-      return await this.proxyReadyPromise;
-    } catch (err) {
-      this.proxyReadyPromise = undefined;
-      throw err;
-    }
-  }
-
   transformBtn(status: "none" | "success" | "error", text: string): this {
     this.uiManager.transformBtn(status, text);
     return this;
   }
 
-  /**
-   * @returns {boolean} True if the extension audio player or Free WebSpeech Lip-Sync controller has an active source
-   */
-  hasActiveSource() {
-    return Boolean(
-      this.audioPlayer?.player?.src ||
-        getFreeLipSyncController(this).isActive,
-    );
+  /** Чи увімкнено зараз озвучку перекладу */
+  hasActiveSource(): boolean {
+    return getFreeLipSyncController(this).isActive;
   }
 
   initExtraEvents() {
@@ -959,23 +722,12 @@ export class VideoHandler {
     const cleanup = async () => {
       cancelDeferredTranslationResumeImpl(this);
       getFreeLipSyncController(this).stop();
-      if (this.audioPlayer?.player) {
-        try {
-          this.audioPlayer.player.removeVideoEvents();
-          this.audioPlayer.player.src = "";
-          await this.audioPlayer.player.clear();
-        } catch (err) {
-          debug.log("[stopTranslate] audioPlayer cleanup error", err);
-        }
-      }
       this.activeTranslation = null;
       this.uiManager.votOverlayView?.overlayViewControls?.setShowDownloadTranslation(
         false,
       );
       this.downloadTranslation = null;
-      this.longWaitingResCount = 0;
       this.hadAsyncWait = false;
-      this.translationHandler?.stopTranslationEtaCountdown();
       this.transformBtn("none", t("translateVideo"));
 
       const restoreVolume =
@@ -986,10 +738,6 @@ export class VideoHandler {
       stopSmartVolumeDuckingImpl(this, { restoreVolume });
       this.volumeOnStart = undefined;
       this.autoVolumeMutedOnStart = undefined;
-      if (this.autoRetry !== undefined) {
-        clearTimeout(this.autoRetry);
-        this.autoRetry = undefined;
-      }
       this.resetActionsAbortController("stopTranslate");
     };
 
@@ -1007,127 +755,14 @@ export class VideoHandler {
     return this.stopTranslatePromise ?? RESOLVED_VOID_PROMISE;
   }
 
-  async updateTranslationErrorMsg(
-    errorMessage: any,
-    signal?: AbortSignal,
-    options: UpdateTranslationErrorMsgOptions = {},
-  ): Promise<void> {
-    if (signal?.aborted) {
-      return;
-    }
-    const translationTake = t("translationTake");
-    const lang = localizationProvider.lang;
-    if (options.countLongWait !== false) {
-      this.longWaitingResCount =
-        errorMessage === t("translationTakeAboutMinute")
-          ? this.longWaitingResCount + 1
-          : 0;
-      if (this.longWaitingResCount > minLongWaitingCount) {
-        errorMessage = new VOTLocalizedError("TranslationDelayed");
-      }
-    }
-    const resolvedMessage = await this.resolveTranslationErrorDisplayMessage(
-      errorMessage,
-      translationTake,
-      lang,
-      signal,
+  updateTranslationErrorMsg(error: unknown, signal?: AbortSignal): void {
+    if (signal?.aborted) return;
+    this.transformBtn(
+      "error",
+      error instanceof VOTLocalizedError
+        ? error.localizedMessage
+        : getErrorMessage(error) || t("requestTranslationFailed"),
     );
-    if (signal?.aborted || resolvedMessage === null) {
-      return;
-    }
-    this.transformBtn("error", resolvedMessage);
-
-    if (signal?.aborted) {
-      return;
-    }
-    if (TRANSLATION_LOADING_MESSAGES.has(errorMessage)) {
-      this.uiManager.votOverlayView.overlayViewControls?.setIsLoading(true);
-    }
-  }
-
-  private async resolveTranslationErrorDisplayMessage(
-    errorMessage: any,
-    translationTake: string,
-    lang: string,
-    signal?: AbortSignal,
-  ): Promise<string | null> {
-    if (errorMessage?.name === "VOTLocalizedError") {
-      return errorMessage.localizedMessage;
-    }
-    if (errorMessage instanceof Error) {
-      return errorMessage.message;
-    }
-
-    if (
-      !this.shouldTranslateErrorMessage(errorMessage, translationTake, lang)
-    ) {
-      return this.stringifyTranslationError(errorMessage);
-    }
-
-    return await this.getTranslatedErrorMessage(errorMessage, lang, signal);
-  }
-
-  private shouldTranslateErrorMessage(
-    errorMessage: any,
-    translationTake: string,
-    lang: string,
-  ): boolean {
-    return (
-      Boolean(this.data?.translateAPIErrors) &&
-      lang !== "ru" &&
-      !errorMessage?.includes(translationTake)
-    );
-  }
-
-  private stringifyTranslationError(errorMessage: any): string {
-    return Array.isArray(errorMessage)
-      ? errorMessage.join("\n")
-      : String(errorMessage ?? "");
-  }
-
-  private async getTranslatedErrorMessage(
-    errorMessage: any,
-    lang: string,
-    signal?: AbortSignal,
-  ): Promise<string | null> {
-    const overlayView = this.uiManager.votOverlayView;
-    if (!overlayView?.overlayViewControls) {
-      return null;
-    }
-
-    const safeUiLang = sanitizeTargetLang(lang, "uk");
-    const messageStr = Array.isArray(errorMessage)
-      ? errorMessage.join(" ")
-      : String(errorMessage);
-    const cacheKey = `${safeUiLang}:${messageStr}`;
-    const cached = this.errorTranslationCache.get(cacheKey);
-    if (cached) {
-      return cached;
-    }
-
-    overlayView.overlayViewControls?.setIsLoading(true);
-    const translatedMessage = await translate(messageStr, "ru", safeUiLang);
-    if (signal?.aborted) {
-      return null;
-    }
-
-    const translatedText = Array.isArray(translatedMessage)
-      ? translatedMessage.join("\n")
-      : String(translatedMessage);
-    this.errorTranslationCache.set(cacheKey, translatedText);
-    this.trimErrorTranslationCache();
-    return translatedText;
-  }
-
-  private trimErrorTranslationCache(): void {
-    if (this.errorTranslationCache.size <= 50) {
-      return;
-    }
-
-    const oldestKey = this.errorTranslationCache.keys().next().value;
-    if (oldestKey) {
-      this.errorTranslationCache.delete(oldestKey);
-    }
   }
 
   afterUpdateTranslation(audioUrl) {
@@ -1144,7 +779,12 @@ export class VideoHandler {
       this.volumeLinkState.initialized = false;
     }
 
-    if (this.videoData && !this.videoData.isStream) {
+    // Розпізнане наживо можна завантажити лише як субтитри: наперед його немає
+    if (
+      this.videoData &&
+      !this.videoData.isStream &&
+      !getLiveSpeech(this.activeSubtitles)
+    ) {
       overlayViewControls?.setShowDownloadTranslation(true);
       this.downloadTranslation = {
         url: audioUrl,
@@ -1158,22 +798,6 @@ export class VideoHandler {
     }
   }
 
-  refreshTranslationAudio = refreshTranslationAudioImpl;
-
-  proxifyAudio(audioUrl: string): string {
-    return proxifyAudioImpl.call(this, audioUrl);
-  }
-
-  unproxifyAudio(audioUrl: string): string {
-    return unproxifyAudioImpl.call(this, audioUrl);
-  }
-
-  handleProxySettingsChanged = handleProxySettingsChangedImpl;
-
-  isMultiMethodS3(url: string): boolean {
-    return isMultiMethodS3Impl.call(this, url);
-  }
-
   updateTranslation = updateTranslationImpl;
 
   syncTranslationPlaybackVolume() {
@@ -1185,7 +809,6 @@ export class VideoHandler {
     isStream: boolean,
     requestLang: string,
     responseLang: string,
-    translationHelp?: any,
   ): Promise<void> {
     return translateFuncImpl.call(
       this,
@@ -1193,12 +816,7 @@ export class VideoHandler {
       isStream,
       requestLang,
       sanitizeTargetLang(responseLang, "uk"),
-      translationHelp,
     );
-  }
-
-  isYouTubeHosts() {
-    return isYouTubeHostsImpl.call(this);
   }
 
   setupAudioSettings() {
@@ -1223,7 +841,6 @@ export class VideoHandler {
 
     cancelDeferredTranslationResumeImpl(this);
     getFreeLipSyncController(this).stop();
-    await this.audioPlayer.replaceVideo(video);
     this.abortController.abort();
     this.releaseExtraEvents();
 
@@ -1270,14 +887,11 @@ export class VideoHandler {
   <li>Loader: ${info.loader}</li>
   <li>Script version: ${info.scriptVersion}</li>
   <li>URL: <code>${info.url}</code></li>
-  <li>Lang: <code>${detectedLanguage}</code> -> <code>${responseLanguage}</code> (Lively voice: ${this.data?.useLivelyVoice ?? false} | Audio download: ${this.data?.useAudioDownload ?? false})</li>
-  <li>Player: ${this.data?.newAudioPlayer ? "New" : "Old"} (CSP only: ${this.data?.onlyBypassMediaCSP ?? false})</li>
-  <li>Proxying mode: ${this.data?.translateProxyEnabled ?? 0}</li>
+  <li>Lang: <code>${detectedLanguage}</code> -> <code>${responseLanguage}</code> (Lively voice: ${this.data?.useLivelyVoice ?? false})</li>
 </ul>
 </details>`;
     const template = "1-bug-report-en.yml";
     return {
-      assignees: "ilyhalight",
       template,
       os: info.os,
       "script-version": info.scriptVersion,

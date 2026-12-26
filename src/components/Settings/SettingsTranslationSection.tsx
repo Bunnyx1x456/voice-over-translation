@@ -1,8 +1,4 @@
-import {
-  FREE_AVAILABLE_SOURCE_LANGS,
-} from "#utils/localization.ts";
 import { type JSX, mergeProps } from "solid-js";
-
 import {
   DETECT_SERVICES,
   TRANSLATE_TEXT_SERVICES,
@@ -11,6 +7,7 @@ import type {
   DetectService,
   TranslateTextService,
 } from "#modules/translateText/types.ts";
+import { FREE_AVAILABLE_SOURCE_LANGS } from "#utils/localization.ts";
 import {
   localizationProvider,
   t,
@@ -18,6 +15,7 @@ import {
 import { setSettings, settings } from "../../stores/settings";
 import type { LanguageSelectKey } from "../../types/components/select";
 import { isSupportGMXhr } from "../../utils/gm";
+import { formatTimeUnit } from "../../utils/timeFormatting";
 import {
   genSelectOptionsByLangs,
   Select,
@@ -33,6 +31,7 @@ export type SettingsTranslationSectionProps = {
   isAudioContextSupported?: boolean;
   isCanDetectMusic?: boolean;
   onAutoTranslateChange?: (checked: boolean) => void;
+  onAutoTranslateShortsChange?: (checked: boolean) => void;
   onAutoPauseOnTranslateChange?: (checked: boolean) => void;
   onAutoSubtitlesChange?: (checked: boolean) => void;
   onDontTranslateLanguagesChange?: (
@@ -56,7 +55,6 @@ export type SettingsTranslationSectionProps = {
   onSyncVolumeChange?: (checked: boolean) => void;
   onDownloadWithNameChange?: (checked: boolean) => void;
   onSendNotifyOnCompleteChange?: (checked: boolean) => void;
-  onUseAudioDownloadChange?: (checked: boolean) => void;
   onTranslationServiceSelect?: (service: TranslateTextService) => void;
   onDetectServiceSelect?: (service: DetectService) => void;
 };
@@ -96,23 +94,20 @@ export function SettingsTranslationSection(
     `${settings.ttsMinVideoSpeed}% (${(settings.ttsMinVideoSpeed / 100).toFixed(2)}x)`;
   const ttsLipSyncToleranceText = () => {
     const val = settings.ttsLipSyncTolerance;
-    if (val === 0) return "0% (0 мс)";
-    const sign = val > 0 ? "+" : "";
-    const ms = Math.round(val * 22);
-    return `${sign}${val}% (${sign}${ms} мс)`;
+    const shift = formatTimeUnit(
+      Math.round(val * 22),
+      "millisecond",
+      localizationProvider.lang,
+      true,
+    );
+    return `${val > 0 ? "+" : ""}${val}% (${shift})`;
   };
   const translationSegmentMinutesText = () => {
     const mins = settings.translationSegmentMinutes || 15;
-    if (mins >= 60 && mins % 60 === 0) {
-      return `${mins} хв (${mins / 60} год)`;
-    }
-    return `${mins} хв`;
+    return mins % 60 === 0
+      ? formatTimeUnit(mins / 60, "hour", localizationProvider.lang)
+      : formatTimeUnit(mins, "minute", localizationProvider.lang);
   };
-  const useAudioDownloadDescription = () =>
-    isSupportGMXhr
-      ? t("VOTUseAudioDownloadWarning")
-      : `${t("VOTUseAudioDownloadWarning")}. ${t("VOTNotSupportedByLoader")}`;
-
   return (
     <SettingsSection isOpen={true} title={t("translationSettings")}>
       <Switch
@@ -121,6 +116,14 @@ export function SettingsTranslationSection(
         onChange={(checked) => {
           setSettings("autoTranslate", checked);
           finalProps.onAutoTranslateChange?.(checked);
+        }}
+      />
+      <Switch
+        heading={t("VOTAutoTranslateShorts")}
+        checked={settings.autoTranslateShorts}
+        onChange={(checked) => {
+          setSettings("autoTranslateShorts", checked);
+          finalProps.onAutoTranslateShortsChange?.(checked);
         }}
       />
       <Switch
@@ -366,16 +369,6 @@ export function SettingsTranslationSection(
           finalProps.onSendNotifyOnCompleteChange?.(checked);
         }}
       />
-      <Switch
-        heading={t("VOTUseAudioDownload")}
-        description={useAudioDownloadDescription()}
-        disabled={!isSupportGMXhr}
-        checked={settings.useAudioDownload}
-        onChange={(checked) => {
-          setSettings("useAudioDownload", checked);
-          finalProps.onUseAudioDownloadChange?.(checked);
-        }}
-      />
       <Select
         title={t("VOTTranslationTextService")}
         options={translationTextServiceOptions}
@@ -389,7 +382,7 @@ export function SettingsTranslationSection(
         {t("VOTTranslationTextService")}
         <br />
         <vot-block class="vot-select-label__description">
-          {t("VOTNotAffectToVoice")}
+          {t("VOTTranslationTextServiceDesc")}
         </vot-block>
       </Select>
       <Select

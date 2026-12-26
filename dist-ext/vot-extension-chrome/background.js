@@ -32,7 +32,34 @@ const EDGE_VOICES_BY_GENDER = {
   he: { male: ["he-IL-AvriNeural"], female: ["he-IL-HilaNeural"] }
 };
 
-let edgeWsBlockedInWorker = false;
+// Сервер голосів Edge відповідає лише браузеру Edge, а Chrome отримує відмову 403
+const IS_EDGE_BROWSER = /Edg\//u.test(navigator.userAgent);
+const EDGE_WS_RETRY_DELAY_MS = 30_000;
+const EDGE_WS_CONNECT_TIMEOUT_MS = 1500;
+// Сторінка чекає на відповідь 4,5 с, тож лишаємо час на запасний голос Google
+const EDGE_WS_TOTAL_TIMEOUT_MS = 3600;
+let edgeWsBlockedUntil = 0;
+let edgeWsLastOpenAt = 0;
+
+// Браузер відкриває з'єднання з одним сервером по черзі, тож зайві лише чекали б і не встигали
+const EDGE_WS_MAX_PARALLEL = 2;
+let edgeWsActive = 0;
+const edgeWsQueue = [];
+
+async function withEdgeWsSlot(task) {
+  if (edgeWsActive >= EDGE_WS_MAX_PARALLEL) {
+    await new Promise((resolve) => edgeWsQueue.push(resolve));
+  } else {
+    edgeWsActive++;
+  }
+  try {
+    return await task();
+  } finally {
+    const next = edgeWsQueue.shift();
+    if (next) next();
+    else edgeWsActive--;
+  }
+}
 
 function parseSpeakerDesc(raw) {
   if (typeof raw === "string" && raw.includes(":")) {
@@ -134,7 +161,13 @@ async function synthChromeGtxInWorker(text, targetLang) {
 }
 
 async function synthEdgeInWorker(text, targetLang, speakerId = 0, speechRate = 1.0) {
-  if (edgeWsBlockedInWorker) return null;
+  const requestedAt = Date.now();
+  return await withEdgeWsSlot(() => requestEdgeVoice(text, targetLang, speakerId, speechRate, requestedAt));
+}
+
+async function requestEdgeVoice(text, targetLang, speakerId, speechRate, requestedAt) {
+  const timeLeftMs = () => EDGE_WS_TOTAL_TIMEOUT_MS - (Date.now() - requestedAt);
+  if (Date.now() < edgeWsBlockedUntil || timeLeftMs() <= 0) return null;
   const langVoices = EDGE_VOICES_BY_GENDER[targetLang] || EDGE_VOICES_BY_GENDER.uk;
   const desc = parseSpeakerDesc(speakerId);
   const pool = desc.gender === "female" ? langVoices.female : langVoices.male;
@@ -161,13 +194,20 @@ async function synthEdgeInWorker(text, targetLang, speakerId = 0, speechRate = 1
     const finish = (res, markBlocked = false) => {
       if (settled) return;
       settled = true;
-      if (markBlocked && !res) edgeWsBlockedInWorker = true;
+      if (markBlocked && !res) edgeWsBlockedUntil = Date.now() + EDGE_WS_RETRY_DELAY_MS;
       clearTimeout(timer);
       try { ws.close(); } catch {}
       resolve(res);
     };
-    const timer = setTimeout(() => finish(null, true), 1200);
+    // Якщо сервер щойно відповідав, запізнилася лише ця фраза
+    const isServerSilent = () => Date.now() - edgeWsLastOpenAt > EDGE_WS_RETRY_DELAY_MS;
+    let timer = setTimeout(() => finish(null, isServerSilent()), Math.min(EDGE_WS_CONNECT_TIMEOUT_MS, timeLeftMs()));
     ws.onopen = () => {
+      edgeWsLastOpenAt = Date.now();
+      if (settled) return;
+      // Сервер відповідає: довга фраза може синтезуватися довше, і це не привід блокувати його
+      clearTimeout(timer);
+      timer = setTimeout(() => finish(null), Math.max(0, timeLeftMs()));
       ws.send(`X-Timestamp:${new Date().toUTCString()}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n` + JSON.stringify({ context: { synthesis: { audio: { metadataoptions: { sentenceBoundaryEnabled: "false", wordBoundaryEnabled: "false" }, outputFormat: "audio-24khz-48kbitrate-mono-mp3" } } } }));
       const escaped = String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
       const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${bcp47}'><voice name='${voiceName}'><prosody pitch='${pitchStr}' rate='${rateStr}' volume='+0%'>${escaped}</prosody></voice></speak>`;
@@ -203,20 +243,29 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     (async () => {
       try {
         const { engine, text, targetLang = "uk", speakerId = 0, speechRate = 1.0 } = msg.payload || {};
-        let bytes = await synthChromeGtxInWorker(text, targetLang);
-        if (!bytes && engine === "edge") {
-          bytes = await synthEdgeInWorker(text, targetLang, speakerId, speechRate);
+        const voices = {
+          edge: () => synthEdgeInWorker(text, targetLang, speakerId, speechRate),
+          chrome: () => synthChromeGtxInWorker(text, targetLang)
+        };
+        let order = ["chrome"];
+        if (engine === "edge") order = IS_EDGE_BROWSER ? ["edge", "chrome"] : ["chrome", "edge"];
+        for (const usedEngine of order) {
+          const bytes = await voices[usedEngine]();
+          if (!bytes || bytes.byteLength <= 64) continue;
+          sendResponse({ ok: true, engine: usedEngine, base64: uint8ToBase64(bytes) });
+          return;
         }
-        if (bytes && bytes.byteLength > 64) {
-          sendResponse({ ok: true, base64: uint8ToBase64(bytes) });
-        } else {
-          sendResponse({ ok: false });
-        }
+        sendResponse({ ok: false });
       } catch (e) {
         sendResponse({ ok: false, error: String(e) });
       }
     })();
     return true;
+  }
+
+  if (msg?.type === "VOT_BG_BROWSER") {
+    sendResponse({ edge: IS_EDGE_BROWSER });
+    return false;
   }
 
   if (msg?.type === "VOT_BG_XHR") {

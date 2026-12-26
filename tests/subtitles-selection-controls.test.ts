@@ -19,13 +19,13 @@ test("invalid subtitle selection resets the overlay state", async () => {
     },
     subtitles: [],
     hasSubtitlesWidget: () => false,
-    yandexSubtitles: [],
+    activeSubtitles: [],
   } as unknown as VideoHandler;
 
   await changeSubtitlesLang.call(handler, "invalid");
 
   expect(selections).toEqual(["invalid", "disabled"]);
-  expect(handler.yandexSubtitles).toBeNull();
+  expect(handler.activeSubtitles).toBeNull();
 });
 
 test("opening subtitles keeps an active auto-language selection", async () => {

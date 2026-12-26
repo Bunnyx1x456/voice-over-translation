@@ -66,38 +66,23 @@ export type Locale =
 export type Hashes = Record<Locale, string>;
 
 export type Phrase =
-  | "recommended"
   | "translateVideo"
-  | "disableTranslate"
   | "translationSettings"
   | "subtitlesSettings"
   | "subtitlesSmartLayout"
   | "resetSettings"
-  | "videoBeingTranslated"
   | "videoLanguage"
   | "translationLanguage"
-  | "translationTake"
-  | "translationTakeMoreThanHour"
-  | "translationTakeAboutMinute"
-  | "translationTakeFewMinutes"
-  | "translationTakeApproximatelyMinutes"
-  | "translationTakeApproximatelyMinute"
   | "requestTranslationFailed"
-  | "audioNotReceived"
-  | "VOTYouTubeSignInSuggested"
-  | "VOTFailedDownloadAudio"
-  | "audioFormatNotSupported"
+  | "VOTNothingToVoice"
   | "VOTAutoTranslate"
+  | "VOTAutoTranslateShorts"
   | "VOTAutoPauseOnTranslate"
   | "VOTAutoSubtitles"
-  | "VOTDontTranslateYourLang"
   | "VOTVolume"
   | "VOTVolumeTranslation"
-  | "VOTAutoSetVolume"
-  | "VOTShowVideoSlider"
   | "VOTSyncVolume"
   | "VOTDisableFromYourLang"
-  | "VOTVideoIsTooLong"
   | "VOTNoVideoIDFound"
   | "VOTSubtitles"
   | "VOTSubtitlesDisabled"
@@ -159,6 +144,7 @@ export type Phrase =
   | "langs.ha"
   | "langs.haw"
   | "langs.iw"
+  | "langs.he"
   | "langs.hi"
   | "langs.hmn"
   | "langs.hu"
@@ -240,17 +226,9 @@ export type Phrase =
   | "langs.yi"
   | "langs.yo"
   | "langs.zu"
-  | "streamNoConnectionToServer"
   | "searchField"
-  | "VOTTranslateAPIErrors"
   | "VOTDetectService"
-  | "VOTProxyWorkerHost"
-  | "VOTMediaProxyHost"
-  | "VOTM3u8ProxyHost"
-  | "proxySettings"
-  | "translationTakeApproximatelyMinute2"
   | "VOTAudioBooster"
-  | "VOTSubtitlesDesign"
   | "VOTSubtitlesFont"
   | "VOTSubtitlesFontSize"
   | "VOTSubtitlesOpacity"
@@ -259,22 +237,13 @@ export type Phrase =
   | "VOTUpdateLocaleFiles"
   | "VOTLocaleHash"
   | "VOTNeedWebAudioAPI"
-  | "VOTMediaCSPEnabledOnSite"
-  | "VOTOnlyBypassMediaCSP"
-  | "VOTNewAudioPlayer"
-  | "VOTUseNewModel"
-  | "TranslationDelayed"
   | "VOTTranslationCompletedNotify"
   | "VOTSendNotifyOnComplete"
   | "VOTBugReport"
-  | "VOTTranslateProxyDisabled"
-  | "VOTTranslateProxyEnabled"
-  | "VOTTranslateProxyEverything"
-  | "VOTTranslateProxyStatus"
   | "VOTTranslatedBy"
   | "VOTStreamNotAvailable"
   | "VOTTranslationTextService"
-  | "VOTNotAffectToVoice"
+  | "VOTTranslationTextServiceDesc"
   | "DontTranslateSelectedLanguages"
   | "showVideoVolumeSlider"
   | "hotkeysSettings"
@@ -284,7 +253,7 @@ export type Phrase =
   | "VOTLiveVoicesTitle"
   | "VOTLiveVoicesSubtitle"
   | "miscSettings"
-  | "services.yandexbrowser"
+  | "services.google"
   | "services.msedge"
   | "services.rust-server"
   | "aboutExtension"
@@ -292,31 +261,14 @@ export type Phrase =
   | "buttonPosition"
   | "position.left"
   | "position.right"
-  | "position.top"
   | "position.default"
   | "position.leftCenter"
   | "position.rightCenter"
-  | "secs"
   | "autoHideButtonDelay"
   | "notFound"
-  | "minButtonPositionContainer"
-  | "VOTTranslateProxyStatusDefault"
   | "PressTheKeyCombination"
-  | "VOTUseAudioDownload"
-  | "VOTUseAudioDownloadWarning"
-  | "VOTAccountRequired"
-  | "VOTMyAccount"
-  | "VOTLogout"
-  | "VOTRefresh"
-  | "VOTYandexToken"
-  | "VOTYandexTokenInfo"
-  | "VOTLoginViaToken"
   | "smartDucking"
-  | "VOTYandexTokenExpired"
   | "VOTVoiceSelection"
-  | "VOTSignInWithYandex"
-  | "VOTOrUseToken"
-  | "VOTSignedInAs"
   | "VOTDownloadSubtitles"
   | "VOTAutoReduceVolume"
   | "VOTReducedVolumeLevel"
@@ -327,7 +279,6 @@ export type Phrase =
   | "VOTDownloadTranslation"
   | "VOTClose"
   | "VOTSmartDuckingStrength"
-  | "VOTRetryTranslation"
   | "VOTVideoIsMusic"
   | "DontTranslateByYTMusic"
   | "VOTMusicDetectDesc"
@@ -339,41 +290,36 @@ export type Phrase =
   | "VOTUpdateCheckFailed"
   | "VOTUpdateAvailable"
   | "VOTUpdatedDate"
-  | "QuickAction";
+  | "QuickAction"
+  | "VOTTtsAdaptiveSpeed"
+  | "VOTTtsAdaptiveSpeedDesc"
+  | "VOTTtsSpeedUp"
+  | "VOTTtsSpeedUpDesc"
+  | "VOTTtsMaxSpeed"
+  | "VOTTtsLipSyncTolerance"
+  | "VOTTtsSlowDownVideo"
+  | "VOTTtsSlowDownVideoDesc"
+  | "VOTTtsMinVideoSpeed"
+  | "VOTTranslationSegmentMinutes";
 
 export type Phrases = {
-  recommended: string;
   translateVideo: string;
-  disableTranslate: string;
   translationSettings: string;
   subtitlesSettings: string;
   subtitlesSmartLayout: string;
   resetSettings: string;
-  videoBeingTranslated: string;
   videoLanguage: string;
   translationLanguage: string;
-  translationTake: string;
-  translationTakeMoreThanHour: string;
-  translationTakeAboutMinute: string;
-  translationTakeFewMinutes: string;
-  translationTakeApproximatelyMinutes: string;
-  translationTakeApproximatelyMinute: string;
   requestTranslationFailed: string;
-  audioNotReceived: string;
-  VOTYouTubeSignInSuggested: string;
-  VOTFailedDownloadAudio: string;
-  audioFormatNotSupported: string;
+  VOTNothingToVoice: string;
   VOTAutoTranslate: string;
+  VOTAutoTranslateShorts: string;
   VOTAutoPauseOnTranslate: string;
   VOTAutoSubtitles: string;
-  VOTDontTranslateYourLang: string;
   VOTVolume: string;
   VOTVolumeTranslation: string;
-  VOTAutoSetVolume: string;
-  VOTShowVideoSlider: string;
   VOTSyncVolume: string;
   VOTDisableFromYourLang: string;
-  VOTVideoIsTooLong: string;
   VOTNoVideoIDFound: string;
   VOTSubtitles: string;
   VOTSubtitlesDisabled: string;
@@ -436,6 +382,7 @@ export type Phrases = {
     ha: string;
     haw: string;
     iw: string;
+    he: string;
     hi: string;
     hmn: string;
     hu: string;
@@ -518,17 +465,9 @@ export type Phrases = {
     yo: string;
     zu: string;
   };
-  streamNoConnectionToServer: string;
   searchField: string;
-  VOTTranslateAPIErrors: string;
   VOTDetectService: string;
-  VOTProxyWorkerHost: string;
-  VOTMediaProxyHost: string;
-  VOTM3u8ProxyHost: string;
-  proxySettings: string;
-  translationTakeApproximatelyMinute2: string;
   VOTAudioBooster: string;
-  VOTSubtitlesDesign: string;
   VOTSubtitlesFont: string;
   VOTSubtitlesFontSize: string;
   VOTSubtitlesOpacity: string;
@@ -537,22 +476,13 @@ export type Phrases = {
   VOTUpdateLocaleFiles: string;
   VOTLocaleHash: string;
   VOTNeedWebAudioAPI: string;
-  VOTMediaCSPEnabledOnSite: string;
-  VOTOnlyBypassMediaCSP: string;
-  VOTNewAudioPlayer: string;
-  VOTUseNewModel: string;
-  TranslationDelayed: string;
   VOTTranslationCompletedNotify: string;
   VOTSendNotifyOnComplete: string;
   VOTBugReport: string;
-  VOTTranslateProxyDisabled: string;
-  VOTTranslateProxyEnabled: string;
-  VOTTranslateProxyEverything: string;
-  VOTTranslateProxyStatus: string;
   VOTTranslatedBy: string;
   VOTStreamNotAvailable: string;
   VOTTranslationTextService: string;
-  VOTNotAffectToVoice: string;
+  VOTTranslationTextServiceDesc: string;
   DontTranslateSelectedLanguages: string;
   showVideoVolumeSlider: string;
   hotkeysSettings: string;
@@ -563,7 +493,7 @@ export type Phrases = {
   VOTLiveVoicesSubtitle: string;
   miscSettings: string;
   services: {
-    yandexbrowser: string;
+    google: string;
     msedge: string;
     "rust-server": string;
   };
@@ -573,32 +503,15 @@ export type Phrases = {
   position: {
     left: string;
     right: string;
-    top: string;
     default: string;
     leftCenter: string;
     rightCenter: string;
   };
-  secs: string;
   autoHideButtonDelay: string;
   notFound: string;
-  minButtonPositionContainer: string;
-  VOTTranslateProxyStatusDefault: string;
   PressTheKeyCombination: string;
-  VOTUseAudioDownload: string;
-  VOTUseAudioDownloadWarning: string;
-  VOTAccountRequired: string;
-  VOTMyAccount: string;
-  VOTLogout: string;
-  VOTRefresh: string;
-  VOTYandexToken: string;
-  VOTYandexTokenInfo: string;
-  VOTLoginViaToken: string;
   smartDucking: string;
-  VOTYandexTokenExpired: string;
   VOTVoiceSelection: string;
-  VOTSignInWithYandex: string;
-  VOTOrUseToken: string;
-  VOTSignedInAs: string;
   VOTDownloadSubtitles: string;
   VOTAutoReduceVolume: string;
   VOTReducedVolumeLevel: string;
@@ -609,7 +522,6 @@ export type Phrases = {
   VOTDownloadTranslation: string;
   VOTClose: string;
   VOTSmartDuckingStrength: string;
-  VOTRetryTranslation: string;
   VOTVideoIsMusic: string;
   DontTranslateByYTMusic: string;
   VOTMusicDetectDesc: string;
@@ -622,6 +534,16 @@ export type Phrases = {
   VOTUpdateAvailable: string;
   VOTUpdatedDate: string;
   QuickAction: string;
+  VOTTtsAdaptiveSpeed: string;
+  VOTTtsAdaptiveSpeedDesc: string;
+  VOTTtsSpeedUp: string;
+  VOTTtsSpeedUpDesc: string;
+  VOTTtsMaxSpeed: string;
+  VOTTtsLipSyncTolerance: string;
+  VOTTtsSlowDownVideo: string;
+  VOTTtsSlowDownVideoDesc: string;
+  VOTTtsMinVideoSpeed: string;
+  VOTTranslationSegmentMinutes: string;
 };
 
 export type FlatPhrases = Record<Phrase, string>;

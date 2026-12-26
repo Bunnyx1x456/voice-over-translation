@@ -1,7 +1,7 @@
 import type { TMInfoScriptMeta } from "@toil/gm-types/types/info/tampermonkey";
 import { createResource, type JSX, Match, Show, Switch } from "solid-js";
 import { LoadingDotsIcon } from "#components/Icons/LoadingDotsIcon.tsx";
-import { LATEST_RELEASE_URL } from "#modules/updater/const.ts";
+import { repositoryUrl } from "#config/config.ts";
 import { checkUpdate } from "#modules/updater/service.ts";
 import { getGMInfo } from "#utils/gm.ts";
 import {
@@ -48,7 +48,7 @@ export function AboutSection(props: AboutSectionProps): JSX.Element {
   };
 
   function openLatestRelease() {
-    globalThis.open(LATEST_RELEASE_URL, "_blank", "noopener,noreferrer");
+    globalThis.open(repositoryUrl, "_blank", "noopener,noreferrer");
   }
 
   return (

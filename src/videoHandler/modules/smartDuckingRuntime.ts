@@ -9,7 +9,6 @@ import { browserInfo } from "../../utils/browserInfo";
 import debug from "../../utils/debug";
 import { snapVolume01 } from "../../utils/volume";
 import type { VideoHandler } from "../../VideoHandler";
-import { safeSetPlayerVolume } from "../translationVolume";
 import {
   computeSmartDuckingStep,
   initSmartDuckingRuntime,
@@ -20,46 +19,9 @@ import type { StopSmartVolumeDuckingOptions } from "./translationTypes";
 
 type AutoVolumeMode = "off" | "classic" | "smart";
 
-type AudioPlayerLike = {
-  audio?: HTMLMediaElement;
-  audioElement?: HTMLMediaElement;
-  audioSource?: AudioNode;
-  mediaElementSource?: AudioNode;
-};
-
-type SmartDuckingAnalyserState = {
-  analyser?: AnalyserNode;
-  analyserFloatData?: Float32Array<ArrayBuffer>;
-  analyserData?: Uint8Array<ArrayBuffer>;
-  connectedInputNode?: AudioNode;
-  mediaElement?: HTMLMediaElement;
-  audioContext?: AudioContext;
-  createdMediaSource?: MediaElementAudioSourceNode;
-  mediaSourceCreationFailed?: boolean;
-};
-
 const SMART_DUCKING_TICK_MS = SMART_DUCKING_DEFAULT_CONFIG.tickMs;
-const BYTE_RMS_SCALE = 1 / (128 * 128);
-
-const smartDuckingAnalyserState = new WeakMap<
-  VideoHandler,
-  SmartDuckingAnalyserState
->();
-
-function isAudioNode(node: unknown): node is AudioNode {
-  if (!node || typeof node !== "object") return false;
-  const candidate = node as { connect?: unknown; disconnect?: unknown };
-  return (
-    typeof candidate.connect === "function" &&
-    typeof candidate.disconnect === "function"
-  );
-}
-
-function getPlayerMediaElement(
-  player?: AudioPlayerLike,
-): HTMLMediaElement | undefined {
-  return player?.audio ?? player?.audioElement;
-}
+/** Умовна гучність голосу: реальний рівень TTS браузер не повідомляє. */
+const SPEAKING_CUE_RMS = 0.35;
 
 function getAutoVolumeMode(handler: VideoHandler): AutoVolumeMode {
   if (!handler.data?.enabledAutoVolume) {
@@ -69,191 +31,6 @@ function getAutoVolumeMode(handler: VideoHandler): AutoVolumeMode {
     return "classic";
   }
   return (handler.data?.enabledSmartDucking ?? true) ? "smart" : "classic";
-}
-
-function getSmartDuckingAudioContext(
-  handler: VideoHandler,
-): AudioContext | undefined {
-  return handler.audioPlayer?.audioContext ?? handler.audioContext;
-}
-
-function disconnectSmartDuckingAnalyser(
-  state: SmartDuckingAnalyserState,
-): void {
-  if (state.connectedInputNode && state.analyser) {
-    try {
-      state.connectedInputNode.disconnect(state.analyser);
-    } catch {
-      // ignore
-    }
-  }
-  state.connectedInputNode = undefined;
-
-  if (state.createdMediaSource) {
-    try {
-      state.createdMediaSource.disconnect();
-    } catch {
-      // ignore
-    }
-  }
-  state.createdMediaSource = undefined;
-
-  if (state.analyser) {
-    try {
-      state.analyser.disconnect();
-    } catch {
-      // ignore
-    }
-  }
-
-  state.analyser = undefined;
-  state.analyserFloatData = undefined;
-  state.analyserData = undefined;
-  state.mediaElement = undefined;
-  state.audioContext = undefined;
-  state.mediaSourceCreationFailed = false;
-}
-
-function releaseSmartDuckingAnalyser(handler: VideoHandler): void {
-  const state = smartDuckingAnalyserState.get(handler);
-  if (!state) return;
-
-  disconnectSmartDuckingAnalyser(state);
-  smartDuckingAnalyserState.delete(handler);
-}
-
-function resolveSmartDuckingInputNode(
-  player: AudioPlayerLike | undefined,
-  media: HTMLMediaElement,
-  audioContext: AudioContext,
-  state: SmartDuckingAnalyserState,
-): AudioNode | undefined {
-  if (isAudioNode(player?.audioSource)) return player.audioSource;
-  if (isAudioNode(player?.mediaElementSource)) return player.mediaElementSource;
-
-  if (
-    state.mediaSourceCreationFailed &&
-    state.mediaElement === media &&
-    state.audioContext === audioContext
-  ) {
-    return undefined;
-  }
-
-  if (
-    state.createdMediaSource &&
-    state.mediaElement === media &&
-    state.audioContext === audioContext
-  ) {
-    return state.createdMediaSource;
-  }
-
-  try {
-    const source = audioContext.createMediaElementSource(media);
-    state.createdMediaSource = source;
-    state.mediaSourceCreationFailed = false;
-    return source;
-  } catch (err) {
-    state.mediaSourceCreationFailed = true;
-    debug.log("[SmartDucking] failed to create media source", err);
-    return undefined;
-  }
-}
-
-function ensureAnalyserNode(
-  state: SmartDuckingAnalyserState,
-  audioContext: AudioContext,
-): AnalyserNode {
-  if (!state.analyser) {
-    const analyser = audioContext.createAnalyser();
-    analyser.fftSize = 512;
-    state.analyser = analyser;
-  }
-  return state.analyser;
-}
-
-function reconnectAnalyser(
-  inputNode: AudioNode,
-  analyser: AnalyserNode,
-  state: SmartDuckingAnalyserState,
-  audioContext: AudioContext,
-): boolean {
-  if (state.connectedInputNode) {
-    try {
-      state.connectedInputNode.disconnect(analyser);
-    } catch {
-      // ignore
-    }
-  }
-
-  try {
-    analyser.disconnect();
-  } catch {
-    // ignore
-  }
-
-  try {
-    inputNode.connect(analyser);
-    state.connectedInputNode = inputNode;
-
-    if (state.createdMediaSource === inputNode) {
-      try {
-        analyser.connect(audioContext.destination);
-      } catch (err) {
-        debug.log("[SmartDucking] failed to bridge analyser output", err);
-      }
-    }
-    return true;
-  } catch (err) {
-    debug.log("[SmartDucking] failed to connect analyser", err);
-    return false;
-  }
-}
-
-function ensureSmartDuckingAnalyser(
-  handler: VideoHandler,
-  player: AudioPlayerLike | undefined,
-  media: HTMLMediaElement,
-): { analyser: AnalyserNode; state: SmartDuckingAnalyserState } | undefined {
-  const audioContext = getSmartDuckingAudioContext(handler);
-  if (!audioContext) return undefined;
-
-  let state = smartDuckingAnalyserState.get(handler);
-  if (!state) {
-    state = {};
-    smartDuckingAnalyserState.set(handler, state);
-  }
-
-  if (
-    (state.mediaElement && state.mediaElement !== media) ||
-    (state.audioContext && state.audioContext !== audioContext)
-  ) {
-    disconnectSmartDuckingAnalyser(state);
-  }
-
-  state.mediaElement = media;
-  state.audioContext = audioContext;
-
-  const analyser = ensureAnalyserNode(state, audioContext);
-
-  const inputNode = resolveSmartDuckingInputNode(
-    player,
-    media,
-    audioContext,
-    state,
-  );
-  if (!inputNode) return undefined;
-
-  if (state.connectedInputNode !== inputNode) {
-    const connected = reconnectAnalyser(
-      inputNode,
-      analyser,
-      state,
-      audioContext,
-    );
-    if (!connected) return undefined;
-  }
-
-  return { analyser, state };
 }
 
 function readSmartDuckingRuntime(handler: VideoHandler): SmartDuckingRuntime {
@@ -324,7 +101,6 @@ export function stopSmartVolumeDucking(
   }
   restoreAutoVolumeMute(handler);
 
-  releaseSmartDuckingAnalyser(handler);
   writeSmartDuckingRuntime(handler, initSmartDuckingRuntime());
 }
 
@@ -380,59 +156,6 @@ function startSmartVolumeDucking(handler: VideoHandler): void {
   scheduleNextSmartDuckingTick(handler);
 }
 
-function getTranslatedAudioRms(
-  handler: VideoHandler,
-  media: HTMLMediaElement,
-): number | undefined {
-  const player = handler.audioPlayer?.player as unknown as
-    | AudioPlayerLike
-    | undefined;
-  const analyserBundle = ensureSmartDuckingAnalyser(handler, player, media);
-  if (!analyserBundle) return undefined;
-
-  const { analyser, state } = analyserBundle;
-
-  try {
-    if (typeof analyser.getFloatTimeDomainData === "function") {
-      let floatData = state.analyserFloatData;
-
-      if (floatData?.length !== analyser.fftSize) {
-        floatData = new Float32Array(analyser.fftSize);
-        state.analyserFloatData = floatData;
-      }
-
-      analyser.getFloatTimeDomainData(floatData);
-
-      const floatLength = floatData.length;
-      let sum = 0;
-      for (let i = 0; i < floatLength; i++) {
-        const value = floatData[i];
-        sum += value * value;
-      }
-      const rms = Math.sqrt(sum / floatLength);
-      return Number.isNaN(rms) ? undefined : clamp(rms, 0, 1);
-    }
-
-    let data = state.analyserData;
-    if (data?.length !== analyser.fftSize) {
-      data = new Uint8Array(analyser.fftSize);
-      state.analyserData = data;
-    }
-
-    analyser.getByteTimeDomainData(data);
-
-    const byteLength = data.length;
-    let sum = 0;
-    for (let i = 0; i < byteLength; i++) {
-      const centered = data[i] - 128;
-      sum += centered * centered;
-    }
-    return clamp(Math.sqrt((sum * BYTE_RMS_SCALE) / byteLength), 0, 1);
-  } catch {
-    return undefined;
-  }
-}
-
 function smartDuckingTick(handler: VideoHandler): void {
   if (browserInfo.browser?.name === "Safari") {
     const targetVolume =
@@ -450,23 +173,8 @@ function smartDuckingTick(handler: VideoHandler): void {
   }
 
   const freeCtrl = getFreeLipSyncController(handler);
-  const player = handler.audioPlayer?.player as unknown as
-    | AudioPlayerLike
-    | undefined;
-  const media = getPlayerMediaElement(player);
-
-  let audioIsPlaying: boolean;
-  let rms: number | undefined;
-
-  if (freeCtrl.isActive) {
-    audioIsPlaying = freeCtrl.isSpeakingCue && freeCtrl.volume > 0.001;
-    rms = audioIsPlaying ? 0.35 : 0;
-  } else {
-    audioIsPlaying =
-      !!media && !media.paused && !media.muted && (media.volume ?? 1) > 0.001;
-    rms =
-      audioIsPlaying && media ? getTranslatedAudioRms(handler, media) : 0;
-  }
+  const audioIsPlaying = freeCtrl.isSpeakingCue && freeCtrl.volume > 0.001;
+  const rms = audioIsPlaying ? SPEAKING_CUE_RMS : 0;
 
   const now = getNowMs();
   const currentVideoVolume = handler.getVideoVolume();
@@ -519,7 +227,6 @@ function smartDuckingTick(handler: VideoHandler): void {
 
 export function setupAudioSettings(this: VideoHandler) {
   if (typeof this.data?.defaultVolume === "number") {
-    safeSetPlayerVolume(this.audioPlayer.player, this.data.defaultVolume / 100);
     getFreeLipSyncController(this).volume = this.data.defaultVolume / 100;
   }
 

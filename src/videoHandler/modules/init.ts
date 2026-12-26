@@ -4,9 +4,8 @@ import {
 } from "#modules/updater/store.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
 import logger from "#utils/logger.ts";
-import { ACTUAL_COMPAT_VERSION, m3u8ProxyHost } from "../../config/config";
+import { ACTUAL_COMPAT_VERSION } from "../../config/config";
 import { getDefaultSendErrorReports } from "../../modules/telemetry/consent";
-import { updateAccount } from "../../stores/account";
 import { setLocale } from "../../stores/locale";
 import {
   createDefaultSettings,
@@ -15,7 +14,6 @@ import {
 } from "../../stores/settings";
 import type { LanguageSelectKey } from "../../types/components/select";
 import { normalizeButtonPosition } from "../../ui/buttonPlacement";
-import { IS_PROXY_ONLY_EXTENSION } from "../../utils/gm";
 import { updateConfig, votStorage } from "../../utils/storage";
 import { calculatedResLang } from "../../utils/utils";
 import type { VideoHandler } from "../../VideoHandler";
@@ -23,17 +21,9 @@ import type { VideoHandler } from "../../VideoHandler";
 export async function init(this: VideoHandler) {
   if (this.initialized) return;
 
-  const audioContextSupported = this.isAudioContextSupported;
-
   this.data = await votStorage.getValues({
-    ...createDefaultSettings(
-      audioContextSupported,
-      await getDefaultSendErrorReports(),
-    ),
-    m3u8ProxyHost,
-    translateProxyEnabledDefault: true,
+    ...createDefaultSettings(await getDefaultSendErrorReports()),
     compatVersion: "",
-    account: {},
     localeHash: "",
     localeUpdatedAt: 0,
     updaterInfo: createDefaultUpdaterInfo(),
@@ -64,7 +54,6 @@ export async function init(this: VideoHandler) {
     await votStorage.set("subtitlesTranslationLanguage", "auto");
   }
 
-  updateAccount(this.data.account);
   setLocale({
     updatedAt: this.data.localeUpdatedAt,
     hash: this.data.localeHash,
@@ -99,19 +88,9 @@ export async function init(this: VideoHandler) {
   this.uiManager.data = this.data;
   logger.log("data from db:", this.data);
 
-  if (!this.data.translateProxyEnabled && IS_PROXY_ONLY_EXTENSION) {
-    this.data.translateProxyEnabled = 1;
-  }
-
   this.uiManager.initUI();
   this.uiManager.initUIEvents();
   this.uiManager.votOverlayView.overlayViewControls?.setButtonHidden(true);
-
-  void this.ensureProxySettingsResolved().catch((err) => {
-    logger.error("Failed to initialize translation client:", err);
-  });
-
-  this.createPlayer();
 
   this.translateToLang = sanitizedResponseLang;
   this.initExtraEvents();

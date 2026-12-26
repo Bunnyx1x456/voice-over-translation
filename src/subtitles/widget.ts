@@ -1449,17 +1449,24 @@ export class SubtitlesWidget {
     this.passedThresholds.length = 0;
     this.createSubtitlesContainer();
     this.subtitles = subtitles;
-    this.maxCueDurationMs = subtitles.subtitles.reduce(
-      (maxDurationMs, line) =>
-        Math.max(maxDurationMs, Math.max(0, line.durationMs)),
-      0,
-    );
+    this.updateMaxCueDuration();
     this.lastPlaybackTimeMs = Math.max(0, this.video.currentTime * 1000);
     this.lastActiveLineKey = null;
     this.syncVideoFrameLoop();
     this.updateContainerRect();
     this.update();
     this.intervalIdleChecker.requestImmediateTick();
+  }
+  /** Репліки поточних субтитрів змінилися на місці (розпізнавання наживо). */
+  refreshContent(): void {
+    this.updateMaxCueDuration();
+    this.invalidateWakeDeadline();
+  }
+  private updateMaxCueDuration(): void {
+    this.maxCueDurationMs = (this.subtitles?.subtitles ?? []).reduce(
+      (maxDurationMs, line) => Math.max(maxDurationMs, line.durationMs),
+      0,
+    );
   }
   setMaxLength(len: number): void {
     if (typeof len === "number" && len > 0) {

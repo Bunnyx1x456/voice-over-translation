@@ -1,7 +1,7 @@
-import { repositoryUrl } from "#config/config.ts";
+import { contentUrl } from "#config/config.ts";
 
-export const LATEST_RELEASE_URL = `${repositoryUrl}/releases/latest`;
-export const REMOTE_VERSION_URL = `${LATEST_RELEASE_URL}/download/vot-extension-firefox-updates.json`;
+/** Файл, у якому форк тримає номер своєї найновішої версії. */
+export const REMOTE_VERSION_URL = `${contentUrl}/master/src/headers.json`;
 
 // 6 hours in milliseconds
 export const UPDATE_CHECK_INTERVAL = 6 * 60 * 60 * 1000;

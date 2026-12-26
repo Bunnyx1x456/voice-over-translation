@@ -18,7 +18,7 @@ import {
   TRANSLATE_TEXT_SERVICES,
 } from "./consts";
 import type { FetchOpts } from "../../types/utils/gm";
-import type { FOSWLYErrorResponse, TranslateTextService } from "./types";
+import type { FOSWLYErrorResponse } from "./types";
 
 const SETTINGS_CACHE_TTL_MS = 5_000;
 const IMMUTABLE_LOOKUP_CACHE_TTL_MS = Number.MAX_SAFE_INTEGER;
@@ -256,6 +256,9 @@ const MyMemoryFreeAPI = {
   },
 };
 
+/** FOSWLY — посередник, який для нас перекладає через Microsoft. */
+const FOSWLY_SERVICE = "msedge";
+
 const FOSWLYTranslateAPI = new (class {
   async request<T extends object>(
     path: string,
@@ -291,7 +294,6 @@ const FOSWLYTranslateAPI = new (class {
   async translateMultiple(
     text: string[],
     lang: string,
-    service: TranslateTextService,
   ) {
     const result = await this.request<BaseProviderType.TranslationResponse>(
       "/translate",
@@ -303,7 +305,7 @@ const FOSWLYTranslateAPI = new (class {
         body: JSON.stringify({
           text,
           lang,
-          service,
+          service: FOSWLY_SERVICE,
         }),
       },
     );
@@ -311,23 +313,23 @@ const FOSWLYTranslateAPI = new (class {
     return result ? result.translations : undefined;
   }
 
-  async translate(text: string, lang: string, service: TranslateTextService) {
+  async translate(text: string, lang: string) {
     const result = await this.request<BaseProviderType.TranslationResponse>(
       `/translate?${new URLSearchParams({
         text,
         lang,
-        service,
+        service: FOSWLY_SERVICE,
       })}`,
     );
 
     return result ? result.translations[0] : undefined;
   }
 
-  async detect(text: string, service: TranslateTextService) {
+  async detect(text: string) {
     const result = await this.request<BaseProviderType.DetectResponse>(
       `/detect?${new URLSearchParams({
         text,
-        service,
+        service: FOSWLY_SERVICE,
       })}`,
     );
 
@@ -394,7 +396,6 @@ async function getLineBatchTranslators(): Promise<LineBatchTranslator[]> {
       FOSWLYTranslateAPI.translateMultiple(
         texts,
         from && from !== "auto" ? `${from}-${to}` : to,
-        service,
       ),
   ];
 }
@@ -474,7 +475,7 @@ export async function translate(
     );
     if (googleSingle) return googleSingle;
 
-    const foswly = await FOSWLYTranslateAPI.translate(text, langPair, "msedge");
+    const foswly = await FOSWLYTranslateAPI.translate(text, langPair);
     if (foswly) return foswly;
   } else {
     const googleSingle = await GoogleFreeTranslateAPI.translateSingle(
@@ -491,7 +492,7 @@ export async function translate(
     );
     if (edgeBatch?.[0]) return edgeBatch[0];
 
-    const foswly = await FOSWLYTranslateAPI.translate(text, langPair, service);
+    const foswly = await FOSWLYTranslateAPI.translate(text, langPair);
     if (foswly) return foswly;
   }
 
@@ -511,20 +512,15 @@ export async function detect(text: string) {
     return googleDetected;
   }
 
-  switch (service) {
-    case "yandexbrowser":
-    case "msedge": {
-      const detected = await FOSWLYTranslateAPI.detect(text, service);
-      if (detected) return detected;
-      return (await RustServerAPI.detect(text)) ?? "en";
-    }
-    case "rust-server":
-      return (
-        (await RustServerAPI.detect(text)) ??
-        (await FOSWLYTranslateAPI.detect(text, "msedge")) ??
-        "en"
-      );
-    default:
-      return "en";
+  // Google вже не відповів, тож лишаються FOSWLY (Microsoft) і Rust-сервер
+  const detectors = [
+    () => FOSWLYTranslateAPI.detect(text),
+    () => RustServerAPI.detect(text),
+  ];
+  if (service === "rust-server") detectors.reverse();
+  for (const detectLang of detectors) {
+    const detected = await detectLang();
+    if (detected) return detected;
   }
+  return "en";
 }

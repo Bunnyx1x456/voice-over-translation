@@ -2,7 +2,7 @@
 
 Українська версія: [README-UK.md](./README-UK.md).
 
-A free, non-commercial extension and userscript that automatically translates and voices over online videos and their subtitles, with full support for **Ukrainian (`uk`)** and **29+ other languages** in **Google Chrome** and **Microsoft Edge**.
+A free, open-source extension and userscript that automatically translates and voices over online videos and their subtitles, with full support for **Ukrainian (`uk`)** and **29 other languages** in **Google Chrome** and **Microsoft Edge**.
 
 ## Video: installation and live translation
 
@@ -13,16 +13,29 @@ A free, non-commercial extension and userscript that automatically translates an
 ## Key features of this fork
 
 1. **Full support for Ukrainian (`uk`) as the main target language**:
-   - Translates and voices over videos from any language into Ukrainian and 29+ more languages (`uk`, `en`, `pl`, `de`, `fr`, `es`, `it`, `pt`, `cs`, `sk`, `bg`, `ro`, `hu`, `nl`, `sv`, `da`, `fi`, `no`, `el`, `tr`, `zh`, `ja`, `ko`, `ar`, `kk`, `hi`, `id`, `vi`, `th`, `he`).
-2. **Full compatibility with Google Chrome and Microsoft Edge (MV3 extension + userscript)**:
-   - **Microsoft Edge** uses the built-in neural voices `uk-UA-OstapNeural` (male) and `uk-UA-PolinaNeural` (female).
-   - **Google Chrome** uses a background service worker (`background.js` + `declarativeNetRequest`) with parallel speech synthesis through the official Google Translate RPC `batchexecute` (`jQ1olc`), `translate_tts` and Edge `api.msedgeservices.com`, synchronous `AudioContext` unlocking on click, cue queue protection (`cueBusy`) and `data:audio/mpeg;base64` playback as a fallback.
-3. **Multi-voice dubbing (diarization)**:
-   - Lines in a dialogue are automatically assigned to different speakers, alternating male and female voices and timbres.
-4. **Smooth timecode synchronisation (lip-sync `1.0x–1.25x`) and smart ducking**:
-   - Every phrase is spoken exactly when it appears in the video, at a natural pace (`1.0x–1.25x`) and without artificial rushing, while the original audio track is automatically turned down during the voice-over.
-5. **A 100% free translation pipeline with no paid API keys**:
-   - Subtitles and interface phrases are translated through the free client services of Microsoft Edge Translator, Google GTX, FOSWLY and MyMemory.
+   - Translates and voices over videos into 30 languages (`uk`, `en`, `pl`, `de`, `fr`, `es`, `it`, `pt`, `cs`, `sk`, `bg`, `ro`, `hu`, `nl`, `sv`, `da`, `fi`, `no`, `el`, `tr`, `zh`, `ja`, `ko`, `ar`, `kk`, `hi`, `id`, `vi`, `th`, `he`). The default is the language of your browser, so in a Ukrainian browser English videos are translated into Ukrainian. Another language can be chosen in the player menu.
+2. **Works in Google Chrome and Microsoft Edge (MV3 extension and userscript)**. There are two kinds of voices, chosen in the player menu:
+   - **Standard voices** (the default) are Google voices. They work in both browsers.
+   - **Live voices** are the neural voices of Microsoft Edge, for example `uk-UA-OstapNeural` (male) and `uk-UA-PolinaNeural` (female). They work only in Edge; Chrome uses the Google voices instead.
+   - If one voice service does not answer, the extension switches to the other one or to the voices built into the browser.
+3. **Several voices in a dialogue**:
+   - The extension listens to the video and hears whether a man or a woman is speaking, and the translation gets a voice of the same gender. Different people get different timbres.
+   - This is an estimate: a high male or a low female voice can be mistaken, and in a dialogue the voice may change a phrase or two late. Nothing is sent anywhere: the voice is analyzed on your computer.
+4. **Voice matched to the video (lip-sync) and adaptive volume**:
+   - Every phrase starts when it appears in the video. If it does not fit, the voice first speeds up (to `1.30x` by default, `2.00x` at most), then the video slows down for a moment (to `0.85x` by default, `0.50x` at least). Both limits can be changed or turned off in the settings.
+   - The original audio is automatically turned down during the voice-over.
+   - Translation can start by itself. Ordinary videos and YouTube Shorts have separate switches in the settings: **Translate on open** and **Automatically translate Shorts**.
+5. **Free translation with no API keys**:
+   - Subtitles are translated through the free services of Microsoft Edge Translator, Google Translate, FOSWLY and MyMemory.
+6. **Videos without subtitles**:
+   - The browser itself recognizes the speech. YouTube and many other sites load the sound up to a minute ahead, so the speech is recognized and translated in advance, with the exact time of every phrase. The first 5–12 seconds after you turn the translation on, or jump to another part of the video, stay in the original language.
+   - If a site does not load the sound this way, the speech is recognized while it plays, so the voice-over is a few seconds late.
+   - Loud music and people talking at the same time can cause mistakes or missed phrases. The translation cannot be downloaded as a file.
+   - This needs Chrome or Edge 135 or newer on a computer. The sound of the video goes to the browser's speech recognition service (Google or Microsoft). Protected (DRM) videos are not supported.
+7. **No Yandex**:
+   - The extension does not contact Yandex services and does not need a Yandex account. Yandex Disk and Kinopoisk pages are not supported.
+8. **The menu speaks your language**:
+   - The menu uses the language of your browser, or English if there is no translation for it. To choose another language, open **Settings → Appearance → Menu language**.
 
 ## Installation
 
@@ -50,4 +63,4 @@ bun run build:free
 The ready-to-use extension appears in `dist-ext/vot-extension-chrome`. Do not edit `content.js` there by hand: every build overwrites it.
 
 ## License
-MIT License (for free non-commercial use only).
+[MIT License](./LICENSE).

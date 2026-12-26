@@ -1,6 +1,6 @@
 export function notifyTranslationFailureIfNeeded(options: {
   aborted: boolean;
-  translateApiErrorsEnabled: boolean;
+  notificationsEnabled: boolean;
   hadAsyncWait: boolean;
   videoId?: string;
   error: unknown;
@@ -10,7 +10,7 @@ export function notifyTranslationFailureIfNeeded(options: {
     return false;
   }
 
-  if (!options.translateApiErrorsEnabled || !options.hadAsyncWait) {
+  if (!options.notificationsEnabled || !options.hadAsyncWait) {
     return options.hadAsyncWait;
   }
 

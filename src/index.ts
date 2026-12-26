@@ -1,6 +1,5 @@
 import type { ServiceConf } from "@vot.js/ext/types/service";
 import { getService } from "@vot.js/ext/utils/videoData";
-import { YANDEX_AUTH_ORIGIN } from "#modules/auth/consts.ts";
 import { captureException } from "#modules/telemetry/client.ts";
 import logger from "#utils/logger.ts";
 import { getOrCreateBootState } from "./bootstrap/bootState";
@@ -9,11 +8,15 @@ import { ensureRuntimeActivated } from "./bootstrap/runtimeActivation";
 import { bindObserverListeners } from "./bootstrap/videoObserverBinding";
 import { resolveBootstrapMode } from "./core/bootstrapPolicy";
 import { findConnectedContainerBySelector } from "./core/containerResolution";
+import { installAudioTap } from "./utils/audioTap";
 import debug from "./utils/debug";
 import { isIframe } from "./utils/iframeConnector";
 import { createIntervalIdleChecker } from "./utils/intervalIdleChecker";
 import { VideoObserver } from "./utils/VideoObserver";
 import { VideoHandler } from "./VideoHandler";
+
+// The extension has already done it before the page started
+installAudioTap();
 
 const videoObserverChecker = createIntervalIdleChecker();
 const videoObserver = new VideoObserver(videoObserverChecker);
@@ -83,7 +86,6 @@ async function main(): Promise<void> {
     isIframe: isIframe(),
     href: String(globalThis.location.href || ""),
     origin: globalThis.location.origin,
-    authOrigin: YANDEX_AUTH_ORIGIN,
   });
 
   // FIX: Drive video player UI from blocking pointer events
@@ -109,11 +111,7 @@ async function main(): Promise<void> {
   initIframeInteractor();
 
   logBootstrap("Loading extension", { mode: bootstrapMode });
-  if (bootstrapMode === "auth-eager") {
-    await ensureRuntimeActivated("auth-page", logBootstrap);
-  } else {
-    logBootstrap("Lazy bootstrap enabled; waiting for video detection");
-  }
+  logBootstrap("Lazy bootstrap enabled; waiting for video detection");
 
   bindObserverListeners({
     videoObserver,

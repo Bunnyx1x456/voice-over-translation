@@ -1,7 +1,6 @@
 import type { JSX } from "solid-js";
 import { t } from "../../localization/localizationProvider";
 import { AboutSection } from "../About/AboutSection";
-import { AccountMenu, type AccountMenuProps } from "../Account/AccountMenu";
 import { Dialog, type DialogProps } from "../Dialog/Dialog";
 import {
   SettingsAppearanceSection,
@@ -16,10 +15,6 @@ import {
   SettingsMiscSection,
   type SettingsMiscSectionProps,
 } from "./SettingsMiscSection";
-import {
-  SettingsProxySection,
-  type SettingsProxySectionProps,
-} from "./SettingsProxySection";
 import { SettingsSection } from "./SettingsSection";
 import {
   SettingsSubtitlesSection,
@@ -31,11 +26,9 @@ import {
 } from "./SettingsTranslationSection";
 
 export type SettingsDialogProps = {
-  account?: AccountMenuProps;
   translation?: SettingsTranslationSectionProps;
   hotkeys?: SettingsHotkeySectionProps;
   subtitles?: SettingsSubtitlesSectionProps;
-  proxy?: SettingsProxySectionProps;
   appearance?: SettingsAppearanceSectionProps;
   misc?: SettingsMiscSectionProps;
   footer?: SettingsFooterProps;
@@ -56,13 +49,8 @@ export function SettingsDialog(props: SettingsDialogProps): JSX.Element {
       <SettingsTranslationSection {...props.translation} />
       <SettingsHotkeySection {...props.hotkeys} />
       <SettingsSubtitlesSection {...props.subtitles} />
-      <SettingsProxySection {...props.proxy} />
       <SettingsMiscSection {...props.misc} />
       <SettingsAppearanceSection {...props.appearance} />
-      {/* The free voice-over works without an account, so it is not shown first */}
-      <SettingsSection title={t("VOTMyAccount")}>
-        <AccountMenu {...props.account} />
-      </SettingsSection>
       <SettingsSection title={t("aboutExtension")} lazy>
         <AboutSection />
       </SettingsSection>

@@ -159,10 +159,6 @@ const siteData = {
     paths: ["/s/NICK/VIDEO_ID"],
     limits: [locales.noStreams],
   },
-  yandexdisk: {
-    paths: ["/i/FILE_ID"],
-    limits: [locales.workOnlyWithPublicLinks],
-  },
   coursehunterlike: {
     paths: ["/course/COURSE_ID"],
   },
@@ -338,9 +334,6 @@ const siteData = {
   dropout: {
     domains: ["watch.dropout.tv"],
   },
-  kinopoisk: {
-    domains: ["kinopoisk.ru"],
-  },
   custom: {
     paths: ["/*.mp4", "/*.webm"],
     limits: [locales.noLocalLinks],
@@ -354,6 +347,6 @@ const extraData = {
   },
 };
 
-const sitesBlackList = ["porntn"];
+const sitesBlackList = ["porntn", "yandexdisk", "kinopoisk"];
 
 export { extraData, siteData, sitesBlackList };

@@ -1,8 +1,8 @@
+import YoutubeHelper from "@vot.js/ext/helpers/youtube";
+import type { ResponseLang } from "@vot.js/shared/types/data";
 import { translateLines } from "#modules/translateText/service.ts";
 import { sanitizeTargetLang } from "#utils/localization.ts";
 import logger from "#utils/logger.ts";
-import YoutubeHelper from "@vot.js/ext/helpers/youtube";
-import type { ResponseLang } from "@vot.js/shared/types/data";
 import { SubtitlesProcessor } from "../../subtitles/processor";
 import type {
   ProcessedSubtitles,
@@ -10,11 +10,19 @@ import type {
   SubtitleLine,
 } from "../../types/subtitles";
 import type { VideoHandler } from "../../VideoHandler";
+import VOTLocalizedError from "../../VOTLocalizedError";
 import {
   cleanupCuesForVoiceOver,
   hasSpeakableText,
   isMusicOnlyText,
 } from "./cueCleanup";
+import {
+  getLiveSpeech,
+  LiveSpeechSubtitles,
+  registerLiveSpeech,
+} from "./liveSpeech";
+import { LoadedSound } from "./loadedSound";
+import { getSpeechRecognition } from "./speechRecognition";
 import { formatSpeakerDescriptor, type SpeakerGender } from "./voices";
 
 const DIALOGUE_TURN_RE =
@@ -152,10 +160,8 @@ export function assignMultiVoiceSpeakers(
 
     const turnBreak =
       i > 0 &&
-      (Boolean(explicitName) ||
-        hasDialogueMarker ||
-        prevEndedWithQuestion ||
-        gapMs > 1800);
+      // Пауза чи питання ще не означають, що заговорив хтось інший
+      (Boolean(explicitName) || hasDialogueMarker);
 
     if (explicitName) {
       const key = explicitName.toLowerCase();
@@ -273,14 +279,8 @@ export function assignMultiVoiceSpeakers(
   const sortedClusters = Array.from(clusterVotes.keys()).sort((a, b) => a - b);
   for (const cid of sortedClusters) {
     const votes = clusterVotes.get(cid)!;
-    let resolvedGender: SpeakerGender;
-    if (votes.female > votes.male) {
-      resolvedGender = "female";
-    } else if (votes.male > votes.female) {
-      resolvedGender = "male";
-    } else {
-      resolvedGender = cid % 2 === 1 ? "female" : "male";
-    }
+    const resolvedGender: SpeakerGender =
+      votes.female > votes.male ? "female" : "male";
 
     const genderIdx =
       resolvedGender === "female" ? femaleCounter++ : maleCounter++;
@@ -627,7 +627,7 @@ function getFreeSubtitlesOrigin(videoId: string, targetLang: string): string {
 
 /**
  * Чи підготував ці субтитри безкоштовний пайплайн саме для цього відео й мови.
- * `videoHandler.yandexSubtitles` може містити й доріжку, вибрану в меню (напр.
+ * `videoHandler.activeSubtitles` може містити й доріжку, вибрану в меню (напр.
  * оригінальну англійську), — озвучувати її не можна.
  */
 export function isFreeSubtitlesFor(
@@ -637,7 +637,8 @@ export function isFreeSubtitlesFor(
 ): subs is ProcessedSubtitles {
   return (
     !!subs &&
-    freeSubtitlesOrigin.get(subs) === getFreeSubtitlesOrigin(videoId, targetLang)
+    freeSubtitlesOrigin.get(subs) ===
+      getFreeSubtitlesOrigin(videoId, targetLang)
   );
 }
 
@@ -649,19 +650,22 @@ export function translateSubtitlesDuringPlayback(
   subs: ProcessedSubtitles,
 ): void {
   const translator = getSegmentedTranslatorForSubtitles(subs);
-  if (!translator || followedSubtitles.has(subs)) return;
+  const liveSpeech = getLiveSpeech(subs);
+  if ((!translator && !liveSpeech) || followedSubtitles.has(subs)) return;
   followedSubtitles.add(subs);
 
   const video = videoHandler.video;
   const onTimeUpdate = () => {
-    if (videoHandler.yandexSubtitles !== subs) {
+    if (videoHandler.activeSubtitles !== subs) {
       video.removeEventListener("timeupdate", onTimeUpdate);
       followedSubtitles.delete(subs);
+      liveSpeech?.release("captions");
       return;
     }
-    void translator.ensureTranslatedAtTimeMs(video.currentTime * 1000);
+    void translator?.ensureTranslatedAtTimeMs(video.currentTime * 1000);
   };
   video.addEventListener("timeupdate", onTimeUpdate);
+  liveSpeech?.retain("captions");
 }
 
 /**
@@ -701,7 +705,11 @@ async function translateSubtitleTrack(
 
   const sourceTexts = cues.map((cue) => cue.text);
   if (cues.length <= SEGMENTED_PIPELINE_THRESHOLD_CUES) {
-    const translated = await translateLines(sourceTexts, sourceLang, targetLang);
+    const translated = await translateLines(
+      sourceTexts,
+      sourceLang,
+      targetLang,
+    );
     if (translated.every((text) => text !== undefined)) {
       return finalize(
         cues.map((cue, i) => ({
@@ -727,17 +735,66 @@ async function translateSubtitleTrack(
     segmentDurationMinutes,
   });
   await translator.ensureTranslatedAtTimeMs(initialTimeMs);
-  if (!translator.isCueTranslated(translator.findCueIndexNearMs(initialTimeMs))) {
-    throw new Error("Machine translation services are unavailable");
+  if (
+    !translator.isCueTranslated(translator.findCueIndexNearMs(initialTimeMs))
+  ) {
+    throw new VOTLocalizedError("requestTranslationFailed");
   }
   segmentedTranslatorBySubs.set(processed, translator);
   return processed;
 }
 
+type ResolvedSubtitlesEntry = {
+  key: string;
+  subtitles: Promise<ProcessedSubtitles | null>;
+};
+
 const resolvedSubtitlesByHandler = new WeakMap<
   VideoHandler,
-  { key: string; subtitles: Promise<ProcessedSubtitles | null> }
+  ResolvedSubtitlesEntry
 >();
+const liveSpeechByHandler = new WeakMap<
+  VideoHandler,
+  { key: string; liveSpeech: LiveSpeechSubtitles }
+>();
+
+/**
+ * Відео без субтитрів: мовлення розпізнає сам браузер під час перегляду.
+ * `null`, якщо браузер цього не вміє або сайт захищає звук відео.
+ */
+function getLiveSpeechSubtitles(
+  videoHandler: VideoHandler,
+  requestLang: string,
+  targetLang: ResponseLang,
+  key: string,
+): ProcessedSubtitles | null {
+  const known = liveSpeechByHandler.get(videoHandler);
+  if (known?.key === key) return known.liveSpeech.subtitles;
+
+  const Recognition = getSpeechRecognition();
+  if (!Recognition) return null;
+  const liveSpeech = new LiveSpeechSubtitles({
+    video: videoHandler.video,
+    Recognition,
+    sourceLang: requestLang,
+    targetLang,
+    detectGender: detectGenderFromText,
+    loadedSound: LoadedSound.of(videoHandler.video),
+  });
+  if (!liveSpeech.canCapture()) return null;
+
+  liveSpeech.onUpdate = () => videoHandler.subtitlesWidget?.refreshContent();
+  liveSpeech.onFailure = () => {
+    void videoHandler.stopTranslation().then(() => {
+      videoHandler.updateTranslationErrorMsg(
+        new VOTLocalizedError("VOTNothingToVoice"),
+      );
+    });
+  };
+  registerLiveSpeech(liveSpeech);
+  liveSpeechByHandler.set(videoHandler, { key, liveSpeech });
+  return liveSpeech.subtitles;
+}
 
 /**
  * Отримує субтитри поточного відео, перекладає їх безкоштовним MT та готує для
@@ -770,12 +827,22 @@ export async function resolveFreeTranslatedSubtitlesForVideo(
     resolvedSubtitlesByHandler.set(videoHandler, entry);
   }
 
-  const subtitles = await entry.subtitles;
-  if (subtitles) {
-    freeSubtitlesOrigin.set(subtitles, origin);
-  } else if (resolvedSubtitlesByHandler.get(videoHandler) === entry) {
-    resolvedSubtitlesByHandler.delete(videoHandler);
+  let subtitles: ProcessedSubtitles | null = null;
+  try {
+    subtitles = await entry.subtitles;
+  } finally {
+    // Готової доріжки ще немає — наступного разу її треба пошукати знову
+    if (!subtitles && resolvedSubtitlesByHandler.get(videoHandler) === entry) {
+      resolvedSubtitlesByHandler.delete(videoHandler);
+    }
   }
+  subtitles ??= getLiveSpeechSubtitles(
+    videoHandler,
+    requestLang,
+    targetLang,
+    key,
+  );
+  if (subtitles) freeSubtitlesOrigin.set(subtitles, origin);
   return subtitles;
 }
 
@@ -809,34 +876,37 @@ async function loadFreeTranslatedSubtitles(
     );
   };
 
-  if (videoHandler.site.host === "youtube") {
-    try {
-      const descriptors: SubtitleDescriptor[] = [
-        ...(YoutubeHelper.getSubtitles(targetLang) ?? []),
-        ...(YoutubeHelper.getSubtitles(
-          requestLang === "auto" ? "en" : requestLang,
-        ) ?? []),
-        ...videoSubtitles,
-      ];
-      const subtitles =
-        (await translateTrack(descriptors.find(isTargetTrack))) ??
-        (await translateTrack(
-          descriptors.find((d) => !d.translatedFromLanguage) ?? descriptors[0],
-        ));
-      if (subtitles) return subtitles;
-    } catch (err) {
-      logger.warn("[FreeSTT] Failed to resolve YouTube captions:", err);
-    }
-  }
-
-  const candidates: SubtitleDescriptor[] = [
+  const youtubeDescriptors: SubtitleDescriptor[] =
+    videoHandler.site.host === "youtube"
+      ? [
+          ...(YoutubeHelper.getSubtitles(targetLang) ?? []),
+          ...(YoutubeHelper.getSubtitles(
+            requestLang === "auto" ? "en" : requestLang,
+          ) ?? []),
+          ...videoSubtitles,
+        ]
+      : [];
+  const siteDescriptors: SubtitleDescriptor[] = [
     ...(Array.isArray(videoHandler.subtitles) ? videoHandler.subtitles : []),
     ...videoSubtitles,
   ].filter(isRealTrack);
-  try {
-    return await translateTrack(candidates.find(isTargetTrack) ?? candidates[0]);
-  } catch (err) {
-    logger.warn("[FreeSTT] Failed to use the existing subtitle track:", err);
-    return null;
+  const candidates = new Set([
+    youtubeDescriptors.find(isTargetTrack),
+    youtubeDescriptors.find((d) => !d.translatedFromLanguage) ??
+      youtubeDescriptors[0],
+    siteDescriptors.find(isTargetTrack) ?? siteDescriptors[0],
+  ]);
+
+  let failure: unknown;
+  for (const candidate of candidates) {
+    try {
+      const subtitles = await translateTrack(candidate);
+      if (subtitles) return subtitles;
+    } catch (err) {
+      logger.warn("[FreeSTT] Failed to use a subtitle track:", err);
+      failure = err;
+    }
   }
+  if (failure) throw failure;
+  return null;
 }

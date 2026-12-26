@@ -3,7 +3,6 @@ import { contentUrl } from "../config/config";
 import type { FlatPhrases, Locale, Phrase } from "../types/localization";
 import type { LocaleStorageKey } from "../types/storage";
 import { GM_fetch, getGMInfo } from "../utils/gm";
-import { lang } from "../utils/localization";
 import { votStorage } from "../utils/storage";
 import { getTimestamp, toFlatObj } from "../utils/utils";
 import rawDefaultLocale from "./locales/en.json";
@@ -19,11 +18,12 @@ const LOCALE_STORAGE_KEYS: readonly LocaleStorageKey[] = [
   "localeUpdatedAt",
   "localeLangOverride",
 ];
+const FALLBACK_LANG: Locale = "en";
 const DEFAULT_LOCALE: FlatPhrases = toFlatObj(rawDefaultLocale);
-// Locales are downloaded from the upstream repository. For Ukrainian it has a raw
-// machine translation without the settings added in this fork, so the bundled
-// phrases win and the downloaded ones only fill the gaps.
+// These languages ship with the build, so their texts always match its version.
+// The other ones are downloaded from the repository.
 const BUNDLED_LOCALES: Readonly<Record<string, Partial<FlatPhrases>>> = {
+  en: DEFAULT_LOCALE,
   uk: toFlatObj(rawUkrainianLocale),
 };
 
@@ -56,6 +56,17 @@ function getRuntimeLocaleVersion() {
   const scriptVersion = String(getGMInfo()?.script?.version || "");
 
   return resolveRuntimeLocaleVersion(buildVersion, scriptVersion);
+}
+
+/** The browser language, or English when it is unknown or has no translation. */
+export function resolveMenuLang(
+  browserLang: string | undefined,
+  available: readonly string[] = availableLocales,
+): string {
+  const base = browserLang?.toLowerCase().split(/[-_]/u)[0];
+  return base && base !== "auto" && available.includes(base)
+    ? base
+    : FALLBACK_LANG;
 }
 
 class LocalizationProvider {
@@ -96,7 +107,9 @@ class LocalizationProvider {
   }
 
   getLang(): string {
-    return this.langOverride === "auto" ? lang : this.langOverride;
+    return this.langOverride === "auto"
+      ? resolveMenuLang(globalThis.navigator?.language)
+      : this.langOverride;
   }
 
   getAvailableLangs(): LangOverride[] {
@@ -177,6 +190,8 @@ class LocalizationProvider {
   }
 
   async update(force = false) {
+    if (this.lang in BUNDLED_LOCALES) return this;
+
     const runtimeLocaleVersion = getRuntimeLocaleVersion();
     const storedLocaleVersion = await votStorage.get<string>(
       "localeVersion",

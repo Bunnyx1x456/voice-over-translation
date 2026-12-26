@@ -1,5 +1,3 @@
-import { repositoryUrl } from "../../src/config/config";
-
 export default {
   limitations: {
     ru: "Ограничения",
@@ -38,8 +36,8 @@ export default {
     en: "Translation of live broadcasts is not available",
   },
   needBypassCSP: {
-    ru: `Для гарантированной работы скрипта необходимо [включить настройку "Обход Media CSP"](${repositoryUrl}/wiki/%5BRU%5D-FAQ) в расширение или удалить CSP другим способом`,
-    en: `To ensure that the script works, you need to [enable the "Bypass Media CSP" setting](${repositoryUrl}/wiki/%5BEN%5D-FAQ) in the extension or delete the CSP in another way`,
+    ru: "Политика безопасности (CSP) сайта может заблокировать звук перевода",
+    en: "The security policy (CSP) of the site can block the sound of the translation",
   },
   cantTranslatePHPremium: {
     ru: "Недоступен перевод для PH Premium",

@@ -84,6 +84,7 @@ class FakeVideo extends EventTarget {
   ended = false;
   playbackRate = 1;
   currentTime = 0;
+  closest = () => null;
 }
 
 const line = (
@@ -104,7 +105,7 @@ function createHandler(captions: SubtitleLine[]) {
   videoCounter += 1;
   const video = new FakeVideo();
   const descriptor: SubtitleDescriptor = {
-    source: "yandex",
+    source: "vot",
     format: "json",
     language: "en",
     url: `https://captions.test/${videoCounter}`,
@@ -116,7 +117,7 @@ function createHandler(captions: SubtitleLine[]) {
     videoData: { videoId, subtitles: [descriptor] },
     subtitles: [],
     data: {},
-    yandexSubtitles: null,
+    activeSubtitles: null,
     getAudioContext: () => undefined,
   } as unknown as VideoHandler;
   const url = buildFreeTtsUrl({
@@ -179,7 +180,7 @@ describe("free voice-over of long videos", () => {
     await play(video, 0, 200 * 4000);
     controller.stop();
 
-    const shown = handler.yandexSubtitles?.subtitles[150];
+    const shown = handler.activeSubtitles?.subtitles[150];
     expect(shown?.text).toMatch(/^УКР\(/u);
     expect(shown?.tokens.map((token) => token.text).join("")).toBe(shown?.text);
   });
@@ -223,7 +224,7 @@ describe("free voice-over of long videos", () => {
     await play(video, 0, 8000);
     controller.stop();
     spoken.length = 0;
-    await controller.activate(url, handler.yandexSubtitles);
+    await controller.activate(url, handler.activeSubtitles);
     await seek(video, 2_000_000);
     await play(video, 2_000_000, 2_040_000);
     controller.stop();
@@ -267,7 +268,7 @@ describe("subtitle track selection", () => {
   it("translates the real track, not the free-subtitles placeholder", async () => {
     const { handler } = createHandler(lecture(5));
     handler.videoData?.subtitles?.unshift({
-      source: "yandex",
+      source: "vot",
       format: "json",
       language: "uk",
       url: "vot-free-subs://video/auto/uk",

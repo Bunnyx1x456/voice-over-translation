@@ -10,22 +10,13 @@ export type TranslationAudioResult = {
 };
 
 type TranslationRequester = {
-  translateVideoImpl(
+  translateVideo(
     videoData: VideoData,
     requestLang: RequestLang,
     responseLang: ResponseLang,
-    translationHelp: VideoData["translationHelp"],
-    shouldSendFailedAudio: boolean,
     signal: AbortSignal,
-    options?: { onTranslationWaiting?: () => void },
   ): Promise<TranslationAudioResult | null>;
 };
-
-export function normalizeTranslationHelp(
-  translationHelp: VideoData["translationHelp"] | undefined,
-): VideoData["translationHelp"] {
-  return translationHelp ?? null;
-}
 
 export async function requestTranslationAudio(
   requester: TranslationRequester,
@@ -33,39 +24,18 @@ export async function requestTranslationAudio(
     videoData: VideoData;
     requestLang: RequestLang;
     responseLang: ResponseLang;
-    translationHelp: VideoData["translationHelp"] | undefined;
-    useAudioDownload?: boolean;
     signal: AbortSignal;
+    /** Викликається, щойно почалася підготовка озвучки. */
     onTranslationWaiting?: () => void;
   },
 ): Promise<TranslationAudioResult | null> {
-  let waitingNotified = false;
-  const onTranslationWaiting = options.onTranslationWaiting
-    ? () => {
-        if (waitingNotified) return;
-        waitingNotified = true;
-        options.onTranslationWaiting?.();
-      }
-    : undefined;
-
-  const response = await requester.translateVideoImpl(
+  options.onTranslationWaiting?.();
+  return await requester.translateVideo(
     options.videoData,
     options.requestLang,
     options.responseLang,
-    normalizeTranslationHelp(options.translationHelp),
-    !options.useAudioDownload,
     options.signal,
-    { onTranslationWaiting },
   );
-
-  if (!response?.url) {
-    return null;
-  }
-
-  return {
-    url: response.url,
-    usedLivelyVoice: Boolean(response.usedLivelyVoice),
-  };
 }
 
 function buildTranslationCacheValue(options: {

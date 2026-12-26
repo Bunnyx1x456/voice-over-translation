@@ -1,9 +1,7 @@
-import { YANDEX_AUTH_ORIGIN } from "#modules/auth/consts.ts";
 import {
   ensureLocalizationProviderReady,
   localizationProvider,
 } from "../localization/localizationProvider";
-import { handleAuthCallbackPage } from "../modules/auth/message";
 import debug from "../utils/debug";
 import { isIframe } from "../utils/iframeConnector";
 
@@ -19,11 +17,6 @@ async function activateRuntime(
   logBootstrap: LogBootstrap,
 ): Promise<void> {
   logBootstrap("Activating runtime", { reason });
-
-  if (globalThis.location.origin === YANDEX_AUTH_ORIGIN) {
-    await handleAuthCallbackPage();
-    return;
-  }
 
   await ensureLocalizationProviderReady();
   if (!isIframe() || !(await localizationProvider.hasUsableCache())) {

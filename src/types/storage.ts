@@ -31,6 +31,7 @@ export type ResponseLanguageSubtitles =
 
 export const storageKeys = [
   "autoTranslate",
+  "autoTranslateShorts",
   "autoPauseOnTranslate",
   "autoSubtitles",
   "dontTranslateLanguages",
@@ -62,26 +63,17 @@ export const storageKeys = [
   "responseLanguageSubtitles",
   "subtitlesTranslationLanguage",
   "defaultVolume",
-  "onlyBypassMediaCSP",
-  "newAudioPlayer",
   "quickAction1",
   "quickAction2",
-  "translateAPIErrors",
   "sendErrorReports",
   "translationService",
   "detectService",
   "translationHotkey",
   "subtitlesHotkey",
   "pipHotkey",
-  "m3u8ProxyHost",
-  "proxyWorkerHost",
-  "mediaProxyHost",
-  "translateProxyEnabled",
-  "translateProxyEnabledDefault",
   "audioBooster",
   "useLivelyVoice",
   "autoHideButtonDelay",
-  "useAudioDownload",
   "compatVersion",
   "localePhrases",
   "localeLang",
@@ -89,26 +81,20 @@ export const storageKeys = [
   "localeVersion",
   "localeUpdatedAt",
   "localeLangOverride",
-  "account",
   "updaterInfo",
 ] as const;
 
-export type TranslateProxyStatus = 0 | 1 | 2;
 export type CompatibilityVersion =
   | ""
   | "2025-05-09"
   | "2026-08-18"
-  | "2026-11-07";
-
-export type Account = {
-  username: string | undefined;
-  avatarId: string | undefined;
-  expires: number;
-  token: string;
-};
+  | "2026-11-07"
+  | "2026-12-25"
+  | "2026-12-26";
 
 export type StorageData = {
   autoTranslate: boolean;
+  autoTranslateShorts: boolean;
   autoPauseOnTranslate: boolean;
   autoSubtitles: boolean;
   dontTranslateLanguages: LanguageSelectKey[];
@@ -158,11 +144,8 @@ export type StorageData = {
   responseLanguageSubtitles: ResponseLanguageSubtitles;
   subtitlesTranslationLanguage: LangOverride;
   defaultVolume: number;
-  onlyBypassMediaCSP: boolean;
-  newAudioPlayer: boolean;
   quickAction1: QuickAction;
   quickAction2: QuickAction;
-  translateAPIErrors: boolean;
   sendErrorReports: boolean;
   translationService: TranslateTextService;
   detectService: DetectService;
@@ -171,17 +154,10 @@ export type StorageData = {
   subtitlesHotkey: RawHotkey;
   pipHotkey: RawHotkey;
   // other
-  m3u8ProxyHost: string;
-  proxyWorkerHost: string;
-  mediaProxyHost: string;
-  translateProxyEnabled: TranslateProxyStatus;
-  translateProxyEnabledDefault: boolean;
   audioBooster: boolean;
   useLivelyVoice: boolean;
   autoHideButtonDelay: number;
-  useAudioDownload: boolean;
   compatVersion: CompatibilityVersion;
-  account: Partial<Account>;
   localePhrases: string;
   localeLang: string;
   localeHash: string;

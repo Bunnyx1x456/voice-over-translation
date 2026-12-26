@@ -60,5 +60,10 @@ bun run build:free
 
 Готове розширення з'явиться в `dist-ext/vot-extension-chrome`. Не редагуйте там `content.js` вручну: кожна збірка його перезаписує.
 
+## Походження проєкту
+
+- Розширення створено на основі відкритого проєкту [voice-over-translation](https://github.com/ilyhalight/voice-over-translation), який розробили [sodapng](https://github.com/sodapng), [ilyhalight](https://github.com/ilyhalight) та інші учасники. Звідти походять інтерфейс і підтримка багатьох сайтів. Дякуємо!
+- Самій ідеї цього форку вже понад чотири роки. Першою версією був десктопний застосунок [VoiceUA](https://github.com/Bunnyx1x456/VoiceUA-Stable_1.1) на Python: він розпізнавав мовлення у відео, перекладав його й озвучував українською або англійською.
+
 ## Ліцензія
 [MIT License](./LICENSE).

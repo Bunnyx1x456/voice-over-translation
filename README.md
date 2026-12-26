@@ -60,5 +60,10 @@ bun run build:free
 
 The ready-to-use extension appears in `dist-ext/vot-extension-chrome`. Do not edit `content.js` there by hand: every build overwrites it.
 
+## Where the project comes from
+
+- This extension is based on the open-source project [voice-over-translation](https://github.com/ilyhalight/voice-over-translation) by [sodapng](https://github.com/sodapng), [ilyhalight](https://github.com/ilyhalight) and other contributors. The interface and the support for many sites come from there. Thank you!
+- The idea of this fork is more than four years old. Its first version was a desktop application, [VoiceUA](https://github.com/Bunnyx1x456/VoiceUA-Stable_1.1), written in Python: it recognized the speech in a video, translated it and voiced it over in Ukrainian or English.
+
 ## License
 [MIT License](./LICENSE).

@@ -32,9 +32,7 @@ A free, open-source extension and userscript that automatically translates and v
    - If a site does not load the sound this way, the speech is recognized while it plays, so the voice-over is a few seconds late.
    - Loud music and people talking at the same time can cause mistakes or missed phrases. The translation cannot be downloaded as a file.
    - This needs Chrome or Edge 135 or newer on a computer. The sound of the video goes to the browser's speech recognition service (Google or Microsoft). Protected (DRM) videos are not supported.
-7. **No Yandex**:
-   - The extension does not contact Yandex services and does not need a Yandex account. Yandex Disk and Kinopoisk pages are not supported.
-8. **The menu speaks your language**:
+7. **The menu speaks your language**:
    - The menu uses the language of your browser, or English if there is no translation for it. To choose another language, open **Settings → Appearance → Menu language**.
 
 ## Installation
